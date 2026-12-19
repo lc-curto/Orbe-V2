@@ -45,7 +45,10 @@ O limite utilizado representa a dívida atual do cartão; o disponível deriva d
 ### Estorno de compra e cancelamento de prestações futuras — decisão aprovada
 Estornar uma compra e cancelar o saldo futuro do respetivo plano são operações distintas:
 
-- **Estorno da compra:** regista um crédito no cartão e exige que o utilizador escolha a fatura/ciclo de destino. O estorno mantém a ligação à compra original. Não altera, elimina, reduz nem redistribui automaticamente as prestações do plano original.
+- **Estorno da compra:** regista um crédito no cartão e exige que o utilizador escolha a fatura/ciclo de destino em cada registo. O estorno mantém a ligação à compra original. Não altera, elimina, reduz nem redistribui automaticamente as prestações do plano original.
+- São permitidos estornos parciais e múltiplos para a mesma compra. Cada estorno é um registo próprio, com valor, data efetiva e fatura/ciclo de destino próprios.
+- A soma acumulada de todos os estornos associados à compra não pode exceder o valor original da compra. A validação considera todos os estornos já registados, não apenas os visíveis no ciclo ou ecrã atual.
+- Cada crédito é aplicado uma única vez à fatura indicada no respetivo estorno. O sistema não escolhe automaticamente a fatura mais antiga ou seguinte.
 - **Cancelamento de prestações futuras:** é uma ação separada, destinada a cancelar prestações que ainda não entraram numa fatura. As prestações já faturadas e os valores já pagos são preservados; o cancelamento não apaga nem reverte esses efeitos.
 - Quando o emissor confirma que as prestações futuras ainda não faturadas foram canceladas, essa alteração é representada pelo cancelamento do saldo futuro do plano, e não por um segundo crédito que duplique o mesmo valor.
 - O crédito de estorno deve ser aplicado uma única vez à fatura escolhida. Não selecionar automaticamente a fatura mais antiga ou a seguinte.
@@ -53,7 +56,6 @@ Estornar uma compra e cancelar o saldo futuro do respetivo plano são operaçõe
 A separação é funcional: um crédito devolvido pelo comerciante/emissor não implica, por si só, que o plano de prestações tenha sido cancelado. Da mesma forma, cancelar prestações futuras não cria um crédito adicional pelas mesmas prestações.
 
 ### Detalhes ainda pendentes
-- Regras de estorno parcial e de múltiplos estornos da mesma compra.
 - Tratamento detalhado quando já existem prestações pagas, incluindo a correspondência entre o valor devolvido e o crédito aplicado pelo emissor.
 - Condições e limites para cancelar prestações futuras, incluindo planos parcialmente faturados.
 - Comportamento quando o crédito excede o saldo da fatura escolhida ou quando o emissor o transporta para ciclos seguintes.
