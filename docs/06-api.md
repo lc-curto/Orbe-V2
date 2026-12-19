@@ -1,0 +1,30 @@
+# 06 — API
+
+## Princípio
+Manter os contratos existentes do Orbe anterior como referência inicial, salvo necessidade concreta identificada durante a análise. Não redesenhar contratos por preferência ou antecipação.
+
+A documentação atual não contém ainda uma especificação completa dos endpoints do V2. Os contratos devem ser recuperados e avaliados antes da implementação.
+
+## Responsabilidades
+- Laravel valida e aplica regras financeiras.
+- React/Inertia consome dados e apresenta a interface.
+- Read models fornecem saldos, agregações, estado de faturas e Rota Financeira.
+- O cliente não recalcula regras financeiras nem mantém uma segunda fonte de verdade.
+
+## Requisitos para contratos
+- Representar valores monetários numericamente com precisão definida no backend.
+- Distinguir data prevista/vencimento de data efetiva de pagamento.
+- Suportar liquidações parciais e múltiplas.
+- Expor valores consolidados de faturas e saldo em aberto.
+- Evitar duplicar compras de cartão e pagamentos de fatura.
+- Fornecer à Rota os efeitos financeiros consolidados necessários, sem exigir ao cliente reconstruir cálculos.
+- Preservar compatibilidade entre operações, detalhes, Dashboard, Cartões e Rota.
+
+## Antes de definir ou alterar endpoints
+1. Consultar contratos e documentação do Orbe anterior.
+2. Identificar incompatibilidade real com os requisitos aprovados do V2.
+3. Propor a alteração e explicar impacto.
+4. Obter decisão quando a alteração mudar comportamento de produto.
+5. Atualizar este documento e testes de contrato.
+
+Não inventar endpoints, payloads, estados ou campos antes de conhecer os contratos relevantes.
