@@ -17,6 +17,8 @@ O repositório anterior [Orbe](https://github.com/lc-curto/Orbe) é fonte de con
 7. Não expor auditoria contabilística complexa ao utilizador.
 8. Evitar excesso de informação, ações rápidas e menus na listagem.
 9. Não inventar funcionalidades ou comportamentos sem decisão.
+10. Os registos explicitamente introduzidos pelo utilizador são a fonte de verdade operacional do Orbe.
+11. O Orbe valida a consistência dos dados e calcula os respetivos efeitos financeiros; não consulta automaticamente bancos, comerciantes ou emissores para confirmar acontecimentos. Integrações externas futuras exigem decisão explícita.
 
 ## Escopo e exclusões da primeira versão
 Excluídos:

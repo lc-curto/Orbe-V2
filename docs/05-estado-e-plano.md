@@ -17,8 +17,9 @@
 - Planejamento mensal e Tags excluídos.
 - Compras no cartão são geridas em Cartões/Faturas; a Rota considera faturas consolidadas.
 - Compras parceladas no cartão: após criação, a unidade operacional é a prestação; editar uma prestação não redistribui automaticamente as restantes.
-- Estorno comercial, cancelamento de prestações futuras e correção de compra lançada por engano são operações distintas. Estornos parciais/múltiplos criam crédito na fatura/ciclo escolhido, ligados à compra, e a soma não pode exceder o valor original; não alteram automaticamente o plano. Quando há prestações pagas, o crédito corresponde ao valor efetivamente devolvido pelo emissor. Apenas prestações ainda não incluídas em qualquer fatura podem ser canceladas diretamente no plano, e só após confirmação do emissor; prestações já faturadas, mesmo em faturas abertas ou não pagas, não podem ser canceladas diretamente. Pagamentos de prestações já pagas são preservados e não geram crédito automático. A compra lançada por engano pode ser corrigida ou removida mesmo após fecho ou pagamento da fatura, sem reabertura e sem apagar pagamentos reais. Se estes pagamentos excederem a obrigação corrigida, o excedente fica como saldo credor do cartão.
+- Estorno comercial, cancelamento de prestações futuras e correção de compra lançada por engano são operações distintas, todas registadas por ação explícita do utilizador. O utilizador é a fonte de verdade operacional; o Orbe não consulta bancos/emissores nem verifica externamente devoluções ou cancelamentos. Estornos parciais/múltiplos criam crédito na fatura/ciclo escolhido, ligados à compra, e a soma não pode exceder o valor original; não alteram automaticamente o plano. Quando há prestações pagas, o crédito corresponde ao valor que o utilizador regista como efetivamente devolvido. Apenas prestações ainda não incluídas em qualquer fatura podem ser canceladas diretamente no plano, mediante registo explícito do utilizador; prestações já faturadas, mesmo em faturas abertas ou não pagas, não podem ser canceladas diretamente. Pagamentos de prestações já pagas são preservados e não geram crédito automático. A compra lançada por engano pode ser corrigida ou removida mesmo após fecho ou pagamento da fatura, sem reabertura e sem apagar pagamentos reais. Se estes pagamentos excederem a obrigação corrigida, o excedente fica como saldo credor do cartão.
 - Quando um estorno excede o saldo em aberto da fatura escolhida, a obrigação dessa fatura fica em zero e o excedente permanece como saldo credor do cartão. Esse crédito é transportado para faturas seguintes até ser consumido, sem gerar receita nem entrada numa conta. A Rota considera as faturas líquidas dos créditos que lhes sejam aplicados.
+- Ciclo de vida do cartão: encerrar impede novas compras, mantendo obrigações e histórico; arquivar retira da lista principal apenas quando não existem obrigações em aberto nem prestações futuras por regularizar, com possibilidade de desarquivar; excluir definitivamente só é permitido para cartões sem operações financeiras associadas.
 - Despesas fixas/recorrentes no cartão excluídas da primeira versão.
 - Flexibilidade de edição deve coexistir com preservação dos pagamentos e saldos efetivos.
 - Arquitetura proposta: monólito modular Laravel + React/TypeScript/Inertia + MUI.
@@ -34,9 +35,8 @@
 | 06 — API | Contratos e integração, a manter compatíveis salvo necessidade |
 
 ## Pendências prioritárias
-1. Cartões: definir tratamento caso o emissor altere/reverta prestações já incluídas numa fatura, sem recorrer ao cancelamento direto do plano.
-2. Cartões: reconciliar a aplicação de créditos com os extratos reais do emissor quando o ciclo efetivo divergir do ciclo inicialmente selecionado.
-3. Cartões: arquivar versus encerrar cartão.
+1. Cartões: definir como o utilizador corrige no Orbe alterações de prestações já incluídas numa fatura.
+2. Cartões: definir o fluxo para o utilizador ajustar o ciclo de destino quando registar que um crédito foi aplicado num ciclo diferente do inicialmente indicado.
 4. Cartões: antecipação de prestações e eventual desconto.
 5. Faturas: estados e transições, fechamento, vencimento e alterações após fechamento.
 6. Rota: auditar regras detalhadas no Orbe anterior e reconciliar com a regra aprovada de fatura.
@@ -60,4 +60,4 @@ Para cada pendência:
 Antes de iniciar uma tarefa, ler README e documentos relevantes. Declarar o escopo e as decisões que o fundamentam. Não preencher lacunas com invenções. Se houver conflito, parar nesse ponto e pedir decisão. Ao concluir, atualizar documentação e executar/verificar os testes aplicáveis.
 
 ## Próximo passo
-Prosseguir pelo aprofundamento das regras de estornos e cancelamento de prestações futuras que permanecem pendentes. Depois tratar os restantes pontos prioritários e fazer revisão transversal de consistência antes de iniciar a implementação.
+Prosseguir pelo tratamento das pendências restantes de cartões/faturas e, em seguida, pelas áreas seguintes do plano. Fazer revisão transversal de consistência antes de iniciar a implementação.

@@ -1,6 +1,7 @@
 # 06 — API
 
 ## Princípio
+Os registos explicitamente introduzidos pelo utilizador são a fonte de verdade operacional. Os contratos da API recebem esses dados, validam a sua consistência e aplicam os efeitos financeiros. A API não depende de consulta automática a bancos, comerciantes ou emissores para confirmar pagamentos, devoluções, créditos ou cancelamentos. Integrações externas futuras exigem decisão explícita.
 Manter os contratos existentes do Orbe anterior como referência inicial, salvo necessidade concreta identificada durante a análise. Não redesenhar contratos por preferência ou antecipação.
 
 A documentação atual não contém ainda uma especificação completa dos endpoints do V2. Os contratos devem ser recuperados e avaliados antes da implementação.
@@ -10,6 +11,7 @@ A documentação atual não contém ainda uma especificação completa dos endpo
 - React/Inertia consome dados e apresenta a interface.
 - Read models fornecem saldos, agregações, estado de faturas e Rota Financeira.
 - O cliente não recalcula regras financeiras nem mantém uma segunda fonte de verdade.
+- A API não trata dados externos não confirmados como fonte de verdade; os factos financeiros considerados pelo sistema são os que o utilizador registou.
 
 ## Requisitos para contratos
 - Representar valores monetários numericamente com precisão definida no backend.

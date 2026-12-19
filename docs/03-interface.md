@@ -87,19 +87,28 @@ Quando existir saldo credor no cartão, a interface deve apresentá-lo separadam
 
 No detalhe de uma compra, distinguir três situações e ações, sem as apresentar como sinónimos:
 
-- **Corrigir ou remover compra lançada por engano:** disponível mesmo quando a fatura já está fechada ou paga. Corrige um registo de compra que não correspondeu a uma compra real; não exige estorno do emissor nem reabertura da fatura. Os pagamentos efetivamente realizados permanecem preservados. Se a correção fizer com que o valor já pago exceda a obrigação remanescente, o excedente é apresentado como saldo credor do cartão.
-- **Estornar compra:** aplica-se quando a compra aconteceu e o comerciante/emissor devolveu efetivamente o valor. 
-- **Cancelar prestações futuras:** aplica-se quando o emissor confirma o cancelamento das prestações que ainda não entraram numa fatura.
+- **Corrigir ou remover compra lançada por engano:** disponível mesmo quando a fatura já está fechada ou paga. Corrige um registo de compra que não correspondeu a uma compra real; não exige consulta ao emissor nem reabertura da fatura. Os pagamentos efetivamente realizados permanecem preservados. Se a correção fizer com que o valor já pago exceda a obrigação remanescente, o excedente é apresentado como saldo credor do cartão.
+- **Estornar compra:** aplica-se quando a compra aconteceu e o utilizador regista que recebeu uma devolução do comerciante/emissor. 
+- **Cancelar prestações futuras:** permite ao utilizador registar o cancelamento das prestações que ainda não entraram numa fatura.
 
 Para compras parceladas, as ações **Estornar compra** e **Cancelar prestações futuras** mantêm os seguintes comportamentos:
 - Estornar compra permite registar estornos parciais ou múltiplos. Cada registo recolhe valor, data efetiva e fatura/ciclo de destino. A soma de todos os estornos da compra não pode ultrapassar o valor original.
-- Cancelar prestações futuras só pode atuar sobre prestações que ainda não tenham sido incluídas em nenhuma fatura e apenas depois de o emissor confirmar o cancelamento.
+- Cancelar prestações futuras só pode atuar sobre prestações que ainda não tenham sido incluídas em nenhuma fatura e mediante ação explícita do utilizador.
 - Prestações já incluídas numa fatura não podem ser selecionadas para cancelamento direto no plano, mesmo que a fatura esteja aberta ou por pagar. Prestações pagas e pagamentos efetuados permanecem preservados.
 - A interface deve distinguir claramente prestações elegíveis para cancelamento, prestações já faturadas e prestações pagas; não apresentar todas como um único conjunto de prestações futuras.
-- Quando já existem prestações pagas, o detalhe e o fluxo de estorno devem permitir registar o valor que o emissor efetivamente devolveu por essas prestações, creditando a fatura/ciclo escolhido. Não gerar o crédito automaticamente a partir da soma do calendário.
+- Quando já existem prestações pagas, o detalhe e o fluxo de estorno devem permitir ao utilizador registar o valor que informa ter sido devolvido por essas prestações, creditando a fatura/ciclo escolhido. Não gerar o crédito automaticamente a partir da soma do calendário; o Orbe não verifica a devolução junto do emissor.
 - A interface deve apresentar os estornos já realizados, o montante ainda disponível para estornar e o valor das prestações futuras ainda elegíveis para cancelamento, sem confundir estes três valores.
 
 Não criar estas ações na linha da listagem nem agrupá-las numa ação genérica. A correção de compra lançada por engano também não deve ser confundida com estorno comercial. A disponibilidade concreta de cada ação depende das condições financeiras definidas em 02-regras-financeiras.md; os casos ainda pendentes nesse documento não devem ser presumidos pela interface.
+
+### Gestão do cartão — encerrar, arquivar e excluir
+
+No detalhe/gestão do cartão, disponibilizar ações distintas conforme as condições:
+- **Encerrar:** impede novas compras e mantém faturas, prestações, pagamentos, créditos e histórico acessíveis para regularização.
+- **Arquivar:** retira o cartão da lista principal apenas quando não existirem obrigações em aberto nem prestações futuras por regularizar. Deve existir acesso aos cartões arquivados e possibilidade de desarquivar.
+- **Excluir definitivamente:** disponível apenas para cartões sem qualquer operação financeira associada. Cartões com histórico não podem ser eliminados.
+
+Não tratar encerrar e arquivar como sinónimos nem oferecer exclusão definitiva de cartões com histórico.
 
 ## Responsividade
 Mobile-first. Desktop com hierarquia e navegação coerentes. Detalhes em Drawer; formulários adaptados ao espaço disponível. Não assumir que padrões mobile devem ser simplesmente esticados.

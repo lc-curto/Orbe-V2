@@ -26,6 +26,8 @@ Aplicação de gestão de finanças pessoais. Este repositório mantém a especi
 8. Antes de implementar, indicar quais documentos e decisões fundamentam o trabalho.
 9. Não alterar repositórios ou aplicações anteriores como parte do trabalho no Orbe V2, salvo pedido explícito.
 10. Não considerar uma tarefa concluída sem verificar os critérios aplicáveis e os testes correspondentes.
+11. Tratar os registos explicitamente introduzidos pelo utilizador como fonte de verdade operacional. Não pressupor consulta ou confirmação automática por bancos, comerciantes ou emissores de cartões.
+12. O sistema valida consistência, limites e efeitos financeiros dos dados introduzidos; não verifica externamente se um acontecimento declarado ocorreu. Qualquer integração externa futura exige decisão explícita.
 
 ## Classificação
 - **Aprovado:** decisão explícita do utilizador.

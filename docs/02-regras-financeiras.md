@@ -1,6 +1,6 @@
 # 02 — Regras financeiras
 
-Este documento contém regras de domínio acordadas e princípios recuperados do Orbe anterior. Onde indicado, a regra ainda requer auditoria ou confirmação antes da implementação.
+Este documento contém regras de domínio acordadas. Os acontecimentos financeiros são registados pelo utilizador; esses registos são a fonte de verdade operacional do Orbe. O backend valida a consistência e calcula os efeitos financeiros, mas não consulta bancos, comerciantes ou emissores para confirmar acontecimentos. Uma integração externa só poderá ser acrescentada mediante decisão explícita.
 
 ## Conceitos gerais
 - Uma única realidade financeira alimenta todas as áreas.
@@ -46,22 +46,22 @@ O limite utilizado representa a dívida atual do cartão; o disponível deriva d
 Estornar uma compra e cancelar o saldo futuro do respetivo plano são operações distintas:
 
 - **Estorno da compra:** regista um crédito no cartão e exige que o utilizador escolha a fatura/ciclo de destino em cada registo. O estorno mantém a ligação à compra original. Não altera, elimina, reduz nem redistribui automaticamente as prestações do plano original.
-- Quando a compra já tem prestações pagas e o emissor devolve esses valores, o valor efetivamente devolvido relativo às prestações pagas é registado como crédito de estorno, na fatura/ciclo escolhido pelo utilizador. O valor do crédito deve corresponder à devolução confirmada pelo emissor; não é gerado automaticamente apenas pela existência de prestações pagas.
-- As prestações futuras ainda não faturadas só são canceladas quando o emissor confirma o seu cancelamento. O cancelamento reduz o saldo futuro do plano e não cria um crédito adicional pelas mesmas prestações.
-- Exemplo de devolução integral: numa compra de 1.000 € em 10 prestações de 100 €, com três prestações já pagas, se o emissor devolver os 300 € pagos e cancelar as sete prestações futuras, o Orbe regista um crédito de 300 € na fatura escolhida e cancela separadamente as sete prestações futuras no total de 700 €. O total de 1.000 € é assim tratado sem duplicar o valor das prestações futuras como crédito.
+- Quando a compra já tem prestações pagas, o utilizador pode registar o valor que informa ter sido efetivamente devolvido relativamente a essas prestações, lançando-o como crédito na fatura/ciclo escolhido. O Orbe não consulta o emissor nem verifica a devolução; valida o valor introduzido e as regras financeiras. O crédito não é gerado automaticamente apenas pela existência de prestações pagas.
+- As prestações futuras ainda não faturadas podem ser canceladas através de uma ação explícita do utilizador, que regista no Orbe que essas prestações foram canceladas. O sistema não consulta o emissor nem exige confirmação externa. O cancelamento reduz o saldo futuro do plano e não cria um crédito adicional pelas mesmas prestações.
+- Exemplo de devolução integral: numa compra de 1.000 € em 10 prestações de 100 €, com três prestações já pagas, se o utilizador registar uma devolução de 300 € relativa às prestações pagas e o cancelamento das sete prestações futuras, o Orbe lança o crédito de 300 € na fatura escolhida e cancela separadamente as sete prestações futuras no total de 700 €. O total de 1.000 € é tratado sem duplicar o valor das prestações futuras como crédito.
 - São permitidos estornos parciais e múltiplos para a mesma compra. Cada estorno é um registo próprio, com valor, data efetiva e fatura/ciclo de destino próprios.
 - A soma acumulada de todos os estornos associados à compra não pode exceder o valor original da compra. A validação considera todos os estornos já registados, não apenas os visíveis no ciclo ou ecrã atual.
 - Cada crédito é aplicado uma única vez à fatura indicada no respetivo estorno. O sistema não escolhe automaticamente a fatura mais antiga ou seguinte.
 - Se o crédito exceder o saldo em aberto da fatura escolhida, essa fatura é reduzida até zero e o excedente permanece como saldo credor do cartão.
 - O saldo credor não é receita, não é dinheiro disponível numa conta bancária e não cria uma entrada de caixa. Mantém-se associado ao cartão e é transportado para as faturas seguintes, abatendo às obrigações até ser totalmente utilizado.
 - Se uma fatura seguinte for inferior ao crédito transportado, a obrigação dessa fatura é reduzida a zero e o remanescente continua como saldo credor para os ciclos posteriores.
-- **Cancelamento de prestações futuras:** é uma ação separada, destinada exclusivamente a prestações que ainda não foram incluídas em nenhuma fatura. Só podem ser canceladas depois de o emissor confirmar o respetivo cancelamento.
-- Uma prestação já incluída numa fatura não pode ser cancelada diretamente no plano, mesmo que a fatura ainda esteja aberta ou não tenha sido paga. Mantém-se na fatura e segue o tratamento normal de obrigação/estorno, conforme o que o emissor efetivamente fizer.
-- Prestações já pagas e respetivos efeitos permanecem preservados. Se o emissor devolver esses valores, a devolução é registada como estorno, nos termos aprovados; não se apaga o pagamento original.
-- O cancelamento confirmado das prestações elegíveis reduz o saldo futuro do plano e não cria um crédito adicional pelas mesmas prestações.
+- **Cancelamento de prestações futuras:** é uma ação separada, destinada exclusivamente a prestações que ainda não foram incluídas em nenhuma fatura. O utilizador regista explicitamente o cancelamento dessas prestações no Orbe; o sistema não depende de confirmação externa nem consulta o emissor.
+- Uma prestação já incluída numa fatura não pode ser cancelada diretamente no plano, mesmo que a fatura ainda esteja aberta ou não tenha sido paga. Mantém-se na fatura. Qualquer alteração dessa obrigação deve ser registada pelo utilizador através do fluxo apropriado de correção ou crédito, conforme o acontecimento que pretende representar.
+- Prestações já pagas e respetivos efeitos permanecem preservados. Se o utilizador registar que esses valores lhe foram devolvidos, a devolução é registada como estorno, nos termos aprovados; não se apaga o pagamento original.
+- O cancelamento registado pelo utilizador para as prestações elegíveis reduz o saldo futuro do plano e não cria um crédito adicional pelas mesmas prestações.
 - O crédito de estorno deve ser aplicado uma única vez à fatura escolhida. Não selecionar automaticamente a fatura mais antiga ou a seguinte.
 
-A separação é funcional: um crédito devolvido pelo comerciante/emissor não implica, por si só, que o plano de prestações tenha sido cancelado. Da mesma forma, cancelar prestações futuras não cria um crédito adicional pelas mesmas prestações.
+A separação é funcional: registar uma devolução informada pelo utilizador não implica, por si só, que o plano de prestações tenha sido cancelado. Da mesma forma, registar o cancelamento de prestações futuras não cria um crédito adicional pelas mesmas prestações.
 
 ### Correção de compra lançada por engano — decisão aprovada
 Uma compra introduzida no Orbe por engano, que na realidade não aconteceu, pode ser corrigida ou removida mesmo que a fatura de origem já esteja fechada ou paga.
@@ -75,8 +75,15 @@ Uma compra introduzida no Orbe por engano, que na realidade não aconteceu, pode
 - A correção e o respetivo efeito no saldo credor devem manter ligação interna ao registo original, sem expor ao utilizador uma camada de auditoria contabilística.
 
 ### Detalhes ainda pendentes
-- Tratamento a aplicar caso o emissor confirme uma alteração ou reversão de prestações que já tenham sido incluídas numa fatura; a regra aprovada não permite cancelá-las diretamente no plano.
+- Tratamento a aplicar quando o utilizador regista uma alteração ou reversão de prestações que já tenham sido incluídas numa fatura; a regra aprovada não permite cancelá-las diretamente no plano.
 
+
+### Ciclo de vida do cartão — decisões aprovadas
+
+- **Encerrar cartão:** impede novas compras, mas mantém o cartão, faturas, prestações, pagamentos, créditos e histórico. O utilizador continua a poder registar e gerir a regularização das obrigações existentes.
+- **Arquivar cartão:** retira-o da lista principal de cartões ativos, preservando todos os dados e histórico. O utilizador pode desarquivá-lo. Só é permitido quando não existirem obrigações em aberto nem prestações futuras por regularizar.
+- **Excluir definitivamente:** só é permitido quando o cartão nunca tiver tido operações financeiras associadas. Se existir qualquer histórico financeiro, o cartão não pode ser eliminado definitivamente.
+- Encerrar e arquivar são ações diferentes: encerrar impede nova utilização; arquivar altera a organização/visibilidade do cartão. Um cartão encerrado pode continuar visível e exigir gestão até estar regularizado.
 
 ## Rota Financeira
 A Rota apresenta a evolução acumulada do saldo no passado, presente e futuro. Considera movimentos e compromissos financeiros conforme as datas relevantes, sem ser apenas uma previsão futura.
@@ -99,7 +106,7 @@ O saldo credor disponível no cartão reduz a obrigação das faturas seguintes,
 
 ## Regras a confirmar antes da implementação
 - Efeitos detalhados de operações realizadas, pendentes, vencidas e anuladas na Rota.
-- Reconciliação dos créditos de cartão com os dados reais do emissor quando este aplicar o crédito a um ciclo diferente do inicialmente previsto.
+- Fluxo para o utilizador corrigir o ciclo de destino quando informar que o crédito foi efetivamente aplicado num ciclo diferente daquele inicialmente registado no Orbe.
 - Exclusão e edição de operações com liquidações parciais.
 - Tratamento de prestações pagas quando se altera o plano de compras parceladas.
 - Fórmulas históricas de saldo e ajustes do Orbe anterior.
