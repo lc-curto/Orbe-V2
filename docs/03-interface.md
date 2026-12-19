@@ -90,6 +90,7 @@ No detalhe de uma compra, distinguir três situações e ações, sem as apresen
 - **Corrigir ou remover compra lançada por engano:** disponível mesmo quando a fatura já está fechada ou paga. Corrige um registo de compra que não correspondeu a uma compra real; não exige consulta a terceiros nem reabertura da fatura. Os pagamentos efetivamente realizados permanecem preservados. Se a correção fizer com que o valor já pago exceda a obrigação remanescente, o excedente é apresentado como saldo credor do cartão.
 - **Estornar compra:** aplica-se quando a compra aconteceu e o utilizador regista que recebeu uma devolução. 
 - **Cancelar prestações futuras:** permite ao utilizador registar o cancelamento das prestações que ainda não entraram numa fatura.
+- **Antecipar prestações:** disponível no detalhe da compra/plano parcelado para transferir prestações ainda não incluídas em qualquer fatura para uma fatura de destino escolhida pelo utilizador. Não disponibilizar esta ação na linha geral da listagem.
 
 Para compras parceladas, as ações **Editar prestação**, **Corrigir/remover compra**, **Estornar compra** e **Cancelar prestações futuras** mantêm os seguintes comportamentos:
 - Não existe uma ação autónoma **Cancelar prestação faturada** nem uma ação genérica de remoção integral de uma prestação já incluída numa fatura, mesmo que esta esteja aberta ou por pagar.
@@ -108,6 +109,15 @@ Para compras parceladas, as ações **Editar prestação**, **Corrigir/remover c
 - A interface deve apresentar os estornos já realizados, o montante ainda disponível para estornar e o valor das prestações futuras ainda elegíveis para cancelamento, sem confundir estes três valores.
 
 Não criar estas ações na linha da listagem nem agrupá-las numa ação genérica. A correção de compra lançada por engano também não deve ser confundida com estorno comercial. A disponibilidade concreta de cada ação depende das condições financeiras definidas em 02-regras-financeiras.md; os casos ainda pendentes nesse documento não devem ser presumidos pela interface.
+
+### Antecipação de prestações
+O fluxo deve permitir ao utilizador:
+- identificar e selecionar as prestações futuras ainda não incluídas em qualquer fatura;
+- escolher a fatura/ciclo de destino;
+- informar opcionalmente o valor do desconto obtido;
+- rever, antes de confirmar, as prestações selecionadas, os ciclos de origem, o ciclo de destino, o valor transferido, o desconto e o impacto líquido na fatura de destino.
+Após confirmação, as prestações deixam de aparecer como obrigações nos ciclos de origem e passam a integrar a fatura de destino. O desconto aparece como crédito dessa fatura, separado de estornos comerciais. A interface não deve apresentar a operação como pagamento, estorno ou cancelamento de compra.
+A interface deve evitar qualquer apresentação que conte as prestações simultaneamente nos ciclos de origem e de destino. A reversão da antecipação, os estados de fatura aceites como destino e a granularidade de seleção permanecem pendentes de decisão; não presumir esses comportamentos.
 
 ### Gestão do cartão — encerrar, arquivar e excluir
 

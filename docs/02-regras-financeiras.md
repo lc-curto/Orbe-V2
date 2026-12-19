@@ -89,7 +89,24 @@ O utilizador pode editar individualmente o valor de uma prestação de compra pa
 - A edição não constitui estorno comercial nem cria crédito por devolução. É uma alteração do valor da obrigação registada no Orbe.
 - Exemplo: uma prestação de 100 € já incluída numa fatura paga é corrigida para 80 €. O pagamento de 100 € continua intacto; a obrigação é reduzida em 20 € e esses 20 € passam a crédito do cartão. As outras prestações mantêm os valores originais.
 
+### Antecipação de prestações no cartão — decisão aprovada
+O utilizador pode antecipar prestações de uma compra parcelada que ainda não tenham sido incluídas em nenhuma fatura, transferindo-as dos respetivos ciclos de origem para uma fatura de destino escolhida pelo próprio.
+
+- A operação é iniciada explicitamente pelo utilizador.
+- O utilizador escolhe as prestações elegíveis que pretende antecipar e a fatura/ciclo de destino.
+- As prestações antecipadas deixam de integrar as obrigações dos ciclos de origem e passam a integrar a obrigação da fatura de destino. Não podem permanecer contabilizadas nos dois ciclos.
+- O desconto é opcional. O utilizador informa o valor do desconto que declara ter obtido ao antecipar as prestações.
+- O desconto é registado como crédito na fatura de destino, reduzindo o respetivo valor a pagar. Não é um estorno comercial, uma receita, uma entrada bancária nem um pagamento feito a partir de uma conta.
+- O valor transferido e o desconto devem ficar associados à operação de antecipação e à compra original, permitindo identificar que prestações foram movidas, de que ciclos vieram e a que ciclo foram atribuídas.
+- A antecipação não liquida a fatura nem regista uma saída de dinheiro de uma conta. Apenas reorganiza a obrigação entre faturas; o pagamento continua a ser uma operação separada.
+- A Rota Financeira deve refletir a redução das obrigações nos ciclos de origem, o aumento na fatura de destino e o desconto aplicado nessa fatura, sem duplicar o valor antecipado.
+- A operação não é uma ação de cancelamento de prestações, nem altera o valor original da compra ou o número total de prestações do plano.
+
 ### Detalhes ainda pendentes
+- Antecipação: definir se a operação pode ser desfeita ou corrigida após confirmação. A irreversibilidade documentada pelo Mobills é apenas referência, não uma regra aprovada para o Orbe.
+- Antecipação: definir que estados de fatura podem ser escolhidos como destino (aberta, fechada ou paga).
+- Antecipação: definir se o utilizador pode selecionar prestações futuras não contíguas ou apenas uma sequência consecutiva a partir da primeira elegível.
+- Antecipação: definir limites e validações do desconto informado, incluindo o tratamento de um desconto superior ao valor antecipado.
 
 
 
