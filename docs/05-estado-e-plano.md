@@ -17,7 +17,7 @@
 - Planejamento mensal e Tags excluídos.
 - Compras no cartão são geridas em Cartões/Faturas; a Rota considera faturas consolidadas.
 - Compras parceladas no cartão: após criação, a unidade operacional é a prestação; editar uma prestação não redistribui automaticamente as restantes.
-- Estornos de compras e cancelamento de prestações futuras são operações distintas: cada estorno, parcial ou múltiplo, cria crédito na fatura/ciclo escolhido, fica ligado à compra original e a soma dos estornos não pode exceder o valor original; o estorno não altera automaticamente o plano. O cancelamento pode abranger prestações futuras ainda não faturadas e preserva prestações já faturadas e pagamentos efetuados.
+- Estornos de compras e cancelamento de prestações futuras são operações distintas: cada estorno, parcial ou múltiplo, cria crédito na fatura/ciclo escolhido, fica ligado à compra original e a soma dos estornos não pode exceder o valor original; o estorno não altera automaticamente o plano. Quando há prestações pagas, o crédito corresponde ao valor efetivamente devolvido pelo emissor. Prestações futuras só são canceladas após confirmação do emissor e não geram crédito duplicado. O cancelamento preserva prestações já faturadas e pagamentos efetuados.
 - Despesas fixas/recorrentes no cartão excluídas da primeira versão.
 - Flexibilidade de edição deve coexistir com preservação dos pagamentos e saldos efetivos.
 - Arquitetura proposta: monólito modular Laravel + React/TypeScript/Inertia + MUI.
@@ -33,7 +33,7 @@
 | 06 — API | Contratos e integração, a manter compatíveis salvo necessidade |
 
 ## Pendências prioritárias
-1. Cartões: detalhar o tratamento dos valores já pagos, créditos superiores ao saldo da fatura escolhida e efeitos na Rota.
+1. Cartões: definir o tratamento de créditos superiores ao saldo da fatura escolhida e os respetivos efeitos na Rota.
 2. Cartões: condições exatas e limites de cancelamento de prestações futuras; distinguir correção de compra lançada por engano de estorno efetivo confirmado pelo emissor.
 3. Cartões: arquivar versus encerrar cartão.
 4. Cartões: antecipação de prestações e eventual desconto.
