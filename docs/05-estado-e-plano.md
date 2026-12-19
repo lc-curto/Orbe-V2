@@ -21,6 +21,7 @@
 - Destino de estorno: decisão aprovada. O próprio registo de estorno pode ser editado para escolher qualquer fatura/ciclo do mesmo cartão, sem restrição a ciclos anteriores/seguintes ou ao estado aberto/fechado/pago. Alterar apenas o destino preserva o valor, a data efetiva e a compra original; o Orbe retira o crédito da fatura de origem, aplica-o uma única vez na fatura de destino, recalcula ambas e preserva todos os pagamentos. Eventual excesso pago ou crédito acima do saldo em aberto segue as regras existentes de saldo credor do cartão.
 - Estorno comercial, cancelamento de prestações futuras, edição de prestação faturada e correção de compra lançada por engano são operações distintas, todas registadas por ação explícita do utilizador. O utilizador é a fonte de verdade operacional; o Orbe não consulta bancos/emissores nem verifica externamente devoluções ou cancelamentos. Estornos parciais/múltiplos criam crédito na fatura/ciclo escolhido, ligados à compra, e a soma não pode exceder o valor original; não alteram automaticamente o plano. Quando há prestações pagas, o crédito corresponde ao valor que o utilizador regista como efetivamente devolvido. Apenas prestações ainda não incluídas em qualquer fatura podem ser canceladas diretamente no plano, mediante registo explícito do utilizador; prestações já faturadas podem ter o valor editado individualmente, mesmo em faturas fechadas ou pagas, sem reabertura e sem alterar as restantes; prestações já faturadas, mesmo em faturas abertas ou não pagas, não podem ser canceladas diretamente. Os pagamentos de fatura já realizados permanecem intactos após edição; se excederem a obrigação recalculada, o excesso passa a saldo credor do cartão. Pagamentos de prestações já pagas são preservados e não geram crédito automático. A compra lançada por engano pode ser corrigida ou removida mesmo após fecho ou pagamento da fatura, sem reabertura e sem apagar pagamentos reais. Se estes pagamentos excederem a obrigação corrigida, o excedente fica como saldo credor do cartão.
 - Quando um estorno excede o saldo em aberto da fatura escolhida, a obrigação dessa fatura fica em zero e o excedente permanece como saldo credor do cartão. Esse crédito é transportado para faturas seguintes até ser consumido, sem gerar receita nem entrada numa conta. A Rota considera as faturas líquidas dos créditos que lhes sejam aplicados.
+- Ciclo de vida das faturas: decisão aprovada para a primeira versão. Estados automáticos: ABERTA, FECHADA, EM ATRASO e PAGA. Fechamento e vencimento são datas distintas. A fatura pode receber vários pagamentos parciais ou antecipados através de uma única ação «Registar pagamento»; não existe estado «Parcialmente paga». Saldo por pagar permanece na fatura original, sem ser transferido para o ciclo seguinte. O fechamento não bloqueia as correções já aprovadas nem exige reabertura; o Orbe recalcula estado e saldo preservando pagamentos e movimentos bancários efetivos.
 - Ciclo de vida do cartão: encerrar impede novas compras, mantendo obrigações e histórico; arquivar retira da lista principal apenas quando não existem obrigações em aberto nem prestações futuras por regularizar, com possibilidade de desarquivar; excluir definitivamente só é permitido para cartões sem operações financeiras associadas.
 - Despesas fixas/recorrentes no cartão excluídas da primeira versão.
 - Flexibilidade de edição deve coexistir com preservação dos pagamentos e saldos efetivos.
@@ -41,14 +42,13 @@
 
 ## Pendências prioritárias
 
-1. Faturas: estados e transições, fechamento, vencimento e alterações após fechamento.
-2. Rota: auditar regras detalhadas no Orbe anterior e reconciliar com a regra aprovada de fatura.
-3. Despesas/receitas: edição e exclusão com pagamentos parciais.
-4. Mais: estrutura final.
-5. Desktop: experiência das áreas e formulários.
-6. Dados: categorias/subcategorias, instituições, bandeiras e moedas.
-7. Notificações: canais, antecedência e preferências.
-8. Engenharia: precisão decimal, contratos, CI, branches, anexos e implantação.
+1. Rota: auditar regras detalhadas no Orbe anterior e reconciliar com a regra aprovada de fatura.
+2. Despesas/receitas: edição e exclusão com pagamentos parciais.
+3. Mais: estrutura final.
+4. Desktop: experiência das áreas e formulários.
+5. Dados: categorias/subcategorias, instituições, bandeiras e moedas.
+6. Notificações: canais, antecedência e preferências.
+7. Engenharia: precisão decimal, contratos, CI, branches, anexos e implantação.
 
 ## Processo de decisão
 Para cada pendência:
@@ -63,4 +63,4 @@ Para cada pendência:
 Antes de iniciar uma tarefa, ler README e documentos relevantes. Declarar o escopo e as decisões que o fundamentam. Não preencher lacunas com invenções. Se houver conflito, parar nesse ponto e pedir decisão. Ao concluir, atualizar documentação e executar/verificar os testes aplicáveis.
 
 ## Próximo passo
-Bloco de cartões: regras de compras parceladas, estornos, correções, antecipação e ciclo de vida do cartão estão especificadas. Próxima fase: definir o ciclo de vida das faturas; depois concluir a revisão da Rota Financeira e as restantes áreas. Não reabrir decisões já aprovadas sem surgir uma contradição concreta.
+Bloco de cartões e faturas: regras de compras parceladas, estornos, correções, antecipação, ciclo de vida do cartão e ciclo de vida das faturas estão especificadas para a primeira versão. Próxima fase: rever a Rota Financeira, consolidar as regras de despesas/receitas com pagamentos parciais e fazer uma revisão transversal dos documentos. Não reabrir decisões já aprovadas sem surgir uma contradição concreta.

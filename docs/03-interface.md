@@ -130,6 +130,26 @@ Critérios da primeira versão: o destino pode ser qualquer fatura/ciclo do mesm
 A edição de um estorno deve reutilizar o próprio registo e o formulário de edição, sem criar um fluxo autónomo de transferência de crédito. O utilizador pode escolher qualquer fatura/ciclo do mesmo cartão, independentemente de estar aberta, fechada ou paga. Alterar apenas o destino preserva automaticamente o valor, a data efetiva e a ligação à compra original; os restantes campos continuam editáveis no próprio registo.
 A confirmação deve deixar claro que o crédito será retirado da fatura de origem e aplicado à fatura de destino. O Orbe recalcula ambas, preserva os pagamentos já efetuados e aplica as regras existentes de saldo em aberto e saldo credor. Não apresentar a edição como um novo estorno, pagamento ou movimento bancário.
 
+### Ciclo de vida e pagamentos das faturas
+Apresentar apenas quatro estados, calculados pelo Orbe: **Aberta**, **Fechada**, **Em atraso** e **Paga**. Não criar um estado «Parcialmente paga» nem uma ação manual para reabrir a fatura.
+
+- **Aberta:** mantém-se até à data de fechamento, mesmo que o saldo esteja a zero; nesse período ainda pode receber compras do ciclo.
+- **Fechada:** depois do fechamento, enquanto existir saldo em aberto e ainda não tiver passado o vencimento.
+- **Em atraso:** depois do vencimento, se ainda existir saldo em aberto.
+- **Paga:** depois do fechamento, quando o saldo em aberto chega a zero por pagamentos e/ou créditos aplicados.
+
+Fechamento determina a que ciclo pertencem as compras; vencimento determina a data-limite para regularizar o saldo. Compras posteriores ao fechamento integram a fatura seguinte.
+
+A fatura apresenta total, total pago, saldo em aberto, datas de fechamento/vencimento e estado. Não criar indicadores ou estados adicionais para representar pagamento parcial.
+
+A única ação de pagamento é **Registar pagamento**. O formulário recolhe valor, conta de origem e data efetiva. Pode ser usado várias vezes na mesma fatura, antes ou depois do vencimento, para pagamentos parciais, múltiplos ou antecipados. Cada pagamento permanece visível no detalhe da fatura e reduz o saldo em aberto.
+
+Se o valor registado como pago exceder o saldo em aberto, o excesso é tratado como saldo credor do cartão. A saída da conta corresponde ao valor efetivamente registado como pago. Não criar receita nem entrada numa conta.
+
+Não transportar automaticamente saldo por pagar para a fatura seguinte. A obrigação continua ligada à fatura original.
+
+O fechamento não bloqueia as correções e edições já aprovadas para compras, prestações, estornos e antecipações. Não apresentar ação de reabrir fatura. Após qualquer alteração, atualizar o total, pagamentos, saldo em aberto e estado, preservando pagamentos e movimentos bancários já realizados. Se a obrigação voltar a ficar positiva numa fatura anteriormente paga, apresentar FECHADA ou EM ATRASO conforme as datas.
+
 ### Gestão do cartão — encerrar, arquivar e excluir
 
 No detalhe/gestão do cartão, disponibilizar ações distintas conforme as condições:

@@ -137,6 +137,37 @@ O utilizador pode antecipar prestações de uma compra parcelada que ainda não 
 - **Excluir definitivamente:** só é permitido quando o cartão nunca tiver tido operações financeiras associadas. Se existir qualquer histórico financeiro, o cartão não pode ser eliminado definitivamente.
 - Encerrar e arquivar são ações diferentes: encerrar impede nova utilização; arquivar altera a organização/visibilidade do cartão. Um cartão encerrado pode continuar visível e exigir gestão até estar regularizado.
 
+### Ciclo de vida das faturas — decisão aprovada
+O ciclo da fatura é determinado pelas datas de fechamento e vencimento e pelo saldo em aberto. O estado é calculado automaticamente; não existe ação manual para reabrir ou alterar o estado da fatura.
+
+Estados:
+- **ABERTA:** desde o início do ciclo até à data de fechamento. Continua aberta mesmo que o saldo chegue a zero antes do fechamento, pois ainda pode receber compras do ciclo.
+- **FECHADA:** a data de fechamento passou, ainda existe saldo em aberto e a data de vencimento ainda não passou.
+- **EM ATRASO:** a data de vencimento passou e ainda existe saldo em aberto.
+- **PAGA:** a fatura já fechou e o saldo em aberto é zero, por pagamentos registados e/ou créditos aplicados.
+
+Fechamento e vencimento são eventos distintos:
+- O fechamento encerra a entrada de novas compras nesse ciclo. Compras registadas depois do fechamento integram a fatura seguinte.
+- O vencimento define a data-limite para regularizar o saldo em aberto. Não fecha a fatura nem cria, por si só, um novo lançamento.
+- Uma fatura com saldo zero antes do fechamento mantém o estado ABERTA até à data de fechamento; nessa data passa a PAGA se continuar com saldo zero.
+- Depois do fechamento, o estado passa automaticamente a FECHADA enquanto existir saldo e ainda não tiver passado o vencimento; passa a EM ATRASO quando o vencimento passa e permanece saldo em aberto.
+- Quando o saldo chega a zero depois do fechamento, a fatura passa a PAGA, independentemente de o pagamento ter sido total ou de o saldo ter sido totalmente coberto por créditos aplicados.
+
+Pagamentos:
+- Existe uma única ação **Registar pagamento**, utilizável em faturas abertas, fechadas e em atraso.
+- Cada registo informa valor, conta de origem e data efetiva. O utilizador pode registar vários pagamentos para a mesma fatura, incluindo pagamentos parciais e antecipados.
+- Cada pagamento é preservado como registo individual e produz a saída efetiva correspondente na conta escolhida. O saldo em aberto é reduzido pelo valor pago.
+- Se o valor pago exceder o saldo em aberto, a saída efetiva da conta corresponde ao valor informado como pago e o excesso fica como saldo credor do cartão, sem se transformar em receita ou saldo bancário.
+- Um pagamento parcial não cria uma nova despesa nem transfere automaticamente o saldo por pagar para a fatura seguinte. O saldo continua associado à fatura original até ser liquidado ou coberto por créditos.
+- Não existe um estado separado «PARCIALMENTE PAGA». A interface mostra o total da fatura, o total pago e o saldo em aberto.
+
+Alterações depois do fechamento:
+- O fechamento não bloqueia a edição/correção de compras, prestações, estornos ou antecipações já contemplados nas regras aprovadas. Não é necessário reabrir a fatura.
+- O Orbe recalcula as obrigações e o estado da fatura a partir dos registos atualizados, sem apagar, reduzir ou recriar pagamentos efetivamente realizados nem os movimentos correspondentes nas contas.
+- Se uma alteração aumentar o saldo em aberto de uma fatura anteriormente PAGA, o estado é recalculado para FECHADA ou EM ATRASO conforme a data de vencimento. Não é criada uma ação manual de reabertura.
+- Se uma alteração reduzir a obrigação abaixo do total efetivamente pago, o excesso segue a regra aprovada de saldo credor do cartão.
+- A fatura original mantém o seu saldo por pagar; esse valor não é copiado como uma nova despesa para a fatura seguinte.
+
 ## Rota Financeira
 A Rota apresenta a evolução acumulada do saldo no passado, presente e futuro. Considera movimentos e compromissos financeiros conforme as datas relevantes, sem ser apenas uma previsão futura.
 
@@ -158,7 +189,6 @@ O saldo credor disponível no cartão reduz a obrigação das faturas seguintes,
 
 ## Regras a confirmar antes da implementação
 - Efeitos detalhados de operações realizadas, pendentes, vencidas e anuladas na Rota.
-- Fluxo para o utilizador corrigir o ciclo de destino quando informar que o crédito foi efetivamente aplicado num ciclo diferente daquele inicialmente registado no Orbe.
 - Exclusão e edição de operações com liquidações parciais.
 - Tratamento de prestações pagas quando se altera o plano de compras parceladas.
 - Fórmulas históricas de saldo e ajustes do Orbe anterior.
