@@ -85,13 +85,19 @@ Página de cartão/fatura deve mostrar cartão, mês/ano da fatura com setas, pe
 
 Quando existir saldo credor no cartão, a interface deve apresentá-lo separadamente do saldo da fatura e do saldo das contas bancárias. O crédito transportado entre ciclos não pode ser apresentado como receita ou dinheiro disponível numa conta.
 
-No detalhe de uma compra parcelada, distinguir as ações **Estornar compra** e **Cancelar prestações futuras**. São ações separadas e não devem ser apresentadas como sinónimos:
+No detalhe de uma compra, distinguir três situações e ações, sem as apresentar como sinónimos:
+
+- **Corrigir ou remover compra lançada por engano:** disponível mesmo quando a fatura já está fechada ou paga. Corrige um registo de compra que não correspondeu a uma compra real; não exige estorno do emissor nem reabertura da fatura. Os pagamentos efetivamente realizados permanecem preservados. Se a correção fizer com que o valor já pago exceda a obrigação remanescente, o excedente é apresentado como saldo credor do cartão.
+- **Estornar compra:** aplica-se quando a compra aconteceu e o comerciante/emissor devolveu efetivamente o valor. 
+- **Cancelar prestações futuras:** aplica-se quando o emissor confirma o cancelamento das prestações que ainda não entraram numa fatura.
+
+Para compras parceladas, as ações **Estornar compra** e **Cancelar prestações futuras** mantêm os seguintes comportamentos:
 - Estornar compra permite registar estornos parciais ou múltiplos. Cada registo recolhe valor, data efetiva e fatura/ciclo de destino. A soma de todos os estornos da compra não pode ultrapassar o valor original.
 - Cancelar prestações futuras inicia o cancelamento das prestações que ainda não entraram numa fatura, sem remover prestações já faturadas nem pagamentos efetuados. Só deve ser concluído quando o cancelamento pelo emissor estiver confirmado.
 - Quando já existem prestações pagas, o detalhe e o fluxo de estorno devem permitir registar o valor que o emissor efetivamente devolveu por essas prestações, creditando a fatura/ciclo escolhido. Não gerar o crédito automaticamente a partir da soma do calendário.
 - A interface deve apresentar os estornos já realizados, o montante ainda disponível para estornar e o valor das prestações futuras ainda elegíveis para cancelamento, sem confundir estes três valores.
 
-Não criar estas ações na linha da listagem nem agrupá-las numa ação genérica. A disponibilidade concreta de cada ação depende das condições financeiras definidas em 02-regras-financeiras.md; os casos ainda pendentes nesse documento não devem ser presumidos pela interface.
+Não criar estas ações na linha da listagem nem agrupá-las numa ação genérica. A correção de compra lançada por engano também não deve ser confundida com estorno comercial. A disponibilidade concreta de cada ação depende das condições financeiras definidas em 02-regras-financeiras.md; os casos ainda pendentes nesse documento não devem ser presumidos pela interface.
 
 ## Responsividade
 Mobile-first. Desktop com hierarquia e navegação coerentes. Detalhes em Drawer; formulários adaptados ao espaço disponível. Não assumir que padrões mobile devem ser simplesmente esticados.
