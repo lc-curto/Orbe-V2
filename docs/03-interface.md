@@ -44,7 +44,7 @@ Ordem aprovada:
 1. Saldo consolidado de todas as contas, excluindo cartões; ocultar/revelar; acesso a Contas.
 2. Receitas do mês e Despesas do mês lado a lado, valores realizados.
 3. Despesas pendentes e Faturas vencidas lado a lado, quantidade e valor, com acesso às operações.
-4. Contas: ícone/nome, saldo atual, atalho de operações, total consolidado e acesso à gestão. Utilizador escolhe quais contas aparecem.
+4. Contas: ícone/nome, saldo atual, atalho de operações, total consolidado e acesso à gestão. O utilizador escolhe quais contas aparecem neste bloco; a escolha afeta apenas a apresentação, nunca o saldo consolidado nem a Rota Financeira.
 5. Cartões de crédito: gestão/organização, alternância Faturas abertas/fechadas, cartões com bandeira/nome, valor da fatura, vencimento, atalho de ação e totalizador. Seguir a referência Mobills sem inventar resumo alternativo.
 6. Despesas por categoria: gráfico de rosca, cores, nomes, valores e distribuição proporcional.
 
@@ -55,6 +55,14 @@ Cabeçalho:
 Não acrescentar atalhos no cabeçalho.
 
 Estados vazios são próprios de cada bloco, sem valores fictícios. Sem contas: orientar criação. Sem receitas/despesas: apresentar zero. Sem cartões: permitir adicionar. Sem dados por categoria: informar ausência de dados, sem gráfico artificial.
+
+### Gestão de contas
+- A lista principal apresenta as contas ativas e disponibiliza acesso às contas arquivadas.
+- Arquivar está disponível independentemente do saldo ou da existência de operações pendentes. A confirmação informa que a conta sai da lista principal, mas mantém o saldo no consolidado e na Rota Financeira.
+- O utilizador pode consultar contas arquivadas e desarquivá-las. Operações pendentes associadas continuam acessíveis e podem ser geridas/liquidadas; o arquivo não as cancela nem altera as suas datas, valores ou efeitos.
+- Uma conta arquivada não pode ser escolhida para criar novas operações independentes.
+- Encerrar exige saldo calculado igual a zero e ausência de operações pendentes que ainda dependam da conta. Se existir saldo, a interface deve orientar o registo da movimentação real correspondente, sem criar um ajuste automático. O encerramento preserva o histórico e impede novas operações.
+- Excluir definitivamente só está disponível quando não existe qualquer histórico financeiro associado. Contas com histórico devem ser arquivadas ou encerradas, nunca eliminadas.
 
 ## Mais
 Organização em grupos, não lista única. Estrutura preliminar:

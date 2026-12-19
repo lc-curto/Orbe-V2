@@ -72,6 +72,16 @@ A documentação oficial consultada para o Laravel React Starter Kit confirma a 
 - Backend calcula saldos, faturas e projeções.
 - Frontend apresenta resultados; não duplicar regras financeiras no cliente.
 
+### Ciclo de vida das contas
+O estado operacional de uma conta deve ser independente dos seus movimentos e efeitos financeiros. Arquivar ou encerrar não apaga nem reescreve lançamentos, saldo de abertura, pagamentos, recebimentos ou transferências.
+
+- Contas arquivadas dos tipos BANK, CASH e WALLET continuam incluídas no saldo consolidado e na Rota Financeira. O arquivamento afeta a apresentação e a disponibilidade para novas operações independentes, não os cálculos.
+- Operações pendentes associadas a uma conta arquivada permanecem válidas, projetadas e acessíveis para gestão/liquidação.
+- A seleção de contas visíveis no Dashboard é uma preferência de interface e nunca deve filtrar o saldo consolidado ou a Rota.
+- O encerramento exige saldo derivado igual a zero e ausência de operações pendentes que dependam da conta. O saldo deve chegar a zero através de movimentos financeiros reais; não criar lançamentos automáticos de ajuste para concluir o encerramento.
+- A exclusão definitiva só é permitida sem histórico financeiro associado. A existência de qualquer registo financeiro impede a eliminação da conta.
+- Os read models devem aplicar estas regras sem excluir contas apenas por estarem arquivadas.
+
 ## Rota e read models
 Rota calculada no backend/read model. Movimentos e Rota consultam a mesma realidade: um apresenta operações, o outro a evolução do saldo e obrigações consolidadas.
 
