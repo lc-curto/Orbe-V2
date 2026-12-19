@@ -61,9 +61,20 @@ Estornar uma compra e cancelar o saldo futuro do respetivo plano são operaçõe
 
 A separação é funcional: um crédito devolvido pelo comerciante/emissor não implica, por si só, que o plano de prestações tenha sido cancelado. Da mesma forma, cancelar prestações futuras não cria um crédito adicional pelas mesmas prestações.
 
+### Correção de compra lançada por engano — decisão aprovada
+Uma compra introduzida no Orbe por engano, que na realidade não aconteceu, pode ser corrigida ou removida mesmo que a fatura de origem já esteja fechada ou paga.
+
+- Esta operação é uma correção do registo no Orbe, não um estorno comercial nem uma devolução confirmada pelo emissor. Não exige comprovativo de crédito do emissor nem deve ser registada como um estorno de compra.
+- A correção não exige reabrir a fatura apenas para permitir a alteração.
+- Pagamentos de fatura efetivamente realizados permanecem preservados; a correção não apaga, altera ou recria esses pagamentos nem os respetivos movimentos na conta bancária.
+- A correção reduz ou remove a obrigação da compra que foi registada indevidamente.
+- Se, depois da correção, os pagamentos reais já efetuados excederem a obrigação remanescente da fatura/cartão, a diferença passa a saldo credor do cartão e segue a regra aprovada de transporte para faturas seguintes.
+- O excedente não é receita, não é uma entrada numa conta bancária e não representa um novo estorno do emissor.
+- A correção e o respetivo efeito no saldo credor devem manter ligação interna ao registo original, sem expor ao utilizador uma camada de auditoria contabilística.
+
 ### Detalhes ainda pendentes
 - Condições e limites para cancelar prestações futuras, incluindo planos parcialmente faturados.
-- Correção de uma compra lançada por engano versus estorno efetivo confirmado pelo emissor.
+
 
 ## Rota Financeira
 A Rota apresenta a evolução acumulada do saldo no passado, presente e futuro. Considera movimentos e compromissos financeiros conforme as datas relevantes, sem ser apenas uma previsão futura.
