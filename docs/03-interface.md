@@ -58,9 +58,9 @@ Estados vazios são próprios de cada bloco, sem valores fictícios. Sem contas:
 
 ### Gestão de contas
 - A lista principal apresenta as contas ativas e disponibiliza acesso às contas arquivadas.
-- Arquivar está disponível independentemente do saldo ou da existência de operações pendentes. A confirmação informa que a conta sai da lista principal, mas mantém o saldo no consolidado e na Rota Financeira.
-- O utilizador pode consultar contas arquivadas e desarquivá-las. Operações pendentes associadas continuam acessíveis e podem ser geridas/liquidadas; o arquivo não as cancela nem altera as suas datas, valores ou efeitos.
-- Uma conta arquivada não pode ser escolhida para criar novas operações independentes.
+- Arquivar está disponível independentemente do saldo ou da existência de operações pendentes. A confirmação informa que a conta sai da lista principal e que o seu saldo deixa de integrar o saldo consolidado e a Rota Financeira. O histórico e o saldo próprio permanecem preservados.
+- O utilizador pode consultar contas arquivadas e desarquivá-las. Operações pendentes e valores a receber continuam acessíveis e permanecem na Rota Financeira; o arquivo não os cancela nem altera os seus valores ou datas previstas. Ao registar uma liquidação, o utilizador escolhe uma conta ativa.
+- Uma conta arquivada não pode ser escolhida para novas operações nem para novas liquidações. Pode ser desarquivada para voltar a estar disponível.
 - Encerrar exige saldo calculado igual a zero e ausência de operações pendentes que ainda dependam da conta. Se existir saldo, a interface deve orientar o registo da movimentação real correspondente, sem criar um ajuste automático. O encerramento preserva o histórico e impede novas operações.
 - Excluir definitivamente só está disponível quando não existe qualquer histórico financeiro associado. Contas com histórico devem ser arquivadas ou encerradas, nunca eliminadas.
 
@@ -102,7 +102,7 @@ O detalhe do plano apresenta as prestações, o valor total liquidado, o saldo r
 - As opções de âmbito continuam a ser as definidas em 02-regras-financeiras.md.
 
 ## Rota Financeira
-A Rota apresenta a evolução diária do saldo consolidado de todas as contas BANK, CASH e WALLET, incluindo as arquivadas e excluindo cartões de crédito. Arquivar uma conta não altera o saldo consolidado nem a projeção.
+A Rota apresenta a evolução diária do saldo consolidado das contas ativas BANK, CASH e WALLET, excluindo contas arquivadas e cartões de crédito. Arquivar uma conta retira o saldo dessa conta do saldo consolidado e da projeção; não remove operações pendentes nem valores a receber, que continuam projetados nas datas previstas.
 
 - Partir do saldo efetivamente disponível e projetar receitas e despesas pendentes, recorrências e faturas de cartão em aberto nas respetivas datas previstas.
 - Distinguir saldo efetivo de valores projetados, sem contar operações realizadas novamente como pendentes.

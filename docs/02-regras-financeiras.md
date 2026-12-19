@@ -11,21 +11,19 @@ Este documento contém regras de domínio acordadas. Os acontecimentos financeir
 - Não duplicar compras de cartão e pagamento da respetiva fatura como duas despesas de consumo.
 
 ## Contas e saldos
-O saldo consolidado considera todas as contas dos tipos BANK, CASH e WALLET (contas bancárias, dinheiro e carteiras), incluindo as que estejam arquivadas. Cartões de crédito são excluídos. Arquivar uma conta não elimina o seu saldo do consolidado nem da Rota Financeira.
+O saldo consolidado considera apenas contas ativas dos tipos BANK, CASH e WALLET (contas bancárias, dinheiro e carteiras). Contas arquivadas e cartões de crédito são excluídos.
 
-O estado operacional da conta controla a sua disponibilidade na interface, mas não altera o histórico financeiro nem os efeitos dos movimentos:
-- **Ativa:** disponível para utilização corrente e para novas operações.
-- **Arquivada:** pode ser arquivada independentemente do saldo ou da existência de operações pendentes. Deixa de aparecer na lista principal e deixa de estar disponível para novas operações independentes. O histórico, o saldo e as ligações às operações pendentes são preservados. As operações pendentes continuam válidas e a afetar a Rota Financeira; a sua gestão e liquidação continuam possíveis. A conta arquivada permanece incluída no saldo consolidado e pode ser desarquivada.
-- **Encerrada:** representa o fim efetivo da utilização da conta. Só pode ser encerrada quando o saldo calculado for zero e não existirem operações pendentes que ainda dependam dela. Os valores remanescentes devem ser movimentados através de operações financeiras reais (por exemplo, uma transferência para outra conta); o encerramento nunca cria um ajuste automático ou um movimento fictício. O histórico permanece consultável e a conta deixa de estar disponível para novas operações.
+O estado operacional da conta controla a sua disponibilidade na interface e a sua inclusão nos saldos atuais, sem apagar nem reescrever o histórico financeiro:
+- **Ativa:** disponível para utilização corrente. O seu saldo calculado integra o saldo consolidado e a Rota Financeira.
+- **Arquivada:** pode ser arquivada independentemente do saldo ou da existência de operações pendentes. Deixa de aparecer na lista principal e deixa de integrar o saldo consolidado e a Rota Financeira. O histórico, o saldo próprio e todos os lançamentos permanecem preservados; a conta pode ser consultada e desarquivada. Ao desarquivar, o seu saldo calculado volta a integrar os totais atuais. Não pode ser escolhida para novas operações nem para novas liquidações enquanto estiver arquivada.
+- **Encerrada:** representa o fim efetivo da utilização da conta. Só pode ser encerrada quando o saldo calculado for zero e não existirem operações pendentes explicitamente dependentes dessa conta. Os valores remanescentes devem ser movimentados através de operações financeiras reais (por exemplo, uma transferência para outra conta); o encerramento nunca cria um ajuste automático ou um movimento fictício. O histórico permanece consultável e a conta deixa de estar disponível para novas operações.
 - **Exclusão definitiva:** só é permitida quando a conta não tem qualquer histórico financeiro associado. Se existir saldo inicial, movimento, pagamento, recebimento, transferência ou outro registo financeiro, a conta não pode ser eliminada; deve ser arquivada ou encerrada conforme o caso.
 
-A escolha de quais contas aparecem no bloco Contas do Dashboard é apenas uma preferência de apresentação. Não altera o saldo consolidado nem a Rota Financeira.
+Uma operação por pagar ou por receber continua a ser considerada na Rota Financeira mesmo que uma conta tenha sido arquivada. O compromisso em aberto não é eliminado nem deixa de ser projetado pelo arquivamento. A conta utilizada para o efeito financeiro é registada em cada liquidação: quando o utilizador regista um pagamento ou recebimento, escolhe uma conta ativa e a data efetiva correspondente. A liquidação produz efeito apenas nessa conta e nessa data. Contas arquivadas não podem ser selecionadas para novas liquidações.
 
-O saldo de abertura não é uma receita nem um campo de saldo isolado na conta. É registado no histórico financeiro como uma entrada do tipo `ACCOUNT_OPENING_BALANCE`, com estado `REALIZED`, efeito `INCREASE`, valor e data efetiva. O lançamento integra o saldo da conta a partir da respetiva data, sem ser classificado como receita ou despesa.
+O saldo de abertura não é uma receita nem um campo de saldo isolado na conta. É registado no histórico financeiro como uma entrada do tipo `ACCOUNT_OPENING_BALANCE`, com estado `REALIZED`, efeito `INCREASE`, valor e data efetiva. O lançamento permanece no histórico mesmo quando a conta é arquivada; o seu efeito integra o saldo consolidado apenas enquanto a conta estiver ativa.
 
-O saldo de cada conta resulta dos efeitos financeiros realizados, considerados pela respetiva data efetiva. O saldo consolidado é a soma dos saldos das contas elegíveis.
-
-## Despesas e receitas
+O saldo de cada conta resulta dos efeitos financeiros realizados, considerados pela respetiva data efetiva. O saldo consolidado é a soma dos saldos calculados das contas ativas elegíveis.## Despesas e receitas
 Estados operacionais definidos para obrigações parceladas fora do cartão:
 - PENDENTE: não venceu e tem saldo em aberto.
 - PARCIALMENTE PAGA: recebeu pagamento parcial e não está vencida.
@@ -209,13 +207,14 @@ Alterações depois do fechamento:
 - A fatura original mantém o seu saldo por pagar; esse valor não é copiado como uma nova despesa para a fatura seguinte.
 
 ## Rota Financeira
-A Rota Financeira apresenta a evolução diária do saldo consolidado das contas bancárias, carteiras e dinheiro, incluindo contas arquivadas. Parte do saldo efetivamente disponível e projeta os efeitos das receitas e despesas pendentes, recorrências e faturas de cartão de crédito em aberto, conforme as respetivas datas previstas.
+A Rota Financeira apresenta a evolução diária do saldo consolidado das contas bancárias, carteiras e dinheiro ativas, excluindo contas arquivadas e cartões de crédito. Parte do saldo efetivamente disponível nas contas ativas e projeta os efeitos das receitas e despesas pendentes, recorrências e faturas de cartão de crédito em aberto, conforme as respetivas datas previstas.
 
 ### Base de saldo
-- O saldo consolidado de referência é a soma dos saldos efetivamente disponíveis em todas as contas elegíveis: BANK, CASH e WALLET, incluindo as arquivadas. Cartões de crédito não entram no consolidado. A seleção de contas visíveis no Dashboard não altera este cálculo.
+- O saldo consolidado de referência é a soma dos saldos efetivamente disponíveis nas contas ativas elegíveis: BANK, CASH e WALLET. Contas arquivadas e cartões de crédito não entram no consolidado. A seleção de contas visíveis no Dashboard não altera este cálculo.
 - Os saldos de abertura são lançamentos realizados do tipo `ACCOUNT_OPENING_BALANCE`, com efeito `INCREASE` e data efetiva. Não são receitas nem despesas.
 - Operações realizadas afetam o saldo pela data efetiva. Depois de realizadas, deixam de integrar o conjunto de operações pendentes projetadas.
 - Operações pendentes não alteram o saldo efetivo atual; os seus efeitos são acrescentados à projeção nas datas previstas.
+- As operações pendentes e os valores ainda por receber continuam projetados nas respetivas datas, independentemente do estado de arquivamento das contas. O arquivamento exclui o saldo da própria conta, não cancela compromissos nem elimina a sua projeção. Cada liquidação efetiva deve selecionar uma conta ativa.
 
 ### Projeção diária
 - A Rota projeta os efeitos das receitas e despesas pendentes, das ocorrências de recorrências e das faturas de cartão em aberto, sempre nas respetivas datas previstas.

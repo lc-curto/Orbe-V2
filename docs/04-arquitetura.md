@@ -75,12 +75,12 @@ A documentação oficial consultada para o Laravel React Starter Kit confirma a 
 ### Ciclo de vida das contas
 O estado operacional de uma conta deve ser independente dos seus movimentos e efeitos financeiros. Arquivar ou encerrar não apaga nem reescreve lançamentos, saldo de abertura, pagamentos, recebimentos ou transferências.
 
-- Contas arquivadas dos tipos BANK, CASH e WALLET continuam incluídas no saldo consolidado e na Rota Financeira. O arquivamento afeta a apresentação e a disponibilidade para novas operações independentes, não os cálculos.
-- Operações pendentes associadas a uma conta arquivada permanecem válidas, projetadas e acessíveis para gestão/liquidação.
+- Apenas contas ativas dos tipos BANK, CASH e WALLET integram o saldo consolidado e a base da Rota Financeira. Contas arquivadas são excluídas desses cálculos, mas os seus lançamentos e saldos próprios permanecem preservados; desarquivar volta a incluí-las.
+- Operações pendentes e valores a receber continuam projetados independentemente do arquivamento de contas, pois o compromisso em aberto não é eliminado pelo arquivamento. A conta só é selecionada na liquidação efetiva; essa liquidação deve usar uma conta ativa.
 - A seleção de contas visíveis no Dashboard é uma preferência de interface e nunca deve filtrar o saldo consolidado ou a Rota.
 - O encerramento exige saldo derivado igual a zero e ausência de operações pendentes que dependam da conta. O saldo deve chegar a zero através de movimentos financeiros reais; não criar lançamentos automáticos de ajuste para concluir o encerramento.
 - A exclusão definitiva só é permitida sem histórico financeiro associado. A existência de qualquer registo financeiro impede a eliminação da conta.
-- Os read models devem aplicar estas regras sem excluir contas apenas por estarem arquivadas.
+- Os read models devem excluir saldos de contas arquivadas dos totais atuais, sem apagar os respetivos lançamentos. Devem manter as operações pendentes e os valores a receber na projeção, mesmo que uma conta tenha sido arquivada. Após desarquivamento, o saldo recalculado da conta volta a integrar os totais.
 
 ## Rota e read models
 Rota calculada no backend/read model. Movimentos e Rota consultam a mesma realidade: um apresenta operações, o outro a evolução do saldo e obrigações consolidadas.
