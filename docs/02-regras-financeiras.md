@@ -55,8 +55,10 @@ Estornar uma compra e cancelar o saldo futuro do respetivo plano são operaçõe
 - Se o crédito exceder o saldo em aberto da fatura escolhida, essa fatura é reduzida até zero e o excedente permanece como saldo credor do cartão.
 - O saldo credor não é receita, não é dinheiro disponível numa conta bancária e não cria uma entrada de caixa. Mantém-se associado ao cartão e é transportado para as faturas seguintes, abatendo às obrigações até ser totalmente utilizado.
 - Se uma fatura seguinte for inferior ao crédito transportado, a obrigação dessa fatura é reduzida a zero e o remanescente continua como saldo credor para os ciclos posteriores.
-- **Cancelamento de prestações futuras:** é uma ação separada, destinada a cancelar prestações que ainda não entraram numa fatura. As prestações já faturadas e os valores já pagos são preservados; o cancelamento não apaga nem reverte esses efeitos.
-- Quando o emissor confirma que as prestações futuras ainda não faturadas foram canceladas, essa alteração é representada pelo cancelamento do saldo futuro do plano, e não por um segundo crédito que duplique o mesmo valor.
+- **Cancelamento de prestações futuras:** é uma ação separada, destinada exclusivamente a prestações que ainda não foram incluídas em nenhuma fatura. Só podem ser canceladas depois de o emissor confirmar o respetivo cancelamento.
+- Uma prestação já incluída numa fatura não pode ser cancelada diretamente no plano, mesmo que a fatura ainda esteja aberta ou não tenha sido paga. Mantém-se na fatura e segue o tratamento normal de obrigação/estorno, conforme o que o emissor efetivamente fizer.
+- Prestações já pagas e respetivos efeitos permanecem preservados. Se o emissor devolver esses valores, a devolução é registada como estorno, nos termos aprovados; não se apaga o pagamento original.
+- O cancelamento confirmado das prestações elegíveis reduz o saldo futuro do plano e não cria um crédito adicional pelas mesmas prestações.
 - O crédito de estorno deve ser aplicado uma única vez à fatura escolhida. Não selecionar automaticamente a fatura mais antiga ou a seguinte.
 
 A separação é funcional: um crédito devolvido pelo comerciante/emissor não implica, por si só, que o plano de prestações tenha sido cancelado. Da mesma forma, cancelar prestações futuras não cria um crédito adicional pelas mesmas prestações.
@@ -73,7 +75,7 @@ Uma compra introduzida no Orbe por engano, que na realidade não aconteceu, pode
 - A correção e o respetivo efeito no saldo credor devem manter ligação interna ao registo original, sem expor ao utilizador uma camada de auditoria contabilística.
 
 ### Detalhes ainda pendentes
-- Condições e limites para cancelar prestações futuras, incluindo planos parcialmente faturados.
+- Tratamento a aplicar caso o emissor confirme uma alteração ou reversão de prestações que já tenham sido incluídas numa fatura; a regra aprovada não permite cancelá-las diretamente no plano.
 
 
 ## Rota Financeira
