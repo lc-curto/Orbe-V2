@@ -42,15 +42,15 @@
 ## Pendências prioritárias
 
 
-2. Cartões: definir estados de fatura aceites como destino, granularidade da seleção de prestações e limites do desconto informado.
-3. Faturas: estados e transições, fechamento, vencimento e alterações após fechamento.
-4. Rota: auditar regras detalhadas no Orbe anterior e reconciliar com a regra aprovada de fatura.
-5. Despesas/receitas: edição e exclusão com pagamentos parciais.
-6. Mais: estrutura final.
-7. Desktop: experiência das áreas e formulários.
-8. Dados: categorias/subcategorias, instituições, bandeiras e moedas.
-9. Notificações: canais, antecedência e preferências.
-10. Engenharia: precisão decimal, contratos, CI, branches, anexos e implantação.
+1. Cartões: definir estados de fatura aceites como destino, granularidade da seleção de prestações e limites do desconto informado.
+2. Faturas: estados e transições, fechamento, vencimento e alterações após fechamento.
+3. Rota: auditar regras detalhadas no Orbe anterior e reconciliar com a regra aprovada de fatura.
+4. Despesas/receitas: edição e exclusão com pagamentos parciais.
+5. Mais: estrutura final.
+6. Desktop: experiência das áreas e formulários.
+7. Dados: categorias/subcategorias, instituições, bandeiras e moedas.
+8. Notificações: canais, antecedência e preferências.
+9. Engenharia: precisão decimal, contratos, CI, branches, anexos e implantação.
 
 ## Processo de decisão
 Para cada pendência:
