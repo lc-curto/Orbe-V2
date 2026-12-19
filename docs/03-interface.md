@@ -83,6 +83,8 @@ Edição reutiliza o formulário de criação preenchido. Após guardar, regress
 ## Cartões
 Página de cartão/fatura deve mostrar cartão, mês/ano da fatura com setas, pesquisa, fechamento, vencimento, estado, total e compras agrupadas por dia. Cada compra mostra descrição, categoria e prestação (ex.: 1/10). Selecionar compra abre detalhes e ações.
 
+Quando existir saldo credor no cartão, a interface deve apresentá-lo separadamente do saldo da fatura e do saldo das contas bancárias. O crédito transportado entre ciclos não pode ser apresentado como receita ou dinheiro disponível numa conta.
+
 No detalhe de uma compra parcelada, distinguir as ações **Estornar compra** e **Cancelar prestações futuras**. São ações separadas e não devem ser apresentadas como sinónimos:
 - Estornar compra permite registar estornos parciais ou múltiplos. Cada registo recolhe valor, data efetiva e fatura/ciclo de destino. A soma de todos os estornos da compra não pode ultrapassar o valor original.
 - Cancelar prestações futuras inicia o cancelamento das prestações que ainda não entraram numa fatura, sem remover prestações já faturadas nem pagamentos efetuados. Só deve ser concluído quando o cancelamento pelo emissor estiver confirmado.
