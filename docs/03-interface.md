@@ -75,6 +75,24 @@ Contas também é acessível pelo bloco Contas do Dashboard. A estrutura final d
 
 Detalhes: Bottom Sheet no mobile e Drawer no desktop. A listagem permanece como contexto. Editar abre formulário completo. Não criar separadores sem decisão explícita.
 
+### Operações com pagamentos/recebimentos parciais
+No detalhe de uma despesa ou receita, apresentar de forma clara o valor total, o total já pago/recebido e o saldo em aberto, além do histórico de liquidações individuais.
+
+- A ação Editar reutiliza o formulário completo da operação. Mostrar o total já liquidado e recalcular o saldo em aberto após a alteração. Validar que o novo valor total não é inferior ao montante já liquidado.
+- Alterar o vencimento afeta apenas o saldo em aberto; nunca alterar as datas efetivas exibidas no histórico de pagamentos/recebimentos.
+- A correção de uma liquidação individual é feita no próprio registo de pagamento/recebimento, não através da alteração da operação original.
+- A ação Excluir mantém uma única confirmação contextual, informando quanto saldo pendente será removido e quanto já pago/recebido permanecerá no histórico. Não pedir ao utilizador para recriar ou regularizar manualmente os movimentos preservados.
+- Não criar estados, separadores ou ações rápidas adicionais na listagem.
+
+### Planos parcelados fora do cartão
+O detalhe do plano apresenta as prestações, o valor total liquidado, o saldo restante e o estado de cada prestação, incluindo o histórico de pagamentos parciais.
+
+- Editar o plano permite ajustar o saldo ainda por liquidar, a quantidade de prestações restantes e as respetivas datas/periodicidade no mesmo formulário.
+- As prestações totalmente pagas aparecem como histórico não editável financeiramente. Nas prestações parcialmente pagas, mostrar separadamente a parte liquidada e a parte ainda em aberto.
+- Antes de guardar a reconfiguração, apresentar um resumo simples do saldo atual, saldo novo, quantidade de prestações restantes e respetiva distribuição. Não criar um segundo plano nem um fluxo contabilístico separado.
+- Excluir o plano ou parte dele apresenta uma confirmação que informa que apenas os saldos não liquidados serão removidos e que os pagamentos realizados serão preservados.
+- As opções de âmbito continuam a ser as definidas em 02-regras-financeiras.md.
+
 ## Rota Financeira
 A Rota apresenta a evolução diária do saldo consolidado das contas ativas BANK, CASH e WALLET, excluindo cartões de crédito e contas inativas.
 

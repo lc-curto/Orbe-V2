@@ -16,8 +16,11 @@ A documentação atual não contém ainda uma especificação completa dos endpo
 ## Requisitos para contratos
 - Representar valores monetários numericamente com precisão definida no backend.
 - Distinguir data prevista/vencimento original de cada data efetiva de pagamento ou recebimento.
-- Suportar liquidações parciais, múltiplas e antecipadas, mantendo a associação de cada liquidação à operação/obrigação correspondente.
+- Suportar liquidações parciais, múltiplas e antecipadas, mantendo a associação de cada liquidação à operação/obrigação correspondente, com valor, conta e data efetiva individual.
 - Permitir determinar o valor original/atual da operação, o total liquidado e o saldo ainda em aberto, sem o cliente reconstruir esses valores.
+- Permitir editar o valor/vencimento de uma operação preservando as liquidações existentes e calcular o novo saldo em aberto; impedir que o valor total seja inferior ao total já liquidado.
+- Permitir excluir o compromisso ainda não liquidado sem apagar os movimentos efetivos de pagamento/recebimento associados.
+- Para planos parcelados fora do cartão, fornecer dados suficientes para reconfigurar apenas o saldo e o calendário ainda não liquidados, preservando as prestações e liquidações já realizadas.
 - Evitar duplicar compras de cartão e pagamentos de fatura.
 - Fornecer à Rota os efeitos financeiros consolidados necessários, sem exigir ao cliente reconstruir cálculos.
 - A informação disponibilizada à Rota deve permitir recompor a sequência diária com os movimentos efetivos nas datas reais e apenas o saldo não liquidado nas datas originais previstas.

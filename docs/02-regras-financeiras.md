@@ -26,14 +26,48 @@ Estados operacionais definidos para obrigações parceladas fora do cartão:
 
 Pagamento antecipado é permitido. A data original de vencimento permanece distinta da data efetiva de pagamento.
 
-Recorrências comuns aplicam-se a despesas e receitas, não a transferências. Frequências: semanal, mensal e anual. Edição: somente esta ocorrência, esta e futuras, todas. Exclusão: somente esta, esta e todas as pendentes, ou todas incluindo efetivadas; pagamentos/recebimentos realizados e seus efeitos devem ser preservados.
+### Edição e exclusão com liquidações parciais — decisão aprovada
+A edição e a exclusão de uma despesa ou receita continuam disponíveis mesmo quando já existem pagamentos/recebimentos parciais ou múltiplos. Não bloquear a operação apenas porque já houve liquidações.
 
-Não expor estado CANCELADA na listagem normal. Operações anuladas não devem continuar a produzir efeitos financeiros, mas o tratamento de cada tipo deve ser especificado.
+- Cada pagamento/recebimento já registado é preservado individualmente, incluindo valor, conta e data efetiva. A edição da operação não altera nem redistribui esses registos.
+- Ao editar o valor total da operação, o novo valor não pode ser inferior à soma já liquidada. O saldo em aberto é recalculado pela diferença entre o novo valor total e o total efetivamente pago/recebido.
+- Aumentar o valor total acrescenta apenas a diferença ao saldo em aberto. Reduzir o valor total reduz apenas o saldo em aberto, sem alterar os valores já liquidados.
+- Se o utilizador precisar de corrigir uma liquidação registada incorretamente, deve editar ou remover o próprio registo de pagamento/recebimento. Se houve uma devolução ou restituição real, esta é registada separadamente como novo movimento efetivo, não por apagamento do pagamento original.
+- Alterar o vencimento aplica a nova data apenas ao saldo que continua em aberto. As datas efetivas das liquidações anteriores permanecem inalteradas.
+- Excluir uma operação remove o compromisso ainda não liquidado. Todos os pagamentos/recebimentos já realizados permanecem como movimentos efetivos nas respetivas datas, contas e categorias, sem criar movimento compensatório nem eliminar dinheiro que efetivamente saiu ou entrou.
+- A exclusão não cria um estado CANCELADA na listagem normal. Os registos efetivos preservados continuam consultáveis no histórico de movimentos, mantendo a ligação interna à operação de origem.
+- Estas regras aplicam-se simetricamente a despesas e receitas.
+
+Recorrências comuns aplicam-se a despesas e receitas, não a transferências. Frequências: semanal, mensal e anual. Edição: somente esta ocorrência, esta e futuras, todas. Exclusão: somente esta, esta e todas as pendentes, ou todas incluindo efetivadas. Em qualquer âmbito, as liquidações efetivas são preservadas; alterações financeiras só podem afetar o saldo ainda não liquidado, respeitando a regra de que o novo valor da ocorrência não pode ficar abaixo do que já foi liquidado. Excluir ocorrências remove apenas os respetivos compromissos ainda em aberto e mantém os movimentos efetivos.
+
+Não expor estado CANCELADA na listagem normal. Operações anuladas não devem continuar a produzir efeitos financeiros; os efeitos efetivos já registados permanecem preservados conforme as regras acima.
 
 ## Parcelamentos fora do cartão
 Cada prestação é uma linha independente em Transações, com valor, vencimento e estado próprios. A obrigação original pode ser consultada nos detalhes sem criar uma linha duplicada. Permitir pagamento individual, múltiplas prestações numa operação, pagamento parcial e antecipado, escolha livre das prestações e histórico de pagamentos.
 
-Edição: somente esta, esta e futuras, todas. Exclusão: somente esta, esta e próximas, todas. Prestações pagas preservam pagamentos e efeitos financeiros.
+### Alteração do plano com prestações liquidadas — decisão aprovada
+O utilizador pode reconfigurar um plano mesmo depois de uma ou mais prestações terem sido pagas. Não exigir cancelar o plano inteiro e criar outro apenas para modificar o saldo restante.
+
+- As prestações totalmente pagas permanecem intactas: valor, vencimento, pagamentos e efeitos nas contas não são alterados, eliminados, redistribuídos ou recriados.
+- Numa prestação parcialmente paga, os pagamentos já realizados permanecem intactos. Apenas o saldo ainda não liquidado pode integrar a reconfiguração do plano.
+- A edição do plano permite alterar o saldo total ainda por liquidar e a quantidade de prestações restantes. A data da próxima prestação e a periodicidade/datas futuras podem ser ajustadas no mesmo formulário.
+- A reconfiguração incide exclusivamente sobre as partes não liquidadas: saldo em aberto da prestação parcialmente paga e prestações futuras pendentes. Não altera as prestações totalmente pagas nem os respetivos registos.
+- O novo saldo em aberto é distribuído pelo número de prestações restantes escolhido pelo utilizador. Os valores são calculados com a precisão monetária definida; eventual diferença de arredondamento é aplicada à última prestação.
+- O detalhe apresenta o total já liquidado, o saldo que permanece em aberto e a nova distribuição, antes de guardar. Não criar um segundo plano paralelo nem uma camada de auditoria contabilística.
+- A edição individual mantém-se disponível: somente esta prestação, esta e as futuras, ou o plano restante. Em qualquer âmbito, pagamentos/recebimentos já efetivos são preservados e apenas o saldo não liquidado pode ser alterado.
+- Se uma prestação parcialmente paga for reprogramada, a parte já paga mantém a sua data efetiva; apenas o saldo restante segue a nova data definida.
+- A Rota Financeira recalcula todos os dias afetados pelo novo saldo, quantidade e datas, incluindo dias anteriores quando a alteração modifica uma obrigação vencida.
+
+### Exclusão do plano com prestações liquidadas — decisão aprovada
+A exclusão de prestações ou do plano remove apenas compromissos ainda não liquidados.
+
+- Mantêm-se os âmbitos de exclusão: somente esta prestação, esta e as seguintes, ou todas as prestações ainda em aberto do plano.
+- Se a prestação selecionada estiver parcialmente paga, apenas o seu saldo restante é removido; os pagamentos já realizados permanecem como movimentos efetivos.
+- Prestações totalmente pagas nunca são eliminadas pela exclusão do plano. Os seus valores, contas, datas e efeitos permanecem no histórico.
+- Excluir o saldo futuro não gera reembolso, receita, despesa ou movimento compensatório. Uma devolução efetivamente recebida/paga deve ser registada separadamente.
+- Após a exclusão, o plano deixa de apresentar as prestações pendentes removidas; não criar um estado CANCELADA visível na listagem normal.
+
+A alteração e a exclusão do plano não se aplicam a compras parceladas no cartão de crédito. Essas operações seguem exclusivamente as regras próprias da secção Cartões e faturas.
 
 ## Cartões e faturas
 A compra no cartão cria obrigação na fatura, não uma saída imediata de uma conta bancária. A Rota Financeira considera o valor da fatura, não cada compra individual. O pagamento da fatura reduz a obrigação e produz saída efetiva na conta escolhida.
@@ -232,8 +266,6 @@ No primeiro cenário, os 80 € continuam projetados desde o vencimento. No segu
 A mesma regra deve ser testada com recebimentos, operações em atraso, liquidações integrais, vários pagamentos/recebimentos parciais e operações que atravessem limites de mês.
 
 ## Regras a confirmar antes da implementação
-- Exclusão e edição de operações com liquidações parciais.
-- Tratamento de prestações pagas quando se altera o plano de compras parceladas.
 - Fórmulas históricas de saldo e ajustes do Orbe anterior.
 
 Não acrescentar camadas de auditoria visíveis ao utilizador sem necessidade concreta.

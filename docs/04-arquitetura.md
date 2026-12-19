@@ -82,7 +82,7 @@ O read model deve suportar recomposição retroativa: o registo, edição ou rem
 A regra é transversal a despesas, receitas, prestações, parcelamentos, faturas e quaisquer operações com saldo em aberto. Cada parcela liquidada deve aparecer apenas na sua data efetiva; apenas o saldo ainda não liquidado permanece projetado a partir da data original prevista. A recomposição não apaga nem altera os registos efetivos.
 
 ## Qualidade
-Testes devem cobrir saldos, pagamentos parciais/múltiplos, recebimentos parciais/múltiplos, liquidações antecipadas e em atraso, recomposição retroativa de dias e meses anteriores, faturas, parcelamentos, estornos, recorrências, alterações e contratos de dados. Aproveitar os workflows de CI do Starter Kit como ponto de partida, validando-os após a adaptação para MUI.
+Testes devem cobrir saldos, pagamentos parciais/múltiplos, recebimentos parciais/múltiplos, edição de valores e vencimentos após liquidações, exclusão de compromissos com preservação dos movimentos efetivos, reconfiguração e exclusão de planos parcelados com prestações pagas/parcialmente pagas, liquidações antecipadas e em atraso, recomposição retroativa de dias e meses anteriores, faturas, parcelamentos, estornos, recorrências, alterações e contratos de dados. Aproveitar os workflows de CI do Starter Kit como ponto de partida, validando-os após a adaptação para MUI.
 
 ## Sequência técnica
 1. Concluir levantamento e pendências críticas.
