@@ -23,7 +23,52 @@ Uma operação por pagar ou por receber continua a ser considerada na Rota Finan
 
 O saldo de abertura não é uma receita nem um campo de saldo isolado na conta. É registado no histórico financeiro como uma entrada do tipo `ACCOUNT_OPENING_BALANCE`, com estado `REALIZED`, efeito `INCREASE`, valor e data efetiva. O lançamento permanece no histórico mesmo quando a conta é arquivada; o seu efeito integra o saldo consolidado apenas enquanto a conta estiver ativa.
 
-O saldo de cada conta resulta dos efeitos financeiros realizados, considerados pela respetiva data efetiva. O saldo consolidado é a soma dos saldos calculados das contas ativas elegíveis.## Despesas e receitas
+O saldo de cada conta resulta dos efeitos financeiros realizados, considerados pela respetiva data efetiva. O saldo consolidado é a soma dos saldos calculados das contas ativas elegíveis.## Categorias e subcategorias
+
+As categorias organizam movimentos de despesa e receita, sem alterar os seus efeitos financeiros. A V1 mantém duas áreas independentes: **Despesas** e **Receitas**. Cada área tem categorias principais e subcategorias opcionais, limitadas a um único nível. Um movimento pode ser classificado diretamente na categoria principal ou numa das suas subcategorias. A subcategoria pertence sempre a uma categoria principal do mesmo tipo.
+
+Transferências entre contas não recebem categoria de despesa ou receita. Compras com cartão são classificadas como despesas; o pagamento da fatura não cria uma segunda despesa de consumo. Estornos e créditos de compras com cartão seguem as regras próprias de cartões e não são classificados como receitas. A categoria predefinida «Reembolsos» destina-se a recebimentos reais que o utilizador classifique como receita, não a créditos de estorno de cartão.
+
+### Categorias predefinidas — decisão aprovada
+
+Na primeira utilização, o Orbe disponibiliza uma estrutura inicial de categorias. A estrutura é criada uma única vez por utilizador e pode ser personalizada livremente:
+
+**Despesas**
+- **Alimentação:** Supermercado, Restaurantes, Cafés.
+- **Habitação:** Renda, Eletricidade, Água.
+
+**Receitas**
+- **Rendimentos:** Salário, Comissões.
+- **Outras receitas:** Presentes, Reembolsos.
+
+O utilizador pode acrescentar categorias e subcategorias, editar nomes e ícones, arquivar e desarquivar. As categorias predefinidas não são repostas automaticamente se o utilizador as editar, arquivar ou remover. Não existe categorização automática baseada em descrições, comerciantes, histórico ou regras inferidas: a classificação é escolhida pelo utilizador.
+
+### Movimentos sem categoria — decisão aprovada
+
+A classificação não é obrigatória para guardar um movimento. Cada tipo de movimento tem uma categoria de sistema denominada **Sem categoria**. Se o utilizador não escolher uma categoria normal, o movimento fica associado a essa categoria de sistema.
+
+- «Sem categoria» não pode ser renomeada, arquivada ou excluída.
+- Movimentos sem categoria mantêm-se visíveis e identificáveis nos relatórios e na distribuição por categorias, sem serem omitidos dos totais.
+- O utilizador pode classificá-los posteriormente através da edição do movimento ou de uma ação de reclassificação.
+- Transferências continuam sem categoria; não são encaminhadas para «Sem categoria».
+
+### Arquivamento, reativação e exclusão — decisão aprovada
+
+Arquivar uma categoria impede a sua utilização em novos movimentos, mas preserva todos os movimentos existentes e a sua classificação histórica. Movimentos associados a categorias arquivadas continuam incluídos nos relatórios dos períodos correspondentes. A categoria arquivada permanece consultável e pode ser reativada.
+
+- Uma subcategoria pode ser arquivada individualmente, desde que a categoria principal esteja ativa.
+- Arquivar uma categoria principal arquiva automaticamente todas as suas subcategorias que estejam ativas. As subcategorias que já estavam arquivadas mantêm esse estado.
+- Ao reativar a categoria principal, são reativadas apenas as subcategorias que estavam ativas antes do arquivamento da principal; as subcategorias previamente arquivadas continuam arquivadas.
+- Uma subcategoria arquivada não pode ser reativada enquanto a sua categoria principal estiver arquivada.
+- A reclassificação de movimentos entre categorias ou subcategorias pode ser feita individualmente ou em conjunto. A operação altera apenas a classificação; não altera valor, data, conta, estado, pagamentos/recebimentos nem qualquer efeito financeiro.
+- Uma categoria ou subcategoria só pode ser excluída definitivamente quando não existirem movimentos associados. Uma categoria principal também não pode ser excluída enquanto alguma subcategoria sua tiver movimentos associados. O utilizador pode primeiro reclassificar os movimentos para outra categoria ativa ou, em alternativa, arquivar a categoria.
+- A exclusão de uma categoria nunca elimina movimentos financeiros. A existência de movimentos associados impede a exclusão, mesmo que esses movimentos já estejam realizados ou sejam históricos.
+
+### Relatórios e agregação
+
+Os relatórios preservam a classificação histórica, incluindo movimentos associados a categorias arquivadas e movimentos em «Sem categoria». O total apresentado para uma categoria principal corresponde à soma dos movimentos classificados diretamente nela com os movimentos das respetivas subcategorias. Cada movimento é contado uma única vez. Arquivar ou renomear uma categoria não altera o valor nem o período dos movimentos já registados.
+
+## Despesas e receitas
 Estados operacionais definidos para obrigações parceladas fora do cartão:
 - PENDENTE: não venceu e tem saldo em aberto.
 - PARCIALMENTE PAGA: recebeu pagamento parcial e não está vencida.

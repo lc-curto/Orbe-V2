@@ -72,6 +72,19 @@ Organização em grupos, não lista única. Estrutura preliminar:
 
 Contas também é acessível pelo bloco Contas do Dashboard. A estrutura final de Mais continua pendente.
 
+### Gestão de categorias
+- Apresentar duas áreas distintas: **Despesas** e **Receitas**.
+- Na primeira utilização, apresentar a estrutura predefinida aprovada em 02-regras-financeiras.md. O utilizador pode editar, arquivar, reativar e acrescentar categorias/subcategorias.
+- Mostrar categorias principais e respetivas subcategorias, com apenas um nível de profundidade. Permitir classificar movimentos diretamente na categoria principal ou numa subcategoria.
+- Permitir editar o nome e o ícone sem alterar os movimentos associados.
+- Permitir arquivar uma subcategoria individualmente. Ao arquivar uma categoria principal, arquivar também as subcategorias ativas. Ao reativar a principal, restaurar apenas as subcategorias que estavam ativas antes desse arquivamento.
+- Categorias e subcategorias arquivadas ficam fora dos seletores de novos movimentos, mas permanecem consultáveis na gestão e no histórico.
+- Permitir reclassificar movimentos individualmente ou em conjunto para outra categoria/subcategoria ativa. Antes de concluir uma ação em conjunto, apresentar a quantidade de movimentos afetados e o destino; não alterar quaisquer dados ou efeitos financeiros dos movimentos.
+- Não permitir exclusão definitiva quando existirem movimentos associados. Oferecer arquivamento ou reclassificação antes da exclusão. Nunca apagar movimentos como consequência da gestão de categorias.
+- «Sem categoria» aparece como opção de sistema quando o utilizador não escolhe uma categoria. Não disponibilizar ações para renomear, arquivar ou excluir essa opção.
+
+No formulário de despesa/receita, a categoria é opcional. Se não for selecionada, guardar o movimento em «Sem categoria» e permitir a sua classificação posterior. Transferências não apresentam campo de categoria. A seleção de categorias apresenta apenas opções ativas e compatíveis com o tipo do movimento.
+
 ## Movimentos
 - Seletor de mês.
 - Listagem cronológica agrupada por dia.

@@ -17,6 +17,13 @@ A documentação atual não contém ainda uma especificação completa dos endpo
 - Representar valores monetários numericamente com precisão definida no backend.
 - Distinguir data prevista/vencimento original de cada data efetiva de pagamento ou recebimento.
 - Suportar liquidações parciais, múltiplas e antecipadas, mantendo a associação de cada liquidação à operação/obrigação correspondente, com valor, conta e data efetiva individual.
+- Fornecer a estrutura inicial de categorias de despesas e receitas uma única vez por utilizador, sem a recriar quando categorias forem editadas ou arquivadas.
+- Representar categorias com tipo despesa/receita, referência opcional à categoria principal para subcategorias e estado ativo/arquivado; limitar a hierarquia a um nível.
+- Fornecer uma categoria de sistema «Sem categoria» para despesas e outra para receitas. Quando o cliente omitir a categoria num novo movimento, o backend associa a categoria de sistema correspondente. Estas categorias de sistema não podem ser renomeadas, arquivadas ou eliminadas.
+- Validar que a categoria atribuída a um novo movimento está ativa e corresponde ao tipo do movimento. Uma categoria arquivada não pode ser usada para nova classificação; referências históricas a categorias arquivadas devem continuar válidas e consultáveis.
+- Ao arquivar uma categoria principal, arquivar as subcategorias ativas e preservar quais estavam previamente arquivadas, para que a reativação da principal restaure apenas as subcategorias anteriormente ativas.
+- A exclusão de uma categoria/subcategoria exige ausência de movimentos associados; a exclusão nunca pode eliminar movimentos. Suportar reclassificação sem alteração dos valores, datas, contas, estados, liquidações ou efeitos financeiros.
+- Fornecer aos relatórios os movimentos sem categoria e os movimentos associados a categorias arquivadas, agregando movimentos diretos e subcategorias sem duplicação.
 - Validar que a conta selecionada para uma nova liquidação está ativa. Contas arquivadas não podem ser selecionadas para novas liquidações. A API deve preservar os lançamentos históricos das contas arquivadas, excluindo os seus saldos dos totais atuais, sem eliminar nem ocultar obrigações ainda pendentes da Rota Financeira.
 - Permitir determinar o valor original/atual da operação, o total liquidado e o saldo ainda em aberto, sem o cliente reconstruir esses valores.
 - Permitir editar o valor/vencimento de uma operação preservando as liquidações existentes e calcular o novo saldo em aberto; impedir que o valor total seja inferior ao total já liquidado.

@@ -72,6 +72,15 @@ A documentação oficial consultada para o Laravel React Starter Kit confirma a 
 - Backend calcula saldos, faturas e projeções.
 - Frontend apresenta resultados; não duplicar regras financeiras no cliente.
 
+### Categorias e classificação
+- Categorias têm tipo explícito de despesa ou receita. Subcategorias pertencem a uma categoria principal do mesmo tipo e a profundidade máxima é um nível.
+- Cada tipo tem uma categoria de sistema «Sem categoria», protegida contra renomeação, arquivamento e exclusão. O backend atribui essa categoria quando um movimento de despesa/receita é criado sem escolha de categoria; transferências não recebem categoria.
+- Categorias e subcategorias arquivadas não podem ser usadas em novas classificações. Os movimentos históricos mantêm as referências originais e continuam incluídos nos relatórios, independentemente do estado atual da categoria.
+- Arquivar uma categoria principal arquiva as subcategorias que estavam ativas; a reativação restaura apenas as subcategorias que estavam ativas antes. Subcategorias previamente arquivadas mantêm-se arquivadas.
+- A exclusão definitiva exige ausência de movimentos associados. Nunca apagar movimentos por efeito de exclusão de categorias.
+- Reclassificar altera apenas a referência de categoria; não pode modificar valores, datas, contas, estados, liquidações ou efeitos financeiros.
+- Os read models devem agregar cada movimento uma única vez: movimentos diretamente associados à categoria principal mais movimentos associados às suas subcategorias. Devem expor separadamente os valores sem categoria e os valores históricos de categorias arquivadas.
+
 ### Ciclo de vida das contas
 O estado operacional de uma conta deve ser independente dos seus movimentos e efeitos financeiros. Arquivar ou encerrar não apaga nem reescreve lançamentos, saldo de abertura, pagamentos, recebimentos ou transferências.
 

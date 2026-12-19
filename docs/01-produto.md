@@ -31,6 +31,13 @@ Excluídos:
 
 Recorrências comuns de despesas e receitas permanecem incluídas. Compras parceladas no cartão também permanecem incluídas.
 
+## Categorias
+- A V1 inclui categorias separadas para despesas e receitas, com subcategorias opcionais num único nível.
+- A primeira utilização disponibiliza uma estrutura inicial predefinida, editável pelo utilizador.
+- A classificação pode ser adiada: movimentos sem escolha explícita ficam em `Sem categoria`, sem bloquear o registo.
+- Movimentos sem categoria devem permanecer identificáveis e visíveis nos relatórios até serem classificados.
+- Tags permanecem excluídas.
+
 ## Moeda e valores
 - Moeda global escolhida no onboarding; não existe moeda individual por conta.
 - Alterar moeda muda símbolo/apresentação, sem conversão cambial ou recálculo de montantes armazenados.
