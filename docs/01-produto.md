@@ -1,0 +1,47 @@
+# 01 — Produto
+
+## Objetivo e posicionamento
+Orbe V2 é uma aplicação de finanças pessoais, não um sistema de contabilidade. Deve oferecer uma experiência simples, flexível e compreensível, mantendo coerência nos saldos e nos efeitos financeiros essenciais.
+
+Mobills é a principal referência funcional e visual observável, sobretudo em mobile/tablet. O desktop deve ser concebido de forma coerente, sem reproduzir limitações da versão desktop da referência. Usar padrões observáveis com identidade própria e MUI; não copiar código, marca ou elementos proprietários.
+
+O repositório anterior [Orbe](https://github.com/lc-curto/Orbe) é fonte de consulta para recuperar regras e comportamentos úteis. Não é uma base de código a migrar diretamente.
+
+## Princípios aprovados
+1. Mobile-first.
+2. Uma única realidade financeira partilhada por Dashboard, Transações, Cartões, Faturas e Rota Financeira.
+3. Simplicidade de utilização; não importar automaticamente funcionalidades do Mobills.
+4. Flexibilidade para corrigir operações sem bloqueios artificiais.
+5. Preservar pagamentos e recebimentos efetivos e a coerência dos saldos.
+6. Evitar duplicação de efeitos financeiros.
+7. Não expor auditoria contabilística complexa ao utilizador.
+8. Evitar excesso de informação, ações rápidas e menus na listagem.
+9. Não inventar funcionalidades ou comportamentos sem decisão.
+
+## Escopo e exclusões da primeira versão
+Excluídos:
+- Planejamento mensal/área Planejamento do Mobills.
+- Tags.
+- Despesas fixas/recorrentes associadas a compras no cartão.
+- Geração automática de compras recorrentes no cartão.
+- Investimentos como tipo de conta.
+- Funcionalidades Mobills não aprovadas expressamente.
+
+Recorrências comuns de despesas e receitas permanecem incluídas. Compras parceladas no cartão também permanecem incluídas.
+
+## Moeda e valores
+- Moeda global escolhida no onboarding; não existe moeda individual por conta.
+- Alterar moeda muda símbolo/apresentação, sem conversão cambial ou recálculo de montantes armazenados.
+- Valores armazenados numericamente, nunca como texto formatado.
+- Apresentação sempre com duas casas decimais.
+- Entrada por dígitos contínuos com vírgula decimal automática: 1 = 0,01; 12 = 0,12; 123 = 1,23; 1234 = 12,34.
+- Aceitar colagem de montantes formatados, como 1.250,75, normalizando a entrada.
+- Calculadora integrada com soma, subtração, multiplicação e divisão, apagar, cancelar e concluir.
+
+Lista de moedas suportadas, localização e precisão/arredondamento internos ainda exigem definição técnica.
+
+## Flexibilidade e integridade
+O utilizador deve conseguir corrigir a sua vida financeira sem bloqueios artificiais. Uma alteração não pode fazer desaparecer dinheiro efetivamente pago ou recebido, nem produzir saldos incoerentes. A solução deve preservar esses efeitos de forma proporcional, sem expor mecanismos de auditoria contabilística.
+
+## Estado das decisões
+As decisões aprovadas são requisitos. Recomendações, inferências e comportamentos apenas observados em capturas não são automaticamente requisitos. Consultar [05 — Estado e plano](05-estado-e-plano.md) para pendências.
