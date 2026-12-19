@@ -23,7 +23,9 @@ Uma operação por pagar ou por receber continua a ser considerada na Rota Finan
 
 O saldo de abertura não é uma receita nem um campo de saldo isolado na conta. É registado no histórico financeiro como uma entrada do tipo `ACCOUNT_OPENING_BALANCE`, com estado `REALIZED`, efeito `INCREASE`, valor e data efetiva. O lançamento permanece no histórico mesmo quando a conta é arquivada; o seu efeito integra o saldo consolidado apenas enquanto a conta estiver ativa.
 
-O saldo de cada conta resulta dos efeitos financeiros realizados, considerados pela respetiva data efetiva. O saldo consolidado é a soma dos saldos calculados das contas ativas elegíveis.## Categorias e subcategorias
+O saldo de cada conta resulta dos efeitos financeiros realizados, considerados pela respetiva data efetiva. O saldo consolidado é a soma dos saldos calculados das contas ativas elegíveis.
+
+## Categorias e subcategorias
 
 As categorias organizam movimentos de despesa e receita, sem alterar os seus efeitos financeiros. A V1 mantém duas áreas independentes: **Despesas** e **Receitas**. Cada área tem categorias principais e subcategorias opcionais, limitadas a um único nível. Um movimento pode ser classificado diretamente na categoria principal ou numa das suas subcategorias. A subcategoria pertence sempre a uma categoria principal do mesmo tipo.
 
