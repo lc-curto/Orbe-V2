@@ -34,8 +34,10 @@ Recorrências comuns de despesas e receitas permanecem incluídas. Compras parce
 ## Categorias
 - A V1 inclui categorias separadas para despesas e receitas, com subcategorias opcionais num único nível.
 - A primeira utilização disponibiliza uma estrutura inicial predefinida, editável pelo utilizador.
-- A classificação pode ser adiada: movimentos sem escolha explícita ficam em `Sem categoria`, sem bloquear o registo.
-- Movimentos sem categoria devem permanecer identificáveis e visíveis nos relatórios até serem classificados.
+- Todo o movimento de despesa ou receita exige uma categoria ativa; não existe registo sem categoria nem categoria de sistema «Sem categoria».
+- Cada categoria principal e cada subcategoria tem obrigatoriamente uma natureza: **Fixa** ou **Variável**. A natureza da categoria selecionada classifica o movimento e é independente do tipo do movimento (Despesa ou Receita).
+- A categoria principal e cada subcategoria podem ter naturezas diferentes. A natureza da categoria principal aplica-se aos movimentos diretamente classificados nela; a natureza da subcategoria aplica-se aos movimentos classificados nessa subcategoria.
+- A classificação fixa/variável é analítica. Não cria recorrências, não prevê automaticamente valores e não altera datas, saldos ou efeitos financeiros.
 - Tags permanecem excluídas.
 
 ## Moeda e valores

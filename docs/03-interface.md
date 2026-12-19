@@ -76,14 +76,15 @@ Contas também é acessível pelo bloco Contas do Dashboard. A estrutura final d
 - Apresentar duas áreas distintas: **Despesas** e **Receitas**.
 - Na primeira utilização, apresentar a estrutura predefinida aprovada em 02-regras-financeiras.md. O utilizador pode editar, arquivar, reativar e acrescentar categorias/subcategorias.
 - Mostrar categorias principais e respetivas subcategorias, com apenas um nível de profundidade. Permitir classificar movimentos diretamente na categoria principal ou numa subcategoria.
-- Permitir editar o nome e o ícone sem alterar os movimentos associados.
+- Cada categoria principal e cada subcategoria apresenta a sua natureza **Fixa** ou **Variável**. A natureza é obrigatória na criação e pode ser alterada na edição; não é herdada automaticamente da categoria principal.
+- Permitir editar o nome, o ícone e a natureza sem alterar os efeitos financeiros dos movimentos. Ao alterar a natureza, os relatórios passam a classificar os movimentos associados segundo a nova natureza.
 - Permitir arquivar uma subcategoria individualmente. Ao arquivar uma categoria principal, arquivar também as subcategorias ativas. Ao reativar a principal, restaurar apenas as subcategorias que estavam ativas antes desse arquivamento.
 - Categorias e subcategorias arquivadas ficam fora dos seletores de novos movimentos, mas permanecem consultáveis na gestão e no histórico.
+- Manter pelo menos uma categoria ativa em Despesas e uma em Receitas. Não permitir arquivar ou excluir a última categoria ativa de cada área.
 - Permitir reclassificar movimentos individualmente ou em conjunto para outra categoria/subcategoria ativa. Antes de concluir uma ação em conjunto, apresentar a quantidade de movimentos afetados e o destino; não alterar quaisquer dados ou efeitos financeiros dos movimentos.
 - Não permitir exclusão definitiva quando existirem movimentos associados. Oferecer arquivamento ou reclassificação antes da exclusão. Nunca apagar movimentos como consequência da gestão de categorias.
-- «Sem categoria» aparece como opção de sistema quando o utilizador não escolhe uma categoria. Não disponibilizar ações para renomear, arquivar ou excluir essa opção.
 
-No formulário de despesa/receita, a categoria é opcional. Se não for selecionada, guardar o movimento em «Sem categoria» e permitir a sua classificação posterior. Transferências não apresentam campo de categoria. A seleção de categorias apresenta apenas opções ativas e compatíveis com o tipo do movimento.
+No formulário de despesa/receita, a categoria é obrigatória. Não permitir guardar enquanto não for escolhida uma categoria ativa compatível com o tipo do movimento. O seletor deve apresentar a categoria principal e as respetivas subcategorias, identificando a natureza Fixa/Variável de cada opção. Transferências não apresentam campo de categoria. A natureza não é escolhida separadamente no movimento: decorre da categoria selecionada.
 
 ## Movimentos
 - Seletor de mês.

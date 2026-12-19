@@ -29,30 +29,40 @@ O saldo de cada conta resulta dos efeitos financeiros realizados, considerados p
 
 As categorias organizam movimentos de despesa e receita, sem alterar os seus efeitos financeiros. A V1 mantém duas áreas independentes: **Despesas** e **Receitas**. Cada área tem categorias principais e subcategorias opcionais, limitadas a um único nível. Um movimento pode ser classificado diretamente na categoria principal ou numa das suas subcategorias. A subcategoria pertence sempre a uma categoria principal do mesmo tipo.
 
-Transferências entre contas não recebem categoria de despesa ou receita. Compras com cartão são classificadas como despesas; o pagamento da fatura não cria uma segunda despesa de consumo. Estornos e créditos de compras com cartão seguem as regras próprias de cartões e não são classificados como receitas. A categoria predefinida «Reembolsos» destina-se a recebimentos reais que o utilizador classifique como receita, não a créditos de estorno de cartão.
+Todo o movimento de despesa ou receita tem de estar associado a uma categoria ativa compatível com o seu tipo. Não é permitido guardar uma despesa ou receita sem categoria; não existe categoria de sistema «Sem categoria». Transferências entre contas não recebem categoria de despesa ou receita.
+
+Compras com cartão são classificadas como despesas; o pagamento da fatura não cria uma segunda despesa de consumo. Estornos e créditos de compras com cartão seguem as regras próprias de cartões e não são classificados como receitas. A categoria predefinida «Reembolsos» destina-se a recebimentos reais que o utilizador classifique como receita, não a créditos de estorno de cartão.
+
+### Natureza fixa ou variável — decisão aprovada
+
+Cada categoria principal e cada subcategoria tem obrigatoriamente uma natureza: **FIXA** ou **VARIÁVEL**. Esta natureza é independente do tipo de movimento (**DESPESA** ou **RECEITA**).
+
+- **Fixa:** receita de valor certo ou muito estável por período; ou despesa previsível, contratual ou difícil de alterar no curto prazo.
+- **Variável:** receita dependente de desempenho, procura ou atividade; ou despesa cujo valor oscila com utilização, consumo ou escolhas.
+- A natureza pertence a cada categoria individualmente. Não é herdada da categoria principal: uma categoria principal e as suas subcategorias podem ter naturezas diferentes.
+- Quando um movimento é classificado diretamente numa categoria principal, recebe a natureza dessa categoria. Quando é classificado numa subcategoria, recebe a natureza da subcategoria.
+- Alterar a natureza de uma categoria atualiza a classificação analítica dos movimentos associados, incluindo os históricos. Não altera os seus valores, datas, contas, estados, liquidações ou efeitos financeiros.
+- A natureza fixa/variável não determina recorrência, vencimento, frequência de pagamento, valor previsto ou comportamento da Rota Financeira. Esses dados continuam a ser definidos na própria operação.
+
+Exemplos orientadores para novas categorias:
+- Receitas fixas: salário base, pensão, renda contratada.
+- Receitas variáveis: comissões, bónus, trabalho freelance, vendas sazonais.
+- Despesas fixas: renda ou crédito à habitação, seguros, telecomunicações com compromisso estável.
+- Despesas variáveis: supermercado, combustível, eletricidade, água, lazer e compras.
 
 ### Categorias predefinidas — decisão aprovada
 
 Na primeira utilização, o Orbe disponibiliza uma estrutura inicial de categorias. A estrutura é criada uma única vez por utilizador e pode ser personalizada livremente:
 
 **Despesas**
-- **Alimentação:** Supermercado, Restaurantes, Cafés.
-- **Habitação:** Renda, Eletricidade, Água.
+- **Alimentação — Variável:** Supermercado (Variável), Restaurantes (Variável), Cafés (Variável).
+- **Habitação — Fixa:** Renda (Fixa), Eletricidade (Variável), Água (Variável).
 
 **Receitas**
-- **Rendimentos:** Salário, Comissões.
-- **Outras receitas:** Presentes, Reembolsos.
+- **Rendimentos — Fixa:** Salário (Fixa), Comissões (Variável).
+- **Outras receitas — Variável:** Presentes (Variável), Reembolsos (Variável).
 
-O utilizador pode acrescentar categorias e subcategorias, editar nomes e ícones, arquivar e desarquivar. As categorias predefinidas não são repostas automaticamente se o utilizador as editar, arquivar ou remover. Não existe categorização automática baseada em descrições, comerciantes, histórico ou regras inferidas: a classificação é escolhida pelo utilizador.
-
-### Movimentos sem categoria — decisão aprovada
-
-A classificação não é obrigatória para guardar um movimento. Cada tipo de movimento tem uma categoria de sistema denominada **Sem categoria**. Se o utilizador não escolher uma categoria normal, o movimento fica associado a essa categoria de sistema.
-
-- «Sem categoria» não pode ser renomeada, arquivada ou excluída.
-- Movimentos sem categoria mantêm-se visíveis e identificáveis nos relatórios e na distribuição por categorias, sem serem omitidos dos totais.
-- O utilizador pode classificá-los posteriormente através da edição do movimento ou de uma ação de reclassificação.
-- Transferências continuam sem categoria; não são encaminhadas para «Sem categoria».
+O utilizador pode acrescentar categorias e subcategorias, editar nomes, ícones e natureza fixa/variável, arquivar e desarquivar. As categorias predefinidas não são repostas automaticamente se o utilizador as editar, arquivar ou remover. Não existe categorização automática baseada em descrições, comerciantes, histórico ou regras inferidas: a classificação é escolhida pelo utilizador.
 
 ### Arquivamento, reativação e exclusão — decisão aprovada
 
@@ -62,13 +72,16 @@ Arquivar uma categoria impede a sua utilização em novos movimentos, mas preser
 - Arquivar uma categoria principal arquiva automaticamente todas as suas subcategorias que estejam ativas. As subcategorias que já estavam arquivadas mantêm esse estado.
 - Ao reativar a categoria principal, são reativadas apenas as subcategorias que estavam ativas antes do arquivamento da principal; as subcategorias previamente arquivadas continuam arquivadas.
 - Uma subcategoria arquivada não pode ser reativada enquanto a sua categoria principal estiver arquivada.
+- Deve existir pelo menos uma categoria ativa de Despesas e uma categoria ativa de Receitas. Não permitir arquivar ou excluir a última categoria ativa de cada tipo.
 - A reclassificação de movimentos entre categorias ou subcategorias pode ser feita individualmente ou em conjunto. A operação altera apenas a classificação; não altera valor, data, conta, estado, pagamentos/recebimentos nem qualquer efeito financeiro.
 - Uma categoria ou subcategoria só pode ser excluída definitivamente quando não existirem movimentos associados. Uma categoria principal também não pode ser excluída enquanto alguma subcategoria sua tiver movimentos associados. O utilizador pode primeiro reclassificar os movimentos para outra categoria ativa ou, em alternativa, arquivar a categoria.
 - A exclusão de uma categoria nunca elimina movimentos financeiros. A existência de movimentos associados impede a exclusão, mesmo que esses movimentos já estejam realizados ou sejam históricos.
 
 ### Relatórios e agregação
 
-Os relatórios preservam a classificação histórica, incluindo movimentos associados a categorias arquivadas e movimentos em «Sem categoria». O total apresentado para uma categoria principal corresponde à soma dos movimentos classificados diretamente nela com os movimentos das respetivas subcategorias. Cada movimento é contado uma única vez. Arquivar ou renomear uma categoria não altera o valor nem o período dos movimentos já registados.
+Os relatórios preservam a classificação histórica, incluindo movimentos associados a categorias arquivadas. Os valores podem ser analisados por tipo de movimento (Despesa/Receita), por natureza (Fixa/Variável) e por categoria.
+
+O total apresentado para uma categoria principal corresponde à soma dos movimentos classificados diretamente nela com os movimentos das respetivas subcategorias. Cada movimento é contado uma única vez. Na análise por natureza, cada movimento é classificado segundo a natureza da categoria ou subcategoria que lhe foi efetivamente atribuída; o total agregado da categoria principal pode, por isso, incluir movimentos fixos e variáveis. Arquivar ou renomear uma categoria não altera o valor nem o período dos movimentos já registados.
 
 ## Despesas e receitas
 Estados operacionais definidos para obrigações parceladas fora do cartão:
