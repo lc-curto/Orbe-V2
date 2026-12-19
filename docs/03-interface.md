@@ -85,8 +85,9 @@ Página de cartão/fatura deve mostrar cartão, mês/ano da fatura com setas, pe
 
 No detalhe de uma compra parcelada, distinguir as ações **Estornar compra** e **Cancelar prestações futuras**. São ações separadas e não devem ser apresentadas como sinónimos:
 - Estornar compra permite registar estornos parciais ou múltiplos. Cada registo recolhe valor, data efetiva e fatura/ciclo de destino. A soma de todos os estornos da compra não pode ultrapassar o valor original.
-- Cancelar prestações futuras inicia o cancelamento das prestações que ainda não entraram numa fatura, sem remover prestações já faturadas nem pagamentos efetuados.
-- A interface deve apresentar os estornos já realizados e o montante ainda disponível para estornar, sem confundir esses valores com o saldo das prestações futuras.
+- Cancelar prestações futuras inicia o cancelamento das prestações que ainda não entraram numa fatura, sem remover prestações já faturadas nem pagamentos efetuados. Só deve ser concluído quando o cancelamento pelo emissor estiver confirmado.
+- Quando já existem prestações pagas, o detalhe e o fluxo de estorno devem permitir registar o valor que o emissor efetivamente devolveu por essas prestações, creditando a fatura/ciclo escolhido. Não gerar o crédito automaticamente a partir da soma do calendário.
+- A interface deve apresentar os estornos já realizados, o montante ainda disponível para estornar e o valor das prestações futuras ainda elegíveis para cancelamento, sem confundir estes três valores.
 
 Não criar estas ações na linha da listagem nem agrupá-las numa ação genérica. A disponibilidade concreta de cada ação depende das condições financeiras definidas em 02-regras-financeiras.md; os casos ainda pendentes nesse documento não devem ser presumidos pela interface.
 
