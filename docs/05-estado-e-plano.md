@@ -17,6 +17,7 @@
 - Planejamento mensal e Tags excluídos.
 - Compras no cartão são geridas em Cartões/Faturas; a Rota considera faturas consolidadas.
 - Compras parceladas no cartão: após criação, a unidade operacional é a prestação; editar uma prestação não redistribui automaticamente as restantes.
+- Estornos de compras e cancelamento de prestações futuras são operações distintas: o estorno cria crédito na fatura escolhida e não altera automaticamente o plano; o cancelamento pode abranger prestações futuras ainda não faturadas e preserva prestações já faturadas e pagamentos efetuados.
 - Despesas fixas/recorrentes no cartão excluídas da primeira versão.
 - Flexibilidade de edição deve coexistir com preservação dos pagamentos e saldos efetivos.
 - Arquitetura proposta: monólito modular Laravel + React/TypeScript/Inertia + MUI.
@@ -32,8 +33,8 @@
 | 06 — API | Contratos e integração, a manter compatíveis salvo necessidade |
 
 ## Pendências prioritárias
-1. Cartões: estornos de compras parceladas, prestações pagas/futuras e fatura de destino.
-2. Cartões: diferença entre cancelar compra lançada por engano e estorno efetivo.
+1. Cartões: detalhar estornos parciais/múltiplos, tratamento dos valores já pagos, créditos superiores ao saldo da fatura e efeitos na Rota.
+2. Cartões: condições exatas e limites de cancelamento de prestações futuras; distinguir correção de compra lançada por engano de estorno efetivo confirmado pelo emissor.
 3. Cartões: arquivar versus encerrar cartão.
 4. Cartões: antecipação de prestações e eventual desconto.
 5. Faturas: estados e transições, fechamento, vencimento e alterações após fechamento.
@@ -58,4 +59,4 @@ Para cada pendência:
 Antes de iniciar uma tarefa, ler README e documentos relevantes. Declarar o escopo e as decisões que o fundamentam. Não preencher lacunas com invenções. Se houver conflito, parar nesse ponto e pedir decisão. Ao concluir, atualizar documentação e executar/verificar os testes aplicáveis.
 
 ## Próximo passo
-Prosseguir pela definição dos comportamentos de estorno de compras parceladas, sem reabrir decisões já aprovadas. Depois tratar os restantes pontos prioritários e fazer revisão transversal de consistência antes de iniciar a implementação.
+Prosseguir pelo aprofundamento das regras de estornos e cancelamento de prestações futuras que permanecem pendentes. Depois tratar os restantes pontos prioritários e fazer revisão transversal de consistência antes de iniciar a implementação.
