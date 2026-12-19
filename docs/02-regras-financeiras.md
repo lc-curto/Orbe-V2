@@ -56,7 +56,7 @@ Estornar uma compra e cancelar o saldo futuro do respetivo plano são operaçõe
 - O saldo credor não é receita, não é dinheiro disponível numa conta bancária e não cria uma entrada de caixa. Mantém-se associado ao cartão e é transportado para as faturas seguintes, abatendo às obrigações até ser totalmente utilizado.
 - Se uma fatura seguinte for inferior ao crédito transportado, a obrigação dessa fatura é reduzida a zero e o remanescente continua como saldo credor para os ciclos posteriores.
 - **Cancelamento de prestações futuras:** é uma ação separada, destinada exclusivamente a prestações que ainda não foram incluídas em nenhuma fatura. O utilizador regista explicitamente o cancelamento dessas prestações no Orbe; o sistema não depende de confirmação externa nem consulta o emissor.
-- Uma prestação já incluída numa fatura não pode ser cancelada diretamente no plano, mesmo que a fatura ainda esteja aberta ou não tenha sido paga. Mantém-se na fatura. Qualquer alteração dessa obrigação deve ser registada pelo utilizador através do fluxo apropriado de correção ou crédito, conforme o acontecimento que pretende representar.
+- Uma prestação já incluída numa fatura não pode ser cancelada diretamente no plano nem removida por uma ação autónoma, mesmo que a fatura ainda esteja aberta ou não tenha sido paga. Mantém-se na fatura até que o utilizador registe a operação adequada ao acontecimento real: editar individualmente o valor da prestação quando o valor está incorreto; corrigir ou remover a compra original quando a compra foi lançada por engano ou nunca aconteceu; ou registar um estorno quando a compra aconteceu e o utilizador recebeu uma devolução. Estas operações não são intercambiáveis.
 - Prestações já pagas e respetivos efeitos permanecem preservados. Se o utilizador registar que esses valores lhe foram devolvidos, a devolução é registada como estorno, nos termos aprovados; não se apaga o pagamento original.
 - O cancelamento registado pelo utilizador para as prestações elegíveis reduz o saldo futuro do plano e não cria um crédito adicional pelas mesmas prestações.
 - O crédito de estorno registado pelo utilizador deve ser aplicado uma única vez à fatura escolhida. Não selecionar automaticamente a fatura mais antiga ou a seguinte.
@@ -74,6 +74,9 @@ Uma compra introduzida no Orbe por engano, que na realidade não aconteceu, pode
 - O excedente não é receita, não é uma entrada numa conta bancária e não representa um novo estorno do emissor.
 - A correção e o respetivo efeito no saldo credor devem manter ligação interna ao registo original, sem expor ao utilizador uma camada de auditoria contabilística.
 
+### Prestação já faturada: ações permitidas e limites — decisão aprovada
+Uma prestação já incluída numa fatura não dispõe de uma ação autónoma de cancelamento ou remoção integral. O utilizador deve usar o fluxo correspondente ao que aconteceu: edição individual do valor, correção ou remoção da compra original lançada por engano, ou estorno se houve devolução. Não apresentar nem implementar um quarto fluxo genérico de cancelamento da prestação.
+
 ### Edição de prestação já faturada — decisão aprovada
 O utilizador pode editar individualmente o valor de uma prestação de compra parcelada mesmo depois de essa prestação ter sido incluída numa fatura fechada ou paga.
 
@@ -87,7 +90,7 @@ O utilizador pode editar individualmente o valor de uma prestação de compra pa
 - Exemplo: uma prestação de 100 € já incluída numa fatura paga é corrigida para 80 €. O pagamento de 100 € continua intacto; a obrigação é reduzida em 20 € e esses 20 € passam a crédito do cartão. As outras prestações mantêm os valores originais.
 
 ### Detalhes ainda pendentes
-- Tratamento de cancelamento ou remoção integral de uma prestação já incluída numa fatura. A edição do valor da prestação está aprovada, mas não equivale a cancelar a prestação.
+
 
 
 ### Ciclo de vida do cartão — decisões aprovadas

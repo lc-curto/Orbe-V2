@@ -91,7 +91,12 @@ No detalhe de uma compra, distinguir três situações e ações, sem as apresen
 - **Estornar compra:** aplica-se quando a compra aconteceu e o utilizador regista que recebeu uma devolução. 
 - **Cancelar prestações futuras:** permite ao utilizador registar o cancelamento das prestações que ainda não entraram numa fatura.
 
-Para compras parceladas, as ações **Editar prestação**, **Estornar compra** e **Cancelar prestações futuras** mantêm os seguintes comportamentos:
+Para compras parceladas, as ações **Editar prestação**, **Corrigir/remover compra**, **Estornar compra** e **Cancelar prestações futuras** mantêm os seguintes comportamentos:
+- Não existe uma ação autónoma **Cancelar prestação faturada** nem uma ação genérica de remoção integral de uma prestação já incluída numa fatura, mesmo que esta esteja aberta ou por pagar.
+- Se o valor da prestação estiver incorreto, o utilizador edita essa prestação individualmente.
+- Se a compra original tiver sido lançada por engano ou nunca tiver acontecido, o utilizador corrige ou remove a compra original.
+- Se a compra tiver acontecido e o utilizador tiver recebido uma devolução, regista um estorno da compra.
+- Estas ações devem permanecer distintas e não ser reunidas num fluxo genérico de cancelamento.
 - **Editar prestação já faturada:** disponível mesmo depois do fecho ou pagamento da fatura. Permite alterar apenas o valor da prestação selecionada, sem reabrir a fatura e sem modificar as restantes prestações.
 - Os pagamentos da fatura já realizados permanecem intactos. Se excederem a obrigação recalculada, a diferença aparece como saldo credor do cartão; se forem inferiores, a diferença permanece em aberto.
 - A ação de edição não deve ser apresentada como estorno nem como cancelamento da prestação.
