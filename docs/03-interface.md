@@ -87,11 +87,14 @@ Quando existir saldo credor no cartão, a interface deve apresentá-lo separadam
 
 No detalhe de uma compra, distinguir três situações e ações, sem as apresentar como sinónimos:
 
-- **Corrigir ou remover compra lançada por engano:** disponível mesmo quando a fatura já está fechada ou paga. Corrige um registo de compra que não correspondeu a uma compra real; não exige consulta ao emissor nem reabertura da fatura. Os pagamentos efetivamente realizados permanecem preservados. Se a correção fizer com que o valor já pago exceda a obrigação remanescente, o excedente é apresentado como saldo credor do cartão.
-- **Estornar compra:** aplica-se quando a compra aconteceu e o utilizador regista que recebeu uma devolução do comerciante/emissor. 
+- **Corrigir ou remover compra lançada por engano:** disponível mesmo quando a fatura já está fechada ou paga. Corrige um registo de compra que não correspondeu a uma compra real; não exige consulta a terceiros nem reabertura da fatura. Os pagamentos efetivamente realizados permanecem preservados. Se a correção fizer com que o valor já pago exceda a obrigação remanescente, o excedente é apresentado como saldo credor do cartão.
+- **Estornar compra:** aplica-se quando a compra aconteceu e o utilizador regista que recebeu uma devolução. 
 - **Cancelar prestações futuras:** permite ao utilizador registar o cancelamento das prestações que ainda não entraram numa fatura.
 
-Para compras parceladas, as ações **Estornar compra** e **Cancelar prestações futuras** mantêm os seguintes comportamentos:
+Para compras parceladas, as ações **Editar prestação**, **Estornar compra** e **Cancelar prestações futuras** mantêm os seguintes comportamentos:
+- **Editar prestação já faturada:** disponível mesmo depois do fecho ou pagamento da fatura. Permite alterar apenas o valor da prestação selecionada, sem reabrir a fatura e sem modificar as restantes prestações.
+- Os pagamentos da fatura já realizados permanecem intactos. Se excederem a obrigação recalculada, a diferença aparece como saldo credor do cartão; se forem inferiores, a diferença permanece em aberto.
+- A ação de edição não deve ser apresentada como estorno nem como cancelamento da prestação.
 - Estornar compra permite registar estornos parciais ou múltiplos. Cada registo recolhe valor, data efetiva e fatura/ciclo de destino. A soma de todos os estornos da compra não pode ultrapassar o valor original.
 - Cancelar prestações futuras só pode atuar sobre prestações que ainda não tenham sido incluídas em nenhuma fatura e mediante ação explícita do utilizador.
 - Prestações já incluídas numa fatura não podem ser selecionadas para cancelamento direto no plano, mesmo que a fatura esteja aberta ou por pagar. Prestações pagas e pagamentos efetuados permanecem preservados.

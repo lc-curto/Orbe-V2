@@ -59,7 +59,7 @@ Estornar uma compra e cancelar o saldo futuro do respetivo plano são operaçõe
 - Uma prestação já incluída numa fatura não pode ser cancelada diretamente no plano, mesmo que a fatura ainda esteja aberta ou não tenha sido paga. Mantém-se na fatura. Qualquer alteração dessa obrigação deve ser registada pelo utilizador através do fluxo apropriado de correção ou crédito, conforme o acontecimento que pretende representar.
 - Prestações já pagas e respetivos efeitos permanecem preservados. Se o utilizador registar que esses valores lhe foram devolvidos, a devolução é registada como estorno, nos termos aprovados; não se apaga o pagamento original.
 - O cancelamento registado pelo utilizador para as prestações elegíveis reduz o saldo futuro do plano e não cria um crédito adicional pelas mesmas prestações.
-- O crédito de estorno deve ser aplicado uma única vez à fatura escolhida. Não selecionar automaticamente a fatura mais antiga ou a seguinte.
+- O crédito de estorno registado pelo utilizador deve ser aplicado uma única vez à fatura escolhida. Não selecionar automaticamente a fatura mais antiga ou a seguinte.
 
 A separação é funcional: registar uma devolução informada pelo utilizador não implica, por si só, que o plano de prestações tenha sido cancelado. Da mesma forma, registar o cancelamento de prestações futuras não cria um crédito adicional pelas mesmas prestações.
 
@@ -74,8 +74,20 @@ Uma compra introduzida no Orbe por engano, que na realidade não aconteceu, pode
 - O excedente não é receita, não é uma entrada numa conta bancária e não representa um novo estorno do emissor.
 - A correção e o respetivo efeito no saldo credor devem manter ligação interna ao registo original, sem expor ao utilizador uma camada de auditoria contabilística.
 
+### Edição de prestação já faturada — decisão aprovada
+O utilizador pode editar individualmente o valor de uma prestação de compra parcelada mesmo depois de essa prestação ter sido incluída numa fatura fechada ou paga.
+
+- Não é necessário reabrir a fatura para editar a prestação.
+- A edição altera apenas a prestação selecionada. Não redistribui automaticamente os valores das restantes prestações e não altera o plano futuro fora da prestação editada.
+- A obrigação da fatura de origem é recalculada com o novo valor da prestação.
+- Todos os pagamentos de fatura já realizados permanecem preservados, com as respetivas datas, valores e movimentos na conta. Não são apagados, reduzidos ou recriados para fazer coincidir com o novo valor.
+- Se o total já pago à fatura exceder a obrigação recalculada depois da edição, o excesso passa a saldo credor do cartão e segue a regra aprovada de transporte para faturas seguintes.
+- Se o total já pago for inferior à obrigação recalculada, a diferença permanece em aberto na fatura, conforme o estado e o ciclo desta.
+- A edição não constitui estorno comercial nem cria crédito por devolução. É uma alteração do valor da obrigação registada no Orbe.
+- Exemplo: uma prestação de 100 € já incluída numa fatura paga é corrigida para 80 €. O pagamento de 100 € continua intacto; a obrigação é reduzida em 20 € e esses 20 € passam a crédito do cartão. As outras prestações mantêm os valores originais.
+
 ### Detalhes ainda pendentes
-- Tratamento a aplicar quando o utilizador regista uma alteração ou reversão de prestações que já tenham sido incluídas numa fatura; a regra aprovada não permite cancelá-las diretamente no plano.
+- Tratamento de cancelamento ou remoção integral de uma prestação já incluída numa fatura. A edição do valor da prestação está aprovada, mas não equivale a cancelar a prestação.
 
 
 ### Ciclo de vida do cartão — decisões aprovadas
