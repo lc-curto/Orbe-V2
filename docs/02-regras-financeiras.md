@@ -52,6 +52,9 @@ Estornar uma compra e cancelar o saldo futuro do respetivo plano são operaçõe
 - São permitidos estornos parciais e múltiplos para a mesma compra. Cada estorno é um registo próprio, com valor, data efetiva e fatura/ciclo de destino próprios.
 - A soma acumulada de todos os estornos associados à compra não pode exceder o valor original da compra. A validação considera todos os estornos já registados, não apenas os visíveis no ciclo ou ecrã atual.
 - Cada crédito é aplicado uma única vez à fatura indicada no respetivo estorno. O sistema não escolhe automaticamente a fatura mais antiga ou seguinte.
+- Se o crédito exceder o saldo em aberto da fatura escolhida, essa fatura é reduzida até zero e o excedente permanece como saldo credor do cartão.
+- O saldo credor não é receita, não é dinheiro disponível numa conta bancária e não cria uma entrada de caixa. Mantém-se associado ao cartão e é transportado para as faturas seguintes, abatendo às obrigações até ser totalmente utilizado.
+- Se uma fatura seguinte for inferior ao crédito transportado, a obrigação dessa fatura é reduzida a zero e o remanescente continua como saldo credor para os ciclos posteriores.
 - **Cancelamento de prestações futuras:** é uma ação separada, destinada a cancelar prestações que ainda não entraram numa fatura. As prestações já faturadas e os valores já pagos são preservados; o cancelamento não apaga nem reverte esses efeitos.
 - Quando o emissor confirma que as prestações futuras ainda não faturadas foram canceladas, essa alteração é representada pelo cancelamento do saldo futuro do plano, e não por um segundo crédito que duplique o mesmo valor.
 - O crédito de estorno deve ser aplicado uma única vez à fatura escolhida. Não selecionar automaticamente a fatura mais antiga ou a seguinte.
@@ -60,7 +63,6 @@ A separação é funcional: um crédito devolvido pelo comerciante/emissor não 
 
 ### Detalhes ainda pendentes
 - Condições e limites para cancelar prestações futuras, incluindo planos parcialmente faturados.
-- Comportamento quando o crédito excede o saldo da fatura escolhida ou quando o emissor o transporta para ciclos seguintes.
 - Correção de uma compra lançada por engano versus estorno efetivo confirmado pelo emissor.
 
 ## Rota Financeira
@@ -76,9 +78,15 @@ Exemplo: fatura de 500 €, vencimento em 25 de dezembro, pagamento parcial de 2
 
 A Rota não precisa conhecer a estrutura interna das compras/prestações para apresentar a obrigação consolidada da fatura.
 
+### Créditos de cartão — regra aprovada
+O saldo credor disponível no cartão reduz a obrigação das faturas seguintes, de acordo com a aplicação do crédito ao ciclo. A Rota apresenta a obrigação da fatura líquida do crédito que lhe foi aplicado. O mesmo crédito não pode ser contado como entrada numa conta, nem abatido mais de uma vez.
+- Se uma fatura de 80 € receber um crédito de 120 €, a obrigação dessa fatura fica em zero e os 40 € restantes permanecem como saldo credor do cartão.
+- Se a fatura seguinte tiver uma obrigação de 100 €, os 40 € transportados reduzem a obrigação projetada dessa fatura para 60 €. O crédito é consumido uma única vez.
+- O saldo credor ainda não consumido permanece associado ao cartão mesmo quando não existe uma fatura seguinte já criada; não é convertido em dinheiro de conta nem em receita.
+
 ## Regras a confirmar antes da implementação
 - Efeitos detalhados de operações realizadas, pendentes, vencidas e anuladas na Rota.
-- Efeitos projetados de estornos/créditos de cartão e respetivo ciclo/fatura, respeitando a decisão de destino escolhida pelo utilizador.
+- Reconciliação dos créditos de cartão com os dados reais do emissor quando este aplicar o crédito a um ciclo diferente do inicialmente previsto.
 - Exclusão e edição de operações com liquidações parciais.
 - Tratamento de prestações pagas quando se altera o plano de compras parceladas.
 - Fórmulas históricas de saldo e ajustes do Orbe anterior.
