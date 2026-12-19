@@ -102,7 +102,7 @@ O detalhe do plano apresenta as prestações, o valor total liquidado, o saldo r
 - As opções de âmbito continuam a ser as definidas em 02-regras-financeiras.md.
 
 ## Rota Financeira
-A Rota apresenta a evolução diária do saldo consolidado das contas ativas BANK, CASH e WALLET, excluindo cartões de crédito e contas inativas.
+A Rota apresenta a evolução diária do saldo consolidado de todas as contas BANK, CASH e WALLET, incluindo as arquivadas e excluindo cartões de crédito. Arquivar uma conta não altera o saldo consolidado nem a projeção.
 
 - Partir do saldo efetivamente disponível e projetar receitas e despesas pendentes, recorrências e faturas de cartão em aberto nas respetivas datas previstas.
 - Distinguir saldo efetivo de valores projetados, sem contar operações realizadas novamente como pendentes.
