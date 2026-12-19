@@ -42,6 +42,23 @@ A compra no cartão cria obrigação na fatura, não uma saída imediata de uma 
 
 O limite utilizado representa a dívida atual do cartão; o disponível deriva do limite total menos a dívida atual, respeitando créditos/estornos e pagamentos.
 
+### Estorno de compra e cancelamento de prestações futuras — decisão aprovada
+Estornar uma compra e cancelar o saldo futuro do respetivo plano são operações distintas:
+
+- **Estorno da compra:** regista um crédito no cartão e exige que o utilizador escolha a fatura/ciclo de destino. O estorno mantém a ligação à compra original. Não altera, elimina, reduz nem redistribui automaticamente as prestações do plano original.
+- **Cancelamento de prestações futuras:** é uma ação separada, destinada a cancelar prestações que ainda não entraram numa fatura. As prestações já faturadas e os valores já pagos são preservados; o cancelamento não apaga nem reverte esses efeitos.
+- Quando o emissor confirma que as prestações futuras ainda não faturadas foram canceladas, essa alteração é representada pelo cancelamento do saldo futuro do plano, e não por um segundo crédito que duplique o mesmo valor.
+- O crédito de estorno deve ser aplicado uma única vez à fatura escolhida. Não selecionar automaticamente a fatura mais antiga ou a seguinte.
+
+A separação é funcional: um crédito devolvido pelo comerciante/emissor não implica, por si só, que o plano de prestações tenha sido cancelado. Da mesma forma, cancelar prestações futuras não cria um crédito adicional pelas mesmas prestações.
+
+### Detalhes ainda pendentes
+- Regras de estorno parcial e de múltiplos estornos da mesma compra.
+- Tratamento detalhado quando já existem prestações pagas, incluindo a correspondência entre o valor devolvido e o crédito aplicado pelo emissor.
+- Condições e limites para cancelar prestações futuras, incluindo planos parcialmente faturados.
+- Comportamento quando o crédito excede o saldo da fatura escolhida ou quando o emissor o transporta para ciclos seguintes.
+- Correção de uma compra lançada por engano versus estorno efetivo confirmado pelo emissor.
+
 ## Rota Financeira
 A Rota apresenta a evolução acumulada do saldo no passado, presente e futuro. Considera movimentos e compromissos financeiros conforme as datas relevantes, sem ser apenas uma previsão futura.
 
@@ -57,7 +74,7 @@ A Rota não precisa conhecer a estrutura interna das compras/prestações para a
 
 ## Regras a confirmar antes da implementação
 - Efeitos detalhados de operações realizadas, pendentes, vencidas e anuladas na Rota.
-- Estornos/créditos de cartão e respetivo ciclo/fatura.
+- Efeitos projetados de estornos/créditos de cartão e respetivo ciclo/fatura, respeitando a decisão de destino escolhida pelo utilizador.
 - Exclusão e edição de operações com liquidações parciais.
 - Tratamento de prestações pagas quando se altera o plano de compras parceladas.
 - Fórmulas históricas de saldo e ajustes do Orbe anterior.
