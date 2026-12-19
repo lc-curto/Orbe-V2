@@ -117,7 +117,11 @@ O fluxo deve permitir ao utilizador:
 - informar opcionalmente o valor do desconto obtido;
 - rever, antes de confirmar, as prestações selecionadas, os ciclos de origem, o ciclo de destino, o valor transferido, o desconto e o impacto líquido na fatura de destino.
 Após confirmação, as prestações deixam de aparecer como obrigações nos ciclos de origem e passam a integrar a fatura de destino. O desconto aparece como crédito dessa fatura, separado de estornos comerciais. A interface não deve apresentar a operação como pagamento, estorno ou cancelamento de compra.
-A interface deve evitar qualquer apresentação que conte as prestações simultaneamente nos ciclos de origem e de destino. A reversão da antecipação, os estados de fatura aceites como destino e a granularidade de seleção permanecem pendentes de decisão; não presumir esses comportamentos.
+- **Editar antecipação:** permitir alterar as prestações selecionadas, a fatura de destino e o desconto de uma antecipação já registada. Apresentar os valores recalculados antes de guardar.
+- **Cancelar antecipação:** permitir devolver as prestações aos ciclos de origem e retirar o crédito do desconto da fatura de destino, apresentando o impacto financeiro antes de confirmar.
+- Ao editar ou cancelar, preservar todos os pagamentos já realizados. Não criar movimentos bancários para simular a reversão da antecipação.
+A interface deve evitar qualquer apresentação que conte as prestações simultaneamente nos ciclos de origem e de destino. O detalhe da antecipação deve permitir consultar a compra original, prestações transferidas, ciclos de origem, fatura de destino, desconto e ações de editar/cancelar. Não criar uma camada de auditoria contabilística nem exigir um fluxo separado de correção: edição e cancelamento são ações normais da própria antecipação.
+Os estados de fatura aceites como destino e a granularidade de seleção permanecem pendentes de decisão; não presumir esses comportamentos.
 
 ### Gestão do cartão — encerrar, arquivar e excluir
 

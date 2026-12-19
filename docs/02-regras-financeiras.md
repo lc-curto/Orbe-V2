@@ -97,13 +97,17 @@ O utilizador pode antecipar prestações de uma compra parcelada que ainda não 
 - As prestações antecipadas deixam de integrar as obrigações dos ciclos de origem e passam a integrar a obrigação da fatura de destino. Não podem permanecer contabilizadas nos dois ciclos.
 - O desconto é opcional. O utilizador informa o valor do desconto que declara ter obtido ao antecipar as prestações.
 - O desconto é registado como crédito na fatura de destino, reduzindo o respetivo valor a pagar. Não é um estorno comercial, uma receita, uma entrada bancária nem um pagamento feito a partir de uma conta.
-- O valor transferido e o desconto devem ficar associados à operação de antecipação e à compra original, permitindo identificar que prestações foram movidas, de que ciclos vieram e a que ciclo foram atribuídas.
+- O valor transferido e o desconto ficam associados à operação de antecipação e à compra original, permitindo identificar que prestações foram movidas, de que ciclos vieram e a que ciclos foram atribuídas.
 - A antecipação não liquida a fatura nem regista uma saída de dinheiro de uma conta. Apenas reorganiza a obrigação entre faturas; o pagamento continua a ser uma operação separada.
-- A Rota Financeira deve refletir a redução das obrigações nos ciclos de origem, o aumento na fatura de destino e o desconto aplicado nessa fatura, sem duplicar o valor antecipado.
-- A operação não é uma ação de cancelamento de prestações, nem altera o valor original da compra ou o número total de prestações do plano.
+- **Editar antecipação:** o utilizador pode alterar as prestações selecionadas, a fatura de destino e o desconto. O Orbe recalcula a distribuição das prestações e os valores das faturas afetadas a partir do plano original, sem duplicar obrigações.
+- **Cancelar antecipação:** o utilizador pode cancelar uma antecipação confirmada. As prestações regressam aos respetivos ciclos de origem e o crédito do desconto associado é retirado da fatura de destino.
+- Editar ou cancelar uma antecipação não apaga, reduz, recria ou desfaz pagamentos que já tenham sido efetivamente registados nas faturas ou nas contas bancárias.
+- Depois da edição ou do cancelamento, as faturas afetadas são recalculadas. Se os pagamentos preservados excederem a obrigação recalculada, aplica-se a regra aprovada de saldo credor do cartão. Se forem inferiores, a diferença permanece por regularizar, de acordo com as regras e o estado da fatura.
+- A Rota Financeira deve refletir a distribuição atualizada das obrigações e o desconto aplicado ou retirado, sem duplicar o valor antecipado.
+- A antecipação não é uma ação de cancelamento de prestações, nem altera o valor original da compra ou o número total de prestações do plano.
+
 
 ### Detalhes ainda pendentes
-- Antecipação: definir se a operação pode ser desfeita ou corrigida após confirmação. A irreversibilidade documentada pelo Mobills é apenas referência, não uma regra aprovada para o Orbe.
 - Antecipação: definir que estados de fatura podem ser escolhidos como destino (aberta, fechada ou paga).
 - Antecipação: definir se o utilizador pode selecionar prestações futuras não contíguas ou apenas uma sequência consecutiva a partir da primeira elegível.
 - Antecipação: definir limites e validações do desconto informado, incluindo o tratamento de um desconto superior ao valor antecipado.
