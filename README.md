@@ -1,36 +1,40 @@
 # Orbe V2
 
-Nova aplicação de gestão de finanças pessoais. Este repositório começa pela especificação do produto, experiência e regras financeiras acordadas antes da implementação.
+Aplicação de gestão de finanças pessoais. Este repositório mantém a especificação oficial do produto e orienta agentes e colaboradores durante o desenvolvimento.
 
-## Estado
+## Estado atual
 - Fase: levantamento e especificação.
 - Implementação: ainda não iniciada.
-- Repositório: documentação inicial; não contém aplicação executável.
+- A documentação é a fonte de verdade para decisões de produto, regras, interface, arquitetura, estado do projeto e API.
 
-## Objetivo
-Construir uma aplicação de finanças pessoais mobile-first, tomando o Mobills como referência funcional e visual observável, com identidade própria e componentes MUI. Não copiar código, marca ou elementos proprietários.
+## Documentos oficiais
+1. [01 — Produto](docs/01-produto.md)
+2. [02 — Regras financeiras](docs/02-regras-financeiras.md)
+3. [03 — Interface](docs/03-interface.md)
+4. [04 — Arquitetura](docs/04-arquitetura.md)
+5. [05 — Estado e plano](docs/05-estado-e-plano.md)
+6. [06 — API](docs/06-api.md)
 
-A aplicação anterior, https://github.com/lc-curto/Orbe, é fonte de consulta para recuperar regras e comportamentos úteis. Não é a base de código a migrar diretamente.
+## Regras obrigatórias para agentes
+1. Ler este README e os documentos relevantes antes de propor ou executar alterações.
+2. Tratar decisões marcadas como **Aprovado** ou registadas como decisões estruturais em 05 — Estado e plano como requisitos vigentes.
+3. Não inventar funcionalidades, filtros, estados, ações ou regras que não estejam especificados.
+4. Não transformar observações, hipóteses ou recomendações em decisões aprovadas.
+5. Se encontrar contradição, lacuna ou ambiguidade relevante, descrevê-la e pedir decisão; não escolher unilateralmente.
+6. Respeitar o escopo da primeira versão e as exclusões explícitas.
+7. Atualizar os documentos afetados quando uma decisão for alterada, mantendo-os coerentes entre si.
+8. Antes de implementar, indicar quais documentos e decisões fundamentam o trabalho.
+9. Não alterar repositórios ou aplicações anteriores como parte do trabalho no Orbe V2, salvo pedido explícito.
+10. Não considerar uma tarefa concluída sem verificar os critérios aplicáveis e os testes correspondentes.
 
-## Documentos
-- 01 — [Produto e princípios](docs/01-produto-e-principios.md)
-- 02 — [Navegação e Dashboard](docs/02-navegacao-e-dashboard.md)
-- 03 — [Transações e formulários](docs/03-transacoes-e-formularios.md)
-- 04 — [Cartões e faturas](docs/04-cartoes-e-faturas.md)
-- 05 — [Rota Financeira](docs/05-rota-financeira.md)
-- 06 — [Contas, categorias e relatórios](docs/06-contas-categorias-relatorios.md)
-- 07 — [Onboarding e preferências](docs/07-onboarding-e-preferencias.md)
-- 08 — [Arquitetura e tecnologia](docs/08-arquitetura-e-tecnologia.md)
-- 09 — [Pendências](docs/09-pendencias.md)
+## Classificação
+- **Aprovado:** decisão explícita do utilizador.
+- **Direção:** orientação acordada, ainda sujeita a validação técnica ou detalhe.
+- **Pendente:** assunto que exige pesquisa, decisão ou confirmação.
+- **Referência observada:** comportamento visível em capturas ou documentação Mobills; não implica copiar todas as funcionalidades.
+- **Referência Orbe anterior:** material para consulta e recuperação seletiva, não autorização para migrar código indiscriminadamente.
 
-## Como ler
-- Aprovado: decisão explicitamente aceite.
-- Direção: orientação aceite, ainda sujeita a detalhe técnico.
-- Pendente: exige pesquisa, definição ou validação.
-- Referência Mobills: comportamento observado em capturas ou documentação; não significa inclusão automática de todas as funcionalidades.
-- Referência Orbe anterior: deve ser auditada antes de transportar para V2.
+Quando documentos divergirem, prevalece a decisão explícita mais recente do utilizador. A divergência deve ser corrigida na documentação, não resolvida silenciosamente.
 
-Não transformar propostas ou inferências em requisitos aprovados. Quando houver conflito, prevalece a decisão explícita mais recente.
-
-## Princípio de trabalho
-Consolidar produto, experiência e regras financeiras antes de programar. Evitar protótipos paralelos, abstrações desnecessárias e complexidade que não acrescente valor ao utilizador.
+## Princípios de trabalho
+Consolidar produto, experiência e regras financeiras antes de programar. Trabalhar incrementalmente, sem protótipos paralelos, refatorações desnecessárias ou complexidade que não acrescente valor a uma aplicação de finanças pessoais.
