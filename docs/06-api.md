@@ -17,6 +17,7 @@ A documentação atual não contém ainda uma especificação completa dos endpo
 - Representar valores monetários numericamente com precisão definida no backend.
 - Distinguir data prevista/vencimento original de cada data efetiva de pagamento ou recebimento.
 - Suportar liquidações parciais, múltiplas e antecipadas, mantendo a associação de cada liquidação à operação/obrigação correspondente, com valor, conta e data efetiva individual.
+- Validar que a conta selecionada para uma nova liquidação está ativa. Contas arquivadas não podem ser selecionadas para novas liquidações. A API deve preservar os lançamentos históricos das contas arquivadas, excluindo os seus saldos dos totais atuais, sem eliminar nem ocultar obrigações ainda pendentes da Rota Financeira.
 - Permitir determinar o valor original/atual da operação, o total liquidado e o saldo ainda em aberto, sem o cliente reconstruir esses valores.
 - Permitir editar o valor/vencimento de uma operação preservando as liquidações existentes e calcular o novo saldo em aberto; impedir que o valor total seja inferior ao total já liquidado.
 - Permitir excluir o compromisso ainda não liquidado sem apagar os movimentos efetivos de pagamento/recebimento associados.

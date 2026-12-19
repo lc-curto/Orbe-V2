@@ -41,7 +41,7 @@ A preferência persiste por utilizador. Não altera operações e não cria uma 
 
 ## Dashboard / Principal
 Ordem aprovada:
-1. Saldo consolidado de todas as contas, excluindo cartões; ocultar/revelar; acesso a Contas.
+1. Saldo consolidado das contas ativas, excluindo cartões e contas arquivadas; ocultar/revelar; acesso a Contas.
 2. Receitas do mês e Despesas do mês lado a lado, valores realizados.
 3. Despesas pendentes e Faturas vencidas lado a lado, quantidade e valor, com acesso às operações.
 4. Contas: ícone/nome, saldo atual, atalho de operações, total consolidado e acesso à gestão. O utilizador escolhe quais contas aparecem neste bloco; a escolha afeta apenas a apresentação, nunca o saldo consolidado nem a Rota Financeira.
