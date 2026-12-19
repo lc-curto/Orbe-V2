@@ -17,7 +17,7 @@
 - Planejamento mensal e Tags excluídos.
 - Compras no cartão são geridas em Cartões/Faturas; a Rota considera faturas consolidadas.
 - Compras parceladas no cartão: após criação, a unidade operacional é a prestação; editar uma prestação não redistribui automaticamente as restantes.
-- Estorno comercial, cancelamento de prestações futuras e correção de compra lançada por engano são operações distintas. Estornos parciais/múltiplos criam crédito na fatura/ciclo escolhido, ligados à compra, e a soma não pode exceder o valor original; não alteram automaticamente o plano. Quando há prestações pagas, o crédito corresponde ao valor efetivamente devolvido pelo emissor. Prestações futuras só são canceladas após confirmação do emissor e não geram crédito duplicado. A compra lançada por engano pode ser corrigida ou removida mesmo após fecho ou pagamento da fatura, sem reabertura e sem apagar pagamentos reais. Se estes pagamentos excederem a obrigação corrigida, o excedente fica como saldo credor do cartão.
+- Estorno comercial, cancelamento de prestações futuras e correção de compra lançada por engano são operações distintas. Estornos parciais/múltiplos criam crédito na fatura/ciclo escolhido, ligados à compra, e a soma não pode exceder o valor original; não alteram automaticamente o plano. Quando há prestações pagas, o crédito corresponde ao valor efetivamente devolvido pelo emissor. Apenas prestações ainda não incluídas em qualquer fatura podem ser canceladas diretamente no plano, e só após confirmação do emissor; prestações já faturadas, mesmo em faturas abertas ou não pagas, não podem ser canceladas diretamente. Pagamentos de prestações já pagas são preservados e não geram crédito automático. A compra lançada por engano pode ser corrigida ou removida mesmo após fecho ou pagamento da fatura, sem reabertura e sem apagar pagamentos reais. Se estes pagamentos excederem a obrigação corrigida, o excedente fica como saldo credor do cartão.
 - Quando um estorno excede o saldo em aberto da fatura escolhida, a obrigação dessa fatura fica em zero e o excedente permanece como saldo credor do cartão. Esse crédito é transportado para faturas seguintes até ser consumido, sem gerar receita nem entrada numa conta. A Rota considera as faturas líquidas dos créditos que lhes sejam aplicados.
 - Despesas fixas/recorrentes no cartão excluídas da primeira versão.
 - Flexibilidade de edição deve coexistir com preservação dos pagamentos e saldos efetivos.
@@ -34,7 +34,7 @@
 | 06 — API | Contratos e integração, a manter compatíveis salvo necessidade |
 
 ## Pendências prioritárias
-1. Cartões: condições exatas e limites de cancelamento de prestações futuras em planos parcialmente faturados.
+1. Cartões: definir tratamento caso o emissor altere/reverta prestações já incluídas numa fatura, sem recorrer ao cancelamento direto do plano.
 2. Cartões: reconciliar a aplicação de créditos com os extratos reais do emissor quando o ciclo efetivo divergir do ciclo inicialmente selecionado.
 3. Cartões: arquivar versus encerrar cartão.
 4. Cartões: antecipação de prestações e eventual desconto.
