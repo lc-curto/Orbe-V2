@@ -1,0 +1,87 @@
+# 03 — Interface
+
+## Direção visual
+- Mobile-first; Mobills é a principal referência observável para mobile/tablet.
+- Desktop deve ser redesenhado de forma coerente, não ampliado mecanicamente.
+- Material UI como biblioteca de interface.
+- Identidade visual própria; não copiar marca, código ou elementos proprietários.
+- Não criar protótipos paralelos que se afastem da aplicação real.
+
+## Navegação mobile/tablet
+Ordem aprovada:
+1. Principal — Dashboard.
+2. Transações — área operacional.
+3. Botão central elevado (+) — criação de operações.
+4. Cartões — acesso direto.
+5. Mais — áreas secundárias e configurações.
+
+A área Planejamento não existe na primeira versão.
+
+### Botão central de criação
+Seguir a referência de menu flutuante do Mobills, não um Bottom Sheet tradicional:
+- página atual visível sob camada escura;
+- quatro ações circulares com ícone e texto;
+- botão central transforma-se em X;
+- escolher uma ação fecha o menu e abre o formulário.
+
+Ações aprovadas: Receita, Despesa cartão, Transferência e Despesa. Não acrescentar outras sem aprovação.
+
+## Área Transações: dois modos exclusivos
+Transações é uma única área com duas visualizações mutuamente exclusivas:
+- **Movimentos:** experiência operacional para consultar e gerir operações.
+- **Rota Financeira:** experiência cronológica da evolução financeira.
+
+Não apresentar as duas simultaneamente nem criar dois acessos independentes na navegação.
+
+Em Mais → Configurações → Preferências haverá o interruptor **Visualização padrão de Transações**:
+- desligado: abrir Movimentos;
+- ligado: abrir Rota Financeira.
+
+A preferência persiste por utilizador. Não altera operações e não cria uma segunda opção na navegação. O modo pode ser alterado pela preferência, não por uma segunda página independente.
+
+## Dashboard / Principal
+Ordem aprovada:
+1. Saldo consolidado de todas as contas, excluindo cartões; ocultar/revelar; acesso a Contas.
+2. Receitas do mês e Despesas do mês lado a lado, valores realizados.
+3. Despesas pendentes e Faturas vencidas lado a lado, quantidade e valor, com acesso às operações.
+4. Contas: ícone/nome, saldo atual, atalho de operações, total consolidado e acesso à gestão. Utilizador escolhe quais contas aparecem.
+5. Cartões de crédito: gestão/organização, alternância Faturas abertas/fechadas, cartões com bandeira/nome, valor da fatura, vencimento, atalho de ação e totalizador. Seguir a referência Mobills sem inventar resumo alternativo.
+6. Despesas por categoria: gráfico de rosca, cores, nomes, valores e distribuição proporcional.
+
+Cabeçalho:
+- seletor de mês que atualiza os blocos dependentes;
+- controlo global ocultar/revelar valores;
+- acesso ao perfil.
+Não acrescentar atalhos no cabeçalho.
+
+Estados vazios são próprios de cada bloco, sem valores fictícios. Sem contas: orientar criação. Sem receitas/despesas: apresentar zero. Sem cartões: permitir adicionar. Sem dados por categoria: informar ausência de dados, sem gráfico artificial.
+
+## Mais
+Organização em grupos, não lista única. Estrutura preliminar:
+- Gestão financeira: Contas, Categorias.
+- Análises: Relatórios.
+- Configurações: preferências, perfil e segurança.
+
+Contas também é acessível pelo bloco Contas do Dashboard. A estrutura final de Mais continua pendente.
+
+## Movimentos
+- Seletor de mês.
+- Listagem cronológica agrupada por dia.
+- Informação concisa; sem menus de três pontos por linha.
+- Não inventar filtros, abas, agrupamentos ou ações rápidas.
+- Selecionar uma linha abre detalhes.
+- Ações ficam nos detalhes, conforme tipo e estado.
+- Distinguir inequivocamente receita/entrada de despesa/saída.
+
+Detalhes: Bottom Sheet no mobile e Drawer no desktop. A listagem permanece como contexto. Editar abre formulário completo. Não criar separadores sem decisão explícita.
+
+## Formulários
+Referência visual Mobills: no mobile, páginas completas em vez de modais; cabeçalho com retorno e título; valor em destaque; campos em linhas com ícones/divisores; ação principal destacada; calculadora integrada. Detalhes secundários podem ser agrupados.
+
+Edição reutiliza o formulário de criação preenchido. Após guardar, regressar ao contexto de origem, atualizar os dados e apresentar confirmação discreta. Em erro, manter os dados introduzidos.
+
+## Cartões
+Página de cartão/fatura deve mostrar cartão, mês/ano da fatura com setas, pesquisa, fechamento, vencimento, estado, total e compras agrupadas por dia. Cada compra mostra descrição, categoria e prestação (ex.: 1/10). Selecionar compra abre detalhes e ações.
+
+## Responsividade
+Mobile-first. Desktop com hierarquia e navegação coerentes. Detalhes em Drawer; formulários adaptados ao espaço disponível. Não assumir que padrões mobile devem ser simplesmente esticados.
