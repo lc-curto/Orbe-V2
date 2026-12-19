@@ -46,6 +46,9 @@ O limite utilizado representa a dívida atual do cartão; o disponível deriva d
 Estornar uma compra e cancelar o saldo futuro do respetivo plano são operações distintas:
 
 - **Estorno da compra:** regista um crédito no cartão e exige que o utilizador escolha a fatura/ciclo de destino em cada registo. O estorno mantém a ligação à compra original. Não altera, elimina, reduz nem redistribui automaticamente as prestações do plano original.
+- Quando a compra já tem prestações pagas e o emissor devolve esses valores, o valor efetivamente devolvido relativo às prestações pagas é registado como crédito de estorno, na fatura/ciclo escolhido pelo utilizador. O valor do crédito deve corresponder à devolução confirmada pelo emissor; não é gerado automaticamente apenas pela existência de prestações pagas.
+- As prestações futuras ainda não faturadas só são canceladas quando o emissor confirma o seu cancelamento. O cancelamento reduz o saldo futuro do plano e não cria um crédito adicional pelas mesmas prestações.
+- Exemplo de devolução integral: numa compra de 1.000 € em 10 prestações de 100 €, com três prestações já pagas, se o emissor devolver os 300 € pagos e cancelar as sete prestações futuras, o Orbe regista um crédito de 300 € na fatura escolhida e cancela separadamente as sete prestações futuras no total de 700 €. O total de 1.000 € é assim tratado sem duplicar o valor das prestações futuras como crédito.
 - São permitidos estornos parciais e múltiplos para a mesma compra. Cada estorno é um registo próprio, com valor, data efetiva e fatura/ciclo de destino próprios.
 - A soma acumulada de todos os estornos associados à compra não pode exceder o valor original da compra. A validação considera todos os estornos já registados, não apenas os visíveis no ciclo ou ecrã atual.
 - Cada crédito é aplicado uma única vez à fatura indicada no respetivo estorno. O sistema não escolhe automaticamente a fatura mais antiga ou seguinte.
@@ -56,7 +59,6 @@ Estornar uma compra e cancelar o saldo futuro do respetivo plano são operaçõe
 A separação é funcional: um crédito devolvido pelo comerciante/emissor não implica, por si só, que o plano de prestações tenha sido cancelado. Da mesma forma, cancelar prestações futuras não cria um crédito adicional pelas mesmas prestações.
 
 ### Detalhes ainda pendentes
-- Tratamento detalhado quando já existem prestações pagas, incluindo a correspondência entre o valor devolvido e o crédito aplicado pelo emissor.
 - Condições e limites para cancelar prestações futuras, incluindo planos parcialmente faturados.
 - Comportamento quando o crédito excede o saldo da fatura escolhida ou quando o emissor o transporta para ciclos seguintes.
 - Correção de uma compra lançada por engano versus estorno efetivo confirmado pelo emissor.
