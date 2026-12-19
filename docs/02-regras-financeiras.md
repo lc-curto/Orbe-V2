@@ -63,6 +63,18 @@ Estornar uma compra e cancelar o saldo futuro do respetivo plano são operaçõe
 
 A separação é funcional: registar uma devolução informada pelo utilizador não implica, por si só, que o plano de prestações tenha sido cancelado. Da mesma forma, registar o cancelamento de prestações futuras não cria um crédito adicional pelas mesmas prestações.
 
+### Alterar o destino de um estorno já registado — decisão aprovada
+O utilizador pode editar o registo de um estorno já criado e escolher outra fatura/ciclo do mesmo cartão como destino, sem criar um segundo estorno.
+
+- O destino pode ser qualquer fatura/ciclo disponível do mesmo cartão, não apenas a fatura anterior ou seguinte. A escolha não fica limitada ao estado da fatura; pode incluir faturas abertas, fechadas ou pagas.
+- Alterar apenas o destino mantém o valor do estorno, a data efetiva e a ligação à compra original. O utilizador pode alterar também os outros campos se pretender editar esses dados no mesmo registo.
+- A alteração remove a aplicação do crédito na fatura de origem e aplica-o uma única vez na fatura de destino. Não pode existir duplicação temporária ou permanente do mesmo crédito.
+- O Orbe recalcula ambas as faturas: a de origem recupera a obrigação correspondente ao crédito retirado; a de destino recebe o crédito.
+- Todos os pagamentos efetivamente registados nas duas faturas e os respetivos movimentos bancários permanecem intactos.
+- Depois do recálculo, qualquer saldo que permaneça por pagar continua como obrigação da respetiva fatura. Se os pagamentos preservados excederem a obrigação recalculada, o excesso segue a regra aprovada de saldo credor do cartão.
+- Se o crédito exceder o saldo em aberto da nova fatura de destino, aplica-se a regra já aprovada: a obrigação fica em zero e o excedente permanece como saldo credor do cartão.
+- A edição altera o destino de um único registo de estorno. Não cria receita, entrada bancária, novo estorno nem pagamento.
+
 ### Correção de compra lançada por engano — decisão aprovada
 Uma compra introduzida no Orbe por engano, que na realidade não aconteceu, pode ser corrigida ou removida mesmo que a fatura de origem já esteja fechada ou paga.
 

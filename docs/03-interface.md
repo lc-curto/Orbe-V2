@@ -102,6 +102,9 @@ Para compras parceladas, as ações **Editar prestação**, **Corrigir/remover c
 - Os pagamentos da fatura já realizados permanecem intactos. Se excederem a obrigação recalculada, a diferença aparece como saldo credor do cartão; se forem inferiores, a diferença permanece em aberto.
 - A ação de edição não deve ser apresentada como estorno nem como cancelamento da prestação.
 - Estornar compra permite registar estornos parciais ou múltiplos. Cada registo recolhe valor, data efetiva e fatura/ciclo de destino. A soma de todos os estornos da compra não pode ultrapassar o valor original.
+- **Editar destino do estorno:** no detalhe de um estorno existente, permitir escolher outra fatura/ciclo do mesmo cartão, incluindo faturas abertas, fechadas ou pagas. Não criar um novo registo de estorno.
+- Ao mudar apenas o destino, manter valor, data efetiva e compra original; permitir editar os outros campos no mesmo formulário quando o utilizador o desejar.
+- Antes de guardar, apresentar a fatura de origem, a nova fatura de destino e o impacto do crédito em ambas. Após guardar, atualizar os dois valores e preservar os pagamentos já realizados.
 - Cancelar prestações futuras só pode atuar sobre prestações que ainda não tenham sido incluídas em nenhuma fatura e mediante ação explícita do utilizador.
 - Prestações já incluídas numa fatura não podem ser selecionadas para cancelamento direto no plano, mesmo que a fatura esteja aberta ou por pagar. Prestações pagas e pagamentos efetuados permanecem preservados.
 - A interface deve distinguir claramente prestações elegíveis para cancelamento, prestações já faturadas e prestações pagas; não apresentar todas como um único conjunto de prestações futuras.
@@ -122,6 +125,10 @@ Após confirmação, as prestações deixam de aparecer como obrigações nos ci
 - Ao editar ou cancelar, preservar todos os pagamentos já realizados. Não criar movimentos bancários para simular a reversão da antecipação.
 A interface deve evitar qualquer apresentação que conte as prestações simultaneamente nos ciclos de origem e de destino. O detalhe da antecipação deve permitir consultar a compra original, prestações transferidas, ciclos de origem, fatura de destino, desconto e ações de editar/cancelar. Não criar uma camada de auditoria contabilística nem exigir um fluxo separado de correção: edição e cancelamento são ações normais da própria antecipação.
 Os estados de fatura aceites como destino e a granularidade de seleção permanecem pendentes de decisão; não presumir esses comportamentos.
+
+### Edição de estorno
+A edição de um estorno deve reutilizar o próprio registo e o formulário de edição, sem criar um fluxo autónomo de transferência de crédito. O utilizador pode escolher qualquer fatura/ciclo do mesmo cartão, independentemente de estar aberta, fechada ou paga. Alterar apenas o destino preserva automaticamente o valor, a data efetiva e a ligação à compra original; os restantes campos continuam editáveis no próprio registo.
+A confirmação deve deixar claro que o crédito será retirado da fatura de origem e aplicado à fatura de destino. O Orbe recalcula ambas, preserva os pagamentos já efetuados e aplica as regras existentes de saldo em aberto e saldo credor. Não apresentar a edição como um novo estorno, pagamento ou movimento bancário.
 
 ### Gestão do cartão — encerrar, arquivar e excluir
 
