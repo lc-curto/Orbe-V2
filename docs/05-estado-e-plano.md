@@ -17,7 +17,7 @@
 - Planejamento mensal e Tags excluídos.
 - Compras no cartão são geridas em Cartões/Faturas; a Rota considera faturas consolidadas.
 - Compras parceladas no cartão: após criação, a unidade operacional é a prestação; editar uma prestação não redistribui automaticamente as restantes. Uma prestação já faturada não pode ser cancelada ou removida por ação autónoma; usar edição individual do valor, correção/remoção da compra original lançada por engano ou estorno quando houve devolução.
-- Antecipação de prestações no cartão: decisão aprovada. O utilizador pode transferir prestações futuras ainda não incluídas numa fatura para uma fatura de destino escolhida. O desconto é opcional, informado pelo utilizador e registado como crédito nessa fatura. As prestações saem dos ciclos de origem e entram no destino sem duplicação; a antecipação não é pagamento nem estorno comercial. A antecipação confirmada pode ser editada (prestações selecionadas, fatura de destino e desconto) ou cancelada; ao cancelar, as prestações regressam aos ciclos de origem e o crédito do desconto é retirado. As faturas são recalculadas e todos os pagamentos já realizados são preservados; eventual excesso de pagamento segue a regra de saldo credor do cartão.
+- Antecipação de prestações no cartão: decisão aprovada. O utilizador pode transferir prestações futuras ainda não incluídas numa fatura para uma fatura de destino escolhida. O desconto é opcional, informado pelo utilizador e registado como crédito nessa fatura. As prestações saem dos ciclos de origem e entram no destino sem duplicação; a antecipação não é pagamento nem estorno comercial. A antecipação confirmada pode ser editada (prestações selecionadas, fatura de destino e desconto) ou cancelada; ao cancelar, as prestações regressam aos ciclos de origem e o crédito do desconto é retirado. As faturas são recalculadas e todos os pagamentos já realizados são preservados; eventual excesso de pagamento segue a regra de saldo credor do cartão. Para a primeira versão, o destino pode ser qualquer fatura do mesmo cartão (aberta, fechada ou paga), desde que seja anterior às prestações; a seleção é de uma prestação inicial ainda não faturada e uma quantidade consecutiva; o desconto é opcional e limitado entre zero e o valor bruto antecipado. Seleções dispersas e desconto superior ao valor bruto não são permitidos.
 - Destino de estorno: decisão aprovada. O próprio registo de estorno pode ser editado para escolher qualquer fatura/ciclo do mesmo cartão, sem restrição a ciclos anteriores/seguintes ou ao estado aberto/fechado/pago. Alterar apenas o destino preserva o valor, a data efetiva e a compra original; o Orbe retira o crédito da fatura de origem, aplica-o uma única vez na fatura de destino, recalcula ambas e preserva todos os pagamentos. Eventual excesso pago ou crédito acima do saldo em aberto segue as regras existentes de saldo credor do cartão.
 - Estorno comercial, cancelamento de prestações futuras, edição de prestação faturada e correção de compra lançada por engano são operações distintas, todas registadas por ação explícita do utilizador. O utilizador é a fonte de verdade operacional; o Orbe não consulta bancos/emissores nem verifica externamente devoluções ou cancelamentos. Estornos parciais/múltiplos criam crédito na fatura/ciclo escolhido, ligados à compra, e a soma não pode exceder o valor original; não alteram automaticamente o plano. Quando há prestações pagas, o crédito corresponde ao valor que o utilizador regista como efetivamente devolvido. Apenas prestações ainda não incluídas em qualquer fatura podem ser canceladas diretamente no plano, mediante registo explícito do utilizador; prestações já faturadas podem ter o valor editado individualmente, mesmo em faturas fechadas ou pagas, sem reabertura e sem alterar as restantes; prestações já faturadas, mesmo em faturas abertas ou não pagas, não podem ser canceladas diretamente. Os pagamentos de fatura já realizados permanecem intactos após edição; se excederem a obrigação recalculada, o excesso passa a saldo credor do cartão. Pagamentos de prestações já pagas são preservados e não geram crédito automático. A compra lançada por engano pode ser corrigida ou removida mesmo após fecho ou pagamento da fatura, sem reabertura e sem apagar pagamentos reais. Se estes pagamentos excederem a obrigação corrigida, o excedente fica como saldo credor do cartão.
 - Quando um estorno excede o saldo em aberto da fatura escolhida, a obrigação dessa fatura fica em zero e o excedente permanece como saldo credor do cartão. Esse crédito é transportado para faturas seguintes até ser consumido, sem gerar receita nem entrada numa conta. A Rota considera as faturas líquidas dos créditos que lhes sejam aplicados.
@@ -37,20 +37,18 @@
 | 06 — API | Contratos e integração, a manter compatíveis salvo necessidade |
 
 ## Referência observada
-- Referência observada (Mobills, artigo atualizado em 22/10/2026): permite escolher a fatura de destino, a quantidade de prestações a antecipar e informar um desconto, que gera crédito na fatura; o artigo informa que a operação confirmada não pode ser desfeita. A irreversibilidade observada no Mobills não foi adotada: o Orbe permite editar e cancelar uma antecipação. Fonte: [Como antecipar parcelas no cartão de crédito?](https://ajuda.mobills.com.br/artigo/4405267061787-como-antecipar-parcelas-no-cartao-de-credito.html).
+- Referência observada (Mobills, artigo atualizado em 22/10/2026): permite escolher a fatura de destino, a quantidade de prestações a antecipar e informar um desconto, que gera crédito na fatura; o artigo informa que a operação confirmada não pode ser desfeita. Não especifica claramente os estados de fatura elegíveis nem seleção de parcelas dispersas. O Orbe permite editar/cancelar antecipações e adota os critérios próprios descritos em 02-regras-financeiras.md. Fonte: [Como antecipar parcelas no cartão de crédito?](https://ajuda.mobills.com.br/artigo/4405267061787-como-antecipar-parcelas-no-cartao-de-credito.html).
 
 ## Pendências prioritárias
 
-
-1. Cartões: definir estados de fatura aceites como destino, granularidade da seleção de prestações e limites do desconto informado.
-2. Faturas: estados e transições, fechamento, vencimento e alterações após fechamento.
-3. Rota: auditar regras detalhadas no Orbe anterior e reconciliar com a regra aprovada de fatura.
-4. Despesas/receitas: edição e exclusão com pagamentos parciais.
-5. Mais: estrutura final.
-6. Desktop: experiência das áreas e formulários.
-7. Dados: categorias/subcategorias, instituições, bandeiras e moedas.
-8. Notificações: canais, antecedência e preferências.
-9. Engenharia: precisão decimal, contratos, CI, branches, anexos e implantação.
+1. Faturas: estados e transições, fechamento, vencimento e alterações após fechamento.
+2. Rota: auditar regras detalhadas no Orbe anterior e reconciliar com a regra aprovada de fatura.
+3. Despesas/receitas: edição e exclusão com pagamentos parciais.
+4. Mais: estrutura final.
+5. Desktop: experiência das áreas e formulários.
+6. Dados: categorias/subcategorias, instituições, bandeiras e moedas.
+7. Notificações: canais, antecedência e preferências.
+8. Engenharia: precisão decimal, contratos, CI, branches, anexos e implantação.
 
 ## Processo de decisão
 Para cada pendência:
@@ -65,4 +63,4 @@ Para cada pendência:
 Antes de iniciar uma tarefa, ler README e documentos relevantes. Declarar o escopo e as decisões que o fundamentam. Não preencher lacunas com invenções. Se houver conflito, parar nesse ponto e pedir decisão. Ao concluir, atualizar documentação e executar/verificar os testes aplicáveis.
 
 ## Próximo passo
-Prosseguir pelo fecho das decisões pendentes de cartões/faturas: reversão e condições de destino da antecipação, e correção do ciclo de destino de créditos já registados. Depois avançar para Rota Financeira e restantes áreas, com revisão transversal antes da implementação.
+Bloco de cartões: regras de compras parceladas, estornos, correções, antecipação e ciclo de vida do cartão estão especificadas. Próxima fase: definir o ciclo de vida das faturas; depois concluir a revisão da Rota Financeira e as restantes áreas. Não reabrir decisões já aprovadas sem surgir uma contradição concreta.

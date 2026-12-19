@@ -105,6 +105,7 @@ O utilizador pode editar individualmente o valor de uma prestação de compra pa
 O utilizador pode antecipar prestações de uma compra parcelada que ainda não tenham sido incluídas em nenhuma fatura, transferindo-as dos respetivos ciclos de origem para uma fatura de destino escolhida pelo próprio.
 
 - A operação é iniciada explicitamente pelo utilizador.
+- A fatura de destino, a seleção de prestações e o desconto seguem os critérios operacionais aprovados para a primeira versão, definidos na secção «Critérios operacionais da antecipação».
 - O utilizador escolhe as prestações elegíveis que pretende antecipar e a fatura/ciclo de destino.
 - As prestações antecipadas deixam de integrar as obrigações dos ciclos de origem e passam a integrar a obrigação da fatura de destino. Não podem permanecer contabilizadas nos dois ciclos.
 - O desconto é opcional. O utilizador informa o valor do desconto que declara ter obtido ao antecipar as prestações.
@@ -119,10 +120,13 @@ O utilizador pode antecipar prestações de uma compra parcelada que ainda não 
 - A antecipação não é uma ação de cancelamento de prestações, nem altera o valor original da compra ou o número total de prestações do plano.
 
 
-### Detalhes ainda pendentes
-- Antecipação: definir que estados de fatura podem ser escolhidos como destino (aberta, fechada ou paga).
-- Antecipação: definir se o utilizador pode selecionar prestações futuras não contíguas ou apenas uma sequência consecutiva a partir da primeira elegível.
-- Antecipação: definir limites e validações do desconto informado, incluindo o tratamento de um desconto superior ao valor antecipado.
+### Critérios operacionais da antecipação — decisão aprovada para a primeira versão
+- **Fatura de destino:** pode ser qualquer fatura/ciclo do mesmo cartão, independentemente de estar aberta, fechada ou paga, desde que seja cronologicamente anterior a todas as prestações selecionadas. O destino não pode ser igual ou posterior ao ciclo original de qualquer prestação transferida.
+- **Seleção:** o utilizador escolhe uma prestação inicial ainda não faturada e a quantidade de prestações consecutivas que pretende antecipar a partir dela. Não há seleção de prestações dispersas/não contíguas. Todas as prestações incluídas têm de continuar sem faturação no momento da operação.
+- **Desconto:** opcional, registado como um único valor para a operação. Deve ser igual ou superior a zero e não pode exceder o valor bruto total das prestações selecionadas. Desconto igual ao total é permitido; o valor líquido da antecipação nunca pode ser negativo.
+- **Faturas fechadas ou pagas:** podem ser destino. Os respetivos pagamentos permanecem intactos; após a transferência, qualquer excesso pago sobre a nova obrigação é tratado pela regra existente de saldo credor do cartão.
+- Estes critérios aplicam-se também quando o utilizador edita uma antecipação. Cancelar uma antecipação continua sempre disponível e devolve as prestações aos ciclos de origem, preservando pagamentos e recalculando os efeitos.
+- A confirmação apresenta num resumo único as prestações selecionadas, ciclos de origem, fatura de destino, valor bruto, desconto e impacto líquido. Não exigir configuração ou confirmação externa.
 
 
 

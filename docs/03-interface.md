@@ -115,16 +115,16 @@ Não criar estas ações na linha da listagem nem agrupá-las numa ação genér
 
 ### Antecipação de prestações
 O fluxo deve permitir ao utilizador:
-- identificar e selecionar as prestações futuras ainda não incluídas em qualquer fatura;
-- escolher a fatura/ciclo de destino;
-- informar opcionalmente o valor do desconto obtido;
+- escolher uma prestação inicial que ainda não tenha sido incluída numa fatura e indicar quantas prestações consecutivas pretende antecipar; não permitir selecionar prestações dispersas;
+- escolher qualquer fatura/ciclo do mesmo cartão que seja anterior aos ciclos originais de todas as prestações selecionadas, mesmo que a fatura esteja fechada ou paga;
+- informar opcionalmente o desconto, entre zero e o valor bruto total das prestações selecionadas;
 - rever, antes de confirmar, as prestações selecionadas, os ciclos de origem, o ciclo de destino, o valor transferido, o desconto e o impacto líquido na fatura de destino.
 Após confirmação, as prestações deixam de aparecer como obrigações nos ciclos de origem e passam a integrar a fatura de destino. O desconto aparece como crédito dessa fatura, separado de estornos comerciais. A interface não deve apresentar a operação como pagamento, estorno ou cancelamento de compra.
 - **Editar antecipação:** permitir alterar as prestações selecionadas, a fatura de destino e o desconto de uma antecipação já registada. Apresentar os valores recalculados antes de guardar.
 - **Cancelar antecipação:** permitir devolver as prestações aos ciclos de origem e retirar o crédito do desconto da fatura de destino, apresentando o impacto financeiro antes de confirmar.
 - Ao editar ou cancelar, preservar todos os pagamentos já realizados. Não criar movimentos bancários para simular a reversão da antecipação.
 A interface deve evitar qualquer apresentação que conte as prestações simultaneamente nos ciclos de origem e de destino. O detalhe da antecipação deve permitir consultar a compra original, prestações transferidas, ciclos de origem, fatura de destino, desconto e ações de editar/cancelar. Não criar uma camada de auditoria contabilística nem exigir um fluxo separado de correção: edição e cancelamento são ações normais da própria antecipação.
-Os estados de fatura aceites como destino e a granularidade de seleção permanecem pendentes de decisão; não presumir esses comportamentos.
+Critérios da primeira versão: o destino pode ser qualquer fatura/ciclo do mesmo cartão (aberto, fechado ou pago), desde que seja anterior às prestações selecionadas; o utilizador escolhe uma prestação inicial ainda não faturada e a quantidade de prestações consecutivas a partir dela; não são permitidas seleções dispersas. O desconto é opcional, não pode ser negativo nem superior ao valor bruto selecionado; desconto igual ao valor bruto é permitido. Estes critérios também se aplicam à edição da antecipação. Na confirmação, mostrar num único resumo as prestações e ciclos de origem, destino, valor bruto, desconto e impacto líquido.
 
 ### Edição de estorno
 A edição de um estorno deve reutilizar o próprio registo e o formulário de edição, sem criar um fluxo autónomo de transferência de crédito. O utilizador pode escolher qualquer fatura/ciclo do mesmo cartão, independentemente de estar aberta, fechada ou paga. Alterar apenas o destino preserva automaticamente o valor, a data efetiva e a ligação à compra original; os restantes campos continuam editáveis no próprio registo.
