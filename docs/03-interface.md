@@ -75,6 +75,18 @@ Contas também é acessível pelo bloco Contas do Dashboard. A estrutura final d
 
 Detalhes: Bottom Sheet no mobile e Drawer no desktop. A listagem permanece como contexto. Editar abre formulário completo. Não criar separadores sem decisão explícita.
 
+## Rota Financeira
+A Rota apresenta a evolução diária do saldo consolidado das contas ativas BANK, CASH e WALLET, excluindo cartões de crédito e contas inativas.
+
+- Partir do saldo efetivamente disponível e projetar receitas e despesas pendentes, recorrências e faturas de cartão em aberto nas respetivas datas previstas.
+- Distinguir saldo efetivo de valores projetados, sem contar operações realizadas novamente como pendentes.
+- Apresentar pagamentos parciais pelo saldo ainda em aberto e pagamentos antecipados como operações que eliminam a previsão correspondente.
+- Manter operações vencidas na data original, identificadas como vencidas, até serem liquidadas ou alteradas; não as deslocar automaticamente para outra data.
+- Transferências não alteram o saldo consolidado. Compras com cartão só afetam a Rota através das faturas.
+- Apresentar a sequência diária e, em cada mês, saldo inicial, evolução e saldo final.
+- O horizonte é configurável até 24 meses, sendo 24 meses o padrão.
+- Se o saldo não puder ser calculado com segurança, apresentar indisponível; não substituir por zero.
+
 ## Formulários
 Referência visual Mobills: no mobile, páginas completas em vez de modais; cabeçalho com retorno e título; valor em destaque; campos em linhas com ícones/divisores; ação principal destacada; calculadora integrada. Detalhes secundários podem ser agrupados.
 

@@ -11,13 +11,11 @@ Este documento contém regras de domínio acordadas. Os acontecimentos financeir
 - Não duplicar compras de cartão e pagamento da respetiva fatura como duas despesas de consumo.
 
 ## Contas e saldos
-Saldo consolidado considera contas financeiras, excluindo cartões de crédito. Tipos iniciais: conta bancária, carteira/dinheiro e poupança.
+O saldo consolidado considera apenas contas ativas dos tipos BANK, CASH e WALLET (contas bancárias, dinheiro e carteiras). Cartões de crédito e contas inativas são excluídos.
 
-Ajuste de saldo pode ocorrer por:
-1. Transação de ajuste, com movimento financeiro próprio.
-2. Alteração do saldo inicial, modificando o ponto de partida sem criar receita/despesa artificial.
+O saldo de abertura não é uma receita nem um campo de saldo isolado na conta. É registado no histórico financeiro como uma entrada do tipo `ACCOUNT_OPENING_BALANCE`, com estado `REALIZED`, efeito `INCREASE`, valor e data efetiva. O lançamento integra o saldo da conta a partir da respetiva data, sem ser classificado como receita ou despesa.
 
-Ambos devem preservar coerência e não alterar silenciosamente movimentos históricos.
+O saldo de cada conta resulta dos efeitos financeiros realizados, considerados pela respetiva data efetiva. O saldo consolidado é a soma dos saldos das contas elegíveis.
 
 ## Despesas e receitas
 Estados operacionais definidos para obrigações parceladas fora do cartão:
@@ -169,26 +167,39 @@ Alterações depois do fechamento:
 - A fatura original mantém o seu saldo por pagar; esse valor não é copiado como uma nova despesa para a fatura seguinte.
 
 ## Rota Financeira
-A Rota apresenta a evolução acumulada do saldo no passado, presente e futuro. Considera movimentos e compromissos financeiros conforme as datas relevantes, sem ser apenas uma previsão futura.
+A Rota Financeira apresenta a evolução diária do saldo consolidado das contas bancárias, carteiras e dinheiro, considerando apenas contas ativas. Parte do saldo efetivamente disponível e projeta os efeitos das receitas e despesas pendentes, recorrências e faturas de cartão de crédito em aberto, conforme as respetivas datas previstas.
 
-### Faturas — regra aprovada
-A Rota considera a fatura pelo valor integral na data prevista de vencimento e reflete cada pagamento na data efetiva. O pagamento reduz a obrigação; na data de vencimento permanece considerado apenas o saldo em aberto.
+### Base de saldo
+- O saldo consolidado de referência é a soma dos saldos efetivamente disponíveis nas contas ativas elegíveis: BANK, CASH e WALLET. Cartões de crédito e contas inativas não entram no consolidado.
+- Os saldos de abertura são lançamentos realizados do tipo `ACCOUNT_OPENING_BALANCE`, com efeito `INCREASE` e data efetiva. Não são receitas nem despesas.
+- Operações realizadas afetam o saldo pela data efetiva. Depois de realizadas, deixam de integrar o conjunto de operações pendentes projetadas.
+- Operações pendentes não alteram o saldo efetivo atual; os seus efeitos são acrescentados à projeção nas datas previstas.
 
-Exemplo: fatura de 500 €, vencimento em 25 de dezembro, pagamento parcial de 200 € em 18 de dezembro:
-- obrigação de 500 € considerada na data de vencimento;
-- pagamento de 200 € refletido em 18 de dezembro;
-- saldo de 300 € permanece considerado em 25 de dezembro.
+### Projeção diária
+- A Rota projeta os efeitos das receitas e despesas pendentes, das ocorrências de recorrências e das faturas de cartão em aberto, sempre nas respetivas datas previstas.
+- Cada compromisso é considerado apenas pelo valor ainda em aberto. Pagamentos e recebimentos parciais reduzem a obrigação ou o valor a receber, evitando que o montante já liquidado volte a ser projetado.
+- Pagamentos ou recebimentos antecipados produzem o efeito realizado na respetiva data efetiva e eliminam da projeção a parte correspondente da operação.
+- Operações vencidas permanecem associadas à data prevista original e identificadas como vencidas até serem liquidadas ou alteradas. Não são automaticamente transferidas para hoje, amanhã ou outra data.
+- Recorrências entram na projeção nas datas das respetivas ocorrências, sem duplicar ocorrências que já tenham sido realizadas ou liquidadas.
+- As projeções devem ser acumuladas diariamente sobre o saldo de referência, respeitando a ordem cronológica dos efeitos.
 
-A Rota não precisa conhecer a estrutura interna das compras/prestações para apresentar a obrigação consolidada da fatura.
+### Cartões de crédito e transferências
+- Transferências entre contas mantêm as duas pernas e os efeitos individuais em cada conta, mas não alteram o saldo consolidado.
+- Compras com cartão de crédito não reduzem o saldo consolidado na data da compra. O seu efeito na Rota ocorre através da fatura.
+- Faturas de cartão em aberto são consideradas pelo saldo em aberto, na data prevista de vencimento. Os pagamentos são refletidos nas respetivas datas efetivas; na data de vencimento permanece apenas a obrigação ainda não liquidada.
+- Pagamentos parciais de fatura reduzem o valor que permanece projetado para o vencimento. Pagamentos antecipados eliminam da projeção a parcela correspondente, sem voltar a descontar o mesmo valor na data de vencimento.
+- Créditos aplicados às faturas reduzem a obrigação uma única vez. Saldo credor de cartão não é receita, não é saldo bancário e não constitui entrada numa conta.
 
-### Créditos de cartão — regra aprovada
-O saldo credor disponível no cartão reduz a obrigação das faturas seguintes, de acordo com a aplicação do crédito ao ciclo. A Rota apresenta a obrigação da fatura líquida do crédito que lhe foi aplicado. O mesmo crédito não pode ser contado como entrada numa conta, nem abatido mais de uma vez.
-- Se uma fatura de 80 € receber um crédito de 120 €, a obrigação dessa fatura fica em zero e os 40 € restantes permanecem como saldo credor do cartão.
-- Se a fatura seguinte tiver uma obrigação de 100 €, os 40 € transportados reduzem a obrigação projetada dessa fatura para 60 €. O crédito é consumido uma única vez.
-- O saldo credor ainda não consumido permanece associado ao cartão mesmo quando não existe uma fatura seguinte já criada; não é convertido em dinheiro de conta nem em receita.
+### Horizonte e leitura mensal
+- A Rota calcula saldos diários para um horizonte configurável de 1 a 24 meses, com 24 meses como horizonte padrão.
+- Cada mês apresenta o saldo inicial, a evolução diária e o saldo final.
+- Os valores mensais devem derivar da mesma sequência diária de saldos; não manter cálculos independentes que possam divergir do detalhe diário.
+
+### Integridade do cálculo
+- A Rota não deve inventar valores quando não for possível determinar o saldo com segurança. Se houver dados inconsistentes ou insuficientes para calcular a projeção, o saldo correspondente deve ser apresentado como indisponível (`null`), não como zero.
+- A Rota é uma leitura da mesma realidade financeira usada pelas restantes áreas. Não cria lançamentos, não altera operações e não mantém uma segunda fonte de saldos.
 
 ## Regras a confirmar antes da implementação
-- Efeitos detalhados de operações realizadas, pendentes, vencidas e anuladas na Rota.
 - Exclusão e edição de operações com liquidações parciais.
 - Tratamento de prestações pagas quando se altera o plano de compras parceladas.
 - Fórmulas históricas de saldo e ajustes do Orbe anterior.
