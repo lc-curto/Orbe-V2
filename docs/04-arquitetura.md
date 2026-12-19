@@ -73,23 +73,17 @@ A documentação oficial consultada para o Laravel React Starter Kit confirma a 
 - Frontend apresenta resultados; não duplicar regras financeiras no cliente.
 
 ### Categorias e classificação
-- Categorias têm tipo explícito de despesa ou receita. Subcategorias pertencem a uma categoria principal do mesmo tipo e a profundidade máxima é um nível.
-- Cada tipo tem uma categoria de sistema «Sem categoria», protegida contra renomeação, arquivamento e exclusão. O backend atribui essa categoria quando um movimento de despesa/receita é criado sem escolha de categoria; transferências não recebem categoria.
-- Categorias e subcategorias arquivadas não podem ser usadas em novas classificações. Os movimentos históricos mantêm as referências originais e continuam incluídos nos relatórios, independentemente do estado atual da categoria.
+- Categorias têm tipo explícito DESPESA ou RECEITA e natureza obrigatória FIXA ou VARIÁVEL. Subcategorias pertencem a uma categoria principal do mesmo tipo e a profundidade máxima é um nível.
+- A natureza é independente em cada categoria e subcategoria. Não é herdada da categoria principal; uma categoria principal e as suas subcategorias podem ter naturezas diferentes.
+- Cada movimento de despesa/receita tem obrigatoriamente uma referência a uma categoria ativa compatível com o seu tipo. Não existe categoria sem classificação nem fallback «Sem categoria». Transferências não recebem categoria.
+- A natureza fixa/variável do movimento deriva da categoria/subcategoria efetivamente selecionada. Alterar a natureza de uma categoria atualiza a classificação analítica dos movimentos associados, incluindo os históricos, sem alterar efeitos financeiros.
+- A estrutura predefinida de categorias é criada uma única vez por utilizador. Não recriar automaticamente categorias que o utilizador tenha editado ou arquivado.
+- Categorias e subcategorias arquivadas não podem ser usadas em novas classificações. Os movimentos históricos mantêm as referências originais e continuam incluídos nos relatórios.
 - Arquivar uma categoria principal arquiva as subcategorias que estavam ativas; a reativação restaura apenas as subcategorias que estavam ativas antes. Subcategorias previamente arquivadas mantêm-se arquivadas.
+- Deve existir pelo menos uma categoria ativa de cada tipo (DESPESA e RECEITA); não permitir arquivar ou excluir a última categoria ativa de cada tipo.
 - A exclusão definitiva exige ausência de movimentos associados. Nunca apagar movimentos por efeito de exclusão de categorias.
 - Reclassificar altera apenas a referência de categoria; não pode modificar valores, datas, contas, estados, liquidações ou efeitos financeiros.
-- Os read models devem agregar cada movimento uma única vez: movimentos diretamente associados à categoria principal mais movimentos associados às suas subcategorias. Devem expor separadamente os valores sem categoria e os valores históricos de categorias arquivadas.
-
-### Ciclo de vida das contas
-O estado operacional de uma conta deve ser independente dos seus movimentos e efeitos financeiros. Arquivar ou encerrar não apaga nem reescreve lançamentos, saldo de abertura, pagamentos, recebimentos ou transferências.
-
-- Apenas contas ativas dos tipos BANK, CASH e WALLET integram o saldo consolidado e a base da Rota Financeira. Contas arquivadas são excluídas desses cálculos, mas os seus lançamentos e saldos próprios permanecem preservados; desarquivar volta a incluí-las.
-- Operações pendentes e valores a receber continuam projetados independentemente do arquivamento de contas, pois o compromisso em aberto não é eliminado pelo arquivamento. A conta só é selecionada na liquidação efetiva; essa liquidação deve usar uma conta ativa.
-- A seleção de contas visíveis no Dashboard é uma preferência de interface e nunca deve filtrar o saldo consolidado ou a Rota.
-- O encerramento exige saldo derivado igual a zero e ausência de operações pendentes que dependam da conta. O saldo deve chegar a zero através de movimentos financeiros reais; não criar lançamentos automáticos de ajuste para concluir o encerramento.
-- A exclusão definitiva só é permitida sem histórico financeiro associado. A existência de qualquer registo financeiro impede a eliminação da conta.
-- Os read models devem excluir saldos de contas arquivadas dos totais atuais, sem apagar os respetivos lançamentos. Devem manter as operações pendentes e os valores a receber na projeção, mesmo que uma conta tenha sido arquivada. Após desarquivamento, o saldo recalculado da conta volta a integrar os totais.
+- Os read models devem agregar cada movimento uma única vez: movimentos diretamente associados à categoria principal mais movimentos associados às suas subcategorias. Devem permitir análise por tipo (DESPESA/RECEITA), natureza (FIXA/VARIÁVEL) e categoria, sem dupla contagem. Uma categoria principal pode agregar subcategorias de naturezas diferentes; a natureza do movimento é sempre a da categoria/subcategoria selecionada.
 
 ## Rota e read models
 Rota calculada no backend/read model. Movimentos e Rota consultam a mesma realidade: um apresenta operações, o outro a evolução do saldo e obrigações consolidadas.
