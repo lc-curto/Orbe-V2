@@ -80,10 +80,13 @@ A Rota apresenta a evolução diária do saldo consolidado das contas ativas BAN
 
 - Partir do saldo efetivamente disponível e projetar receitas e despesas pendentes, recorrências e faturas de cartão em aberto nas respetivas datas previstas.
 - Distinguir saldo efetivo de valores projetados, sem contar operações realizadas novamente como pendentes.
-- Apresentar pagamentos parciais pelo saldo ainda em aberto e pagamentos antecipados como operações que eliminam a previsão correspondente.
-- Manter operações vencidas na data original, identificadas como vencidas, até serem liquidadas ou alteradas; não as deslocar automaticamente para outra data.
+- Aplicar pagamentos e recebimentos parciais pelo saldo que permanece em aberto; cada parcela liquidada afeta o saldo apenas na respetiva data efetiva.
+- Enquanto existir saldo por pagar ou receber, mantê-lo projetado a partir da data original de vencimento/data prevista.
+- Quando uma liquidação for registada depois do vencimento, recalcular também os dias anteriores afetados: retirar da data original o valor liquidado e apresentar esse valor apenas na data efetiva. A Rota representa a situação financeira atualmente conhecida, não uma fotografia histórica das previsões anteriores.
+- Aplicar a mesma regra a despesas e receitas comuns, prestações, parcelamentos, faturas e quaisquer operações com liquidação parcial, múltipla, antecipada ou em atraso.
+- Manter o saldo que continuar em aberto associado à data original; não o deslocar automaticamente para hoje, amanhã ou outra data.
 - Transferências não alteram o saldo consolidado. Compras com cartão só afetam a Rota através das faturas.
-- Apresentar a sequência diária e, em cada mês, saldo inicial, evolução e saldo final.
+- Apresentar a sequência diária e, em cada mês, saldo inicial, evolução e saldo final. Os dias anteriores podem ser recalculados quando forem registadas liquidações ou alterações posteriores.
 - O horizonte é configurável até 24 meses, sendo 24 meses o padrão.
 - Se o saldo não puder ser calculado com segurança, apresentar indisponível; não substituir por zero.
 

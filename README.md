@@ -28,6 +28,7 @@ Aplicação de gestão de finanças pessoais. Este repositório mantém a especi
 10. Não considerar uma tarefa concluída sem verificar os critérios aplicáveis e os testes correspondentes.
 11. Tratar os registos explicitamente introduzidos pelo utilizador como fonte de verdade operacional. Não pressupor consulta ou confirmação automática por bancos, comerciantes ou emissores de cartões.
 12. O sistema valida consistência, limites e efeitos financeiros dos dados introduzidos; não verifica externamente se um acontecimento declarado ocorreu. Qualquer integração externa futura exige decisão explícita.
+13. Não iniciar implementação funcional, migrations, endpoints ou testes de implementação enquanto os seis documentos oficiais não estiverem suficientemente documentados, revistos em conjunto e com o escopo da primeira versão congelado.
 
 ## Classificação
 - **Aprovado:** decisão explícita do utilizador.

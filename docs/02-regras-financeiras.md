@@ -199,6 +199,38 @@ A Rota Financeira apresenta a evolução diária do saldo consolidado das contas
 - A Rota não deve inventar valores quando não for possível determinar o saldo com segurança. Se houver dados inconsistentes ou insuficientes para calcular a projeção, o saldo correspondente deve ser apresentado como indisponível (`null`), não como zero.
 - A Rota é uma leitura da mesma realidade financeira usada pelas restantes áreas. Não cria lançamentos, não altera operações e não mantém uma segunda fonte de saldos.
 
+### Recomposição diária após liquidações efetivas — decisão aprovada
+Esta regra aplica-se transversalmente a todas as operações com valor a pagar ou a receber e data prevista/vencimento, incluindo despesas e receitas comuns, prestações e parcelamentos fora do cartão, faturas de cartão e outras obrigações ou recebimentos com liquidação parcial, múltipla, antecipada ou em atraso.
+
+A Rota representa a situação financeira atualizada com base nos registos atualmente existentes. Não preserva fotografias das previsões que teriam sido apresentadas em cada data antes de o utilizador registar uma liquidação. Quando um pagamento ou recebimento é registado, todos os dias afetados devem ser recalculados, mesmo que pertençam a meses anteriores.
+
+Regras:
+- Enquanto existir valor por pagar ou por receber, apenas o saldo atualmente em aberto é projetado, a partir da data original de vencimento/data prevista, permanecendo refletido nos dias seguintes enquanto continuar em aberto.
+- Cada parcela efetivamente paga ou recebida deixa de integrar a projeção na data original de vencimento. O respetivo efeito passa a ocorrer exclusivamente na data efetiva do pagamento ou recebimento.
+- Quando a liquidação é registada depois do vencimento, a Rota recalcula retroativamente os dias entre a data original e a data efetiva: remove desses dias o valor que foi liquidado e apresenta esse valor apenas na data efetiva.
+- O saldo que continuar por liquidar permanece projetado a partir da data original. Não é deslocado automaticamente para a data atual nem para o dia seguinte.
+- Em pagamentos ou recebimentos parciais e múltiplos, cada parcela produz o seu efeito na respetiva data efetiva. Apenas o saldo que continuar por liquidar permanece projetado na data original.
+- Em liquidações antecipadas, o valor liquidado afeta a Rota na data efetiva e deixa de ser projetado na data originalmente prevista.
+- A regra é simétrica: pagamentos de despesas e faturas reduzem o saldo na data efetiva; recebimentos de receitas e valores a receber aumentam o saldo na data efetiva. Os valores ainda não liquidados mantêm o efeito projetado correspondente na data prevista.
+- O mesmo valor nunca pode aparecer simultaneamente como efeito projetado na data de vencimento e como efeito realizado na data efetiva.
+- Alterações de valor, vencimento, estado de liquidação ou data efetiva devem provocar a recomposição de todos os dias e meses cujo saldo dependa da operação.
+- Esta recomposição não altera os registos financeiros originais nem apaga pagamentos/recebimentos. Apenas recalcula a representação diária da situação financeira atual.
+
+Exemplo — despesa de 200 €, vencimento em 10/12, saldo inicial de 1.000 € e pagamento parcial de 120 € em 08/12:
+
+| Data | 80 € continuam por pagar | Os 80 € são pagos em 12/12 |
+|---|---:|---:|
+| 07/12 | 1.000 € | 1.000 € |
+| 08/12 | 880 € | 880 € |
+| 09/12 | 880 € | 880 € |
+| 10/12 | 800 € | 880 € |
+| 11/12 | 800 € | 880 € |
+| 12/12 | 800 € | 800 € |
+
+No primeiro cenário, os 80 € continuam projetados desde o vencimento. No segundo, depois do registo do pagamento em 12/12, os dias 10 e 11 são recalculados sem a projeção desses 80 €; o pagamento afeta o saldo apenas em 12/12.
+
+A mesma regra deve ser testada com recebimentos, operações em atraso, liquidações integrais, vários pagamentos/recebimentos parciais e operações que atravessem limites de mês.
+
 ## Regras a confirmar antes da implementação
 - Exclusão e edição de operações com liquidações parciais.
 - Tratamento de prestações pagas quando se altera o plano de compras parceladas.

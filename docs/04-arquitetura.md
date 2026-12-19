@@ -75,8 +75,14 @@ A documentação oficial consultada para o Laravel React Starter Kit confirma a 
 ## Rota e read models
 Rota calculada no backend/read model. Movimentos e Rota consultam a mesma realidade: um apresenta operações, o outro a evolução do saldo e obrigações consolidadas.
 
+A Rota deve reconstruir a sequência diária a partir dos saldos de abertura, dos efeitos financeiros realizados nas respetivas datas efetivas e dos saldos ainda por liquidar nas datas originais previstas. Não deve depender de fotografias imutáveis de previsões anteriores nem usar apenas o saldo atual como ponto de partida para todos os dias.
+
+O read model deve suportar recomposição retroativa: o registo, edição ou remoção de um pagamento/recebimento, ou a alteração do valor ou vencimento de uma operação, deve atualizar todos os dias e meses cujo saldo dependa dessa operação. Se forem utilizados resultados materializados ou cache, devem existir mecanismos de invalidação/reconstrução coerentes com esta regra. A escolha concreta da estratégia de cálculo e cache fica para a fase de desenho técnico, depois de concluída a documentação do produto.
+
+A regra é transversal a despesas, receitas, prestações, parcelamentos, faturas e quaisquer operações com saldo em aberto. Cada parcela liquidada deve aparecer apenas na sua data efetiva; apenas o saldo ainda não liquidado permanece projetado a partir da data original prevista. A recomposição não apaga nem altera os registos efetivos.
+
 ## Qualidade
-Testes devem cobrir saldos, pagamentos parciais/múltiplos, faturas, parcelamentos, estornos, recorrências, alterações e contratos de dados. Aproveitar os workflows de CI do Starter Kit como ponto de partida, validando-os após a adaptação para MUI.
+Testes devem cobrir saldos, pagamentos parciais/múltiplos, recebimentos parciais/múltiplos, liquidações antecipadas e em atraso, recomposição retroativa de dias e meses anteriores, faturas, parcelamentos, estornos, recorrências, alterações e contratos de dados. Aproveitar os workflows de CI do Starter Kit como ponto de partida, validando-os após a adaptação para MUI.
 
 ## Sequência técnica
 1. Concluir levantamento e pendências críticas.
