@@ -4,11 +4,10 @@
 
 Este documento complementa `04 — Arquitetura`, `06 — API` e `07 — Módulos e responsabilidades`.
 
-- **Estado:** proposta técnica para revisão na Fase 6.
+- **Estado:** direção técnica de efeitos de conta aprovada pelo utilizador; detalhes físicos e read models continuam em consolidação na Fase 6.
 - As regras funcionais aprovadas em `02 — Regras financeiras` prevalecem.
-- Não é autorização para criar tabelas, migrations, serviços, endpoints ou testes de implementação.
+- Esta aprovação não é autorização para criar tabelas, migrations, serviços, endpoints ou testes de implementação.
 - Os nomes de tabelas e campos são conceptuais até à auditoria final.
-
 ## 1. Fonte de verdade e separação de conceitos
 
 A fonte de verdade são os registos operacionais que representam acontecimentos introduzidos e confirmados pelo utilizador: liquidações, transferências, saldos de abertura, pagamentos de fatura, reversões efetivas e demais factos de domínio.
@@ -75,78 +74,21 @@ MySQL 8.4 suporta `CHECK` constraints e FKs; a forma final das constraints e cha
 - A transação de cada comando tem de criar, corrigir ou remover os efeitos correspondentes atomicamente.
 - O modelo físico e as constraints são mais elaborados do que a alternativa A.
 
-### Recomendação técnica
+### Decisão técnica — aprovada
 
-**Recomendo a Alternativa B para a V1**, com `account_effects` como projeção derivada, não como ledger autoritativo.
+**Aprovada a Alternativa B para a V1:** utilizar `account_effects` como projeção derivada dos factos de domínio, com referências tipadas por FKs, não como ledger autoritativo.
 
-A razão é pragmática: saldo por conta, saldo consolidado e Rota dependem repetidamente da mesma base temporal de efeitos. Uma representação uniforme simplifica essas consultas e a reconciliação, desde que a integridade seja forte e a escrita seja exclusivamente transacional.
+A tabela uniforme foi aceite para servir as consultas temporais de saldo por conta, saldo consolidado e Rota Financeira. A aprovação depende das seguintes condições obrigatórias:
 
-Condições obrigatórias:
 1. Os factos de origem continuam a ser a única fonte de verdade.
-2. A aplicação não expõe comandos CRUD para `account_effects`.
-3. O efeito é criado/alterado/removido na mesma transação do facto de origem.
-4. A FK tipada e a constraint de exatamente uma origem são obrigatórias; polimorfismo sem FK não é aceite.
-5. Existe processo de reconstrução/reconciliação que compara efeitos derivados com factos de origem.
-6. A escolha será validada com protótipo de consultas e plano de execução antes de congelar o schema. Se a complexidade das constraints ou o desempenho invalidarem a proposta, regressar à Alternativa A antes da implementação.
+2. Não existem comandos CRUD nem edição independente de `account_effects`.
+3. O efeito é criado, corrigido ou removido na mesma transação do facto de origem.
+4. Cada efeito tem exatamente uma origem tipada e válida; polimorfismo livre `source_type/source_id` sem FK não é aceite.
+5. Transferências produzem exatamente dois efeitos opostos, na mesma transação, um por cada perna.
+6. Existe processo idempotente de reconstrução e reconciliação que compara efeitos derivados com os factos de origem.
+7. O desenho físico das FKs, constraints e chaves compostas será validado em MySQL 8.4 antes de migrations. Essa validação pode ajustar a forma física, mas não reabre a decisão de usar uma projeção derivada com integridade referencial.
 
-Esta é uma recomendação técnica, não uma decisão funcional já aprovada.
-
-## 3. Semântica dos efeitos
-
-- **Liquidação de despesa:** efeito de saída na conta escolhida, pelo valor e data efetivamente pagos.
-- **Liquidação de receita:** efeito de entrada na conta escolhida, pelo valor e data efetivamente recebidos.
-- **Transferência:** dois efeitos opostos, saída da origem e entrada no destino, mesma data, mesma transação. No saldo consolidado, o efeito líquido é zero.
-- **Saldo de abertura:** efeito de entrada histórico na conta, sem categoria e sem classificar como receita.
-- **Pagamento de fatura:** efeito de saída na conta usada para pagar; não é uma segunda despesa de consumo.
-- **Reversão de pagamento de fatura:** efeito de entrada na conta que recebeu efetivamente o dinheiro de volta, na data da devolução. Uma correção de registo sem saída real remove/corrige o pagamento original e não cria efeito de entrada.
-- **Compra de cartão, crédito comercial, estorno aplicado à fatura, antecipação ou cancelamento de prestação:** não criam diretamente efeitos bancários. O efeito na conta ocorre apenas quando há pagamento/reembolso efetivo que afete uma conta, conforme a regra de domínio correspondente.
-
-Os efeitos são sempre expressos em montante positivo + direção, não em valores assinados com semântica implícita. O sinal consolidado é derivado da direção.
-
-## 4. Consistência transacional e concorrência
-
-Para V1, a consistência dos efeitos é síncrona:
-
-- Um comando financeiro só é confirmado depois de factos de origem e efeitos derivados estarem persistidos na mesma transação InnoDB.
-- Uma falha em qualquer passo faz rollback integral.
-- A resposta de sucesso só ocorre depois do commit.
-- Pagamentos, liquidações, reversões e alocações bloqueiam os agregados necessários com ordem de locks consistente.
-- A mesma chave de idempotência e o mesmo payload devolvem o resultado original; a mesma chave com payload diferente é conflito.
-- Não usar filas assíncronas como mecanismo primário para atualizar saldos ou efeitos confirmados.
-- Tarefas assíncronas podem recalcular caches/read models não autoritativos, desde que a resposta financeira confirmada permaneça coerente e a leitura não devolva estado obsoleto.
-
-A materialização não substitui a transação de domínio.
-
-## 5. Reconciliação
-
-Deve existir um processo técnico de reconciliação, fora do fluxo normal do utilizador, que:
-- percorra factos de origem elegíveis;
-- calcule os efeitos esperados;
-- compare com `account_effects`;
-- identifique efeitos ausentes, duplicados, órfãos ou divergentes;
-- produza relatório auditável;
-- permita reconstrução controlada da projeção, sem alterar os factos de origem.
-
-A reconstrução deve ser idempotente. Não corrigir divergências silenciosamente nem modificar pagamentos/transferências/saldos de abertura originais. A execução operacional e a política de reparação serão definidas na especificação de implementação.
-
-## 6. Read models: fronteiras e propriedade
-
-Cada read model pertence a um contexto de leitura e tem contrato próprio. Não criar um `DashboardService` que calcula também Movimentos, Cartões, Rota e Relatórios.
-
-| Read model | Responsabilidade | Fontes principais |
-|---|---|---|
-| Account Balance | Saldo por conta e consolidado ativo | Saldos de abertura + account effects |
-| Transactions | Listagem e detalhe de operações/obrigações e transferências | Operations, Settlements, Transfers, Installments, Recurrences |
-| Cards | Resumo do cartão, limite, dívida, disponível e saldo credor | Cards & Invoices, pagamentos, créditos e prestações |
-| Invoices | Detalhe da fatura, compras/prestações, pagamentos, alocações, reversões, créditos e saldo | Cards & Invoices |
-| Financial Route | Evolução diária do saldo consolidado e compromissos pendentes | Account Balance, account effects, operações em aberto e faturas |
-| Dashboard | Indicadores e totais exibidos na página principal | Consultas de leitura de Transactions, Cards, Account Balance e agregações do período |
-| Reports | Agregações realizadas por período, categoria/subcategoria e natureza | Factos realizados e classificações, sem pagamentos de fatura duplicarem consumo |
-
-Os read models podem partilhar consultas de baixo nível bem delimitadas, mas não devem partilhar um serviço monolítico com ramificações para todas as páginas.
-
-## 7. Semântica mínima de cada read model
-
+A aprovação é arquitetural. Não autoriza implementação; esta permanece bloqueada até à conclusão da Fase 7 e autorização expressa do utilizador.
 ### Account Balance
 
 - Devolve saldo por conta ativa e saldo consolidado das contas ativas BANK/CASH/WALLET.
@@ -250,10 +192,9 @@ O mecanismo de invalidação/recomposição não deve residir num único serviç
 
 ## 12. Decisões ainda pendentes
 
-1. Aprovar ou rejeitar a recomendação da tabela derivada `account_effects` com FKs tipadas.
-2. Validar o desenho físico das constraints e chaves compostas em MySQL 8.4.
-3. Definir se algum read model, em particular Financial Route, exige materialização na V1 após desenho e medição das consultas.
-4. Fechar os payloads de cada página e os contratos de comando em `06 — API`.
-5. Definir a estratégia de reconstrução operacional e observabilidade sem criar uma interface de auditoria para o utilizador.
+1. Validar o desenho físico das FKs tipadas, constraints e chaves compostas em MySQL 8.4, preservando a decisão aprovada de `account_effects`.
+2. Definir se algum read model, em particular Financial Route, exige materialização na V1 após desenho e medição das consultas.
+3. Fechar os payloads de cada página e os contratos de comando em `06 — API`.
+4. Definir a estratégia operacional de reconstrução, reconciliação e observabilidade sem criar uma interface de auditoria para o utilizador.
 
-Estas decisões técnicas devem ser revistas sem reabrir regras funcionais aprovadas.
+A escolha arquitetural da projeção derivada `account_effects` está aprovada. As pendências remanescentes são de desenho físico e operacional, não uma reabertura dessa escolha.
