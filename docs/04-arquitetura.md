@@ -43,6 +43,7 @@ A autenticação e os recursos de conta fornecidos pelo Starter Kit devem ser ap
 ## Stack proposta
 Direção técnica:
 - Laravel 13;
+- PHP 8.5, mantendo a linha previamente escolhida; **PHP 8.5.14** era o patch de segurança mais recente desta linha em 20/12/2026. Laravel 13 declara suporte a PHP 8.3–8.6; a linha 8.6 não é adotada automaticamente sem validação de compatibilidade e decisão explícita.
 - React 19;
 - TypeScript;
 - Inertia.js 3;
@@ -50,7 +51,7 @@ Direção técnica:
 - Emotion;
 - MySQL 8.4 LTS;
 - MUI X Charts Community;
-- Laravel Excel para futuras exportações;
+- Laravel Excel fica fora da stack V1 enquanto exportação de relatórios não fizer parte do escopo aprovado.
 - V1: aplicação web React/TypeScript/Inertia entregue também como PWA instalável.
 - Evolução futura: aplicação mobile nativa com React Native + Expo + TypeScript, sem substituir a PWA nem duplicar as regras financeiras.
 - A futura aplicação nativa consumirá a mesma API/backend Laravel e respeitará os mesmos contratos, regras de domínio, autorização e fonte única de verdade. A partilha de tipos, validações não sensíveis ao ambiente e lógica de apresentação independente de plataforma poderá ser avaliada; não pressupor partilha de componentes MUI/React DOM com React Native.
@@ -65,7 +66,7 @@ A documentação oficial consultada para o Laravel React Starter Kit confirma a 
 - 2FA faz parte da V1 como opção voluntária por utilizador; não é obrigatório para utilizar a aplicação.
 - Configurar o mecanismo Fortify com confirmação do código TOTP antes de considerar a ativação concluída e confirmação da palavra-passe para ativar ou desativar a proteção.
 - Reutilizar a geração e gestão de códigos de recuperação do Fortify.
-- O Fortify fornece backend, rotas e lógica, não a interface visual. Implementar apenas a experiência React/MUI necessária para configuração, confirmação, desativação e gestão dos códigos de recuperação.
+- O Fortify fornece backend, rotas e lógica, não a interface visual. Implementar apenas a experiência React/MUI necessária para configuração, confirmação, desativação e gestão dos códigos de recuperação. Na auditoria de fundação, confirmar as rotas e funcionalidades efetivamente presentes na versão do Starter Kit fixada; não assumir que cada ecrã já vem incluído.
 - Não desenvolver mecanismos próprios de 2FA nem adicionar outra biblioteca de autenticação para esse efeito.
 
 ### Perfil de utilizador
@@ -90,31 +91,23 @@ A documentação oficial consultada para o Laravel React Starter Kit confirma a 
 
 ## Reaproveitamento aprovado da auditoria do Orbe anterior
 
-O utilizador aprovou o reaproveitamento dos padrões técnicos identificados na auditoria do repositório `lc-curto/Orbe`. Estes elementos passam a ser decisões de arquitetura da V2, sem implicar copiar entidades, endpoints ou comportamentos funcionais antigos:
+O utilizador aprovou o reaproveitamento dos seguintes padrões técnicos do repositório `lc-curto/Orbe`, sem copiar automaticamente entidades, endpoints ou comportamentos funcionais:
 
-- **MySQL 8.4 LTS com InnoDB** como base de dados transacional.
-- **Montantes financeiros registados em DECIMAL(19,2)** e aritmética decimal exata. Cálculos intermediários podem usar até quatro casas decimais quando necessário; essa precisão é exclusivamente interna e nunca pode ser apresentada na interface/API nem persistida como montante financeiro final. O método canónico é **HALF UP / HALF AWAY FROM ZERO**. Arredondar uma única vez no limite de criação do montante financeiro definitivo, preservar exatamente o total em divisões/parcelamentos e aplicar a regra explicitamente no backend antes da persistência. É proibido utilizar float/double nos cálculos financeiros.
-- **Transações atómicas** para operações financeiras que envolvam múltiplos registos; validações e verificações de integridade devem ocorrer no contexto transacional adequado.
-- **Idempotência** nos comandos financeiros suscetíveis de repetição, para impedir duplicação de efeitos.
-- **Isolamento por utilizador** aplicado e validado no backend em todas as consultas e mutações; nunca confiar apenas nos IDs enviados pelo cliente.
-- **Separação entre operação/obrigação e efeitos financeiros efetivos**, preservando a distinção entre o compromisso e cada pagamento/recebimento/liquidação.
-- **Saldos e projeções derivados dos registos financeiros**; qualquer read model ou materialização deve ser reconstruível, reconciliável e não pode tornar-se fonte de verdade independente.
+- MySQL 8.4 LTS com InnoDB como base transacional.
+- Montantes finais em `DECIMAL(19,2)`, aritmética decimal exata, Brick Math e arredondamento HALF UP / HALF AWAY FROM ZERO uma única vez antes da persistência. Até quatro casas decimais são exclusivamente intermédias; `float`/`double` são proibidos.
+- Transações atómicas para operações financeiras multi-registo e bloqueios coerentes para validar limites sob concorrência.
+- Idempotência para comandos financeiros suscetíveis de repetição.
+- Isolamento por utilizador validado no backend em todas as consultas e mutações.
+- Separação entre compromissos/operações, liquidações efetivas e efeitos de conta derivados.
+- Saldos e projeções derivados dos factos de origem; read models reconstruíveis e reconciliáveis.
 
-Os contratos antigos permanecem referência para análise individual, não migração direta. Não copiar automaticamente endpoints, payloads, estados ou entidades que possam divergir das regras funcionais aprovadas para a V2.
+A auditoria histórica e a matriz de compatibilidade estão preservadas em [Referência de compatibilidade Orbe anterior e Mobills](referencias/compatibilidade-orbe-mobills.md). Essa referência não prevalece sobre as decisões V2 registadas em 01–08.
 
-**Política de timezone:** a auditoria anterior identificou a ausência de preferência por utilizador e o uso de UTC como fallback. A V2 adota a política própria especificada nesta documentação: timezone IANA detetado no primeiro acesso, persistido por utilizador e configurável manualmente em Preferências.
+A política de timezone da V2 está aprovada e especificada na secção seguinte. A antiga ausência dessa preferência no Orbe anterior é apenas contexto histórico, não uma pendência V2.
 
-A documentação e o schema do repositório `lc-curto/Orbe` foram consultados como referência para a Fase 6. Os seguintes padrões técnicos são candidatos a reaproveitamento, sujeitos à compatibilidade com as regras da V2:
-- MySQL 8.4 LTS/InnoDB como base transacional; coerente com a direção atual da V2.
-- Modelo de operação separado dos lançamentos/efeitos financeiros, com destino explícito e integridade referencial; útil como referência para preservar a distinção entre obrigação e liquidação.
-- Operações financeiras multi-registo executadas atomicamente, com validações dentro da transação, locks em ordem consistente e idempotência para comandos que podem ser repetidos.
-- Saldos e projeções derivados dos registos financeiros; qualquer materialização/cache deve ser reconstruível e reconciliável.
-- Isolamento por utilizador validado no servidor, sem confiar nos IDs enviados pelo cliente.
-- A referência ARC-003 do Orbe anterior utilizava DECIMAL(19,4). Na V2, os montantes financeiros finais usam DECIMAL(19,2); até quatro casas podem ser usadas apenas em cálculos intermediários, nunca na interface/API nem como valor financeiro final persistido. O arredondamento aprovado é HALF UP / HALF AWAY FROM ZERO, com preservação exata dos totais em distribuições e parcelamentos.
-
-Não copiar diretamente endpoints, payloads, estados ou entidades do Orbe anterior. O contrato antigo foi desenvolvido por fases e contém comportamentos que não correspondem necessariamente às regras V2 já aprovadas. A reutilização exige matriz explícita de compatibilidade.
-
-**Finding de datas/timezone:** a documentação anterior regista que o timezone por utilizador não estava implementado e que UTC era usado como fallback técnico. A V2 não deve herdar silenciosamente essa limitação: antes de fechar contratos que dependam de 'hoje', vencimento, fecho de fatura ou recomposição diária da Rota, definir uma política canónica de timezone e de datas civis.
+Versões consultadas:
+- [Laravel 13 — requisitos e versões de PHP](https://laravel.com/php/docs/13.x/releases)
+- [PHP — atualização de segurança 8.5.14, publicada em 17/12/2026](https://www.php.net/news/2026-12-17-1/php-8-2-37-php-8-3-38-php-8-4-29-php-8-5-14-and-php-8-6-1-released)
 
 ## Timezone e datas civis
 - No primeiro acesso, detetar o timezone IANA do dispositivo/navegador e persistir o resultado no perfil do utilizador. Se a deteção não estiver disponível ou devolver um identificador inválido, usar um fallback técnico explícito e solicitar/permitir a escolha em Preferências; não inferir a localização geográfica.
@@ -161,7 +154,7 @@ A granularidade deve ser suficiente para localizar uma regra e testar a sua resp
 | Accounts | Contas financeiras, ciclo de vida e saldo de abertura | Criar receitas/despesas para ajustar saldo |
 | Categories | Categorias, subcategorias, natureza e ciclo de vida | Alterar montantes ou efeitos financeiros |
 | Operations | Compromissos de despesas/receitas e respetivo saldo por liquidar | Registar efeitos de conta sem uma liquidação |
-| Settlements | Liquidações parciais/múltiplas de operações e respetivas correções | Gerir pagamentos de faturas de cartão |
+| Settlements | Liquidações parciais/múltiplas de operações comuns e prestações fora do cartão, com correções próprias | Gerir pagamentos de faturas de cartão |
 | Transfers | Transferências efetivas, atómicas, entre contas | Ser tratadas como receita/despesa ou planeamento futuro |
 | Recurrences | Séries e geração idempotente de ocorrências | Executar pagamentos ou gerir saldos de conta |
 | Installments | Planos parcelados fora do cartão e reprogramação de prestações | Gerir prestações de compras de cartão |
@@ -172,7 +165,7 @@ A granularidade deve ser suficiente para localizar uma regra e testar a sua resp
 
 ### Limites entre módulos
 
-1. **Operações e liquidações:** Operations é responsável pelo compromisso; Settlements é responsável pelos acontecimentos de liquidação. A alteração do valor/vencimento de uma operação não reescreve liquidações já realizadas.
+1. **Operações, prestações e liquidações:** Operations é responsável pelos compromissos comuns; Installments é responsável pelo plano e pelas prestações; Settlements regista e corrige liquidações tanto de operações comuns como de prestações fora do cartão. Cada liquidação pertence a exatamente uma obrigação. A alteração do compromisso/plano não reescreve liquidações já realizadas.
 2. **Transferências:** Transfers é dono do comando e da integridade das duas pernas. Account Effects recebe a representação derivada das duas pernas na mesma transação.
 3. **Saldo de abertura:** Accounts é dono do registo de abertura e da sua correção. Account Effects reflete a alteração; não cria uma operação de receita/despesa.
 4. **Cartões:** Cards & Invoices é dono da dívida do cartão, pagamentos, alocações, reversões e créditos. Account Effects representa apenas a saída/entrada efetiva na conta bancária quando aplicável.
@@ -263,7 +256,7 @@ A V1 deve ser concebida como uma PWA instalável, mantendo a aplicação web com
 - Implementar Web App Manifest com id, name, short_name, start_url, scope, display: standalone, cores de tema/fundo e ícones adequados, incluindo tamanhos 192×192 e 512×512 e variantes maskable quando aplicável.
 - Servir a aplicação exclusivamente por HTTPS em produção.
 - Implementar Service Worker com estratégia de atualização previsível e controlo de versões; avaliar Workbox ou integração equivalente com Vite, sem introduzir dependências redundantes.
-- Pré-cachear apenas o app shell e recursos estáticos versionados essenciais. Usar cache-first para assets imutáveis e network-first para navegação/documentos quando apropriado, com fallback offline próprio.
+- Pré-cachear apenas o app shell e recursos estáticos versionados essenciais. Usar cache-first para assets imutáveis. Respostas autenticadas de páginas Inertia, documentos com props de utilizador, rotas privadas e API devem ser network-only e nunca persistidas pelo Service Worker. O fallback offline deve ser uma página estática genérica, sem reutilizar a última página autenticada. Qualquer cache de páginas públicas exige identificação explícita como conteúdo público.
 - Não colocar respostas autenticadas, dados financeiros, saldos, transações, faturas, perfil ou respostas da API em cache HTTP/Cache Storage genérico do Service Worker. Definir explicitamente qualquer armazenamento local privado, por finalidade, utilizador, expiração e política de limpeza.
 - Ao terminar sessão, limpar dados locais privados e invalidar o contexto local do utilizador; nunca permitir que dados de uma sessão sejam apresentados a outro utilizador no mesmo dispositivo.
 - Não considerar IndexedDB ou Cache Storage como armazenamento seguro por si só. Qualquer cache local de dados financeiros exige avaliação de risco, proteção contra exposição por XSS, política de retenção e decisão explícita.
