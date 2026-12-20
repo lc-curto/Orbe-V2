@@ -92,6 +92,13 @@ Contas também é acessível pelo bloco Contas do Dashboard. A estrutura final d
 - A alteração do e-mail exige confirmação do novo endereço antes de este substituir o endereço de acesso atual.
 - Não apresentar campos para telefone, morada, data de nascimento ou outros dados pessoais na V1.
 
+### Segurança da conta
+- Disponibilizar a ativação e desativação voluntárias da autenticação de dois fatores (2FA); a utilização da aplicação não exige que o utilizador ative esta proteção.
+- Reutilizar o fluxo TOTP do Laravel Fortify, permitindo configurar uma aplicação autenticadora através do QR Code e confirmar a configuração com um código válido.
+- Apresentar os códigos de recuperação fornecidos pelo Fortify e permitir regenerá-los.
+- Exigir confirmação da palavra-passe nas operações de ativação e desativação, conforme o mecanismo do Fortify.
+- Adaptar a interface ao MUI. Não implementar lógica própria de geração, validação ou armazenamento de segredos/códigos 2FA.
+
 ### Relatórios — primeira versão aprovada
 
 Disponibilizar três relatórios predefinidos, sem construtor livre:

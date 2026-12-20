@@ -56,8 +56,12 @@ A documentação oficial consultada para o Laravel React Starter Kit confirma a 
 ## Autenticação
 - Web: sessões Laravel.
 - Futura API mobile: tokens Sanctum.
-- 2FA não obrigatório na primeira versão.
-- Aproveitar os fluxos de autenticação do Starter Kit, adaptando-os aos requisitos do produto.
+- Reutilizar Laravel Fortify, já integrado no Laravel React Starter Kit, para autenticação, recuperação de palavra-passe, verificação de e-mail e autenticação de dois fatores.
+- 2FA faz parte da V1 como opção voluntária por utilizador; não é obrigatório para utilizar a aplicação.
+- Configurar o mecanismo Fortify com confirmação do código TOTP antes de considerar a ativação concluída e confirmação da palavra-passe para ativar ou desativar a proteção.
+- Reutilizar a geração e gestão de códigos de recuperação do Fortify.
+- O Fortify fornece backend, rotas e lógica, não a interface visual. Implementar apenas a experiência React/MUI necessária para configuração, confirmação, desativação e gestão dos códigos de recuperação.
+- Não desenvolver mecanismos próprios de 2FA nem adicionar outra biblioteca de autenticação para esse efeito.
 
 ### Perfil de utilizador
 - O perfil de acesso da V1 contém apenas nome de apresentação e e-mail.

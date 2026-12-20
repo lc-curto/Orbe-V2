@@ -46,6 +46,9 @@ A V1 inclui três relatórios predefinidos: **Despesas**, **Receitas** e **Recei
 ## Perfil e dados de acesso
 A V1 mantém um perfil mínimo, limitado a **nome de apresentação** e **e-mail de acesso**. Não recolhe outros dados pessoais sem necessidade funcional aprovada. A alteração do e-mail exige confirmação do novo endereço antes de este passar a ser o endereço de acesso principal.
 
+## Segurança da conta
+A V1 disponibiliza autenticação de dois fatores (2FA) como opção voluntária do utilizador, sem a tornar obrigatória para todas as contas. A funcionalidade reutiliza Laravel Fortify, integrado no Laravel React Starter Kit; não será criada uma implementação própria nem adotada uma biblioteca de autenticação adicional para 2FA.
+
 ## Moeda e valores
 - Moeda global escolhida no onboarding; não existe moeda individual por conta.
 - Alterar moeda muda símbolo/apresentação, sem conversão cambial ou recálculo de montantes armazenados.
