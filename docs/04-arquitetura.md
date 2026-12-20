@@ -134,6 +134,38 @@ Referências:
 - [React Hook Form — integração com componentes controlados](https://react-hook-form.com/get-started)
 - [React Hook Form — resolvers e validação por schema](https://react-hook-form.com/docs/useform)
 
+### Orientações técnicas para diálogos, drawers e folhas inferiores
+
+O MUI disponibiliza `Dialog`, `Drawer` e `Snackbar`; não existe necessidade de introduzir uma biblioteca adicional apenas para reproduzir estes padrões. A escolha deve decorrer da função da interação, não apenas da semelhança visual.
+
+- **Dialog:** usar para tarefas focadas que exigem atenção e bloqueiam temporariamente a página, como formulários de criação/edição, confirmação de uma ação financeira ou seleção de data em formato de diálogo. Utilizar a composição `DialogTitle`, `DialogContent` e `DialogActions`; definir largura e rolagem adequadas ao conteúdo. Para conteúdo extenso, decidir explicitamente se a rolagem pertence ao painel (`scroll="paper"`) ou ao documento (`scroll="body"`).
+- **Dialog em mobile:** quando um formulário ou fluxo exigir uma área de trabalho ampla, pode ocupar o ecrã inteiro em mobile e assumir dimensão de diálogo em tablet. A decisão responsiva deve ser pontual e justificada pela tarefa; não converter automaticamente todos os diálogos em ecrã inteiro.
+- **Drawer inferior (bottom sheet):** o `Drawer` com `anchor="bottom"` pode servir de base MUI para seletores compactos e contextuais, como a escolha de conta ou categoria observada nas referências Mobills. Deve ser tratado como padrão de superfície inferior, não como navegação principal. Definir altura máxima, rolagem interna, cabeçalho identificável e ação de fecho; garantir que o conteúdo não fica tapado pelo teclado ou pelas áreas seguras do dispositivo.
+- **Drawer lateral:** reservar para navegação ou conteúdo suplementar que beneficie de uma superfície lateral. Não o escolher apenas por ser um componente disponível.
+- **SwipeableDrawer:** não adotar por defeito. A documentação MUI assinala custo adicional e possíveis limitações de desempenho em dispositivos móveis menos potentes; só considerar gesto de arrasto quando melhorar comprovadamente a interação e depois de testar em dispositivos reais.
+- **Snackbar:** usar para feedback breve e não crítico, por exemplo uma confirmação de sucesso após uma operação concluída. Não substituir por Snackbar uma confirmação que exige decisão, nem usar a mensagem transitória como único meio de comunicar um erro importante. O feedback de sucesso não substitui a atualização dos dados apresentados.
+- **Confirmações financeiras:** antes de executar uma ação com impacto financeiro relevante ou difícil de reverter, apresentar contexto suficiente e uma ação explícita de confirmação. A confirmação deve descrever o que será efetivado; cancelar não pode produzir efeitos. Não usar uma notificação de sucesso como confirmação prévia.
+- **Fecho e estado:** controlar a abertura a partir do contexto responsável pelo fluxo. Tratar explicitamente fecho por botão, Escape e interação com o backdrop, de acordo com o risco da ação e com a consistência dos dados. Se existirem alterações não guardadas, não as descartar silenciosamente.
+- **Acessibilidade:** cada superfície modal deve ter título acessível, foco inicial adequado, foco contido enquanto aberta e devolução do foco ao elemento que a abriu (ou a um destino lógico após a conclusão). Disponibilizar uma ação visível para fechar/cancelar. Não marcar como modal uma superfície que permita interação real com o conteúdo de fundo.
+- **Empilhamento:** evitar diálogos sobre diálogos e múltiplas superfícies modais simultâneas. Quando um seletor for aberto a partir de um formulário, definir um único fluxo de foco e retorno; não criar uma pilha de modais sem necessidade.
+- **Rolagem e viewport:** impedir a rolagem acidental da página de fundo enquanto a superfície modal está aberta. Testar conteúdo longo, teclado virtual, orientação do dispositivo e alturas reduzidas; a rolagem deve ocorrer na região prevista, sem esconder os botões principais.
+- **Responsividade:** preferir CSS e breakpoints do tema. Usar `useMediaQuery` apenas quando for necessário alterar o tipo de superfície ou o comportamento React, não apenas a dimensão/estilo.
+
+Aplicação inicial aos padrões observados da Principal:
+- seleção de conta e seleção de categoria: drawer inferior compacto, com pesquisa quando a lista o justificar;
+- edição de despesa: Dialog, com apresentação de ecrã inteiro em mobile apenas se a densidade do formulário o exigir;
+- seletor de data: Dialog adequado ao calendário, com ações explícitas de cancelar e confirmar;
+- confirmação de pagamento: Dialog de confirmação antes da operação; após sucesso, feedback breve (por exemplo Snackbar) e atualização do estado da página;
+- menu central de criação aprovado: manter o padrão visual e comportamento definidos em 03; não o substituir por um Drawer convencional.
+
+Referências oficiais:
+- [MUI — Dialog](https://mui.com/material-ui/react-dialog/)
+- [MUI — Drawer](https://mui.com/material-ui/react-drawer/)
+- [MUI — Modal e gestão de foco](https://mui.com/material-ui/react-modal/)
+- [MUI — Snackbar](https://mui.com/material-ui/react-snackbar/)
+- [MUI — Responsive useMediaQuery](https://mui.com/material-ui/react-use-media-query/)
+- [W3C — WAI-ARIA Dialog (Modal) Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
+
 ## Reaproveitamento aprovado da auditoria do Orbe anterior
 
 O utilizador aprovou o reaproveitamento dos seguintes padrões técnicos do repositório `lc-curto/Orbe`, sem copiar automaticamente entidades, endpoints ou comportamentos funcionais:
