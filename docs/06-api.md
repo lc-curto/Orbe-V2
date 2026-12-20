@@ -25,9 +25,9 @@ A semântica dos comandos, os formatos dos payloads e os read models V1 estão d
 - Persistir no perfil o timezone IANA do utilizador. No primeiro acesso, aceitar o valor detetado pelo cliente e validá-lo no backend; disponibilizar leitura e atualização da preferência em Configurações → Preferências. A atualização manual deve ser validada contra a base IANA suportada. A ação «Detetar novamente» envia o timezone atualmente detetado no dispositivo como uma atualização explícita. A Web autenticada e a futura API mobile devem ler a mesma preferência persistida.
 - Reutilizar os mecanismos Fortify fornecidos pelo Laravel React Starter Kit para 2FA voluntário por utilizador: ativação, consulta do QR Code, confirmação TOTP, desafio no login, códigos de recuperação e desativação com confirmação da palavra-passe. Não inventar rotas nem duplicar payloads próprios; mapear os contratos e rotas Fortify efetivamente disponíveis durante a auditoria técnica.
 - Persistir por utilizador a preferência de aparência (`light`, `dark` ou `system`), disponibilizando-a à aplicação autenticada para manter a escolha entre sessões e dispositivos. `system` representa o modo Automático e não implica guardar a preferência efetiva temporária do sistema (claro/escuro). Os campos de preferência estão definidos neste documento; reutilizar as rotas/mecanismos da fundação quando compatíveis e só criar uma camada própria se a auditoria provar que é necessária.
-- Persistir por utilizador a preferência global de visibilidade dos valores e disponibilizá-la à aplicação autenticada, mantendo-a entre sessões e dispositivos. Para novos utilizadores, a preferência deve iniciar no estado de valores visíveis. A interface altera esta preferência através do ícone de olho no Dashboard; não existe controlo equivalente em Preferências. A preferência controla somente a apresentação em toda a aplicação; não altera montantes nem cálculos. Não definir endpoints ou payloads antes da auditoria dos contratos existentes.
+- Persistir por utilizador a preferência global de visibilidade dos valores e disponibilizá-la à aplicação autenticada, mantendo-a entre sessões e dispositivos. Para novos utilizadores, a preferência deve iniciar no estado de valores visíveis. A interface altera esta preferência através do ícone de olho no Dashboard; não existe controlo equivalente em Preferências. A preferência controla somente a apresentação em toda a aplicação; não altera montantes nem cálculos. Os campos de preferência estão definidos neste documento; as rotas/mecanismos da fundação serão escolhidos após a auditoria pós-scaffold.
 - Disponibilizar informação suficiente para determinar os lembretes elegíveis da V1 a partir do tipo de obrigação, data prevista/vencimento e saldo ainda por liquidar, abrangendo despesas, receitas, faturas de cartão, recorrências e prestações. Pagamentos parciais devem refletir o saldo residual; liquidação integral, cancelamento ou remoção deve retirar lembretes futuros da obrigação.
-- Não gerar lembretes para movimentos realizados, transferências entre contas ou compras de cartão separadamente da respetiva fatura. Os contratos de canais de entrega, antecedência, frequência e preferências de ativação ficam pendentes; não definir endpoints ou payloads antes da auditoria dos contratos existentes e da decisão desses parâmetros.
+- Não gerar lembretes para movimentos realizados, transferências entre contas ou compras de cartão separadamente da respetiva fatura. Os contratos de canais de entrega, antecedência, frequência e preferências de ativação ficam pendentes; não definir rotas, jobs ou infraestrutura de entrega antes da decisão desses parâmetros.
 - Fornecer a estrutura inicial de categorias de despesas e receitas uma única vez por utilizador, sem a recriar quando categorias forem editadas ou arquivadas.
 - Representar categorias com tipo obrigatório DESPESA/RECEITA, natureza obrigatória FIXA/VARIÁVEL, referência opcional à categoria principal para subcategorias e estado ativo/arquivado; limitar a hierarquia a um nível. A natureza é definida independentemente em cada categoria principal e subcategoria.
 - Exigir uma categoria ativa em todos os novos movimentos de despesa/receita. A API deve rejeitar categoria ausente, nula, arquivada ou incompatível com o tipo do movimento. Não existe categoria de sistema «Sem categoria» nem associação automática de fallback. Transferências não recebem categoria.
@@ -509,7 +509,7 @@ Todas as respostas de leitura são colocadas em `data` e `meta` na API REST futu
 - aplicam isolamento por utilizador no servidor;
 - devolvem apenas campos necessários à página/detalhe;
 - paginam no servidor por cursor opaco e ordenação estável com desempate por ID; `meta.pagination` contém `next_cursor`, `previous_cursor`, `per_page` e `has_more`;
-- não expõem `account_effects` como movimentos de utilizador.
+- não expõem `account_effects` como movimentos de utilizador;
 - `meta` identifica moeda/contexto temporal, filtros efetivamente aplicados, paginação e `request_id`, sem repetir dados de `data`.
 
 Não enviar números JavaScript para montantes financeiros. A interface formata strings monetárias sem recalcular regras.
@@ -518,7 +518,7 @@ Não enviar números JavaScript para montantes financeiros. A interface formata 
 
 Responsabilidade: saldo atual por conta e saldo consolidado das contas ativas BANK/CASH/WALLET.
 
-Resposta conceptual:
+Campos da resposta:
 - `as_of`: data de referência;
 - `currency`: moeda global;
 - `consolidated_balance`: saldo das contas ativas elegíveis;
@@ -564,7 +564,7 @@ Detalhe de transferência:
 
 Responsabilidade: resumo do cartão, não saldo bancário.
 
-Resposta conceptual:
+Campos da resposta:
 - id, nome/identificação visual, bandeira opcional, estado do cartão, limite total, dia de fechamento, dia de vencimento, indicador de cartão padrão e conta preferida para pré-preenchimento (se definidas);
 - dívida atual;
 - saldo credor;
@@ -578,7 +578,7 @@ Dívida, crédito e disponível são valores distintos. Saldo credor nunca é ap
 
 Responsabilidade: composição da obrigação de um ciclo e respetiva regularização.
 
-Resposta conceptual:
+Campos da resposta:
 - fatura: id, cartão, ciclo, data de fechamento, vencimento, estado calculado;
 - resumo: valor bruto, créditos aplicados, total pago, saldo em aberto;
 - compras/prestações que compõem a fatura;
@@ -633,7 +633,7 @@ O horizonte e a navegação mensal respeitam `02` e `03`. A API devolve a sequê
 
 Responsabilidade: compor os indicadores aprovados para a página principal.
 
-Resposta conceptual:
+Campos da resposta:
 - data de referência e moeda;
 - saldo consolidado atual;
 - indicadores de entradas/saídas realizados e demais totais definidos em `01` e `03`;
@@ -647,7 +647,7 @@ Não inventar métricas nem duplicar compras de cartão com pagamentos de fatura
 
 Responsabilidade: agregações analíticas dos três relatórios V1: Despesas, Receitas e Receitas versus Despesas.
 
-Resposta conceptual:
+Campos da resposta:
 - período selecionado;
 - granularidade temporal aprovada;
 - totais por período;
@@ -666,7 +666,7 @@ Regras:
 
 Responsabilidade: carregar a estrutura de categorias para gestão e seleção nos formulários.
 
-Resposta conceptual:
+Campos da resposta:
 - áreas separadas DESPESA e RECEITA;
 - categorias principais: id, nome, icon_key, natureza, estado;
 - subcategorias: id, nome, icon_key, natureza, estado e parent_category_id;
@@ -683,7 +683,7 @@ Regras:
 
 ### 10. Profile and Preferences — perfil e preferências
 
-Resposta conceptual:
+Campos da resposta:
 - perfil: display_name e e-mail de acesso verificado;
 - preferências: moeda global, timezone IANA, aparência (Claro/Escuro/Automático), visibilidade global dos valores e modo inicial de Transações;
 - estado da verificação de e-mail e disponibilidade do 2FA são obtidos dos fluxos Fortify, não mantidos num perfil de autenticação paralelo.
