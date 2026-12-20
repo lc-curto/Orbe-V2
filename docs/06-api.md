@@ -386,12 +386,12 @@ Editar prestações selecionadas, destino e desconto, ou cancelar a antecipaçã
 
 ### 8. Ciclo de vida de contas, cartões e categorias
 
-Os contratos abaixo ainda não estão especificados com dados de entrada e resultados completos; esta secção regista apenas o âmbito funcional já aprovado em `02` e `03`.
+Os contratos conceptuais abaixo identificam os campos funcionais aprovados. Rotas HTTP, nomes finais de DTOs/Resources e detalhes dos envelopes permanecem por fechar após auditoria do Starter Kit.
 
-- **Contas:** criar conta com nome, tipo BANK/CASH/WALLET e saldo inicial opcional; a criação do saldo inicial gera `ACCOUNT_OPENING_BALANCE` atomicamente. Editar dados; arquivar/desarquivar; encerrar sob as condições aprovadas; excluir definitivamente apenas sem histórico.
-- **Cartões:** criar/editar nome, limite, bandeira opcional, dia de fechamento, dia de vencimento, conta preferida opcional para pré-preenchimento e preferência de cartão padrão; encerrar; arquivar/desarquivar; excluir definitivamente apenas sem operações financeiras.
-- **Categorias:** criar/editar nome, ícone, tipo DESPESA/RECEITA, natureza FIXA/VARIÁVEL e hierarquia opcional de um nível; arquivar/reativar; excluir apenas sem movimentos associados; reclassificar movimentos individualmente ou em lote sem alterar efeitos.
-- **Perfil e preferências:** mapear nome/e-mail, moeda global, timezone, aparência, visibilidade de valores e modo inicial de Transações para os fluxos Laravel/Inertia existentes. A alteração de e-mail mantém confirmação antes de substituir o endereço principal.
+- **Contas:** criar com `name`, `type` (BANK/CASH/WALLET) e, opcionalmente, `opening_balance.amount` + `opening_balance.effective_date`; se o saldo inicial for omitido, saldo calculado zero. Criar conta e abertura na mesma transação. Editar `name`/tipo conforme regras de ciclo de vida; arquivar/desarquivar; encerrar sob as condições aprovadas; excluir definitivamente apenas sem histórico.
+- **Cartões:** criar/editar `name`, `credit_limit`, `closing_day`, `due_day`, `brand` opcional, `preferred_payment_account_id` opcional e `is_default` opcional. Os dias são inteiros de 1 a 31; se o mês não tiver o dia, usar o último dia válido. A conta preferida tem de pertencer ao utilizador e estar ativa no momento da seleção; se for arquivada depois, deixa de ser pré-selecionada, sem alterar pagamentos anteriores. No máximo um cartão pode ser padrão por utilizador. Encerrar; arquivar/desarquivar; excluir definitivamente apenas sem operações financeiras.
+- **Categorias:** criar/editar `name`, `icon_key` opcional, `type` (DESPESA/RECEITA), `nature` (FIXA/VARIÁVEL) e `parent_category_id` opcional. A subcategoria herda o tipo da categoria principal, mas tem natureza própria. Arquivar/reativar; excluir apenas sem movimentos associados; reclassificar movimentos individualmente ou em lote sem alterar efeitos.
+- **Perfil e preferências:** atualizar `display_name`, e-mail (com confirmação do novo endereço), moeda global, timezone IANA, aparência, visibilidade global dos valores e modo inicial de Transações. As preferências são por utilizador e sincronizadas; não criar preferências por conta. Valores monetários não são convertidos quando a moeda global muda.
 - **Segurança:** reutilizar os fluxos Fortify efetivamente disponíveis para palavra-passe, verificação de e-mail e 2FA; não inventar rotas próprias antes de auditar a versão do Starter Kit.
 - **Notificações:** os comandos de preferências/entrega ficam pendentes até decisão dos canais, antecedência, frequência e ativação.
 
@@ -578,7 +578,35 @@ Regras:
 - drill-down preserva período e agrupamento;
 - Receitas versus Despesas é indicador analítico, não saldo bancário nem substituto da Rota.
 
-### 9. Drill-down e navegação
+### 9. Categories — gestão de categorias
+
+Responsabilidade: carregar a estrutura de categorias para gestão e seleção nos formulários.
+
+Resposta conceptual:
+- áreas separadas DESPESA e RECEITA;
+- categorias principais: id, nome, icon_key, natureza, estado;
+- subcategorias: id, nome, icon_key, natureza, estado e parent_category_id;
+- metadados para identificar categorias arquivadas e subcategorias que estavam ativas antes do arquivamento da categoria principal;
+- referência/contagem de movimentos associados apenas quando necessária para habilitar/desabilitar exclusão e reclassificação.
+
+Regras:
+- uma subcategoria pertence a categoria principal do mesmo utilizador e tipo;
+- a profundidade máxima é um nível;
+- cada categoria/subcategoria tem natureza própria;
+- categorias arquivadas não entram em seletores de novos movimentos, mas permanecem na gestão e nos relatórios históricos;
+- reclassificação muda apenas a categoria, nunca efeitos financeiros;
+- não criar filtros ou estatísticas adicionais sem aprovação.
+
+### 10. Profile and Preferences — perfil e preferências
+
+Resposta conceptual:
+- perfil: display_name e e-mail de acesso verificado;
+- preferências: moeda global, timezone IANA, aparência (Claro/Escuro/Automático), visibilidade global dos valores e modo inicial de Transações;
+- estado da verificação de e-mail e disponibilidade do 2FA são obtidos dos fluxos Fortify, não mantidos num perfil de autenticação paralelo.
+
+A alteração de e-mail só substitui o endereço principal após confirmação do novo endereço. O valor da moeda global altera símbolo/formatação, não converte montantes persistidos. A preferência de visibilidade é global e só é alterada pelo controlo de olho no Dashboard.
+
+### 11. Drill-down e navegação### 9. Drill-down e navegação
 
 Cada total agregado que permite abrir movimentos deve fornecer contexto suficiente para reproduzir a seleção:
 - período inicial/final;
@@ -588,7 +616,7 @@ Cada total agregado que permite abrir movimentos deve fornecer contexto suficien
 
 A página de destino aplica os filtros no servidor. Não depender de estado local transitório para preservar o contexto.
 
-### 10. Consistência e atualização
+### 12. Consistência e atualização
 
 - Após comando financeiro confirmado, os read models necessários à resposta imediata devem refletir o novo estado.
 - Não apresentar sucesso com saldo, fatura ou Rota desatualizados.
@@ -598,12 +626,11 @@ A página de destino aplica os filtros no servidor. Não depender de estado loca
 
 
 ## Pendências para fechar os contratos
-1. Auditar as rotas/controllers e os fluxos Fortify presentes no Starter Kit, sem criar uma API REST paralela para a Web V1.
-2. Completar os dados de entrada/saída de criação e edição de compras com cartão e configuração do cartão.
-3. Completar comandos de contas, categorias, perfil e preferências, mantendo as regras aprovadas de `02` e `03`.
-4. Fechar o formato HTTP da idempotência, envelopes de sucesso/erro, códigos estáveis e estratégia de conflito concorrente.
-5. Resolver o cenário de reversão de sobrepagamento quando o crédito gerado já foi aplicado a faturas posteriores.
-6. Fechar campos, ordenação, paginação, filtros e contexto temporal por read model, sem criar filtros novos.
-7. Para qualquer diferença face ao Orbe anterior, registar a incompatibilidade concreta e a decisão de adaptar/substituir; a matriz histórica está em [referências/compatibilidade-orbe-mobills.md](referencias/compatibilidade-orbe-mobills.md).
+1. Auditar as rotas/controllers e os fluxos Fortify efetivamente presentes na versão fixada do Starter Kit; decidir a integração HTTP/Inertia sem criar uma API REST paralela para a Web V1.
+2. Fechar o envelope universal de sucesso/erro, códigos HTTP e códigos de domínio estáveis, incluindo autorização, validação, conflito concorrente e falha de idempotência.
+3. Fechar campos exatos e paginação/ordenação de cada payload de leitura; a semântica financeira e os filtros já aprovados não podem ser alterados.
+4. Definir o contrato de entrega de notificações após decisão de canais, antecedência, frequência e preferências; não implementar antes dessa decisão.
+5. Especificar a API REST futura para React Native apenas no nível necessário para manter os mesmos casos de uso do backend; RN/Expo não integra a V1.
+6. Para qualquer diferença face ao Orbe anterior, registar a incompatibilidade concreta e a decisão de adaptar/substituir; a matriz histórica está em [referências/compatibilidade-orbe-mobills.md](referencias/compatibilidade-orbe-mobills.md).
 
 Não inventar endpoints, payloads, estados ou campos além do que está aprovado. A Web V1 usa rotas/controladores Laravel com Inertia; os mesmos casos de uso devem poder ser expostos pela API REST futura da aplicação nativa, sem duplicar regras de domínio.
