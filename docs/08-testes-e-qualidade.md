@@ -98,9 +98,10 @@ Testar os fluxos de formulários e páginas em React/MUI:
 - criação de compra com cartão exige categoria ativa de DESPESA, atribuição ao ciclo correto e não cria saída bancária;
 - compra parcelada compromete o limite pelo principal total em dívida, incluindo prestações futuras não faturadas;
 - o ciclo inicial é validado como pertencente ao cartão e aberto a novas compras;
-- cartão e conta preferidos só pré-selecionam valores, nunca restringem a escolha;
+- cada cartão novo exige uma conta de pagamento associada ativa;
+- a conta associada é pré-selecionada, mas cada pagamento pode usar outra conta ativa;
 - no máximo um cartão padrão por utilizador;
-- conta preferida pertence ao mesmo utilizador e deixa de ser pré-selecionada quando arquivada;
+- conta associada arquivada deixa de ser pré-selecionada, sem alterar pagamentos históricos;
 - dias de fechamento/vencimento 29, 30 e 31 respeitam o último dia válido dos meses mais curtos;
 - pagamento cria saída efetiva na conta pelo valor integral efetivamente pago e reduz a obrigação até zero;
 - pagamento superior à dívida preserva o excedente como crédito de cartão, sem fatura negativa ou entrada bancária;
