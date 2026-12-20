@@ -101,7 +101,7 @@ Testar os fluxos de formulários e páginas em React/MUI:
 - cada cartão novo exige uma conta de pagamento associada ativa;
 - a conta associada é pré-selecionada, mas cada pagamento pode usar outra conta ativa;
 - no máximo um cartão padrão por utilizador;
-- conta associada arquivada deixa de ser pré-selecionada, sem alterar pagamentos históricos;
+- conta associada arquivada deixa de ser pré-selecionada, sem alterar pagamentos históricos e sem bloquear a edição de outros campos do cartão;
 - dias de fechamento/vencimento 29, 30 e 31 respeitam o último dia válido dos meses mais curtos;
 - pagamento cria saída efetiva na conta pelo valor integral efetivamente pago e reduz a obrigação até zero;
 - pagamento superior à dívida preserva o excedente como crédito de cartão, sem fatura negativa ou entrada bancária;
