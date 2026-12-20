@@ -293,13 +293,13 @@ Esta decomposição separa agregados com ciclos de vida distintos. Não exige qu
 ### Decisões técnicas ainda abertas nesta modelação
 
 A documentação funcional não determina, por si só, a estrutura física completa. Antes de migrations, especificar e validar:
-- nomes e fronteiras exatas de tabelas/agregados e se alguns conceitos serão representados como tipos de uma tabela comum ou tabelas especializadas;
-- estratégia de IDs e chaves estrangeiras;
+- validação da decomposição de tabelas proposta e decisão sobre a representação física dos efeitos de conta (FKs tipadas ou consultas sobre eventos de origem);
+- confirmação da estratégia de IDs e chaves estrangeiras, incluindo compatibilidade com o Starter Kit e serialização segura na API;
 - política de exclusão física, arquivamento e retenção dos registos de origem, sem perda de efeitos efetivos;
-- estratégia de materialização, invalidação e reconstrução dos read models;
-- estratégia concreta para ocorrências de recorrência e reconfiguração de planos;
-- representação física dos créditos de cartão e prevenção de aplicação duplicada;
-- matriz de compatibilidade dos contratos do Orbe anterior com os conceitos V2.
+- estratégia de materialização, invalidação, consistência imediata e reconstrução dos read models;
+- estratégia concreta para geração idempotente de ocorrências de recorrência e reconfiguração de planos;
+- representação física dos créditos de cartão e prevenção de aplicação duplicada, incluindo constraints de unicidade e alocações;
+- índices e ordem de locks validados a partir das consultas e dos comandos financeiros reais.
 
 Estas decisões devem ser fechadas com base nos invariantes acima, sem acrescentar estados ou funcionalidades não aprovados.
 
