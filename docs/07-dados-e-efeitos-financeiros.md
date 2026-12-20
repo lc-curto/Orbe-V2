@@ -89,7 +89,7 @@ A compra, as prestações, os estornos, os cancelamentos elegíveis, as antecipa
 
 ### Efeitos e read models
 
-A separação entre factos de domínio, efeitos de conta derivados e read models é especificada em `08 — Efeitos financeiros e read models`. A proposta de módulos proprietários, dependências e responsabilidades de ficheiros está em `07 — Módulos e responsabilidades`.
+A separação entre factos de domínio, efeitos de conta derivados e read models é especificada em `07 — Dados e efeitos financeiros`. A proposta de módulos proprietários, dependências e responsabilidades de ficheiros está em `04 — Arquitetura`.
 
 Princípios obrigatórios:
 - factos de domínio são a fonte de verdade;
@@ -132,7 +132,7 @@ Esta decomposição separa agregados com ciclos de vida distintos. Não exige qu
 
 #### Efeitos de conta e integridade referencial
 
-A utilização de `account_effects` como projeção derivada com FKs tipadas foi aprovada pelo utilizador e está especificada em `08 — Efeitos financeiros e read models`. A validação física das FKs, constraints e chaves compostas em MySQL 8.4 continua pendente. Esta aprovação arquitetural não autoriza migrations.
+A utilização de `account_effects` como projeção derivada com FKs tipadas foi aprovada pelo utilizador e está especificada em `07 — Dados e efeitos financeiros`. A validação física das FKs, constraints e chaves compostas em MySQL 8.4 continua pendente. Esta aprovação arquitetural não autoriza migrations.
 #### Transações e concorrência
 - Cada comando financeiro multi-registo é uma única transação InnoDB: validar propriedade/estado, bloquear os agregados afetados, recalcular limites/somas, persistir alterações e atualizar/inutilizar projeções antes do commit.
 - Para evitar corrida entre dois pagamentos simultâneos, bloquear a obrigação/fatura relevante antes de validar saldo em aberto e inserir liquidação/alocações. A validação não pode depender de uma leitura sem lock seguida de escrita.
@@ -149,13 +149,13 @@ A utilização de `account_effects` como projeção derivada com FKs tipadas foi
 
 ### Decisões técnicas ainda abertas nesta modelação
 
-As decisões de efeitos e read models estão centralizadas em `08 — Efeitos financeiros e read models`. Permanecem nesta arquitetura apenas as decisões físicas gerais:
+As decisões de efeitos e read models estão centralizadas em `07 — Dados e efeitos financeiros`. Permanecem nesta arquitetura apenas as decisões físicas gerais:
 - confirmação da decomposição das tabelas de domínio e das fronteiras entre agregados;
 - confirmação da estratégia de IDs e chaves estrangeiras, incluindo compatibilidade com o Starter Kit e serialização segura na API;
 - política de exclusão física, arquivamento e retenção dos registos de origem, sem perda de efeitos efetivos;
 - índices e ordem de locks validados a partir das consultas e comandos financeiros reais.
 
-A especificação detalhada de módulos e responsabilidades está em `07 — Módulos e responsabilidades`. Estas decisões devem ser fechadas antes de migrations, sem acrescentar estados ou funcionalidades não aprovados.
+A especificação detalhada de módulos e responsabilidades está em `04 — Arquitetura`. Estas decisões devem ser fechadas antes de migrations, sem acrescentar estados ou funcionalidades não aprovados.
 ### Implicações da auditoria de compatibilidade
 
 A matriz de compatibilidade e a investigação do Mobills estão documentadas em [06 — API](06-api.md), secção «Investigação comparativa — Orbe anterior, Orbe V2 e Mobills». Os findings seguintes afetam diretamente a consolidação do modelo; não constituem autorização para migrations nem decisões funcionais novas.
