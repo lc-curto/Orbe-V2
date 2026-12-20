@@ -13,7 +13,7 @@
 - Navegação inferior: Principal, Transações, botão central +, Cartões, Mais.
 - Transações é uma área única com dois modos exclusivos: Movimentos e Rota Financeira.
 - Preferência persistente define o modo inicial.
-- Dashboard e ordem dos blocos estão definidos em 03-interface.md.
+- Dashboard e ordem dos blocos estão definidos em 03-interface.md. O seletor de mês altera apenas receitas e despesas realizadas no período e a distribuição de despesas por categoria; saldo consolidado, pendências, contas e cartões/faturas representam sempre a situação atual.
 - Planejamento mensal e Tags excluídos.
 - Compras no cartão são geridas em Cartões/Faturas; a Rota considera faturas consolidadas.
 - Compras parceladas no cartão: após criação, a unidade operacional é a prestação; editar uma prestação não redistribui automaticamente as restantes. Uma prestação já faturada não pode ser cancelada ou removida por ação autónoma; usar edição individual do valor, correção/remoção da compra original lançada por engano ou estorno quando houve devolução.

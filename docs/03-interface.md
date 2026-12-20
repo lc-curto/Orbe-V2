@@ -41,15 +41,29 @@ A preferência persiste por utilizador. Não altera operações e não cria uma 
 
 ## Dashboard / Principal
 Ordem aprovada:
-1. Saldo consolidado das contas ativas, excluindo cartões e contas arquivadas; ocultar/revelar; acesso a Contas.
-2. Receitas do mês e Despesas do mês lado a lado, valores realizados.
-3. Despesas pendentes e Faturas vencidas lado a lado, quantidade e valor, com acesso às operações.
-4. Contas: ícone/nome, saldo atual, atalho de operações, total consolidado e acesso à gestão. O utilizador escolhe quais contas aparecem neste bloco; a escolha afeta apenas a apresentação, nunca o saldo consolidado nem a Rota Financeira.
-5. Cartões de crédito: gestão/organização, alternância Faturas abertas/fechadas, cartões com bandeira/nome, valor da fatura, vencimento, atalho de ação e totalizador. Seguir a referência Mobills sem inventar resumo alternativo.
-6. Despesas por categoria: gráfico de rosca, cores, nomes, valores e distribuição proporcional.
+1. Saldo consolidado atual das contas ativas, excluindo cartões e contas arquivadas; ocultar/revelar; acesso a Contas.
+2. Receitas do mês selecionado e Despesas do mês selecionado lado a lado, apenas valores realizados pela respetiva data efetiva.
+3. Despesas pendentes e Faturas vencidas na situação atual, sem depender do mês selecionado; apresentar quantidade e valor, com acesso às operações.
+4. Contas: ícone/nome, saldo atual, atalho de operações, total consolidado e acesso à gestão. O utilizador escolhe quais contas aparecem neste bloco; a escolha afeta apenas a apresentação, nunca o saldo consolidado nem a Rota Financeira. Os saldos apresentados são sempre atuais.
+5. Cartões de crédito: gestão/organização, alternância Faturas abertas/fechadas, cartões com bandeira/nome, valor da fatura, vencimento, atalho de ação e totalizador. Apresentar a situação atual dos cartões/faturas; a consulta do ciclo é feita neste bloco, sem ser alterada pelo seletor global de mês. Seguir a referência Mobills sem inventar resumo alternativo.
+6. Despesas por categoria: gráfico de rosca, cores, nomes, valores e distribuição das despesas realizadas no mês selecionado.
+
+### Comportamento do seletor de mês
+
+O seletor de mês altera apenas os blocos analíticos relativos ao período selecionado:
+- **Receitas do mês e Despesas do mês:** apresentar valores realizados no mês selecionado, usando a data efetiva de cada movimento.
+- **Despesas por categoria:** apresentar a distribuição das despesas realizadas no mês selecionado, com a classificação vigente de cada movimento e a agregação definida em 02-regras-financeiras.md.
+
+Os restantes blocos representam sempre a situação atual, independentemente do mês selecionado:
+- **Saldo consolidado:** saldo atual das contas ativas.
+- **Despesas pendentes e Faturas vencidas:** situação atual das obrigações ainda em aberto e das faturas vencidas; não filtrar pelo mês selecionado.
+- **Contas:** saldos atuais das contas escolhidas para aparecer no bloco.
+- **Cartões e Faturas:** situação atual dos cartões e faturas, incluindo a alternância entre faturas abertas/fechadas e a consulta dos respetivos ciclos; o seletor global de mês não altera o ciclo apresentado neste bloco.
+
+O seletor não transforma valores previstos em valores realizados, não altera operações, saldos ou vencimentos e não cria uma fotografia histórica da situação atual. Ao selecionar um mês sem movimentos realizados, os indicadores de receitas/despesas apresentam zero e o gráfico por categoria apresenta o estado vazio próprio, sem dados fictícios.
 
 Cabeçalho:
-- seletor de mês que atualiza os blocos dependentes;
+- seletor de mês para os blocos analíticos dependentes, conforme as regras acima;
 - controlo global ocultar/revelar valores;
 - acesso ao perfil.
 Não acrescentar atalhos no cabeçalho.
