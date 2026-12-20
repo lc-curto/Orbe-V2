@@ -119,8 +119,10 @@ Semântica comum:
 - IDs: strings.
 - Datas civis/financeiras: `YYYY-MM-DD`; timestamps de acontecimentos com offset ISO 8601 quando o instante for relevante.
 - A moeda é global do utilizador; não enviar moeda por operação nem por conta.
-- A chave de idempotência é obrigatória em comandos financeiros sujeitos a repetição. Escopo: utilizador + tipo de comando + chave.
-- Repetir a mesma chave e o mesmo payload devolve o resultado original; repetir a chave com payload diferente é conflito.
+- A chave de idempotência é obrigatória em comandos financeiros sujeitos a repetição e é enviada no cabeçalho HTTP `Idempotency-Key`. Escopo: utilizador + tipo de comando + chave.
+- O registo da chave, o hash do payload e a referência do resultado são persistidos na mesma transação InnoDB que grava os factos financeiros e efeitos derivados.
+- Repetir a mesma chave e o mesmo payload não reexecuta o comando e devolve a mesma referência de resultado; repetir a chave com payload diferente devolve conflito estável (`IDEMPOTENCY_KEY_REUSED`).
+- Repetições concorrentes da mesma chave produzem no máximo uma execução confirmada. Se a primeira transação fizer rollback, a chave também não fica consumida.
 - O servidor valida propriedade, estado atual, relações, limites e invariantes; nunca confia apenas nos IDs do cliente.
 - Não aceitar saldos calculados, saldo em aberto, estado calculado, limite disponível, crédito transportado ou projeções como campos de escrita.
 - A confirmação só é devolvida após commit da transação.
@@ -133,16 +135,16 @@ O formato do cabeçalho de idempotência e o envelope universal de erros/respost
 
 Intenção: criar um compromisso de despesa ou receita.
 
-Dados conceptuais:
+Dados:
 - tipo: DESPESA ou RECEITA;
-- descrição;
 - valor total;
 - data prevista/vencimento;
-- categoria/subcategoria compatível;
-- conta não é selecionada na criação do compromisso;
-- dados de recorrência ou plano apenas quando o fluxo específico os exigir.
+- categoria/subcategoria ativa e compatível;
+- descrição opcional;
+- `initial_settlement` opcional: montante já pago/recebido, conta ativa e data efetiva;
+- dados de recorrência apenas quando o fluxo de série for usado.
 
-Não criar efeito de conta nesta operação. O compromisso começa com saldo total em aberto.
+Sem `initial_settlement`, o compromisso começa PENDENTE, sem conta associada e sem efeito de conta. Quando o utilizador indica que já houve pagamento/recebimento, o comando cria a liquidação inicial na mesma transação. O montante inicial pode ser inferior ao total; o remanescente fica em aberto. Não enviar um estado independente para contradizer a liquidação.
 
 #### Editar despesa/receita
 
@@ -232,13 +234,14 @@ A correção altera o registo original. A remoção elimina o registo de abertur
 
 #### Criar série
 
-Dados conceptuais:
-- tipo despesa/receita;
-- atributos do compromisso;
-- frequência semanal, mensal ou anual;
-- início e regra de término conforme a experiência aprovada.
+Dados:
+- tipo DESPESA/RECEITA;
+- atributos da ocorrência-base: valor, descrição opcional, categoria ativa compatível e data prevista inicial;
+- frequência: semanal, mensal ou anual;
+- término: indefinido ou quantidade total de ocorrências;
+- liquidação inicial opcional da primeira ocorrência: montante, conta ativa e data efetiva.
 
-A série gera ocorrências idempotentes. A geração não liquida ocorrências nem cria efeitos de conta.
+Uma série indefinida continua a gerar ocorrências até ser interrompida pelo utilizador; uma série finita termina após a quantidade escolhida. A primeira ocorrência e a série são criadas atomicamente. A geração posterior é idempotente por série/data. A geração não liquida ocorrências nem cria efeitos de conta sem liquidação explícita. Não existe frequência diária nem recorrência de transferências.
 
 #### Editar série/ocorrências
 
@@ -255,13 +258,16 @@ A estratégia técnica de geração idempotente e concorrência permanece detalh
 #### Criar plano
 
 Dados:
-- compromisso original;
-- saldo/valor a parcelar;
+- tipo DESPESA/RECEITA;
+- descrição opcional;
+- valor total a parcelar;
+- categoria/subcategoria ativa compatível, herdada por todas as prestações;
 - quantidade de prestações;
-- primeira data e periodicidade/datas;
-- configuração necessária para gerar as prestações.
+- primeira data de vencimento;
+- periodicidade semanal, mensal ou anual;
+- liquidação inicial opcional da primeira prestação: montante, conta ativa e data efetiva.
 
-Cada prestação é uma linha de obrigação. Pagamentos são liquidações separadas.
+Cada prestação é uma linha de obrigação autónoma. O valor total é dividido em cêntimos, preservando exatamente a soma e aplicando eventual residual à última prestação. A primeira prestação começa PENDENTE, salvo liquidação inicial; pagamentos posteriores são liquidações separadas. Não criar uma operação comum adicional que duplique o total do plano.
 
 #### Reconfigurar plano
 
@@ -290,21 +296,25 @@ Os comandos deste módulo pertencem a Cards & Invoices. Não os implementar como
 
 Intenção: registar uma compra efetivamente realizada num cartão, através da ação de criação **Despesa cartão** aprovada em `03 — Interface`.
 
-Dados conceptuais mínimos derivados das regras atuais:
-- cartão;
-- descrição;
-- valor da compra;
-- categoria ativa de DESPESA;
-- data da compra, necessária para determinar o ciclo;
-- modalidade à vista ou parcelada e, no segundo caso, quantidade de prestações.
+Dados obrigatórios:
+- `card_id`;
+- `description`;
+- `purchase_date`;
+- `amount` (valor total);
+- `category_id` de categoria ativa DESPESA;
+- `invoice_id` do ciclo elegível do mesmo cartão;
+- `installments_count` (1 para compra à vista; maior que 1 para parcelada).
 
-Resultado esperado:
+O cartão padrão, quando definido, é apenas o valor inicial do seletor. O Orbe pré-seleciona a fatura elegível do cartão segundo o ciclo e o fechamento; o servidor valida que a fatura pertence ao cartão e ainda aceita novas compras. O valor total é dividido em prestações mensais consecutivas, com residual na última.
+
+Resultado:
 - criar uma `CardPurchase` e as prestações correspondentes;
-- associar cada prestação à fatura/ciclo determinado pelas regras do cartão;
+- associar cada prestação à fatura/ciclo validado;
 - não criar saída nem efeito numa conta BANK/CASH/WALLET;
+- comprometer o limite pelo capital total ainda em dívida, incluindo prestações futuras não faturadas;
 - contabilizar o consumo uma única vez, sem o duplicar no pagamento da fatura.
 
-**Ainda não congelado:** campos exatos do formulário/payload, configuração obrigatória do cartão para determinar ciclos, regra de atribuição de compras aos ciclos em situações de fronteira e distribuição dos valores pelas prestações. Não inferir estes detalhes nem implementar o comando antes de os fechar com 02 e 03.
+Não há campos Tags, anexos, observações livres, transação ignorada ou despesa fixa/recorrente de cartão na V1.
 
 #### Reconstruir histórico
 
@@ -331,7 +341,7 @@ Uma única intenção de interface: Corrigir pagamento. O domínio distingue:
 - **Erro de registo sem saída real:** corrigir/remover o pagamento original; não criar entrada bancária.
 - **Dinheiro saiu e voltou:** criar reversão parcial/total ligada ao pagamento original, com montante, data da devolução e conta ativa que recebeu o dinheiro.
 
-Reversões acumuladas não podem exceder o montante ainda não revertido do pagamento original. A parte do pagamento alocada à obrigação repõe essa obrigação na mesma fatura, preservando a ligação às alocações originais. A conta que recebe a devolução pode ser diferente da conta de saída original se isso corresponder ao acontecimento real. **Pendente:** definir como reverter a parcela de sobrepagamento que originou saldo credor se esse crédito já tiver sido consumido por faturas posteriores.
+Reversões acumuladas não podem exceder o montante ainda não revertido do pagamento original. A parte do pagamento alocada à obrigação repõe essa obrigação na mesma fatura, preservando a ligação às alocações originais. A parcela de sobrepagamento é removida primeiro do crédito ainda disponível; se já tiver sido aplicada a faturas posteriores, desfaz essas aplicações pela ordem inversa em que ocorreram (mais recente primeiro), restaurando o saldo em aberto dessas faturas sem modificar os pagamentos nelas registados. Só o remanescente da reversão repõe a obrigação da fatura original. A conta que recebe a devolução pode ser diferente da conta de saída original se isso corresponder ao acontecimento real.
 
 #### Estornar compra
 
@@ -378,9 +388,9 @@ Editar prestações selecionadas, destino e desconto, ou cancelar a antecipaçã
 
 Os contratos abaixo ainda não estão especificados com dados de entrada e resultados completos; esta secção regista apenas o âmbito funcional já aprovado em `02` e `03`.
 
-- **Contas:** criar e editar dados da conta; arquivar/desarquivar; encerrar sob as condições aprovadas; excluir definitivamente apenas sem histórico. O saldo de abertura é um comando separado, especificado na secção 4.
-- **Cartões:** criar/editar dados e regras do ciclo; encerrar; arquivar/desarquivar; excluir definitivamente apenas sem operações financeiras. Os campos exatos de configuração do cartão e as regras de ciclo permanecem por fechar.
-- **Categorias:** criar/editar categorias e subcategorias; alterar nome, ícone e natureza dentro das regras; arquivar/reativar; excluir apenas sem movimentos associados; reclassificar movimentos individualmente ou em lote sem alterar efeitos.
+- **Contas:** criar conta com nome, tipo BANK/CASH/WALLET e saldo inicial opcional; a criação do saldo inicial gera `ACCOUNT_OPENING_BALANCE` atomicamente. Editar dados; arquivar/desarquivar; encerrar sob as condições aprovadas; excluir definitivamente apenas sem histórico.
+- **Cartões:** criar/editar nome, limite, bandeira opcional, dia de fechamento, dia de vencimento, conta preferida opcional para pré-preenchimento e preferência de cartão padrão; encerrar; arquivar/desarquivar; excluir definitivamente apenas sem operações financeiras.
+- **Categorias:** criar/editar nome, ícone, tipo DESPESA/RECEITA, natureza FIXA/VARIÁVEL e hierarquia opcional de um nível; arquivar/reativar; excluir apenas sem movimentos associados; reclassificar movimentos individualmente ou em lote sem alterar efeitos.
 - **Perfil e preferências:** mapear nome/e-mail, moeda global, timezone, aparência, visibilidade de valores e modo inicial de Transações para os fluxos Laravel/Inertia existentes. A alteração de e-mail mantém confirmação antes de substituir o endereço principal.
 - **Segurança:** reutilizar os fluxos Fortify efetivamente disponíveis para palavra-passe, verificação de e-mail e 2FA; não inventar rotas próprias antes de auditar a versão do Starter Kit.
 - **Notificações:** os comandos de preferências/entrega ficam pendentes até decisão dos canais, antecedência, frequência e ativação.
@@ -459,7 +469,7 @@ Resposta conceptual da listagem:
 - metadados de paginação, ordenação e filtros efetivamente aplicados.
 
 Regras:
-- uma despesa/receita é uma linha lógica; prestações fora do cartão seguem a granularidade aprovada na interface, sem duplicar o compromisso original;
+- uma despesa/receita comum é uma linha lógica; prestações fora do cartão são linhas individuais e herdam a categoria/natureza do plano, sem duplicar o plano como outro movimento;
 - liquidações individuais são apresentadas no detalhe, não como novas despesas/receitas na lista principal;
 - transferência é uma única linha lógica;
 - não mostrar efeitos de conta como movimentos técnicos;
@@ -488,7 +498,7 @@ Detalhe de transferência:
 Responsabilidade: resumo do cartão, não saldo bancário.
 
 Resposta conceptual:
-- id, nome/identificação visual, estado do cartão, limite total;
+- id, nome/identificação visual, bandeira opcional, estado do cartão, limite total, dia de fechamento, dia de vencimento, indicador de cartão padrão e conta preferida para pré-preenchimento (se definidas);
 - dívida atual;
 - saldo credor;
 - limite disponível derivado;
