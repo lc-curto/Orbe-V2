@@ -6,21 +6,18 @@ Aplicação de gestão de finanças pessoais. Este repositório mantém a especi
 - Fase: levantamento e especificação.
 - Implementação: ainda não iniciada.
 - A documentação é a fonte de verdade para decisões de produto, regras, interface, arquitetura, estado do projeto e API.
-
 ## Documentos oficiais
+
 1. [01 — Produto](docs/01-produto.md)
 2. [02 — Regras financeiras](docs/02-regras-financeiras.md)
 3. [03 — Interface](docs/03-interface.md)
 4. [04 — Arquitetura](docs/04-arquitetura.md)
 5. [05 — Estado e plano](docs/05-estado-e-plano.md)
-6. [06 — API](docs/06-api.md)
-7. [07 — Módulos e responsabilidades](docs/07-modulos-e-responsabilidades.md)
-8. [08 — Efeitos financeiros e read models](docs/08-efeitos-e-read-models.md)
-9. [09 — Contratos de comando](docs/09-contratos-de-comando.md)
-10. [10 — Contratos de leitura](docs/10-contratos-de-leitura.md)
-11. [11 — Testes e qualidade](docs/11-testes-e-qualidade.md)
+6. [06 — API e contratos](docs/06-api.md)
+7. [07 — Dados e efeitos financeiros](docs/07-dados-e-efeitos-financeiros.md)
+8. [08 — Testes e qualidade](docs/08-testes-e-qualidade.md)
 
-Os documentos 07 a 11 são especificações técnicas complementares subordinadas à direção arquitetural de 04 e aos contratos transversais de 06. Não substituem nem reabrem as decisões funcionais de 01, 02 e 03.
+**Referências complementares:** [Compatibilidade Orbe anterior e Mobills](docs/referencias/compatibilidade-orbe-mobills.md). Consultar apenas quando a tarefa exigir contexto histórico.
 
 ## Regras obrigatórias para agentes
 1. Ler este README e os documentos relevantes antes de propor ou executar alterações.
@@ -36,7 +33,7 @@ Os documentos 07 a 11 são especificações técnicas complementares subordinada
 11. Tratar os registos explicitamente introduzidos pelo utilizador como fonte de verdade operacional. Não pressupor consulta ou confirmação automática por bancos, comerciantes ou emissores de cartões.
 12. O sistema valida consistência, limites e efeitos financeiros dos dados introduzidos; não verifica externamente se um acontecimento declarado ocorreu. Qualquer integração externa futura exige decisão explícita.
 13. Não iniciar implementação funcional, migrations, endpoints ou testes de implementação enquanto os documentos oficiais e anexos técnicos aplicáveis não estiverem suficientemente documentados, revistos em conjunto e com o escopo da primeira versão congelado.
-14. Manter cada documento, módulo, classe e ficheiro dentro de uma responsabilidade coesa. Não concentrar regras de domínios diferentes, comandos, consultas, persistência e apresentação num único serviço ou ficheiro. Consultar 07 — Módulos e responsabilidades antes de criar novas fronteiras ou ampliar ficheiros existentes.
+14. Manter cada documento, módulo, classe e ficheiro dentro de uma responsabilidade coesa. Não concentrar regras de domínios diferentes, comandos, consultas, persistência e apresentação num único serviço ou ficheiro. Consultar 04 — Arquitetura antes de criar novas fronteiras ou ampliar ficheiros existentes.
 
 ## Classificação
 - **Aprovado:** decisão explícita do utilizador.
