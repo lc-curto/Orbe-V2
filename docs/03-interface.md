@@ -107,7 +107,7 @@ Disponibilizar três relatórios predefinidos, sem construtor livre:
 - Identificar claramente que esta diferença é analítica e não corresponde ao saldo bancário nem à Rota Financeira.
 
 **Comportamento comum**
-- Permitir selecionar o período e filtrar/agrup ar por categoria, subcategoria e natureza Fixa/Variável, quando aplicável.
+- Permitir selecionar o período e filtrar/agrupar por categoria, subcategoria e natureza Fixa/Variável, quando aplicável.
 - Permitir abrir os movimentos que compõem qualquer total ou agrupamento, mantendo o período e os filtros selecionados.
 - Movimentos associados a categorias arquivadas continuam incluídos nos relatórios históricos.
 - Alterações à natureza de uma categoria refletem-se na classificação dos movimentos associados, incluindo históricos, sem alterar efeitos financeiros.
