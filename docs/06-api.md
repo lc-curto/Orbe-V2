@@ -495,7 +495,7 @@ A resposta não deve revelar existência de recursos pertencentes a outro utiliz
 
 ## Contratos de leitura V1
 
-Os payloads seguintes são conceptuais; os campos finais devem corresponder às páginas e regras aprovadas em 02 e 03.
+Os payloads definem a estrutura externa V1 por página, alinhada às regras aprovadas em 02 e às páginas de 03. Os nomes de campos aqui especificados são a base normativa para a implementação; não implicam criação de endpoints REST paralelos para a Web V1.
 
 ### 1. Regras transversais
 
