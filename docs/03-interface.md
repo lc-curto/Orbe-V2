@@ -90,7 +90,60 @@ Estas orientações traduzem a experiência aprovada para React + TypeScript + M
 
 A divisão final em componentes e ficheiros deve seguir a responsabilidade real e o tamanho efetivo da implementação. Esta secção não fixa nomes de ficheiros, uma árvore de diretórios ou uma abstração própria sobre MUI.
 
+### Acessos da Principal — inferências de interação
+
+#### Cartões
+- Tocar no cartão abre o respetivo detalhe/listagem de faturas.
+- Quando a fatura selecionada tiver saldo em aberto superior a zero, o atalho principal é «Registar pagamento», abrindo o formulário normal de pagamento dessa fatura.
+- Quando a fatura não tiver saldo em aberto, o atalho é «Ver fatura»; não apresentar «Pagar» nem uma ação de pagamento sem valor por liquidar.
+- Faturas abertas, fechadas e em atraso podem receber pagamentos segundo as regras da área Cartões.
+- A alternância «Faturas abertas / Faturas fechadas» altera apenas a coleção apresentada no bloco. Não altera o estado financeiro nem o ciclo.
+- A ação de gestão do cartão conduz à área Cartões. Não duplicar na Principal ações de editar, encerrar, arquivar ou excluir.
+- Não criar pagamento direto sem confirmação, nem uma ação genérica que misture pagamento da fatura com gestão do cartão.
+
+Estas decisões são inferências de interface. Os efeitos financeiros e as condições de pagamento continuam exclusivamente determinados pelas regras de Cartões e Faturas.
+
+#### Pendências
+O bloco apresenta apenas duas classes de pendência: despesas ainda não liquidadas e faturas de cartão vencidas com saldo em aberto. Não incluir receitas pendentes neste bloco.
+
+- Tocar no indicador de despesas pendentes abre Transações → Movimentos na visualização «Pendentes», apresentando as despesas que ainda têm saldo por liquidar.
+- Tocar no indicador de faturas vencidas abre a área Cartões com a lista de faturas em atraso. Selecionar uma fatura abre o respetivo detalhe.
+- Quantidade e valor representam a mesma coleção de obrigações elegíveis; o valor corresponde ao saldo ainda por liquidar, não ao valor original.
+- Uma despesa parcialmente paga continua na coleção pelo saldo residual. Uma despesa integralmente paga deixa de aparecer.
+- Uma fatura deixa de aparecer em «Vencidas» assim que o saldo em aberto chega a zero, independentemente de o pagamento ter sido total ou coberto por créditos.
+- Os acessos não criam filtros permanentes novos nem alteram operações. São atalhos contextuais para as vistas já existentes.
+
+Esta navegação é uma inferência funcional necessária para tornar acionáveis os indicadores já aprovados, sem criar novas áreas ou novos estados financeiros.
+
 ### Gestão de contas
+
+#### Preferência de apresentação na Principal — inferência
+
+A captura do Mobills mostra a opção «Incluir na tela inicial» no detalhe e na edição da conta. No Orbe, esta opção é interpretada como preferência de apresentação no bloco Contas da Principal, não como controlo de inclusão no saldo consolidado.
+
+- Disponibilizar a opção «Mostrar na Principal» na criação/edição e no detalhe da conta.
+- A opção controla apenas a presença da conta no bloco Contas da Principal. Não altera o estado ativo/arquivado, o saldo consolidado, a Rota Financeira nem a disponibilidade da conta para operações.
+- Por predefinição, as contas ativas são apresentadas na Principal. O utilizador pode ocultar individualmente uma conta sem a arquivar.
+- Contas arquivadas não aparecem no bloco, independentemente desta preferência.
+- A preferência é persistida por conta e por utilizador. A alteração deve refletir-se imediatamente na Principal.
+- O acesso à gestão completa das contas permanece disponível mesmo quando uma conta está oculta na Principal.
+
+Esta interpretação é uma inferência de produto baseada na opção observada e na regra já aprovada de que todas as contas ativas elegíveis integram o consolidado. Não reproduz a lógica interna do Mobills.
+
+#### Ações da lista e do detalhe de contas — inferência
+
+A partir das capturas disponíveis e das regras de ciclo de vida já definidas, a interface deve manter as ações no contexto da conta, sem depender de um menu cuja lista completa de opções não foi possível observar:
+
+- Na lista, tocar numa conta abre o respetivo detalhe. A lista mantém apenas identificação, saldo atual e, quando aplicável, saldo previsto; ações destrutivas não ficam expostas diretamente na linha.
+- No detalhe, disponibilizar «Editar conta» e «Reajustar saldo» quando aplicáveis.
+- «Reajustar saldo» conduz à edição do registo de abertura (ACCOUNT_OPENING_BALANCE), com valor e data de referência; não cria uma receita ou despesa comum.
+- Disponibilizar «Arquivar» para contas ativas e «Desarquivar» para contas arquivadas.
+- «Encerrar» só aparece quando os critérios de saldo zero e ausência de operações pendentes estão satisfeitos.
+- «Excluir definitivamente» só aparece quando não existe histórico financeiro associado.
+- Ações indisponíveis não devem ser apresentadas como executáveis. Quando relevante, explicar no detalhe o critério que impede a ação.
+- Não inferir nem reproduzir opções do menu Mobills que não estejam legíveis nas capturas.
+
+Estas ações decorrem das regras de contas já definidas neste documento; a sua organização visual é uma inferência para fechar o fluxo sem exigir acesso a uma conta Mobills.
 ### Criar/editar conta
 
 - Campos: nome/descrição e tipo (BANK, CASH ou WALLET). No fluxo de criação, disponibilizar saldo inicial opcional e data de referência; ao confirmar, criar o registo de abertura correspondente, sem guardar saldo na conta como valor editável.
