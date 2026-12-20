@@ -246,6 +246,49 @@ A documentação funcional não determina, por si só, a estrutura física compl
 
 Estas decisões devem ser fechadas com base nos invariantes acima, sem acrescentar estados ou funcionalidades não aprovados.
 
+### Implicações da auditoria de compatibilidade
+
+A matriz de compatibilidade e a investigação do Mobills estão documentadas em [06 — API](06-api.md), secção «Investigação comparativa — Orbe anterior, Orbe V2 e Mobills». Os findings seguintes afetam diretamente a consolidação do modelo; não constituem autorização para migrations nem decisões funcionais novas.
+
+#### Operações, liquidações e efeitos
+
+- O modelo antigo `Operation` + `FinancialEntry` é uma referência para separar o evento de negócio do efeito financeiro, mas não cobre a semântica V2 por si só. O antigo `BasicOperationService` só cria um lançamento para uma despesa/receita realizada; a V2 exige várias liquidações independentes para a mesma obrigação, cada uma com valor, conta e data efetiva.
+- O modelo físico V2 deve representar explicitamente cada liquidação e ligá-la à obrigação e aos efeitos que dela resultam. Não assumir que um único `FinancialEntry` por operação é suficiente, nem duplicar a regra de liquidação em despesas, receitas, prestações e faturas.
+- O antigo `PaymentAllocationService` oferece um padrão aproveitável: alocação explícita, soma controlada e associação da liquidação às obrigações. A generalização para a V2 tem de suportar liquidações comuns e prestações, mantendo a regra de duas casas decimais.
+- Os estados antigos `SUPERSEDED` e `CANCELLED`, usados para substituir operações realizadas ou invalidar lançamentos, não devem ser transportados automaticamente. A V2 exige preservar os pagamentos/recebimentos efetivos e remover ou reconfigurar apenas o compromisso ainda não liquidado, sem produzir efeitos artificiais.
+
+#### Persistência e categorias
+
+- O schema antigo persiste montantes em `DECIMAL(19,4)` e os models fazem casts para quatro casas. É incompatível com a escala canónica V2 de `DECIMAL(19,2)`; não o usar como schema de partida.
+- O modelo antigo de categorias usava `nature` para distinguir EXPENSE/INCOME e acrescentou posteriormente `classification`, inicialmente anulável, para a classificação analítica. Não foi identificada uma relação física de categoria principal/subcategoria nos models e migrations consultados. Na V2, tipo e natureza são campos semanticamente distintos e obrigatórios, e a hierarquia tem apenas um nível. Os campos e constraints terão de ser redesenhados.
+- A regra de destino explícito e único de cada lançamento, com FK própria e constraints, é um padrão técnico útil. As entidades de destino e relações físicas definitivas devem, porém, corresponder aos agregados V2 e à ligação liquidação→efeito; não copiar automaticamente os destinos antigos account/invoice/debt.
+
+#### Recorrências e parcelamentos
+
+- A implementação antiga de recorrências modela programação e ocorrência separadamente, gera ocorrências idempotentemente e protege a unicidade por programação/data. Esse desenho conceptual é reutilizável.
+- A implementação antiga só contempla DAILY, WEEKLY e MONTHLY, enquanto a V2 aprovou frequências semanal, mensal e anual. Os contratos e o gerador terão de mudar; não transportar DAILY nem omitir YEARLY.
+- A gestão antiga de ocorrências em massa incide essencialmente sobre pendentes. A V2 tem âmbitos funcionais mais amplos, mas preserva todos os efeitos liquidados e só altera saldo não liquidado. O novo modelo deve distinguir a ocorrência/compromisso do histórico de liquidações.
+- Os planos antigos criam uma operação por prestação, padrão útil para apresentar cada prestação como unidade operacional. Contudo, o serviço antigo paga cada prestação integralmente e a reconfiguração mantém a quantidade futura. A V2 suporta liquidações parciais/múltiplas por prestação e alteração do saldo e da quantidade futura. A relação física antiga não prova que estes casos estejam cobertos.
+
+#### Cartões, faturas e créditos
+
+- A antiga distribuição de compras por prestação/fatura e as alocações explícitas são padrões aproveitáveis. O novo modelo deve preservar a ligação compra→prestações→ciclos sem duplicar obrigações.
+- O serviço antigo de pagamento de fatura aceita pagamentos parciais, mas rejeita pagamento superior ao saldo em aberto. A V2 permite que o valor registado como pago exceda a obrigação; a saída da conta corresponde ao valor informado e o excesso passa a saldo credor do cartão. A entidade de saldo credor e a sua aplicação futura têm de ser modeladas sem tornar negativa a obrigação da fatura.
+- O resumo antigo calcula saldo em aberto por obrigação menos pagamentos líquidos e pode representar excedente como valor negativo na fatura. Na V2, separar obrigação em aberto (mínimo zero) de crédito disponível associado ao cartão, com aplicação única aos ciclos elegíveis.
+- O serviço antigo de devoluções ligava o estorno a ações KEEP/REDUCED/CANCELLED que podiam ajustar prestações futuras. Isto conflita com a V2: estorno comercial, cancelamento explícito de prestações futuras, edição de prestação faturada e correção de compra lançada por engano são operações distintas. O modelo V2 não pode executar redução/cancelamento automático do plano como consequência implícita de um estorno.
+- A antiga restrição que bloqueava cancelamento simples de compras quando a fatura estava fechada não é compatível com a correção V2 de compras lançadas por engano, disponível mesmo após fecho/pagamento e sem apagar pagamentos efetivos.
+- O código antigo inclui saldo inicial de cartão e reconstrução de compras/prestações. Como o âmbito funcional V2 consultado não especifica integralmente esse fluxo, manter o núcleo fora do modelo aprovado até confirmar se pertence à V1.
+
+#### Transferências e Rota
+
+- O antigo `TransferService` implementa duas pernas IN/OUT e permite estados independentes, incluindo uma transferência com apenas uma perna realizada. A V2 aprova a neutralidade da transferência no saldo consolidado e a sua natureza distinta de receita/despesa, mas não fecha todos os estados e ações do ciclo de vida. Reaproveitar o conceito de duas pernas como referência; não adotar a semântica de pernas independentes antes de fechar essa lacuna.
+- O antigo `FinancialRouteReadService` é um precedente útil para construir um read model diário a partir de efeitos realizados, compromissos pendentes, ocorrências e saldo em aberto de faturas. Não é reutilizável diretamente: a V2 exige recomposição retroativa de cada dia afetado quando uma liquidação parcial/múltipla/tardia é registada, com apenas o saldo remanescente na data original e cada parcela liquidada na respetiva data efetiva.
+- Os read models antigos de Dashboard e Rota podem servir de referência para organização de consultas, mas payloads, agregações e totais devem ser redesenhados segundo os documentos funcionais V2. A auditoria não identificou um serviço de relatórios independente no inventário antigo consultado.
+
+#### Consequência para o desenho físico
+
+A consolidação física deve partir dos conceitos V2 — operação/obrigação, liquidação, efeito financeiro, alocação, prestação, recorrência, compra, fatura, pagamento e crédito — e só então decidir tabelas, constraints e relações. Não converter mecanicamente os models antigos em entidades V2 nem manter tabelas antigas apenas porque já existiram. Os cenários de teste reutilizáveis são categorias de risco (atomicidade, concorrência, idempotência, isolamento, alocações, preservação histórica), não os payloads nem os resultados esperados antigos.
+
 ## PWA (Progressive Web App)
 
 A V1 deve ser concebida como uma PWA instalável, mantendo a aplicação web como produto principal e uma única base de código React/TypeScript/Inertia. A instalação é uma forma de acesso à mesma aplicação, não uma aplicação ou cliente financeiro separado. Esta é a primeira etapa da estratégia multiplataforma aprovada: no futuro, o produto poderá evoluir também para uma aplicação nativa com React Native + Expo, consumindo o mesmo backend e os mesmos contratos da API.
