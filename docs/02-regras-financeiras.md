@@ -10,6 +10,19 @@ Este documento contém regras de domínio acordadas. Os acontecimentos financeir
 - Transferências alteram duas contas, mas não são receitas nem despesas.
 - Não duplicar compras de cartão e pagamento da respetiva fatura como duas despesas de consumo.
 
+## Precisão e arredondamento monetário — decisão aprovada
+
+- Todo o montante financeiro registado (operação, prestação, pagamento, recebimento, transferência, fatura, crédito ou estorno) é expresso em duas casas decimais.
+- Cálculos intermediários podem usar até quatro casas decimais quando necessário. Essa precisão é exclusivamente interna: não é apresentada na interface, não é enviada pela API e não é persistida como montante financeiro final.
+- O método canónico é **HALF UP / HALF AWAY FROM ZERO**: arredondar para o valor mais próximo; quando a parte descartada for exatamente metade de um cêntimo, arredondar para longe de zero. Exemplos: `1,234` → `1,23`; `1,235` → `1,24`; `-1,235` → `-1,24`.
+- Aplicar o arredondamento apenas uma vez, no limite em que o resultado calculado passa a ser um montante financeiro definitivo. Não arredondar cada etapa de uma fórmula de forma independente nem acumular diferenças por arredondamentos sucessivos.
+- Operações percentuais devem calcular o resultado com aritmética decimal exata e arredondar o montante resultante para duas casas antes de o registar.
+- Em divisões periódicas ou distribuição de um saldo por prestações, preservar o total original. Calcular as partes em cêntimos inteiros ou por quociente e resto; a diferença residual é atribuída à última prestação, conforme a regra já aprovada para reconfiguração de planos. Exemplo: `100,00` em três prestações resulta em `33,33`, `33,33` e `33,34`.
+- Pagamentos/recebimentos parciais, créditos, estornos e saldos residuais devem continuar a somar exatamente os montantes de duas casas já registados. Um arredondamento nunca pode criar nem eliminar valor financeiro.
+- O backend é responsável por aplicar explicitamente esta regra antes da persistência. Não depender apenas do arredondamento implícito da base de dados.
+- É proibido utilizar `float`/`double` ou aritmética binária aproximada para cálculos financeiros.
+
+
 ## Contas e saldos
 O saldo consolidado considera apenas contas ativas dos tipos BANK, CASH e WALLET (contas bancárias, dinheiro e carteiras). Contas arquivadas e cartões de crédito são excluídos.
 
