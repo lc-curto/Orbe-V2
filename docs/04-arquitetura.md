@@ -100,6 +100,16 @@ Não copiar diretamente endpoints, payloads, estados ou entidades do Orbe anteri
 
 **Finding de datas/timezone:** a documentação anterior regista que o timezone por utilizador não estava implementado e que UTC era usado como fallback técnico. A V2 não deve herdar silenciosamente essa limitação: antes de fechar contratos que dependam de 'hoje', vencimento, fecho de fatura ou recomposição diária da Rota, definir uma política canónica de timezone e de datas civis.
 
+## Timezone e datas civis
+- No primeiro acesso, detetar o timezone IANA do dispositivo/navegador e persistir o resultado no perfil do utilizador. Se a deteção não estiver disponível ou devolver um identificador inválido, usar um fallback técnico explícito e solicitar/permitir a escolha em Preferências; não inferir a localização geográfica.
+- Expor em Mais → Configurações → Preferências o timezone atual e uma seleção manual pesquisável baseada na lista IANA suportada pelo runtime. Disponibilizar a ação explícita para detetar novamente o timezone do dispositivo.
+- O timezone é uma preferência por utilizador, sincronizada entre sessões e dispositivos. Uma mudança de dispositivo, rede ou localização não altera a preferência persistida automaticamente.
+- A seleção manual substitui o valor anterior e passa a ser a referência para datas civis, limites de 'hoje', vencimentos e agrupamentos diários da Rota Financeira.
+- Guardar timestamps técnicos em UTC. Datas financeiras que representam dias civis (`YYYY-MM-DD`) permanecem datas sem conversão de instante; ao apresentar timestamps, converter usando o timezone persistido do utilizador.
+- Alterar o timezone não reescreve timestamps, datas civis, pagamentos, vencimentos ou histórico já persistidos. Afeta apenas a interpretação/apresentação futura dos instantes e os cálculos de calendário que dependem do timezone, com regras explícitas para evitar deslocar obrigações históricas.
+- Validar o timezone no backend contra identificadores IANA suportados; não aceitar offsets arbitrários nem valores enviados pelo cliente sem validação.
+
+
 ## Dados financeiros
 ## PWA (Progressive Web App)
 
