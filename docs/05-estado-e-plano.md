@@ -4,7 +4,7 @@
 - **Fase 5 — Dashboard, Relatórios e Configurações: concluída no âmbito funcional da V1.** Dashboard/Principal, relatórios, navegação Mais, Preferências, Perfil, Segurança, aparência, visibilidade de valores e âmbito dos lembretes já foram discutidos e documentados. Não reabrir estas decisões sem contradição concreta ou novo pedido do utilizador.
 - **Fase atual: 6 — Arquitetura e API.** Consolidar modelo de dados, contratos, precisão monetária e estratégia de testes, respeitando as decisões aprovadas nos documentos de produto, regras e interface.
 - Stack técnica definida como direção, ainda por validar na consolidação arquitetural.
-- **PWA incluída na Fase 6.** A consolidação técnica deve definir instalação multiplataforma, manifest, Service Worker, cache do app shell, experiência offline segura, atualização, critérios de compatibilidade e eventual integração com Web Push. A primeira entrega offline é limitada à interface/recursos estáticos; operações financeiras offline não estão aprovadas.
+- **Estratégia multiplataforma aprovada:** V1 web mobile-first entregue como PWA instalável; numa etapa futura, evoluir também para aplicação nativa com React Native + Expo + TypeScript. A aplicação nativa deverá consumir o mesmo backend Laravel e os mesmos contratos/regras de domínio. React Native/Expo não integra o escopo de implementação da V1. A Fase 6 deve preparar contratos e arquitetura sem antecipar infraestrutura desnecessária. Para a PWA, definir manifest, Service Worker, cache restrito ao app shell/recursos estáticos, experiência offline segura, atualização, compatibilidade e eventual Web Push. Operações financeiras offline não estão aprovadas na primeira entrega.
 - Nenhuma implementação funcional iniciada neste repositório.
 - Capturas Mobills analisadas e decisões incorporadas nos documentos de domínio.
 - Orbe anterior consultado seletivamente; não é base para migração direta.
@@ -64,7 +64,7 @@ As pendências abaixo não reabrem as decisões funcionais já aprovadas na fase
 2. **Desktop:** completar, na revisão de interface, os detalhes responsivos das áreas e formulários sem alterar os comportamentos funcionais já aprovados.
 3. **Dados de referência:** instituições, bandeiras e lista de moedas suportadas. Categorias/subcategorias estão concluídas como decisão de produto; falta consolidar o modelo técnico.
 4. **Engenharia:** precisão decimal, contratos, CI, branches, anexos e implantação.
-5. **PWA:** fechar desenho técnico e critérios de aceitação para manifest, instalação, Service Worker, cache seguro, experiência offline, atualização e matriz de compatibilidade. Operações financeiras offline ficam fora da primeira entrega; Web Push depende da decisão dos canais e parâmetros de notificações.
+5. **PWA e evolução nativa:** fechar desenho técnico e critérios de aceitação da PWA V1 (manifest, instalação, Service Worker, cache seguro, experiência offline, atualização e matriz de compatibilidade). Preparar os contratos da API para futura aplicação React Native + Expo, sem incluir essa aplicação no escopo da V1. Operações financeiras offline ficam fora da primeira entrega; Web Push depende da decisão dos canais e parâmetros de notificações.
 
 ## Processo de decisão
 Para cada pendência:
