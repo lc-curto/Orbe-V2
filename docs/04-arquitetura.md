@@ -89,6 +89,28 @@ A documentação oficial consultada para o Laravel React Starter Kit confirma a 
 - Não introduzir React Router, Redux ou Zustand sem necessidade arquitetural demonstrável.
 - Não criar design system independente; definir tema MUI e componentes de domínio estritamente necessários.
 
+### Regras de utilização do MUI 9
+
+Aplicar as APIs documentadas para a versão 9, sem criar uma camada própria que replique a biblioteca.
+
+- **Tema como fonte visual comum:** cores semânticas, tipografia, espaçamento, breakpoints, superfícies e estados devem partir do tema. Usar os dois color schemes já definidos para Claro/Escuro; não espalhar valores visuais arbitrários pelos componentes.
+- **Estilo local:** usar `sx` para ajustes pontuais e responsivos de uma instância. É a opção normal para composição de página e pequenos ajustes; os valores responsivos devem recorrer aos breakpoints do tema.
+- **Padrão reutilizado:** quando uma personalização MUI se repetir com significado e contexto próprios, extrair um componente React ou usar `styled()` para uma variante visual reutilizável. Não criar wrappers para cada componente MUI nem abstrações sem repetição real.
+- **Personalização global:** usar `theme.components` (`defaultProps`, `styleOverrides` e `variants`) apenas quando a regra deve valer para todas as ocorrências daquele componente. Evitar CSS global como mecanismo normal de personalização.
+- **Slots e APIs atuais:** preferir `slots`/`slotProps` e as APIs públicas da versão 9. Não depender de classes internas geradas ou APIs removidas/depreciadas.
+- **Layout responsivo:** privilegiar CSS e os valores responsivos de `sx` para mudanças de disposição. Usar `useMediaQuery` apenas quando a lógica ou a estrutura React realmente precisar de mudar; não para alternar margens, larguras ou alinhamentos.
+- **Componentes de domínio:** compor componentes MUI existentes para expressar conceitos do Orbe. Criar componentes próprios apenas quando encapsularem uma responsabilidade ou interação de domínio identificável; não reconstruir componentes básicos que o MUI já fornece.
+- **TypeScript:** manter tipagem explícita nas props dos componentes próprios e usar module augmentation apenas quando forem acrescentados tokens ou variantes reais ao tema. Evitar alargar tipos do tema para conveniência local.
+
+A versão 9 removeu antigas system props de layout em componentes como `Box`, `Stack`, `Grid` e `Typography`; usar `sx` em vez dessas props. Antes de escolher APIs de componentes, consultar a documentação MUI v9 e não exemplos antigos de versões anteriores.
+
+Referências oficiais:
+- [Material UI v9 — Upgrade guide](https://mui.com/material-ui/migration/upgrade-to-v9/)
+- [Theming](https://mui.com/material-ui/customization/theming/)
+- [How to customize](https://mui.com/material-ui/customization/how-to-customize/)
+- [MUI System — Usage e sx](https://mui.com/system/getting-started/usage/)
+- [styled()](https://mui.com/system/styled/)
+
 ## Reaproveitamento aprovado da auditoria do Orbe anterior
 
 O utilizador aprovou o reaproveitamento dos seguintes padrões técnicos do repositório `lc-curto/Orbe`, sem copiar automaticamente entidades, endpoints ou comportamentos funcionais:
