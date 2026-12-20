@@ -2,9 +2,9 @@
 
 ## Estado e autoridade
 
-Documento técnico complementar à arquitetura 04. Consolida modelo de domínio, modelo relacional, efeitos de conta e read models. As regras financeiras de produto em 02 prevalecem. Estado: proposta técnica, exceto a utilização de `account_effects` com FKs tipadas, que foi aprovada. Não autoriza migrations ou implementação.
+Documento técnico complementar à arquitetura 04. Consolida modelo de domínio, modelo relacional, efeitos de conta e read models. As regras financeiras de produto em 02 prevalecem. Estado: baseline técnico da V1 consolidado para orientar a Fase 7 e a implementação posterior. A utilização de `account_effects` com FKs tipadas está aprovada. Este documento fecha as regras de modelação e integridade, mas não é um schema executável, não substitui testes DDL em MySQL 8.4 e não autoriza migrations ou implementação.
 
-## Modelo de domínio e dados — proposta técnica em consolidação
+## Modelo de domínio e dados — baseline técnico V1
 
 Esta secção traduz as regras aprovadas em conceitos de domínio e relações persistentes. É uma proposta de modelação para revisão técnica, não uma autorização para criar migrations ou código antes da Fase 7. Os nomes abaixo são nomes conceptuais; os nomes físicos de tabelas, colunas, chaves e enums serão fechados na especificação de implementação.
 
@@ -403,14 +403,54 @@ O mecanismo de invalidação/recomposição não deve residir num único serviç
 - Cada read model tem consulta, contrato, proprietário e testes próprios.
 - A camada de leitura não contém comandos nem regras de mutação.
 
-## 8. Decisões ainda pendentes
+## Fecho técnico do modelo e constraints MySQL 8.4
 
-1. Validar o desenho físico das FKs tipadas, constraints e chaves compostas em MySQL 8.4, preservando a decisão aprovada de `account_effects`.
-2. Validar a relação tipada entre `settlements`, `financial_operations` e `installments` em MySQL 8.4; cada liquidação deve apontar para exatamente uma obrigação.
-3. Validar o modelo físico de origens de créditos, aplicações e reversões de sobrepagamentos em MySQL 8.4.
-4. Validar FKs e unicidade da conta preferida e do cartão padrão, preservando a regra de pré-preenchimento sem restringir escolhas.
-5. Definir se algum read model exige materialização na V1 após desenho e medição das consultas.
-6. Fechar os payloads finais dos read models e as convenções físicas das relações definidas em `06 — API e contratos`.
-7. Definir a estratégia operacional de reconstrução, reconciliação e observabilidade sem criar uma interface de auditoria para o utilizador.
+O desenho relacional necessário à V1 está fechado como contrato de implementação. Os nomes finais podem seguir as convenções do Starter Kit, mas as garantias seguintes são obrigatórias e não podem ser enfraquecidas.
 
-A escolha arquitetural da projeção derivada `account_effects` está aprovada. As pendências remanescentes são de desenho físico e operacional, não uma reabertura dessa escolha.
+### Constraints de linha e FKs
+
+- Todas as tabelas financeiras usam InnoDB. IDs internos BIGINT UNSIGNED; colunas de uma FK coincidem em tipo e sinal; montantes finais DECIMAL(19,2) NOT NULL; datas civis DATE e timestamps UTC.
+- Todas as entidades de negócio incluem user_id diretamente ou através do agregado proprietário. Tabelas-pai expõem chaves candidatas UNIQUE(id, user_id), e as FKs entre entidades financeiras incluem user_id. Quando o vínculo exige mesma conta ou tipo, a chave composta inclui também account_id/type.
+- Preferir ON DELETE RESTRICT/NO ACTION para factos financeiros; não usar CASCADE indiscriminado. Propriedade e autorização também são sempre validadas no backend.
+- Usar CHECK para invariantes locais, incluindo amount > 0, contas de transferência distintas e combinação de colunas nullable. Não usar CHECK para somas, relações entre tabelas, estado de outra linha ou autorização.
+- Não usar MATCH FULL/PARTIAL/SIMPLE nem source_type/source_id polimórfico como substituto de FKs tipadas.
+- Categories: UNIQUE(id, user_id, type); a FK da subcategoria referencia (parent_category_id, user_id, type). Profundidade de um nível é validada pelo caso de uso, bloqueando a categoria-pai.
+- Preferred payment account: FK composta para accounts(id,user_id). Tipo BANK/CASH/WALLET e estado ativo são validados na criação/substituição explícita; o vínculo continua válido historicamente depois de a conta ser arquivada.
+- Cartão padrão: unicidade por utilizador é representada por user_default_credit_cards, com user_id como PK e credit_card_id UNIQUE, FK composta para credit_cards(id,user_id). Ausência da linha significa nenhum cartão padrão; o read model deriva is_default. A troca bloqueia o utilizador e confirma que o cartão está ativo.
+- Saldo de abertura: UNIQUE(account_id), permitindo no máximo um registo de abertura vigente por conta.
+
+### Liquidações e account_effects
+
+- settlements tem financial_operation_id e installment_id individualmente nullable, mas exatamente um preenchido. CHECK obrigatório: ((financial_operation_id IS NOT NULL AND installment_id IS NULL) OR (financial_operation_id IS NULL AND installment_id IS NOT NULL)).
+- As FKs para a obrigação e a conta incluem user_id. settlements expõe UNIQUE(id,user_id,account_id) para permitir que account_effects confirme a mesma conta. amount é positivo.
+- Cada settlement origina exatamente um account_effect, imposto por UNIQUE(settlement_id).
+- account_effects exige CHECK que aceite exatamente uma origem tipada: settlement_id; transfer_id + transfer_leg; account_opening_balance_id; invoice_payment_id; ou invoice_payment_reversal_id. transfer_id e transfer_leg estão ambos preenchidos ou ambos NULL; amount > 0; direção pertence a domínio fechado e é coerente com a perna.
+- Criar FKs compostas por proprietário e, onde aplicável, por proprietário + conta. Criar UNIQUE separado para cada coluna nullable de origem (settlement_id, account_opening_balance_id, invoice_payment_id, invoice_payment_reversal_id) e UNIQUE(transfer_id,transfer_leg). MySQL permite múltiplos NULL num índice UNIQUE, pelo que estes índices podem coexistir sem colisão entre tipos de origem.
+- Transferências exigem CHECK(source_account_id <> destination_account_id), FKs para ambas as contas do mesmo utilizador e exatamente dois efeitos na mesma transação. A correspondência OUT/origem e IN/destino é validada sob lock.
+- A soma de settlements, alocações de pagamentos, aplicações de créditos e reversões é uma regra entre várias linhas: nunca depende de CHECK. Bloquear o agregado pai com SELECT ... FOR UPDATE, validar total e inserir/corrigir factos e efeitos na mesma transação.
+
+### Unicidade dos agregados e concorrência
+
+| Área | Constraint | Validação complementar |
+|---|---|---|
+| Idempotência | UNIQUE(user_id, command_type, idempotency_key) | Hash igual devolve resultado; hash diferente gera IDEMPOTENCY_KEY_REUSED. |
+| Recorrências | UNIQUE(recurrence_series_id, occurrence_date) | Gerador bloqueia a série e cria a ocorrência uma vez. |
+| Planos | UNIQUE(installment_plan_id, sequence_number) | Quantidade, calendário e total exatos. |
+| Faturas | UNIQUE(credit_card_id, cycle_key) | Ciclo pertence ao cartão e segue calendário aprovado. |
+| Prestações cartão | UNIQUE(card_purchase_id, installment_number) | Uma prestação pertence a um único ciclo. |
+| Créditos | UNIQUE(card_credit_source_id, card_invoice_id) | Soma aplicada não excede a origem; bloqueio da origem. |
+| Aplicação revertida | UNIQUE(invoice_payment_reversal_id, card_credit_application_id) | Reversão LIFO, sem alterar pagamentos reais na fatura destino. |
+| Abertura | UNIQUE(account_id) | Correções preservam auditoria técnica separada. |
+
+Idempotency records guardam hash canónico, utilizador, tipo, chave e referência do resultado confirmado na mesma transação dos factos; não guardam payload bruto e não expiram por TTL arbitrário. Para sobrepagamento, o crédito é uma origem rastreável, nunca receita ou saldo bancário. Ao reverter, bloquear pagamento, crédito, aplicações e faturas; desfazer as aplicações posteriores da mais recente para a mais antiga (applied_at DESC, id DESC). Restaurar o saldo em aberto das faturas destino sem mexer nos pagamentos efetivos que nelas ocorreram; só o remanescente repõe a obrigação original.
+
+A ordem de locks é estável por tipo de agregado e por ID crescente. Deadlock/lock timeout pode ter retry limitado; conflito não resolvido devolve CONCURRENT_MODIFICATION. A operação multi-registo é confirmada integralmente ou revertida integralmente.
+
+### Limites do MySQL e prova posterior
+
+MySQL 8.4 suporta CHECK, FKs compostas e índices UNIQUE InnoDB. CHECK só pode avaliar colunas da própria linha e não pode executar subqueries; expressões com NULL podem resultar em UNKNOWN, pelo que as combinações nullable devem declarar explicitamente IS NULL/IS NOT NULL. A documentação oficial esclarece também que índices UNIQUE permitem múltiplos NULL.
+
+Após a fundação, provar as migrations em MySQL 8.4 real: testar casos positivos/negativos para cada FK composta, CHECK e UNIQUE; inspecionar SHOW CREATE TABLE e INFORMATION_SCHEMA para confirmar constraints instaladas/ENFORCED; testar rollback, idempotência e concorrência em conexões separadas. Isto é prova de execução da implementação futura, não uma decisão arquitetural pendente da Fase 6.
+
+Referências normativas: [Foreign Key Constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html), [CHECK Constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html), [CREATE INDEX](https://dev.mysql.com/doc/refman/8.4/en/create-index.html), [Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) e [Transaction Isolation Levels](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html).
+
