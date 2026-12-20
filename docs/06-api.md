@@ -626,6 +626,7 @@ A página de destino aplica os filtros no servidor. Não depender de estado loca
 
 
 ## Pendências para fechar os contratos
+
 1. Auditar as rotas/controllers e os fluxos Fortify efetivamente presentes na versão fixada do Starter Kit; decidir a integração HTTP/Inertia sem criar uma API REST paralela para a Web V1.
 2. Fechar o envelope universal de sucesso/erro, códigos HTTP e códigos de domínio estáveis, incluindo autorização, validação, conflito concorrente e falha de idempotência.
 3. Fechar campos exatos e paginação/ordenação de cada payload de leitura; a semântica financeira e os filtros já aprovados não podem ser alterados.
