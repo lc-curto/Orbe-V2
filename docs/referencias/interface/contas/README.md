@@ -12,43 +12,43 @@ As sete capturas abaixo foram preservadas nos seus ficheiros originais. A numera
 
 Ecrã de listagem com saldo atual, saldo previsto, seletor de mês e acesso às ações da conta.
 
-![Lista de contas](<WhatsApp Image 2026-12-20 at 18.35.42 (6).jpeg>)
+![Lista de contas](<01-lista-de-contas.jpg>)
 
 ### 02 — Menu de opções da conta
 
 Menu contextual apresentado na listagem de contas, com opções visíveis no Mobills.
 
-![Menu de opções da conta](<WhatsApp Image 2026-12-20 at 18.35.42 (5).jpeg>)
+![Menu de opções da conta](<02-menu-opcoes-da-conta.jpg>)
 
 ### 03 — Detalhe da conta
 
 Ecrã de detalhe com saldo atual, ação de reajuste do saldo, instituição bancária, tipo de conta, saldo inicial, quantidades de movimentos e opção de inclusão na tela inicial.
 
-![Detalhe da conta](<WhatsApp Image 2026-12-20 at 18.35.42 (4).jpeg>)
+![Detalhe da conta](<03-detalhe-da-conta.jpg>)
 
 ### 04 — Ajuste do saldo
 
 Teclado/calculadora utilizado no fluxo de reajuste do saldo da conta.
 
-![Ajuste do saldo](<WhatsApp Image 2026-12-20 at 18.35.42 (3).jpeg>)
+![Ajuste do saldo](<04-ajuste-do-saldo.jpg>)
 
 ### 05 — Edição da conta
 
 Formulário de edição com instituição bancária, nome, tipo, cor e opção de inclusão na tela inicial.
 
-![Edição da conta](<WhatsApp Image 2026-12-20 at 18.35.42 (2).jpeg>)
+![Edição da conta](<05-edicao-da-conta.jpg>)
 
 ### 06 — Seleção do tipo de conta
 
 Seletor de tipo de conta apresentado durante a edição.
 
-![Seleção do tipo de conta](<WhatsApp Image 2026-12-20 at 18.35.42 (1).jpeg>)
+![Seleção do tipo de conta](<06-selecao-do-tipo-de-conta.jpg>)
 
 ### 07 — Seleção da cor da conta
 
 Paleta de cores apresentada durante a edição da conta.
 
-![Seleção da cor da conta](<WhatsApp Image 2026-12-20 at 18.35.42.jpeg>)
+![Seleção da cor da conta](<07-selecao-da-cor-da-conta.jpg>)
 
 ## Âmbito e interpretação
 
