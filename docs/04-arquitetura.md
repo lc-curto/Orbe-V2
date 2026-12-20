@@ -367,13 +367,13 @@ O backend devolve a sequência diária calculada; o frontend não recompõe sald
 Testes devem cobrir saldos, pagamentos parciais/múltiplos, recebimentos parciais/múltiplos, edição de valores e vencimentos após liquidações, exclusão de compromissos com preservação dos movimentos efetivos, reconfiguração e exclusão de planos parcelados com prestações pagas/parcialmente pagas, liquidações antecipadas e em atraso, recomposição retroativa de dias e meses anteriores, faturas, parcelamentos, estornos, recorrências, alterações e contratos de dados. Aproveitar os workflows de CI do Starter Kit como ponto de partida, validando-os após a adaptação para MUI.
 
 ## Sequência técnica
-1. Concluir levantamento e pendências críticas.
-2. Auditar regras/contratos relevantes do Orbe anterior.
-3. Validar versões e compatibilidades oficiais.
-4. Definir modelo de domínio, contratos, migrations e read models.
-5. Criar o projeto usando o Laravel React Starter Kit oficial.
-6. Adaptar a camada visual para MUI 9/Emotion, removendo shadcn/ui e Tailwind se não forem necessários.
-7. Validar autenticação, build, testes e CI da fundação.
-8. Implementar por áreas, mantendo testes e CI desde o início.
 
-Não iniciar por protótipos paralelos.
+1. **Fase 7 — Auditoria final da documentação:** verificar coerência, referências, responsabilidades e ausência de contradições nos documentos oficiais. Preservar as regras de Rota Financeira até à validação específica do utilizador.
+2. **Gate de autorização:** não iniciar criação da fundação sem autorização expressa do utilizador após a Fase 7.
+3. **Fundação:** criar o projeto a partir do Laravel React Starter Kit oficial; fixar versões e lockfiles.
+4. **Auditoria pós-scaffold:** validar rotas reais, Fortify, autenticação, perfil/e-mail e workflows de CI conforme o checklist deste documento.
+5. **Adaptação visual:** substituir shadcn/ui/Tailwind por MUI 9/Emotion, preservando a fundação Laravel/React/Inertia.
+6. **Prova técnica:** validar migrations/constraints em MySQL 8.4, contratos, testes e CI.
+7. **Implementação por áreas:** avançar incrementalmente com testes, sem protótipos paralelos e sem duplicar regras financeiras.
+
+Não iniciar por protótipos paralelos.Não iniciar por protótipos paralelos.
