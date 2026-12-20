@@ -14,6 +14,10 @@ Aplicação de gestão de finanças pessoais. Este repositório mantém a especi
 4. [04 — Arquitetura](docs/04-arquitetura.md)
 5. [05 — Estado e plano](docs/05-estado-e-plano.md)
 6. [06 — API](docs/06-api.md)
+7. [07 — Módulos e responsabilidades](docs/07-modulos-e-responsabilidades.md)
+8. [08 — Efeitos financeiros e read models](docs/08-efeitos-e-read-models.md)
+
+Os documentos 07 e 08 são especificações técnicas complementares subordinadas à direção arquitetural de 04 e aos contratos de 06. Não substituem nem reabrem as decisões funcionais de 01, 02 e 03.
 
 ## Regras obrigatórias para agentes
 1. Ler este README e os documentos relevantes antes de propor ou executar alterações.
@@ -28,7 +32,8 @@ Aplicação de gestão de finanças pessoais. Este repositório mantém a especi
 10. Não considerar uma tarefa concluída sem verificar os critérios aplicáveis e os testes correspondentes.
 11. Tratar os registos explicitamente introduzidos pelo utilizador como fonte de verdade operacional. Não pressupor consulta ou confirmação automática por bancos, comerciantes ou emissores de cartões.
 12. O sistema valida consistência, limites e efeitos financeiros dos dados introduzidos; não verifica externamente se um acontecimento declarado ocorreu. Qualquer integração externa futura exige decisão explícita.
-13. Não iniciar implementação funcional, migrations, endpoints ou testes de implementação enquanto os seis documentos oficiais não estiverem suficientemente documentados, revistos em conjunto e com o escopo da primeira versão congelado.
+13. Não iniciar implementação funcional, migrations, endpoints ou testes de implementação enquanto os documentos oficiais e anexos técnicos aplicáveis não estiverem suficientemente documentados, revistos em conjunto e com o escopo da primeira versão congelado.
+14. Manter cada documento, módulo, classe e ficheiro dentro de uma responsabilidade coesa. Não concentrar regras de domínios diferentes, comandos, consultas, persistência e apresentação num único serviço ou ficheiro. Consultar 07 — Módulos e responsabilidades antes de criar novas fronteiras ou ampliar ficheiros existentes.
 
 ## Classificação
 - **Aprovado:** decisão explícita do utilizador.
