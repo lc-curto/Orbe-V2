@@ -237,9 +237,31 @@ Se um ficheiro começar a concentrar responsabilidades distintas, dividir antes 
 - Os testes podem verificar regras de domínio sem iniciar a interface.
 - A futura aplicação nativa poderá consumir os contratos do backend sem obrigar a partilhar componentes React DOM/MUI.
 
-## Pendências
+## Auditoria da fundação — baseline e verificação pós-scaffold
 
-A proposta de módulos deve ser validada em conjunto com os contratos de comando e os read models na Fase 6. A estrutura física de diretórios, namespaces e nomes de classes será definida apenas depois dessa validação e antes da implementação.
+A direção arquitetural e o inventário de auditoria estão fechados. A verificação das rotas/controllers executados não pode ser declarada concluída neste repositório: o branch main atual contém documentação, mas ainda não contém composer.json, package.json, routes/, config/fortify.php ou lockfiles. Não inventar a saída de route:list nem afirmar que uma rota específica já existe.
+
+### Baseline oficial do Laravel React Starter Kit
+
+A documentação oficial Laravel 13 descreve o Starter Kit React com React 19, TypeScript, Inertia 3, Tailwind 4 e shadcn/ui. O Orbe preserva Laravel/React/Inertia/TypeScript/Vite, mas substitui shadcn/ui e Tailwind não necessários por MUI 9/Emotion.
+
+Os Starter Kits usam Fortify como backend headless de autenticação. Os fluxos base documentados incluem registo, login/logout, recuperação de palavra-passe e verificação de e-mail. A autenticação de dois fatores TOTP é suportada e configurada em config/fortify.php. A configuração confirm=true exige confirmar o TOTP antes de ativar; confirmPassword=true exige confirmar a palavra-passe para ativar/desativar. A V1 mantém 2FA voluntário, mas exige ambas as confirmações.
+
+Fortify fornece backend, rotas e lógica; não entrega a experiência MUI do Orbe. A interface tem de cobrir configuração/QR, confirmação TOTP, desafio no login, apresentação/regeneração dos recovery codes e desativação. Não presumir que todos os ecrãs já existem.
+
+Referências oficiais: [Laravel 13 — Starter Kits](https://laravel.com/php/docs/13.x/starter-kits) e [Laravel 13 — Fortify](https://laravel.com/php/docs/13.x/fortify). Estas fontes descrevem a capacidade do framework; não provam qual versão ou conjunto de rotas será gerado no repositório.
+
+### Checklist obrigatório quando a fundação for criada
+
+1. **Fixar versões:** registar versões de PHP, Laravel, React, TypeScript, Inertia, MUI, Emotion, Vite, MySQL e bibliotecas auxiliares nos lockfiles/ambiente. Não instalar versões flutuantes em produção.
+2. **Inventariar rotas:** executar php artisan route:list --except-vendor e php artisan route:list -v; separar rotas web/Inertia, autenticação Fortify e API. Registar método, URI, nome, middleware e controller/action.
+3. **Auditar Fortify:** inspecionar config/fortify.php, providers, modelos/migrations de autenticação e middleware; verificar registo, login/logout, reset, verificação/reenvio de e-mail, password confirmation, 2FA enable/confirm/challenge/QR/recovery/disable, rate limiting, CSRF e sessão. Confirmar confirm=true e confirmPassword=true.
+4. **Auditar perfil/e-mail:** confirmar que a alteração do e-mail só substitui o endereço de acesso após verificação do novo endereço. Não aceitar automaticamente o fluxo genérico se não cumprir 02.
+5. **Adaptar frontend:** remover shadcn/ui e Tailwind não utilizados; substituir páginas/layouts por MUI; garantir que não permanecem bibliotecas concorrentes nem dois sistemas de tokens.
+6. **Auditar CI:** executar os workflows gerados, registar comandos reais e adaptar lint, typecheck, testes e build à stack final.
+7. **Registar diferenças:** classificar cada função/rota ausente como configuração, reutilização ou interface MUI necessária. Não duplicar lógica Fortify nem inventar fluxos financeiros.
+
+A ausência atual do código-fonte gerado é uma dependência de execução pós-scaffold, não uma decisão arquitetural em aberto e não impede o fecho documental da Fase 6.
 
 ## PWA (Progressive Web App)
 
@@ -276,15 +298,31 @@ A V1 deve ser concebida como uma PWA instalável, mantendo a aplicação web com
 - Testar separadamente Android/Chrome, iOS/Safari (PWA instalada), Windows/Chrome ou Edge e macOS/Safari ou Chrome. Detetar capacidades em runtime e oferecer fallback; não presumir paridade entre plataformas.
 
 ### Critérios de aceitação PWA
-- Manifest válido, identidade visual/ícones corretos e instalação verificável nos ambientes suportados.
-- Abertura standalone e navegação funcional após instalação.
-- App shell e página offline funcionam sem rede; a interface nunca apresenta operações financeiras offline como concluídas.
-- Service Worker atualiza sem deixar utilizadores presos a versões incompatíveis nem interromper formulários/operações em curso.
-- Nenhuma resposta financeira autenticada é armazenada em cache genérico; logout remove dados privados locais.
-- Testes de compatibilidade, atualização, perda/recuperação de rede, sessão expirada e isolamento entre utilizadores.
-- Notificações push ficam condicionadas à decisão final dos canais e parâmetros de lembretes; a ausência de suporte não compromete a funcionalidade web.
+
+#### Matriz de plataformas
+
+- **Android + Chrome estável atual:** instalação, abertura standalone, ícones, arranque offline do fallback estático, navegação online e atualização do Service Worker.
+- **iOS/iPadOS + Safari estável atual:** Adicionar ao ecrã principal, standalone, safe areas, retoma após suspensão, sessão expirada e recuperação de rede. Push só é considerado quando a plataforma suportar e a decisão de produto existir.
+- **Windows + Chrome/Edge estáveis atuais:** instalação quando suportada, standalone, atualização e atalho.
+- **macOS + Safari/Chrome estáveis atuais:** abertura, manifest, atualização e fallback; instalação apenas onde o sistema/browser disponibilizar.
+- A matriz de release regista versões mínimas dos sistemas/navegadores suportados. A compatibilidade contínua usa a versão estável atual e a versão anterior ainda suportada pelo fabricante. Testar em dispositivo físico iOS e Android antes de release; emulação não basta para declarar suporte completo.
+
+#### Critérios verificáveis
+
+- Manifest válido com id, name, short_name, start_url, scope, display standalone, theme_color, background_color e ícones 192×192 e 512×512; variantes maskable quando aplicável.
+- HTTPS obrigatório em produção.
+- App shell e recursos estáticos essenciais funcionam sem rede; fallback offline é uma página genérica, sem conteúdo privado ou financeiro.
+- Service Worker usa cache-first apenas para recursos estáticos versionados e imutáveis. Páginas Inertia autenticadas, props com dados de utilizador, rotas privadas, respostas JSON/API e mutations são network-only e nunca são persistidas em Cache Storage.
+- Respostas autenticadas/financeiras enviam Cache-Control: no-store, private. Testes inspecionam Cache Storage e cabeçalhos HTTP para provar a ausência de armazenamento privado.
+- Logout e mudança de utilizador limpam estado privado efémero e qualquer armazenamento local explicitamente aprovado. Nunca expor dados da sessão anterior.
+- Não permitir criar, editar, pagar, receber, transferir ou liquidar faturas offline. Não simular sucesso, guardar writes para envio automático ou apresentar valores antigos como atuais.
+- A recuperação da rede provoca leitura atual do backend; o evento online isolado não prova que o servidor está acessível.
+- A atualização do Service Worker não interrompe um formulário/operação em curso, não reenvia automaticamente um comando e não combina HTML novo com assets incompatíveis. Aplicar a nova versão num estado seguro, com fallback/recarga controlada.
+- Testar perda/recuperação de rede, sessão expirada, logout, isolamento entre utilizadores, cache, instalação e atualização.
+- Push não é requisito de aceitação da PWA base enquanto canais e parâmetros de lembretes não forem decididos. A ausência de suporte não compromete a funcionalidade web.
+
 ### Referências técnicas e benchmark Mobills
-- MDN — [Progressive Web Apps](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps), [Making PWAs installable](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable), [Best practices](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Best_practices) e [Offline and background operation](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation).
+- MDN — [Caching](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Caching), [Using Service Workers](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers), [Progressive Web Apps](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps), [Making PWAs installable](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable), [Best practices](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Best_practices) e [Offline and background operation](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation).
 - web.dev — [Progressive Web Apps](https://web.dev/learn/pwa/progressive-web-apps) e [Getting started](https://web.dev/learn/pwa/getting-started).
 - Mobills — [Como habilitar notificações do navegador?](https://ajuda.mobills.com.br/artigo/8317667219995-como-habilitar-notificacoes-do-navegador.html): a documentação confirma notificações do Mobills Web através das permissões do navegador.
 - Mobills — [Minhas transações não estão sincronizando](https://ajuda.mobills.com.br/artigo/360052096654-minhas-transacoes-nao-estao-sincronizando-o-que-devo-fazer.html): a documentação descreve a Web como base principal dos dados na nuvem e a necessidade de conectividade para sincronização; também alerta para risco de perda de registos locais ainda não sincronizados ao terminar sessão.
