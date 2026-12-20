@@ -183,11 +183,9 @@ A documentação consultada é útil como referência de utilização e de compo
 
 ### Lacunas que permanecem antes de fechar os contratos
 
-- **Reconstrução de cartão:** âmbito funcional decidido e registado em docs/02 e docs/03. Falta fechar o contrato e a modelação física, reaproveitando/adaptando os conceitos identificados na matriz.
-- **Liquidações:** detalhar contratos de registo, edição e remoção de cada liquidação, incluindo validação do total liquidado, data, conta ativa e efeitos na Rota. As regras funcionais de preservação já estão aprovadas.
-- **Correção de pagamentos de fatura:** semântica funcional decidida em docs/02 e docs/03. Falta fechar o contrato para correção do registo original e para reversões efetivas parciais/múltiplas, com associação às alocações originais.
-- **API da futura aplicação nativa:** definir autenticação Sanctum, versionamento, paginação, idempotência, erros e contratos de leitura/escrita, sem confundir esses contratos com a navegação Web/Inertia.
-- **Read models:** fechar payloads de Dashboard, Movimentos, Cartões/Faturas, Rota e Relatórios com uma única fonte de verdade e cálculos do servidor.
+- **Contratos de comandos financeiros:** especificar individualmente entradas, pré-condições, resultados e erros para liquidações, transferências, saldo de abertura, recorrências, planos, reconstrução de cartão, pagamentos/reversões de fatura, estornos, créditos e antecipações. A semântica transversal está documentada; payloads completos ainda não.
+- **Read models:** fechar payloads concretos de Dashboard, Movimentos, Cartões/Faturas, Rota e Relatórios, incluindo filtros aprovados, paginação, ordenação estável, drill-down e consistência após mutações.
+- **API da futura aplicação nativa:** confirmar estratégia Sanctum, versionamento e envelope de erros/respostas quando os contratos de domínio estiverem definidos. A Web V1 continua em Inertia; não criar API REST paralela para a própria Web.
 - **Notificações:** permanecem pendentes os canais, antecedência, frequência de repetição e preferências. O âmbito de eventos elegíveis está aprovado.
 
 ### Referências oficiais do Mobills consultadas
