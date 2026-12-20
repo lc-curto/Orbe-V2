@@ -165,6 +165,20 @@ A compra no cartão cria obrigação na fatura, não uma saída imediata de uma 
 
 O limite utilizado representa a dívida atual do cartão; o disponível deriva do limite total menos a dívida atual, respeitando créditos/estornos e pagamentos.
 
+### Saldo anterior e reconstrução do histórico do cartão — decisão aprovada
+
+A V1 permite reconstruir a dívida existente de um cartão sem exigir que o utilizador conheça todo o histórico de compras. A reconstrução pode combinar obrigações identificadas e um saldo anterior não identificado.
+
+- **Compras anteriores identificadas:** o utilizador pode registar compras reais anteriores, à vista ou parceladas, com os dados conhecidos. As prestações são distribuídas pelas faturas correspondentes segundo as regras do cartão.
+- **Saldo anterior não identificado:** o utilizador pode registar um montante de dívida existente cuja origem detalhada não consegue reconstruir, associado à fatura/ciclo correspondente. Esse montante é uma obrigação do cartão, não uma compra fictícia nem uma despesa categorizada.
+- **Reconstrução combinada:** é permitido combinar compras identificadas com saldo anterior não identificado. O utilizador não pode incluir o mesmo valor nos dois tipos de registo; o total reconstruído deve representar a dívida efetivamente ainda em aberto.
+- **Todos os valores reconstruídos ficam obrigatoriamente PENDENTES de pagamento.** A reconstrução não aceita pagamentos anteriores, liquidações históricas, nem valores que o utilizador indique como já pagos.
+- Se uma compra antiga tiver parcelas já pagas, apenas as parcelas/valores ainda em dívida podem ser incluídos na reconstrução. As parcelas já pagas não são recriadas nem presumidas pelo Orbe.
+- A reconstrução não cria saídas bancárias, pagamentos, receitas ou movimentos realizados. Não altera saldos históricos de contas.
+- Os pagamentos só passam a existir no Orbe quando forem registados separadamente pelo fluxo normal **Registar pagamento**, com valor, conta de origem e data efetiva.
+- O saldo em aberto, a dívida do cartão, o limite disponível e a Rota Financeira são calculados a partir das obrigações reconstruídas ainda pendentes e dos pagamentos/créditos registados posteriormente.
+- A reconstrução deve preservar a origem de cada obrigação (compra identificada ou saldo anterior não identificado), sem duplicar valores entre compras, prestações e saldo anterior.
+
 ### Estorno de compra e cancelamento de prestações futuras — decisão aprovada
 Estornar uma compra e cancelar o saldo futuro do respetivo plano são operações distintas:
 
@@ -290,6 +304,20 @@ Alterações depois do fechamento:
 - Se uma alteração aumentar o saldo em aberto de uma fatura anteriormente PAGA, o estado é recalculado para FECHADA ou EM ATRASO conforme a data de vencimento. Não é criada uma ação manual de reabertura.
 - Se uma alteração reduzir a obrigação abaixo do total efetivamente pago, o excesso segue a regra aprovada de saldo credor do cartão.
 - A fatura original mantém o seu saldo por pagar; esse valor não é copiado como uma nova despesa para a fatura seguinte.
+
+
+### Corrigir pagamento de fatura — decisão aprovada
+
+A interface disponibiliza uma única ação: **Corrigir pagamento**. Não expõe fluxos separados de exclusão e reversão; o comportamento do sistema depende do que efetivamente aconteceu com o dinheiro.
+
+- **Pagamento registado por engano, sem saída efetiva de dinheiro:** corrigir ou remover o próprio pagamento original. Recalcular a fatura, as alocações, a conta e a Rota Financeira. Não criar movimento compensatório.
+- **Pagamento efetivamente realizado e posteriormente devolvido/revertido:** preservar o pagamento original e registar uma reversão ligada a esse pagamento, pelo valor e na data em que o dinheiro efetivamente voltou. A reversão repõe a obrigação correspondente na fatura e regista uma entrada efetiva na conta ativa que recebeu o dinheiro.
+- O formulário de correção permite informar o valor e a data efetiva da devolução e selecionar a conta ativa de destino quando houve retorno efetivo de dinheiro. A conta de destino pode ser a mesma do pagamento original ou outra, conforme o acontecimento real.
+- São permitidas reversões parciais e múltiplas. A soma das reversões não pode exceder o valor ainda não revertido do pagamento original.
+- Cada reversão mantém ligação ao pagamento original e às alocações/obrigações que esse pagamento liquidou. A reposição da dívida deve respeitar essas alocações, sem transferir o saldo para outra fatura.
+- O Orbe recalcula o saldo em aberto e o estado da fatura, o saldo da conta envolvida, o saldo credor do cartão quando aplicável e todos os dias afetados da Rota Financeira.
+- Não apagar um pagamento que realmente aconteceu. Não criar entrada bancária quando o dinheiro nunca saiu. O utilizador regista o acontecimento real através da mesma ação de correção.
+
 
 ## Rota Financeira
 A Rota Financeira apresenta a evolução diária do saldo consolidado das contas bancárias, carteiras e dinheiro ativas, excluindo contas arquivadas e cartões de crédito. Parte do saldo efetivamente disponível nas contas ativas e projeta os efeitos das receitas e despesas pendentes, recorrências e faturas de cartão de crédito em aberto, conforme as respetivas datas previstas.
