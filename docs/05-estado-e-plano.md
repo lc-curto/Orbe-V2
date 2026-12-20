@@ -4,6 +4,7 @@
 - **Fase 5 — Dashboard, Relatórios e Configurações: concluída no âmbito funcional da V1.** Dashboard/Principal, relatórios, navegação Mais, Preferências, Perfil, Segurança, aparência, visibilidade de valores e âmbito dos lembretes já foram discutidos e documentados. Não reabrir estas decisões sem contradição concreta ou novo pedido do utilizador.
 - **Fase atual: 6 — Arquitetura e API.** Consolidar modelo de dados, contratos, precisão monetária e estratégia de testes, respeitando as decisões aprovadas nos documentos de produto, regras e interface.
 - Stack técnica definida como direção, ainda por validar na consolidação arquitetural.
+- **PWA incluída na Fase 6.** A consolidação técnica deve definir instalação multiplataforma, manifest, Service Worker, cache do app shell, experiência offline segura, atualização, critérios de compatibilidade e eventual integração com Web Push. A primeira entrega offline é limitada à interface/recursos estáticos; operações financeiras offline não estão aprovadas.
 - Nenhuma implementação funcional iniciada neste repositório.
 - Capturas Mobills analisadas e decisões incorporadas nos documentos de domínio.
 - Orbe anterior consultado seletivamente; não é base para migração direta.
