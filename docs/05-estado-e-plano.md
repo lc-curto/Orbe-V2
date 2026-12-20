@@ -23,7 +23,7 @@
 - **Timezone aprovado:** deteção automática no primeiro acesso, persistência por utilizador e possibilidade de consulta/alteração manual em Mais → Configurações → Preferências. A alteração entre dispositivos não deve substituir silenciosamente a preferência; existe ação explícita para detetar novamente.
 - Stack técnica definida como direção: Laravel 13, PHP 8.5, React 19, TypeScript, Inertia 3, MUI 9/Emotion e MySQL 8.4 LTS. A atualização de segurança mais recente da linha PHP 8.5 consultada nesta auditoria é **8.5.14**, publicada em 17/12/2026. PHP 8.6.1 também foi lançado em 17/12/2026, mas a decisão aprovada para o Orbe mantém a linha 8.5 até que a compatibilidade de uma mudança de versão principal/secundária seja avaliada explicitamente. Não atualizar automaticamente para 8.6. A versão exata do Laravel/Composer e os lockfiles serão confirmados na criação da fundação. Fontes oficiais: [PHP 8.5.14 security release](https://www.php.net/news/2026-12-17-1/php-8-2-37-php-8-3-38-php-8-4-29-php-8-5-14-and-php-8-6-1-released) e [PHP releases](https://www.php.net/releases/).
 - **Estratégia multiplataforma aprovada:** V1 web mobile-first entregue como PWA instalável; numa etapa futura, evoluir também para aplicação nativa com React Native + Expo + TypeScript. A aplicação nativa consumirá o mesmo backend Laravel e contratos/regras de domínio. React Native/Expo não integra o escopo da V1. A especificação PWA está fechada em 04 e 08: manifest, HTTPS, Service Worker, cache apenas de recursos estáticos, respostas autenticadas network-only, fallback offline genérico, atualização segura e matriz Android/iOS/desktop. Escritas offline e push permanecem fora da primeira entrega enquanto não houver decisões específicas.
-- Nenhuma implementação funcional iniciada neste repositório. A próxima etapa é a Fase 7 — Auditoria final da documentação. Depois da Fase 7, a criação da fundação só começa mediante autorização expressa; o primeiro gate técnico será confirmar lockfiles, route:list, Fortify e as migrations/testes MySQL reais.
+- Nenhuma implementação funcional iniciada neste repositório. A Fase 7 — Auditoria final da documentação — foi concluída documentalmente em 20/12/2026. A criação da fundação continua bloqueada até autorização expressa; depois dessa autorização, o primeiro gate técnico será confirmar lockfiles, route:list, Fortify e migrations/testes MySQL reais.
 - Capturas Mobills analisadas e decisões incorporadas nos documentos de domínio.
 - Orbe anterior consultado seletivamente; não é base para migração direta.
 - **Investigação de compatibilidade concluída e preservada em `docs/referencias/compatibilidade-orbe-mobills.md`.** A comparação incluiu contratos, schema, migrations, models, serviços, rotas e testes do Orbe anterior, além da documentação oficial do Mobills. A matriz classifica os elementos como reaproveitar, adaptar, substituir ou investigar. Conclusões principais: o fluxo antigo de despesas/receitas comuns não suporta liquidações múltiplas; a escala persistida DECIMAL(19,4) não é compatível; o modelo antigo de categorias não contém a hierarquia V2; recorrências, prestações, estornos e ciclo de faturas exigem alterações substanciais; o princípio de read models derivados e os padrões de atomicidade, idempotência, isolamento e alocação são referências úteis. A regra do Mobills para pagamento parcial de fatura (transferir o residual para o ciclo seguinte e agrupar o pagamento) contraria expressamente a V2 e não será copiada. A investigação não aprova endpoints, payloads, migrations ou schema físico.
@@ -99,19 +99,37 @@ Para qualquer nova decisão de produto:
 
 Antes de iniciar uma tarefa, ler README e documentos relevantes. Declarar o escopo e as decisões que o fundamentam. Não preencher lacunas com invenções. Se houver conflito, parar nesse ponto e pedir decisão. Ao concluir, atualizar documentação e executar/verificar os testes aplicáveis.
 
-## Próximo passo
+## Resultado da auditoria final — Fase 7
 
-**Fase 7 — Auditoria final da documentação.** Verificar coerência entre os oito documentos oficiais, o apêndice de compatibilidade e o README; resolver referências quebradas, duplicações ou contradições sem reabrir decisões funcionais aprovadas. A revisão da Rota Financeira permanece isolada e depende da validação específica do utilizador.
+**Estado: concluída documentalmente em 20/12/2026.**
 
-## Fecho da Fase 6 e passagem à Fase 7
+A auditoria cobriu o README, os oito documentos oficiais, o apêndice de compatibilidade e o catálogo de referências visuais.
 
-A Fase 6 está concluída no plano de arquitetura/documentação, com cinco resultados:
-1. **Modelo físico/MySQL:** constraints, FKs compostas, unicidade, liquidações tipadas, account_effects, idempotência, créditos e concorrência especificados em 07.
-2. **Contratos HTTP:** separação Web Inertia/API REST futura, envelopes JSON, RFC 9457, status/códigos estáveis e formatos de read models especificados em 06.
-3. **Starter Kit/Fortify:** baseline oficial e checklist de inspeção pós-scaffold especificados em 04. O repositório ainda não tem aplicação gerada; por isso, a saída real de route:list e os controllers efetivos não podem ser comprovados nesta fase documental.
-4. **Rastreabilidade de testes:** cada comando e invariante está associado a suites identificadas em 08.
-5. **PWA:** critérios de segurança, cache, funcionamento offline e compatibilidade por plataforma especificados em 04 e 08.
+### Verificações e correções concluídas
 
-**Não foram executados** DDL, migrations, testes MySQL, instalação de dependências, geração do Starter Kit, testes de navegador ou CI, porque isso constituiria implementação e continua bloqueado.
+- Todas as referências relativas Markdown foram resolvidas contra a árvore atual do repositório: **zero destinos quebrados**.
+- Removidas ou substituídas referências superadas às antigas pendências de contratos, payloads, modelo físico, constraints, efeitos e compatibilidade.
+- Consolidado em 07 um único contrato normativo do modelo físico MySQL 8.4; verificações DDL, concorrência e medição de consultas ficaram claramente classificadas como critérios de implementação.
+- Confirmada a separação entre Web V1 com Inertia e API REST futura para o cliente nativo.
+- Alinhado o âmbito visual atual a mobile/tablet. Desktop fica para desenho independente, sem replicar a experiência desktop do Mobills.
+- Atualizada a referência de versão PHP: a linha aprovada permanece 8.5; o patch 8.5.14 é o mais recente consultado nesta auditoria, sem atualização automática para 8.6.
+- Atualizado o apêndice de compatibilidade para refletir o estado real dos contratos e as fronteiras ainda não implementadas.
+- Incluída referência explícita ao catálogo de capturas visuais da Principal, identificado como material visual não normativo.
 
-**Próxima fase:** 7 — Auditoria final da documentação. A conclusão desta fase não autoriza implementação; é necessária autorização expressa posterior.
+### Preservação da Rota Financeira
+
+Não foram alteradas as regras, a interface ou os payloads das secções da Rota Financeira em 02, 03, 06 e 07. A revisão do efeito da conta associada ao cartão na Rota continua reservada à validação específica do utilizador.
+
+### Exceções que permanecem para etapas posteriores
+
+- A auditoria real de rotas, controllers e Fortify depende da geração da fundação Laravel, que ainda não existe neste repositório.
+- Migrations, FKs/constraints executadas, locks concorrentes, testes MySQL, testes de navegador e CI só podem ser comprovados após a fundação.
+- Canais, antecedência, frequência e preferências dos lembretes continuam sujeitos a decisão funcional própria.
+- A experiência desktop será desenhada numa etapa separada.
+- Fórmulas antigas de saldo só voltam a ser consultadas perante uma divergência concreta; não são regras normativas da V2.
+
+Estas exceções não impedem o fecho documental da Fase 7: são dependências de implementação ou decisões fora do âmbito desta auditoria.
+
+### Estado da implementação
+
+Nenhum código funcional, migration, endpoint ou teste de implementação foi criado nesta fase. A Fase 7 conclui a auditoria documental, mas **não autoriza a criação da fundação**. A implementação permanece bloqueada até autorização expressa do utilizador.
