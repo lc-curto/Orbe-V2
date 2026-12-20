@@ -3,6 +3,7 @@
 ## Estado atual
 - **Fase 5 — Dashboard, Relatórios e Configurações: concluída no âmbito funcional da V1.** Dashboard/Principal, relatórios, navegação Mais, Preferências, Perfil, Segurança, aparência, visibilidade de valores e âmbito dos lembretes já foram discutidos e documentados. Não reabrir estas decisões sem contradição concreta ou novo pedido do utilizador.
 - **Fase atual: 6 — Arquitetura e API.** Consolidar modelo de dados, contratos, precisão monetária e estratégia de testes, respeitando as decisões aprovadas nos documentos de produto, regras e interface.
+- **Efeitos de conta aprovados:** utilizar `account_effects` como projeção derivada com FKs tipadas; factos de origem continuam a ser a única fonte de verdade. A tabela não é editável independentemente e deve ser mantida na mesma transação dos factos, com reconstrução e reconciliação. Falta validar o desenho físico das constraints em MySQL 8.4.
 - **Transferências V1 aprovadas:** apenas transferências efetivamente realizadas entre duas contas distintas e ativas; uma operação atómica cria as duas pernas pelo mesmo valor e data, ou nenhuma. Sem agendamento, recorrência ou estados independentes. Correção/remoção atua sobre a transferência inteira; devolução posterior é uma nova transferência inversa.
 - **Correção do saldo de abertura aprovada:** corrigir ou remover o registo original `ACCOUNT_OPENING_BALANCE`, nunca editar o saldo calculado nem criar movimento compensatório. Recalcular saldos e Rota nos períodos afetados, preservar outros movimentos e manter rastreabilidade técnica no backend.
 - **Reconstrução de cartão aprovada:** pode combinar compras anteriores identificadas e saldo anterior não identificado; todos os valores reconstruídos são obrigatoriamente pendentes. Não se aceitam pagamentos anteriores no fluxo. Pagamentos efetivos são registados separadamente depois.
@@ -96,7 +97,7 @@ Antes de iniciar uma tarefa, ler README e documentos relevantes. Declarar o esco
 - `08 — Efeitos financeiros e read models`: fonte de verdade, alternativas para efeitos de conta, recomendação técnica, consistência, reconciliação e semântica dos read models.
 
 Próximos trabalhos:
-1. Rever e decidir a proposta de `account_effects` com FKs tipadas; não criar tabela antes de aprovação.
+1. Validar o desenho físico de `account_effects` aprovado: FKs tipadas, constraint de exatamente uma origem, unicidade, chaves compostas e integridade de propriedade; não criar tabela antes da auditoria final e autorização expressa.
 2. Fechar contratos de comando por agregado em `06 — API`.
 3. Fechar payloads de leitura de Dashboard, Movimentos, Cartões/Faturas, Rota e Relatórios, respeitando a propriedade de cada módulo.
 4. Definir estratégia de testes de domínio, integração, concorrência, idempotência e reconciliação.
