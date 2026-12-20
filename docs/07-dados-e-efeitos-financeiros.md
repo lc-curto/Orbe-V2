@@ -410,7 +410,7 @@ O desenho relacional necessário à V1 está fechado como contrato de implementa
 ### Constraints de linha e FKs
 
 - Todas as tabelas financeiras usam InnoDB. IDs internos BIGINT UNSIGNED; colunas de uma FK coincidem em tipo e sinal; montantes finais DECIMAL(19,2) NOT NULL; datas civis DATE e timestamps UTC.
-- Todas as entidades de negócio incluem user_id diretamente ou através do agregado proprietário. Tabelas-pai expõem chaves candidatas UNIQUE(id, user_id), e as FKs entre entidades financeiras incluem user_id. Quando o vínculo exige mesma conta ou tipo, a chave composta inclui também account_id/type.
+- Todas as entidades de negócio incluem user_id diretamente ou através do agregado proprietário. Tabelas-pai expõem chaves candidatas UNIQUE(user_id, id), e as FKs entre entidades financeiras incluem user_id como primeira coluna da chave composta. Quando o vínculo exige mesma conta ou tipo, a chave composta inclui também account_id/type.
 - Preferir ON DELETE RESTRICT/NO ACTION para factos financeiros; não usar CASCADE indiscriminado. Propriedade e autorização também são sempre validadas no backend.
 - Usar CHECK para invariantes locais, incluindo amount > 0, contas de transferência distintas e combinação de colunas nullable. Não usar CHECK para somas, relações entre tabelas, estado de outra linha ou autorização.
 - Não usar MATCH FULL/PARTIAL/SIMPLE nem source_type/source_id polimórfico como substituto de FKs tipadas.
