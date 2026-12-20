@@ -14,7 +14,7 @@ A documentação atual não contém ainda uma especificação completa dos endpo
 - A API não trata dados externos não confirmados como fonte de verdade; os factos financeiros considerados pelo sistema são os que o utilizador registou.
 
 ## Requisitos para contratos
-- Representar valores monetários numericamente com precisão definida no backend.
+- Receber e devolver montantes financeiros como strings decimais com exatamente duas casas. Rejeitar montantes externos com escala superior a duas casas; a precisão intermediária de até quatro casas é exclusiva do backend e nunca é exposta na API.
 - Distinguir data prevista/vencimento original de cada data efetiva de pagamento ou recebimento.
 - Suportar liquidações parciais, múltiplas e antecipadas, mantendo a associação de cada liquidação à operação/obrigação correspondente, com valor, conta e data efetiva individual.
 - Disponibilizar leitura e atualização dos dados mínimos do perfil: nome de apresentação e e-mail de acesso. A alteração do e-mail deve permanecer pendente de confirmação e só passar a endereço principal de acesso depois de verificado; não definir endpoints ou payloads antes da auditoria dos contratos existentes.
@@ -49,7 +49,7 @@ A documentação atual não contém ainda uma especificação completa dos endpo
 
 ## Reaproveitamento aprovado e limites dos contratos anteriores
 
-O utilizador aprovou o reaproveitamento dos padrões técnicos identificados na auditoria do Orbe anterior: MySQL/InnoDB, montantes finais DECIMAL(19,2), até quatro casas apenas em cálculos intermediários, aritmética decimal exata e proibição de float/double nos cálculos financeiros, transações atómicas, idempotência, isolamento por utilizador e separação entre operações/obrigações e efeitos financeiros. Estes requisitos devem orientar os contratos e a implementação da V2.
+O utilizador aprovou o reaproveitamento dos padrões técnicos identificados na auditoria do Orbe anterior: MySQL/InnoDB, montantes finais DECIMAL(19,2), até quatro casas apenas em cálculos intermediários, aritmética decimal exata, HALF UP / HALF AWAY FROM ZERO no arredondamento final, conservação exata de totais em distribuições e proibição de float/double nos cálculos financeiros, transações atómicas, idempotência, isolamento por utilizador e separação entre operações/obrigações e efeitos financeiros. Estes requisitos devem orientar os contratos e a implementação da V2.
 
 O contrato `docs/06-contratos-api.md` do repositório `lc-curto/Orbe` foi consultado como baseline. Contém contratos concretos para contas, categorias, operações, transferências, recorrências, compras/prestações de cartão, estornos, pagamentos de faturas, planos parcelados e read models de contas, Dashboard e Rota.
 
