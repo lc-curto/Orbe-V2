@@ -6,7 +6,7 @@ Documento técnico complementar à arquitetura 04. Consolida modelo de domínio,
 
 ## Modelo de domínio e dados — baseline técnico V1
 
-Esta secção traduz as regras aprovadas em conceitos de domínio e relações persistentes. É uma proposta de modelação para revisão técnica, não uma autorização para criar migrations ou código antes da Fase 7. Os nomes abaixo são nomes conceptuais; os nomes físicos de tabelas, colunas, chaves e enums serão fechados na especificação de implementação.
+Esta secção traduz as regras aprovadas em conceitos de domínio e relações persistentes. É o baseline lógico para a implementação posterior, não uma autorização para criar migrations ou código antes da Fase 7. Os nomes abaixo são nomes conceptuais; os nomes físicos de tabelas, colunas, chaves e enums seguem as convenções do Starter Kit sem enfraquecer as invariantes definidas.
 
 ### Princípios de modelação
 
