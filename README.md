@@ -3,8 +3,9 @@
 Aplicação de gestão de finanças pessoais. Este repositório mantém a especificação oficial do produto e orienta agentes e colaboradores durante o desenvolvimento.
 
 ## Estado atual
-- Fase: levantamento e especificação.
-- Implementação: ainda não iniciada.
+- **Fase atual: 6 — Arquitetura e API.**
+- **Próxima fase: 7 — Auditoria final da documentação.**
+- Implementação: ainda não iniciada; bloqueada até à conclusão da Fase 7 e autorização expressa do utilizador.
 - A documentação é a fonte de verdade para decisões de produto, regras, interface, arquitetura, estado do projeto e API.
 ## Documentos oficiais
 
