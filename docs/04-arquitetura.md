@@ -265,7 +265,7 @@ Esta decomposição separa agregados com ciclos de vida distintos. Não exige qu
 
 #### Efeitos de conta e integridade referencial
 
-A comparação das alternativas, recomendação para `account_effects`, FKs tipadas, constraints, transações, reconciliação e critérios de aceitação está em `08 — Efeitos financeiros e read models`. A decisão ainda requer aprovação técnica explícita; esta arquitetura não autoriza migrations.
+A utilização de `account_effects` como projeção derivada com FKs tipadas foi aprovada pelo utilizador e está especificada em `08 — Efeitos financeiros e read models`. A validação física das FKs, constraints e chaves compostas em MySQL 8.4 continua pendente. Esta aprovação arquitetural não autoriza migrations.
 #### Transações e concorrência
 - Cada comando financeiro multi-registo é uma única transação InnoDB: validar propriedade/estado, bloquear os agregados afetados, recalcular limites/somas, persistir alterações e atualizar/inutilizar projeções antes do commit.
 - Para evitar corrida entre dois pagamentos simultâneos, bloquear a obrigação/fatura relevante antes de validar saldo em aberto e inserir liquidação/alocações. A validação não pode depender de uma leitura sem lock seguida de escrita.
