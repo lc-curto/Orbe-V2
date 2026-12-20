@@ -101,7 +101,7 @@ Princípios obrigatórios:
 - cada contexto de leitura tem contrato e responsabilidade próprios.
 
 Não duplicar aqui a especificação dos efeitos, payloads ou consultas. Consultar os documentos técnicos dedicados.
-### Proposta de modelo físico relacional — consolidação técnica
+### Modelo físico relacional — baseline técnico V1
 
 Este baseline fecha a fronteira lógica do modelo físico para a V1. Não é um schema executável nem uma migration. Os nomes são nomes lógicos de tabelas; durante a implementação podem ser adaptados às convenções do Laravel Starter Kit desde que preservem as FKs, constraints, unicidade e invariantes definidas aqui.
 
@@ -111,12 +111,12 @@ Este baseline fecha a fronteira lógica do modelo físico para a V1. Não é um 
 - A API deve serializar IDs como strings para evitar perda de precisão em clientes JavaScript. Não usar IDs sequenciais como mecanismo de segurança.
 - Entidades de negócio com dono direto devem guardar user_id. Entidades filhas devem validar também que o pai pertence ao mesmo utilizador; cartão, fatura, compra, prestação e crédito devem validar a mesma cadeia de propriedade/cartão.
 
-#### Tabelas de domínio propostas
+#### Tabelas lógicas do baseline
 - user_preferences: moeda global, timezone IANA, aparência, visibilidade global dos valores e modo inicial de Transações.
 - accounts: nome/descrição, tipo BANK/CASH/WALLET e estado operacional. Não persistir saldo corrente como fonte de verdade. O saldo inicial é um registo separado em `account_opening_balances`, criado atomicamente quando informado.
 - categories: nome, `icon_key` opcional, tipo DESPESA/RECEITA, natureza FIXA/VARIÁVEL, estado e `parent_category_id` nullable para a hierarquia de um nível.
 - financial_operations: compromisso comum de despesa/receita, valor vigente, vencimento/data prevista, categoria e descrição opcional; estado derivado. Não guardar o saldo em aberto como valor autoritativo.
-- settlements: cada pagamento/recebimento individual, com valor, conta e data efetiva; `financial_operation_id` ou `installment_id` preenchido, nunca ambos. A proposta é impor exatamente uma origem com CHECK e FKs compostas por utilizador. Não incorporar várias liquidações num único campo agregado. O limite de soma é validado no caso de uso sob transação/lock, pois depende de múltiplas linhas.
+- settlements: cada pagamento/recebimento individual, com valor, conta e data efetiva; `financial_operation_id` ou `installment_id` preenchido, nunca ambos. O contrato físico impõe exatamente uma origem com CHECK e FKs compostas por utilizador. Não incorporar várias liquidações num único campo agregado. O limite de soma é validado no caso de uso sob transação/lock, pois depende de múltiplas linhas.
 - idempotency_records: registo técnico de comandos financeiros por utilizador, tipo de comando e chave; guarda hash canónico do payload, referência do resultado confirmado e timestamp. UNIQUE `(user_id, command_type, idempotency_key)`. Não guarda o payload bruto nem dados desnecessários; permanece enquanto o facto financeiro de origem for retido.
 - account_opening_balances: registo original de abertura por conta, corrigível/removível conforme regra aprovada. Deve existir no máximo um registo vigente por conta; correções preservam histórico técnico.
 - transfers: operação única com conta de origem, conta de destino, valor e data efetiva. Não criar entidade de pernas com estados independentes; os efeitos são derivados atomicamente da transferência.
@@ -128,13 +128,13 @@ Este baseline fecha a fronteira lógica do modelo físico para a V1. Não é um 
 - invoice_payment_reversals e invoice_payment_reversal_allocations: reversões efetivas ligadas ao pagamento original e às alocações repostas.
 - card_refunds: estornos comerciais ligados à compra e ao ciclo de destino; aplicações/créditos devem ser identificáveis sem duplicação.
 - card_credit_applications: aplicação individual de cada crédito a uma obrigação/fatura, com unicidade que impeça aplicar o mesmo crédito mais de uma vez.
-- card_credit_sources: origens de crédito rastreáveis (estorno, desconto de antecipação, excedente de pagamento/correção), com montante original e saldo derivado ainda não aplicado.
+- card_credit_sources: origens de crédito rastreáveis (estorno, desconto de antecipação, excedente de pagamento/correção), com montante original. O montante aplicado e o saldo credor disponível são derivados das alocações; não manter uma coluna de saldo independente.
 - card_credit_reversal_applications: ligação entre reversão de pagamento e aplicações de crédito que devem ser desfeitas; identifica a fatura cujo saldo em aberto é restaurado. Crédito ainda não aplicado é retirado diretamente da origem.
 
 - installment_advances: antecipação e seleção contígua das prestações; a relação com prestações/ciclos deve permitir reconstruir a distribuição e cancelar/editar atomicamente.
 - future_installment_cancellations: registo de cancelamento explícito de prestações ainda não faturadas, quando necessário para preservar a origem e impedir regeneração.
 
-Esta decomposição separa agregados com ciclos de vida distintos. Não exige que cada conceito tenha obrigatoriamente uma tabela se a auditoria de constraints demonstrar uma representação relacional mais simples sem perder integridade.
+Esta decomposição separa agregados com ciclos de vida distintos. Os nomes/tabelas podem ser ajustados na implementação, desde que preservem os ciclos de vida, a propriedade, as relações tipadas e todas as constraints/invariantes do baseline.
 
 #### Efeitos de conta e integridade referencial
 
@@ -153,15 +153,16 @@ A utilização de `account_effects` como projeção derivada com FKs tipadas foi
 - Saldo de abertura pode ser corrigido/removido no registo original, mantendo histórico técnico no backend. Esse histórico não constitui um movimento financeiro compensatório.
 - Preferir restrições FK explícitas (RESTRICT/NO ACTION) em relações financeiras; evitar CASCADE indiscriminado em entidades com efeitos, pagamentos, alocações ou histórico.
 
-### Decisões técnicas ainda abertas nesta modelação
+### Verificações dependentes da implementação
 
-As decisões de efeitos e read models estão centralizadas em `07 — Dados e efeitos financeiros`. Permanecem nesta arquitetura apenas as decisões físicas gerais:
-- confirmação da decomposição das tabelas de domínio e das fronteiras entre agregados;
-- confirmação da estratégia de IDs e chaves estrangeiras, incluindo compatibilidade com o Starter Kit e serialização segura na API;
-- política de exclusão física, arquivamento e retenção dos registos de origem, sem perda de efeitos efetivos;
-- índices e ordem de locks validados a partir das consultas e comandos financeiros reais.
+As decisões de modelação e integridade estão fechadas neste documento. Depois da criação da fundação, ainda será necessário executar:
+- criação das migrations InnoDB e prova das FKs compostas, CHECKs, índices únicos e regras RESTRICT/NO ACTION em MySQL 8.4 real;
+- testes concorrentes em conexões MySQL independentes para liquidações, alocações, créditos, reversões, transferências e idempotência;
+- medição de consultas, índices e planos de execução com dados representativos, antes de decidir se algum read model deve ser materializado;
+- reconstrução/reconciliação de account_effects e read models, com evidência de que o processo é idempotente e não altera factos de origem.
 
-A especificação detalhada de módulos e responsabilidades está em `04 — Arquitetura`. Estas decisões devem ser fechadas antes de migrations, sem acrescentar estados ou funcionalidades não aprovados.
+Estes pontos são critérios de execução/aceitação, não decisões em aberto da Fase 6 nem autorização para criar migrations.
+
 ### Referência histórica de compatibilidade
 
 A matriz e os detalhes da auditoria do Orbe anterior/Mobills estão em [referências/compatibilidade-orbe-mobills.md](referencias/compatibilidade-orbe-mobills.md). A referência é histórica e não normativa. O modelo V2 deste documento e as decisões funcionais de 02 prevalecem sobre qualquer comportamento antigo.
@@ -244,57 +245,22 @@ A tabela uniforme foi aceite para servir as consultas temporais de saldo por con
 4. Cada efeito tem exatamente uma origem tipada e válida; polimorfismo livre `source_type/source_id` sem FK não é aceite.
 5. Transferências produzem exatamente dois efeitos opostos, na mesma transação, um por cada perna.
 6. Existe processo idempotente de reconstrução e reconciliação que compara efeitos derivados com os factos de origem.
-7. O desenho físico das FKs, constraints e chaves compostas será validado em MySQL 8.4 antes de migrations. Essa validação pode ajustar a forma física, mas não reabre a decisão de usar uma projeção derivada com integridade referencial.
+7. O desenho físico das FKs, constraints e chaves compostas está consolidado no contrato MySQL 8.4 deste documento. A sua prova executável ocorre antes da aceitação das migrations, sem reabrir a decisão de usar uma projeção derivada com integridade referencial.
 
 A aprovação é arquitetural. Não autoriza implementação; esta permanece bloqueada até à conclusão da Fase 7 e autorização expressa do utilizador.
-## 2.1. Desenho físico recomendado para account_effects
+## 2.1. Resumo da decisão física de account_effects
 
-### Colunas e origens tipadas
+A decisão de usar account_effects como projeção derivada com FKs tipadas está aprovada. A tabela contém uma linha por efeito, com utilizador, conta, data efetiva, direção, montante positivo e origem tipada exclusiva. Transferências usam duas linhas, identificadas por transfer_id + transfer_leg (OUT/IN).
 
-A proposta física mantém uma linha por efeito de conta, com:
-- `id`;
-- `user_id` não nulo;
-- `account_id` não nulo;
-- `effective_date` (data efetiva civil);
-- `direction` (`IN` ou `OUT`);
-- `amount` DECIMAL(19,2), estritamente positivo;
-- referências de origem tipadas, anuláveis: `settlement_id`, `transfer_id`, `account_opening_balance_id`, `invoice_payment_id`, `invoice_payment_reversal_id`;
-- `transfer_leg` anulável, obrigatório apenas quando a origem é transferência.
+As constraints de propriedade, unicidade, exatamente uma origem, associação conta/origem e limites das CHECKs estão consolidadas em **Fecho técnico do modelo e constraints MySQL 8.4**, no final deste documento. Essa secção é a especificação normativa única do modelo físico; este resumo não cria uma segunda variante.
 
-A constraint CHECK deve exigir exatamente uma das cinco referências de origem preenchida. Outra CHECK exige `transfer_leg` não nulo se e só se `transfer_id` estiver preenchido. Direção, conta, data e montante são projeção derivada e só podem ser escritos pelo caso de uso transacional que escreve o facto original.
-
-### Integridade referencial e propriedade
-
-- Cada tabela de origem deve expor uma chave única composta `(user_id, id)`.
-- `account_effects` deve ter FK composta `(user_id, account_id)` para `accounts(user_id, id)`.
-- Cada referência de origem deve ter FK composta `(user_id, <origin_id>)` para a respetiva tabela de origem.
-- Isto impede que um efeito de um utilizador aponte para conta ou origem de outro utilizador, mesmo que o ID isolado seja conhecido.
-- As colunas de FK devem ter tipos, sinal e tamanho compatíveis; os índices necessários devem ser explícitos e nomeados.
-- Usar RESTRICT/NO ACTION para impedir apagar factos com efeitos dependentes. A correção/remover do facto deve primeiro corrigir/remover os efeitos na mesma transação.
-
-### Unicidade
-
-- Cada liquidação, saldo de abertura, pagamento de fatura e reversão efetiva pode originar no máximo um efeito correspondente; criar UNIQUE sobre a referência tipada de cada uma dessas origens.
-- Transferência origina duas linhas; criar UNIQUE em `(user_id, transfer_id, transfer_leg)`, com `transfer_leg` limitado a `OUT` ou `IN`.
-- Índices UNIQUE com referências nulas devem ser verificados no schema real, considerando a semântica MySQL de valores NULL. A CHECK de exatamente uma origem impede linha sem origem ou com origens múltiplas.
-- Não criar coluna polimórfica `source_type/source_id` como substituto das FKs.
-
-### Limite da garantia relacional
-
-As constraints conseguem garantir origem tipada existente, uma única origem, propriedade por utilizador, unicidade e conta existente/proprietária. Não conseguem, com uma CHECK simples, validar que a conta de uma perna `OUT` é exatamente a conta de origem da transferência e que a perna `IN` é exatamente a conta de destino, pois essa comparação depende de outra tabela.
-
-Essa correspondência deve ser validada no comando de transferência, sob lock, e novamente pelo processo de reconciliação. Não introduzir triggers nesta fase para contornar essa fronteira. Se o desenho físico demonstrar uma forma relacional simples de impor também essa correspondência sem duplicar fonte de verdade, avaliá-la antes do congelamento do schema.
-
-### Compatibilidade MySQL 8.4
-
-A documentação oficial confirma suporte de InnoDB a FKs simples/compostas e suporte a CHECK constraints. As FKs exigem colunas compatíveis e índices; CHECK é avaliada em INSERT/UPDATE e não pode usar subqueries. O InnoDB verifica FKs imediatamente, não de forma diferida; por isso, comandos devem ordenar as escritas para satisfazer cada constraint a cada instrução, sem depender de validação apenas no commit. Não usar `MATCH FULL` como mecanismo de integridade: MySQL não lhe dá a semântica standard esperada.
-
-Referências oficiais:
-- [MySQL 8.4 — FOREIGN KEY Constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html)
-- [MySQL 8.4 — CHECK Constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html)
-- [MySQL 8.4 — FOREIGN KEY Constraint Differences](https://dev.mysql.com/doc/refman/8.4/en/ansi-diff-foreign-keys.html)
-
-O desenho é uma especificação técnica recomendada, não DDL aprovado. Antes de migrations, rever a viabilidade exata das constraints e testar a criação/atualização em MySQL 8.4 real.
+As invariantes funcionais são:
+- os factos de domínio continuam a ser a única fonte de verdade;
+- account_effects não tem CRUD nem edição independente;
+- a escrita/correção/remoção do efeito ocorre na mesma transação do facto;
+- FKs tipadas e compostas impedem efeitos órfãos ou associados a outro utilizador;
+- uma liquidação, abertura, pagamento de fatura ou reversão origina no máximo um efeito; uma transferência origina exatamente duas pernas;
+- qualquer diferença entre migration e este contrato deve ser corrigida antes de aceitar a implementação.
 
 ## 3. Semântica dos read models
 
