@@ -2,7 +2,7 @@
 
 ## Princípio
 Os registos explicitamente introduzidos pelo utilizador são a fonte de verdade operacional. Os contratos da API recebem esses dados, validam a sua consistência e aplicam os efeitos financeiros. A API não depende de consulta automática a bancos, comerciantes ou emissores para confirmar pagamentos, devoluções, créditos ou cancelamentos. Integrações externas futuras exigem decisão explícita.
-Manter os contratos existentes do Orbe anterior como referência inicial, salvo necessidade concreta identificada durante a análise. Não redesenhar contratos por preferência ou antecipação.
+Usar os contratos do Orbe anterior como inventário e evidência histórica para comparação, não como contratos-padrão a copiar. Reutilizar apenas os conceitos e padrões cuja compatibilidade com as regras V2 esteja demonstrada; adaptar ou substituir os restantes conforme a matriz de compatibilidade deste documento. Não redesenhar contratos por preferência ou antecipação: qualquer mudança deve responder a uma incompatibilidade concreta com um requisito aprovado da V2.
 
 A documentação atual não contém ainda uma especificação completa dos endpoints do V2. Os contratos devem ser recuperados e avaliados antes da implementação.
 
