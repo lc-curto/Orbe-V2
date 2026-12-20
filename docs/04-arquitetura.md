@@ -86,6 +86,20 @@ A documentação oficial consultada para o Laravel React Starter Kit confirma a 
 - Não introduzir React Router, Redux ou Zustand sem necessidade arquitetural demonstrável.
 - Não criar design system independente; definir tema MUI e componentes de domínio estritamente necessários.
 
+## Auditoria técnica do Orbe anterior — referência, não migração
+
+A documentação e o schema do repositório `lc-curto/Orbe` foram consultados como referência para a Fase 6. Os seguintes padrões técnicos são candidatos a reaproveitamento, sujeitos à compatibilidade com as regras da V2:
+- MySQL 8.4 LTS/InnoDB como base transacional; coerente com a direção atual da V2.
+- Modelo de operação separado dos lançamentos/efeitos financeiros, com destino explícito e integridade referencial; útil como referência para preservar a distinção entre obrigação e liquidação.
+- Operações financeiras multi-registo executadas atomicamente, com validações dentro da transação, locks em ordem consistente e idempotência para comandos que podem ser repetidos.
+- Saldos e projeções derivados dos registos financeiros; qualquer materialização/cache deve ser reconstruível e reconciliável.
+- Isolamento por utilizador validado no servidor, sem confiar nos IDs enviados pelo cliente.
+- Precisão anterior ARC-003: DECIMAL(19,4), aritmética decimal exata e proibição de float/double. Esta decisão é uma referência técnica anterior; a escala canónica e as regras de arredondamento da V2 continuam pendentes de validação específica.
+
+Não copiar diretamente endpoints, payloads, estados ou entidades do Orbe anterior. O contrato antigo foi desenvolvido por fases e contém comportamentos que não correspondem necessariamente às regras V2 já aprovadas. A reutilização exige matriz explícita de compatibilidade.
+
+**Finding de datas/timezone:** a documentação anterior regista que o timezone por utilizador não estava implementado e que UTC era usado como fallback técnico. A V2 não deve herdar silenciosamente essa limitação: antes de fechar contratos que dependam de 'hoje', vencimento, fecho de fatura ou recomposição diária da Rota, definir uma política canónica de timezone e de datas civis.
+
 ## Dados financeiros
 ## PWA (Progressive Web App)
 
