@@ -88,12 +88,12 @@ A documentação consultada é útil como referência de utilização e de compo
 6. Tags, planejamento mensal, transferências recorrentes, lembretes individuais de hora e a integração automática de cartões por Open Finance não devem ser adicionados por comparação com o Mobills: não pertencem ao âmbito V1 atualmente aprovado.
 7. A existência de código antigo ou de documentação do Mobills nunca é suficiente para declarar uma funcionalidade V2 concluída. A decisão final continua nos documentos funcionais V2.
 
-### Lacunas que permanecem antes de fechar os contratos
+### Fronteiras ainda não implementadas ou por validar
 
-- **Contratos de comandos financeiros:** foram inicialmente organizados em `09 — Contratos de comando` durante a fase de investigação e posteriormente integrados em `06 — API e contratos`. O fecho de campos, envelopes e códigos estáveis continua pendente conforme a secção de pendências desse documento.
-- **Read models:** foram inicialmente organizados em `10 — Contratos de leitura` durante a fase de investigação e posteriormente integrados em `06 — API e contratos`. O fecho dos campos, granularidade temporal, paginação e filtros continua pendente conforme a secção de pendências desse documento.
-- **API da futura aplicação nativa:** confirmar estratégia Sanctum, versionamento e envelope de erros/respostas quando os contratos de domínio estiverem definidos. A Web V1 continua em Inertia; não criar API REST paralela para a própria Web.
+- **Rotas concretas e integração Fortify:** os contratos de domínio, os campos dos read models e os envelopes de transporte estão fechados em `06 — API e contratos`. Os paths/names efetivos serão inventariados após gerar o Starter Kit e executar `php artisan route:list`; não presumir a saída antes do scaffold.
+- **API da futura aplicação nativa:** o envelope REST e as convenções de request estão definidos em `06`. A exposição efetiva de rotas REST, versionamento e autenticação Sanctum será fechada quando React Native/Expo entrar no âmbito. A Web V1 continua em Inertia; não criar API REST paralela para a própria Web.
 - **Notificações:** permanecem pendentes os canais, antecedência, frequência de repetição e preferências. O âmbito de eventos elegíveis está aprovado.
+- **Rota Financeira:** as regras e read model aprovados permanecem nas secções próprias de `02`, `03`, `06` e `07`. A revisão específica do efeito da conta associada ao cartão está reservada à validação do utilizador; este apêndice não decide esse comportamento.
 
 ### Referências oficiais do Mobills consultadas
 
