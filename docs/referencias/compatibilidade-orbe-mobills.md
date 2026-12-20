@@ -118,3 +118,34 @@ A documentação consultada é útil como referência de utilização e de compo
 - Planejamento mensal — atualização indicada: 2026. https://ajuda.mobills.com.br/artigo/17042787020443-entendendo-melhor-o-planejamento-mensal.html
 
 Esta investigação é uma referência de desenho e compatibilidade. Não autoriza migrations, endpoints ou implementação funcional e não altera as decisões V2 aprovadas.
+
+
+## Benchmark Mobills — documentação oficial consultada em 20/12/2026
+
+A pesquisa desta revisão utilizou artigos oficiais da Central de Ajuda Mobills. Os artigos abaixo sustentam os campos e passos dos fluxos de referência. As regras que passam a valer no Orbe são as adaptações normativas registadas em `02`, `03`, `06` e `07`; a documentação Mobills não substitui decisões já aprovadas para o Orbe.
+
+| Tema | Referência oficial | Atualização indicada pela fonte | Adaptação no Orbe V2 |
+|---|---|---:|---|
+| Criar conta manual | [Como criar uma conta manual?](https://ajuda.mobills.com.br/artigo/360050765353-como-criar-uma-conta-manual.html) | 19/08/2026 | Nome, tipo e possibilidade de saldo inicial; Orbe cria um registo de abertura separado e não mantém saldo editável. Sem integração/importação. |
+| Despesa/receita comum | [Como criar uma despesa ou receita comum?](https://ajuda.mobills.com.br/artigo/360049489133-como-criar-uma-despesa-ou-receita-comum.html) | 26/09/2026 | Valor, data, categoria, conta e distinção pago/pendente; Orbe mantém compromisso e liquidação separados e permite liquidação inicial parcial/total atómica. |
+| Recorrências | [Como criar uma receita/despesa fixa ou repetida?](https://ajuda.mobills.com.br/artigo/360049589033-como-criar-uma-receita-despesa-fixa-ou-repetida.html) | 28/09/2026 | Repetição indefinida ou por quantidade de ocorrências; Orbe usa frequência semanal, mensal ou anual, sem diária, e sem recorrência de transferências. |
+| Editar recorrências | [Como editar uma receita/despesa fixa ou repetida?](https://ajuda.mobills.com.br/artigo/360049600313-como-editar-uma-receita-despesa-fixa-ou-repetida.html) | 26/09/2026 | Âmbitos de edição de ocorrência; Orbe preserva liquidações efetivas e só altera saldo não liquidado. |
+| Categorias | [Como criar categorias para despesas e receitas?](https://ajuda.mobills.com.br/artigo/360051317613-como-criar-categorias-para-despesas-e-receitas.html) | 20/08/2026 | Gestão separada de Despesas/Receitas; Orbe acrescenta natureza obrigatória Fixa/Variável. |
+| Subcategorias | [Como criar uma subcategoria?](https://ajuda.mobills.com.br/artigo/360051312013-como-criar-uma-subcategoria.html) | 20/09/2026 | Relação categoria/subcategoria; Orbe limita a hierarquia a um nível. |
+| Editar categorias | [Como editar uma categoria?](https://ajuda.mobills.com.br/artigo/360051318853-como-editar-uma-categoria.html) | 04/11/2026 | Nome, ícone, arquivo e movimentação entre categorias; Orbe conserva as regras próprias de natureza e histórico. |
+| Criar cartão manual | [Como criar um cartão de crédito manual?](https://ajuda.mobills.com.br/artigo/360049719974-como-criar-um-cartao-de-credito-manual.html) | 15/10/2026 | Nome, limite, fechamento, vencimento, bandeira e conta associada; no Orbe a conta preferida é opcional e apenas pré-preenche o pagamento. |
+| Criar compra no cartão | [Como criar uma despesa no cartão de crédito manual?](https://ajuda.mobills.com.br/artigo/360052676093-como-criar-uma-despesa-no-cartao-de-credito-manual.html) | 29/08/2024 | Descrição, data, valor, categoria, cartão e fatura. Orbe não importa Tags, anexos, transações ignoradas ou despesas fixas de cartão. |
+| Compra parcelada no cartão | [Como criar uma transação parcelada no cartão de crédito manual](https://ajuda.mobills.com.br/artigo/44243003508123-como-criar-uma-transacao-parcelada-no-cartao-de-credito-manu.html) | 22/10/2026 | Valor total, data, descrição, cartão, fatura e quantidade de parcelas; criação das parcelas nas faturas seguintes. |
+| Limite do cartão | [Como funciona o limite do cartão de crédito?](https://ajuda.mobills.com.br/artigo/360051954994-como-funciona-o-limite-do-cartao-de-credito.html) | 17/09/2026 | Limite comprometido pelo valor total da compra parcelada, não apenas pela prestação do mês; pagamentos recuperam limite. |
+| Pagamento de fatura | [Como pagar uma fatura do cartão de crédito?](https://ajuda.mobills.com.br/artigo/360052894033-como-pagar-uma-fatura-do-cartao-de-credito.html) | 19/10/2026 | Fluxo de pagamento no detalhe da fatura. |
+| Pagamentos parciais/adiantados | [Qual a diferença entre Pagamento Parcial, Adiantado e Total?](https://ajuda.mobills.com.br/artigo/360051948374-qual-a-diferenca-entre-pagamento-parcial-adiantado-e-total.html) | 27/10/2026 | Distingue pagamento antecipado de pagamento após fechamento e documenta o tratamento Mobills de saldo parcial. Orbe não copia o rollover automático nem a agregação de parcelas pagas. |
+| Conta usada no pagamento | [Como escolher a conta que usarei para fazer o pagamento das faturas do cartão?](https://ajuda.mobills.com.br/artigo/360053310333-como-escolher-a-conta-que-usarei-para-fazer-o-pagamento-das.html) | 04/08/2026 | Seleção da conta no pagamento; Orbe permite conta preferida pré-selecionada, sem a tornar obrigatória. |
+| Cartão padrão | [Como escolher um cartão como padrão?](https://ajuda.mobills.com.br/artigo/4407880254235-como-escolher-um-cartao-como-padrao.html) | 22/08/2026 | Pré-seleção de cartão em novas compras; Orbe trata-o como conveniência, não como restrição. |
+
+### Limites da adaptação
+
+- O Mobills usa um modelo em que o pagamento parcial de fatura pode encerrar a fatura e transportar o residual para o ciclo seguinte. O Orbe mantém o saldo na fatura original e permite vários pagamentos, por decisão funcional já aprovada.
+- O Mobills usa uma conta associada ao cartão como referência de pagamento. No Orbe, a conta preferida é apenas um valor predefinido do formulário; o utilizador pode escolher outra conta ativa em cada pagamento.
+- O Mobills aceita etiquetas/Tags, anexos, opções de ignorar transações e despesas fixas de cartão em determinados fluxos. O Orbe não incorpora esses elementos na V1.
+- O Mobills documenta a utilização do limite pelo valor total da compra parcelada. O Orbe adota essa semântica para o principal ainda em dívida, incluindo prestações futuras não faturadas.
+- O Mobills permite frequência diária em alguns fluxos. O Orbe V1 mantém apenas frequências semanais, mensais e anuais, conforme decisão de produto.
