@@ -49,7 +49,10 @@ Direção técnica:
 - MySQL 8.4 LTS;
 - MUI X Charts Community;
 - Laravel Excel para futuras exportações;
-- futura aplicação mobile: React Native + Expo + TypeScript.
+- V1: aplicação web React/TypeScript/Inertia entregue também como PWA instalável.
+- Evolução futura: aplicação mobile nativa com React Native + Expo + TypeScript, sem substituir a PWA nem duplicar as regras financeiras.
+- A futura aplicação nativa consumirá a mesma API/backend Laravel e respeitará os mesmos contratos, regras de domínio, autorização e fonte única de verdade. A partilha de tipos, validações não sensíveis ao ambiente e lógica de apresentação independente de plataforma poderá ser avaliada; não pressupor partilha de componentes MUI/React DOM com React Native.
+- React Native/Expo não faz parte do escopo de implementação da V1; manter a arquitetura e os contratos preparados para essa evolução, sem antecipar infraestrutura ou abstrações que não tenham necessidade atual.
 
 A documentação oficial consultada para o Laravel React Starter Kit confirma a combinação React 19, TypeScript e Inertia 3. As versões exatas de Laravel, MUI, Emotion, MySQL e bibliotecas auxiliares devem ser validadas por compatibilidade no momento de criar a fundação. Não presumir que todas as versões propostas são automaticamente compatíveis.
 
@@ -86,7 +89,7 @@ A documentação oficial consultada para o Laravel React Starter Kit confirma a 
 ## Dados financeiros
 ## PWA (Progressive Web App)
 
-A V1 deve ser concebida como uma PWA instalável, mantendo a aplicação web como produto principal e uma única base de código React/TypeScript/Inertia. A instalação é uma forma de acesso à mesma aplicação, não uma aplicação ou cliente financeiro separado.
+A V1 deve ser concebida como uma PWA instalável, mantendo a aplicação web como produto principal e uma única base de código React/TypeScript/Inertia. A instalação é uma forma de acesso à mesma aplicação, não uma aplicação ou cliente financeiro separado. Esta é a primeira etapa da estratégia multiplataforma aprovada: no futuro, o produto poderá evoluir também para uma aplicação nativa com React Native + Expo, consumindo o mesmo backend e os mesmos contratos da API.
 
 ### Objetivos
 - Permitir instalação no Android, iOS/iPadOS e desktop nos navegadores/plataformas compatíveis.
