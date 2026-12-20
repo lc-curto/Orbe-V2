@@ -2,7 +2,7 @@
 
 Capturas do Mobills em mobile, recolhidas para orientar a preparação da interface Principal do Orbe V2. São referências observadas, não requisitos funcionais autónomos. As decisões e regras do Orbe em `docs/01-produto.md`, `docs/02-regras-financeiras.md` e `docs/03-interface.md` prevalecem sempre.
 
-As imagens mantêm o conteúdo original das capturas. A ordem abaixo segue a navegação e as secções observadas; não representa uma especificação de comportamento.
+As imagens mantêm o conteúdo original das capturas. A ordem abaixo acompanha as secções observadas; não representa uma especificação de comportamento.
 
 ## Resumo e visão geral
 
@@ -16,6 +16,8 @@ Vista inicial com seletor de mês, saldo em contas, receitas e despesas e iníci
 
 ![Principal: secções inferiores](./02-principal-seccoes-inferiores.jpg)
 
+![Principal: secções inferiores — segunda captura](./02-principal-seccoes-inferiores-variacao.jpg)
+
 Continuação da página Principal, com cartões, categorias e conteúdo apresentado abaixo do resumo.
 
 ## Pendências, contas e cartões
@@ -28,7 +30,7 @@ Vista da área de pendências e alertas, incluindo despesas pendentes.
 
 ### 04 — Pendências com seleção
 
-![Pendências com seleção](./04-pendencias-selecao.jpg)
+![Pendências com seleção](./04-pendencias-com-selecao.jpg)
 
 Lista de despesas pendentes com seleção de itens e ações disponíveis na parte inferior.
 
