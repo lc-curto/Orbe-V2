@@ -35,6 +35,7 @@ Não apresentar as duas simultaneamente nem criar dois acessos independentes na 
 
 Em Mais → Configurações → Preferências estarão disponíveis:
 - **Aparência:** Claro, Escuro ou Automático. Automático acompanha a preferência do sistema operativo/navegador em tempo real; Claro e Escuro são escolhas manuais e prevalecem sobre o sistema. A predefinição para novos utilizadores é Automático. A escolha persiste por utilizador entre sessões e dispositivos.
+- **Moeda principal:** permite alterar a moeda global escolhida no onboarding. A alteração muda a apresentação dos montantes, sem conversão cambial nem recálculo dos valores armazenados. Não existe seleção de moeda por conta.
 - **Visualização padrão de Transações:**
   - Movimentos: abrir a experiência de Movimentos ao entrar em Transações.
   - Rota Financeira: abrir a experiência da Rota Financeira ao entrar em Transações.
@@ -81,13 +82,22 @@ Estados vazios são próprios de cada bloco, sem valores fictícios. Sem contas:
 - Encerrar exige saldo calculado igual a zero e ausência de operações pendentes que ainda dependam da conta. Se existir saldo, a interface deve orientar o registo da movimentação real correspondente, sem criar um ajuste automático. O encerramento preserva o histórico e impede novas operações.
 - Excluir definitivamente só está disponível quando não existe qualquer histórico financeiro associado. Contas com histórico devem ser arquivadas ou encerradas, nunca eliminadas.
 
-## Mais
-Organização em grupos, não lista única. Estrutura preliminar:
-- Gestão financeira: Contas, Categorias.
-- Análises: Relatórios.
-- Configurações: preferências, perfil e segurança.
+## Mais — estrutura aprovada para a V1
+A área Mais apresenta entradas organizadas em três grupos, sem uma lista única e sem níveis adicionais desnecessários:
 
-Contas também é acessível pelo bloco Contas do Dashboard. A estrutura final de Mais continua pendente.
+**Gestão financeira**
+- **Contas:** gestão das contas ativas e acesso às contas arquivadas. Também é acessível pelo bloco Contas do Dashboard.
+- **Categorias:** gestão das categorias e subcategorias de Despesas e Receitas.
+
+**Análises**
+- **Relatórios:** acesso aos três relatórios predefinidos da V1 — Despesas, Receitas e Receitas versus Despesas.
+
+**Configurações**
+- **Preferências:** aparência (Claro, Escuro ou Automático), moeda principal, visualização padrão de Transações e ocultação global de valores.
+- **Perfil:** nome de apresentação e e-mail de acesso. Também é acessível pelo atalho no cabeçalho do Dashboard; ambos os acessos conduzem ao mesmo perfil.
+- **Segurança:** alteração e recuperação de palavra-passe, verificação de e-mail e autenticação de dois fatores opcional através do Laravel Fortify.
+
+Cartões permanece como área principal na navegação inferior, não sendo duplicada em Mais. Notificações não são adicionadas à estrutura até estarem definidas e aprovadas.
 
 ### Perfil
 - O perfil contém apenas nome de apresentação e e-mail de acesso.

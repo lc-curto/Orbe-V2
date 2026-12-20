@@ -19,6 +19,7 @@
 - Preferência V1 aprovada para ocultação de valores: controlo global que oculta/revela os montantes apresentados nas áreas da aplicação. A escolha persiste por utilizador entre sessões e dispositivos e não modifica dados nem cálculos financeiros.
 - Aparência V1 aprovada: uma identidade visual com modos Claro, Escuro e Automático. Automático acompanha a preferência do sistema; é a predefinição para novos utilizadores. Claro/Escuro são escolhas manuais. A escolha persiste por utilizador e sincroniza entre sessões/dispositivos; o modo de cor não altera dados ou efeitos financeiros.
 - Segurança da conta V1 aprovada: autenticação de dois fatores (2FA) opcional por utilizador, através do Laravel Fortify incluído no Laravel React Starter Kit. A ativação exige confirmação TOTP; ativar/desativar exige confirmação da palavra-passe; os códigos de recuperação são geridos pelo Fortify. Não desenvolver solução própria nem tornar o 2FA obrigatório.
+- Navegação de Mais aprovada para a V1: Gestão financeira (Contas, Categorias), Análises (Relatórios) e Configurações (Preferências, Perfil, Segurança). Contas e Perfil mantêm os atalhos já definidos no Dashboard. Cartões permanece na navegação principal; não é duplicado em Mais. Notificações não entram no menu antes de o respetivo escopo ser aprovado.
 - Planejamento mensal e Tags excluídos.
 - Compras no cartão são geridas em Cartões/Faturas; a Rota considera faturas consolidadas.
 - Compras parceladas no cartão: após criação, a unidade operacional é a prestação; editar uma prestação não redistribui automaticamente as restantes. Uma prestação já faturada não pode ser cancelada ou removida por ação autónoma; usar edição individual do valor, correção/remoção da compra original lançada por engano ou estorno quando houve devolução.
@@ -54,7 +55,7 @@
 
 ## Pendências prioritárias
 
-1. Mais: estrutura final, preferências e segurança; perfil aprovado. Notificações permanecem como pendência própria.
+1. Notificações: canais, antecedência e preferências. A estrutura de Mais, as preferências gerais, o perfil e a segurança estão aprovados.
 2. Desktop: experiência das áreas e formulários.
 3. Dados: instituições, bandeiras e moedas. Categorias/subcategorias concluídas como decisão de produto; falta apenas refletir o modelo nos contratos e no desenho técnico.
 4. Notificações: canais, antecedência e preferências.
