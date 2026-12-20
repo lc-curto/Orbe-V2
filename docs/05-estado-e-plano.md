@@ -77,50 +77,31 @@ Material de investigação histórica fica em referências complementares e não
 - Referências de categorias: Mobills documenta categorias iniciais para despesas e receitas, subcategorias e reclassificação entre categoria/subcategoria; também documenta arquivamento e alerta que a exclusão pode apagar transações associadas. Fontes: [Categorias e subcategorias predefinidas](https://www.mobills.com.br/blog/mobills/como-utilizar-o-mobills/), [Criar subcategoria](https://ajuda.mobills.com.br/artigo/360051312013-como-criar-uma-subcategoria), [Mover lançamentos](https://ajuda.mobills.com.br/artigo/360051410573-como-mover-lancamentos-entre-categorias-e-subcategorias.html), [Arquivar subcategoria](https://ajuda.mobills.com.br/artigo/19450459978651-como-arquivar-desarquivar-ou-excluir-uma-subcategoria).
 - Referências sobre natureza fixa/variável: Chase define despesas fixas como compromissos que tendem a manter-se estáveis e variáveis como despesas que oscilam, e indica que a mesma distinção pode ser aplicada a receitas (salário estável versus trabalho/ganhos variáveis). YNAB usa definições semelhantes para despesas fixas e variáveis. Monarch adota uma convenção diferente em alguns casos — por exemplo, utilities podem ser tratadas como despesas fixas no seu modelo de Flex Budget, mesmo quando o valor mensal varia ligeiramente. O Orbe usa a definição aprovada pelo utilizador: eletricidade e água são variáveis. Fontes: [Chase — Budget spreadsheet](https://www.chase.com/personal/banking/education/budgeting-saving/budget-spreadsheet), [YNAB — What is a Variable Expense?](https://www.ynab.com/blog/what-is-a-variable-expense), [Monarch — Using Flex Budgeting](https://help.monarch.com/hc/en-us/articles/32125337244052-Using-Flex-Budgeting).
 
-## Pendências para consolidação técnica e auditoria final
+## Pendências fora do fecho documental da Fase 6
 
-As pendências abaixo não reabrem as decisões funcionais já aprovadas na fase 5:
+As especificações técnicas da Fase 6 estão concluídas. Permanecem assuntos que pertencem a outras decisões/fases e não devem ser usados para reabrir a arquitetura fechada:
 
-1. **Notificações:** canais de entrega, janela de antecedência, frequência de repetição para obrigações vencidas e preferências de ativação pelo utilizador. O âmbito dos eventos está aprovado; faltam os parâmetros de entrega.
-2. **Desktop:** completar, na revisão de interface, os detalhes responsivos das áreas e formulários sem alterar os comportamentos funcionais já aprovados.
-3. **Dados de referência:** instituições, bandeiras e lista de moedas suportadas. Categorias/subcategorias estão concluídas como decisão de produto; falta consolidar o modelo técnico.
-4. **Engenharia:** implementar e testar a política monetária aprovada (montantes finais DECIMAL(19,2), cálculos intermediários até quatro casas, HALF UP / HALF AWAY FROM ZERO e conservação de totais), política de timezone/datas civis, contratos, CI, branches, anexos e implantação.
-5. **PWA e evolução nativa:** fechar desenho técnico e critérios de aceitação da PWA V1 (manifest, instalação, Service Worker, cache seguro, experiência offline, atualização e matriz de compatibilidade). Preparar os contratos da API para futura aplicação React Native + Expo, sem incluir essa aplicação no escopo da V1. Operações financeiras offline ficam fora da primeira entrega; Web Push depende da decisão dos canais e parâmetros de notificações.
+1. **Rota Financeira:** preservar a especificação e a interface atuais. A revisão específica desta área fica reservada à validação do utilizador; não alterar regras, payloads, projeção, navegação ou interface da Rota antes dessa revisão.
+2. **Notificações:** o âmbito dos eventos elegíveis está aprovado. Canais, antecedência, repetição, permissões e preferências de ativação continuam por decidir. Não criar endpoints, jobs ou infraestrutura de push antes dessa decisão. A pendência não bloqueia a arquitetura/API financeira.
+3. **Desktop:** a experiência de desktop não deve copiar a implementação de desktop do Mobills. O trabalho de referência desta etapa mantém-se mobile/tablet; a experiência desktop exige desenho próprio e não bloqueia o fecho da Fase 6.
+4. **Catálogo de referência:** a lista exata de moedas suportadas e eventuais catálogos visuais (por exemplo, bandeiras de cartão) podem ser fechados na implementação/configuração, sem introduzir integrações externas nem alterar a regra de moeda global.
 
 ## Processo de decisão
-Para cada pendência:
-1. Consultar Mobills quando relevante.
-2. Comparar com regras/código do Orbe anterior.
-3. Separar o que está documentado, observado e inferido.
-4. Apresentar recomendação e consequências.
-5. Obter decisão explícita do utilizador.
-6. Atualizar os documentos afetados.
+
+Para qualquer nova decisão de produto:
+1. consultar fontes/referências relevantes;
+2. separar comportamento observado, regra aprovada e inferência técnica;
+3. apresentar impactos e alternativas quando a decisão alterar comportamento;
+4. aguardar decisão explícita do utilizador;
+5. atualizar todos os documentos afetados.
 
 ## Regra de continuidade para agentes
-Antes de iniciar uma tarefa, ler README e documentos relevantes. Declarar o escopo e as decisões que o fundamentam. Não preencher lacunas com invenções. Se houver conflito, parar nesse ponto e pedir decisão. Ao concluir, atualizar documentação e executar/verificar os testes aplicáveis.
 
+Antes de iniciar uma tarefa, ler README e documentos relevantes. Declarar o escopo e as decisões que o fundamentam. Não preencher lacunas com invenções. Se houver conflito, parar nesse ponto e pedir decisão. Ao concluir, atualizar documentação e executar/verificar os testes aplicáveis.
 
 ## Próximo passo
 
-**Fase 6 — Arquitetura e API.** A documentação oficial foi consolidada em oito documentos com responsabilidades distintas:
-
-- `04 — Arquitetura`: stack, fronteiras de módulos, dependências e organização do código.
-- `06 — API e contratos`: comandos, consultas, payloads, erros e idempotência.
-- `07 — Dados e efeitos financeiros`: modelo de domínio/relacional, `account_effects`, read models e reconciliação.
-- `08 — Testes e qualidade`: invariantes, testes de domínio/integração, concorrência, idempotência, precisão e timezone.
-
-Próximos trabalhos:
-1. Validar em MySQL 8.4 real o desenho físico recomendado de `account_effects`, `settlements`, relações de cartão e `idempotency_records`: FKs tipadas, CHECKs, unicidade, chaves compostas e integridade de propriedade.
-2. Fechar campos e payloads completos de comandos de contas, categorias, cartões, perfil e preferências em `06 — API e contratos`.
-3. Fechar envelopes HTTP de sucesso/erro, códigos estáveis e estratégia de conflitos concorrentes; a API REST mobile futura deve expor os mesmos casos de uso sem duplicar regras.
-4. Associar cada invariante e comando crítico aos testes concretos de `08 — Testes e qualidade`.
-5. Concluir desenho técnico e critérios de aceitação da PWA, incluindo a proteção efetiva de respostas autenticadas.
-6. Rever a Rota Financeira numa sessão específica com o utilizador antes de alterar qualquer regra, payload ou interface dessa área.
-7. Validar constraints, índices e ordem de locks antes de migrations.
-
-As decisões funcionais de cartões, contas, categorias, criação de operações comuns, recorrências e planos parcelados foram fechadas nesta revisão com base na documentação oficial do Mobills, adaptadas às regras próprias do Orbe. A Rota Financeira fica explicitamente fora desta revisão e continua pendente de validação com o utilizador.
-
-As decisões funcionais já aprovadas não devem ser reabertas. A implementação continua bloqueada até à conclusão da Fase 7 — Auditoria final da documentação — e autorização expressa do utilizador.
+**Fase 7 — Auditoria final da documentação.** Verificar coerência entre os oito documentos oficiais, o apêndice de compatibilidade e o README; resolver referências quebradas, duplicações ou contradições sem reabrir decisões funcionais aprovadas. A revisão da Rota Financeira permanece isolada e depende da validação específica do utilizador.
 
 ## Fecho da Fase 6 e passagem à Fase 7
 
