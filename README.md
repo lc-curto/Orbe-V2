@@ -3,9 +3,10 @@
 Aplicação de gestão de finanças pessoais. Este repositório mantém a especificação oficial do produto e orienta agentes e colaboradores durante o desenvolvimento.
 
 ## Estado atual
-- **Fase atual: 6 — Arquitetura e API.**
-- **Próxima fase: 7 — Auditoria final da documentação.**
+- **Fase 6 — Arquitetura e API: concluída documentalmente em 20/12/2026.**
+- **Fase atual: 7 — Auditoria final da documentação.**
 - Implementação: ainda não iniciada; bloqueada até à conclusão da Fase 7 e autorização expressa do utilizador.
+- A conclusão da Fase 6 fecha especificações e critérios; não afirma que existam migrations, aplicação Laravel gerada, testes MySQL/CI ou rotas executadas.
 - A documentação é a fonte de verdade para decisões de produto, regras, interface, arquitetura, estado do projeto e API.
 ## Documentos oficiais
 
