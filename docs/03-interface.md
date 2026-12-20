@@ -37,7 +37,6 @@ Em Mais → Configurações → Preferências estarão disponíveis:
 - **Aparência:** Claro, Escuro ou Automático. Automático acompanha a preferência do sistema operativo/navegador em tempo real; Claro e Escuro são escolhas manuais e prevalecem sobre o sistema. A predefinição para novos utilizadores é Automático. A escolha persiste por utilizador entre sessões e dispositivos.
 - **Moeda principal:** permite alterar a moeda global escolhida no onboarding. A alteração muda a apresentação dos montantes, sem conversão cambial nem recálculo dos valores armazenados. Não existe seleção de moeda por conta.
 - **Fuso horário:** apresenta o fuso detetado automaticamente no primeiro acesso (por exemplo, `Europe/Lisbon`) e permite selecioná-lo manualmente através de uma lista pesquisável. Inclui a ação explícita «Detetar novamente» para substituir a escolha pelo fuso atualmente detetado no dispositivo. A escolha persiste por utilizador e sincroniza entre sessões/dispositivos.
-- **Moeda principal:** permite alterar a moeda global escolhida no onboarding. A alteração muda a apresentação dos montantes, sem conversão cambial nem recálculo dos valores armazenados. Não existe seleção de moeda por conta.
 - **Visualização padrão de Transações:**
   - Movimentos: abrir a experiência de Movimentos ao entrar em Transações.
   - Rota Financeira: abrir a experiência da Rota Financeira ao entrar em Transações.
@@ -94,7 +93,7 @@ A área Mais apresenta entradas organizadas em três grupos, sem uma lista únic
 - **Relatórios:** acesso aos três relatórios predefinidos da V1 — Despesas, Receitas e Receitas versus Despesas.
 
 **Configurações**
-- **Preferências:** aparência (Claro, Escuro ou Automático), moeda principal e visualização padrão de Transações.
+- **Preferências:** aparência (Claro, Escuro ou Automático), moeda principal, fuso horário e visualização padrão de Transações.
 - **Perfil:** nome de apresentação e e-mail de acesso. Também é acessível pelo atalho no cabeçalho do Dashboard; ambos os acessos conduzem ao mesmo perfil.
 - **Segurança:** alteração e recuperação de palavra-passe, verificação de e-mail e autenticação de dois fatores opcional através do Laravel Fortify.
 - **Notificações:** gestão dos lembretes financeiros aprovados para a V1. A configuração de canais, antecedência, frequência e preferências ainda será definida.
