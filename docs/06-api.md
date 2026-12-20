@@ -46,6 +46,19 @@ A documentação atual não contém ainda uma especificação completa dos endpo
 - O registo, edição ou remoção de liquidações, bem como alterações de valor ou vencimento, deve refletir-se no read model da Rota em todos os dias/meses afetados, incluindo datas anteriores à liquidação posteriormente registada.
 - Preservar compatibilidade entre operações, detalhes, Dashboard, Cartões e Rota.
 
+## Auditoria dos contratos do Orbe anterior
+
+O contrato `docs/06-contratos-api.md` do repositório `lc-curto/Orbe` foi consultado como baseline. Contém contratos concretos para contas, categorias, operações, transferências, recorrências, compras/prestações de cartão, estornos, pagamentos de faturas, planos parcelados e read models de contas, Dashboard e Rota.
+
+Regras para a V2:
+- Reutilizar conceitos e invariantes que continuem compatíveis, especialmente isolamento por utilizador, transações atómicas, idempotência, validação server-side e separação entre operações e efeitos financeiros.
+- Não copiar endpoints ou payloads automaticamente. A V2 tem regras funcionais revistas para pagamentos parciais/múltiplos, edição de planos, cartões/faturas, categorias e Rota; cada contrato antigo precisa de comparação com essas regras.
+- A Web V2 usa sessão Laravel/Inertia. A futura aplicação React Native deverá usar autenticação API apropriada (direção atual: Sanctum), sem obrigar a Web a abandonar o fluxo de sessão.
+- Valores monetários devem circular como strings decimais nos contratos JSON; não serializar valores financeiros como números binários JavaScript nem convertê-los para `number` no cliente.
+- Contratos que dependem de data civil devem usar a política de timezone definida para o utilizador; não assumir UTC como timezone financeiro apenas por ser o timezone de armazenamento técnico.
+
+Esta auditoria é uma referência de desenho. Não autoriza a implementação de endpoints nem a adoção de payloads antigos sem validação de compatibilidade.
+
 ## Antes de definir ou alterar endpoints
 1. Consultar contratos e documentação do Orbe anterior.
 2. Identificar incompatibilidade real com os requisitos aprovados do V2.
