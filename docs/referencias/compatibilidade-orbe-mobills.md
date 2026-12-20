@@ -93,7 +93,7 @@ A documentação consultada é útil como referência de utilização e de compo
 - **Rotas concretas e integração Fortify:** os contratos de domínio, os campos dos read models e os envelopes de transporte estão fechados em `06 — API e contratos`. Os paths/names efetivos serão inventariados após gerar o Starter Kit e executar `php artisan route:list`; não presumir a saída antes do scaffold.
 - **API da futura aplicação nativa:** o envelope REST e as convenções de request estão definidos em `06`. A exposição efetiva de rotas REST, versionamento e autenticação Sanctum será fechada quando React Native/Expo entrar no âmbito. A Web V1 continua em Inertia; não criar API REST paralela para a própria Web.
 - **Notificações:** permanecem pendentes os canais, antecedência, frequência de repetição e preferências. O âmbito de eventos elegíveis está aprovado.
-- **Rota Financeira:** as regras e read model aprovados permanecem nas secções próprias de `02`, `03`, `06` e `07`. A revisão específica do efeito da conta associada ao cartão está reservada à validação do utilizador; este apêndice não decide esse comportamento.
+- **Rota Financeira:** a definição funcional está concluída nas secções próprias de `02`, `03`, `06` e `07`. A conta associada ao cartão é apenas uma pré-seleção do formulário; cada pagamento regista a conta ativa e a data efetivamente utilizadas. Como a Rota V1 apresenta o saldo consolidado, não existe previsão separada por conta nem uma decisão pendente sobre o efeito dessa associação. O pagamento efetivo afeta a Rota na data registada.
 
 ### Referências oficiais do Mobills consultadas
 
