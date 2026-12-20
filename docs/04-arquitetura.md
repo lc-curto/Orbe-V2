@@ -111,6 +111,29 @@ Referências oficiais:
 - [MUI System — Usage e sx](https://mui.com/system/getting-started/usage/)
 - [styled()](https://mui.com/system/styled/)
 
+### Orientações técnicas para formulários
+
+- Cada formulário representa um caso de uso concreto; não criar um formulário universal que conheça todos os tipos de operação.
+- Usar os elementos semânticos HTML de formulário (`form`, `label`, `input`, `button`) e associar cada campo ao respetivo rótulo, ajuda e mensagem de erro. Os erros devem ser apresentados junto ao campo e também comunicados de forma acessível.
+- Usar `TextField` como campo de texto padrão quando adequado. Aproveitar `FormControl`, `InputLabel`, `FormHelperText` e os slots públicos quando for necessária composição mais específica.
+- Escolher `Select` para listas curtas e estáveis. Usar `Autocomplete` quando a lista for longa, pesquisável ou carregada de forma assíncrona. Não substituir todos os seletores por Autocomplete sem necessidade.
+- Em `Autocomplete`, tratar separadamente o valor selecionado (`value`) e o texto de pesquisa (`inputValue`). Manter estável a referência das opções selecionadas e controlar carregamento, erro e ausência de resultados em pesquisas remotas.
+- Manter no formulário apenas o estado necessário à edição. Não duplicar o mesmo valor em estado local e no gestor do formulário. Ao receber dados iniciais ou mudar de registo, definir explicitamente quando reinicializar o formulário para não apagar alterações do utilizador.
+- A validação no cliente serve para feedback imediato e prevenção de submissões inválidas; o backend continua a validar obrigatoriamente todos os dados e a aplicar as regras financeiras. Mensagens do backend devem ser associadas aos campos quando possível, sem depender de validação exclusivamente no browser.
+- Separar os valores editáveis do formulário do payload/comando de transporte. Normalizar datas, montantes, identificadores e valores opcionais na fronteira de submissão; não colocar regras financeiras no componente visual.
+- Durante a submissão, impedir duplicações acidentais, indicar estado de processamento e preservar os dados introduzidos quando ocorrer um erro recuperável. Só fechar o diálogo/navegar após confirmação de sucesso.
+- Em formulários dentro de diálogos, manter a submissão ligada ao evento submit do formulário, permitir teclado e leitores de ecrã, e tratar explicitamente o fecho com alterações não guardadas quando aplicável.
+- Para formulários longos ou com vários campos controlados, avaliar React Hook Form. A documentação demonstra integração com componentes controlados através de `Controller`/`useController` e validação por schema através de resolvers. A escolha de biblioteca e validador deve ser confirmada na preparação da fundação, após verificar compatibilidade de versões e evitar dependências redundantes; não introduzir Formik ou outra biblioteca em paralelo.
+- Não adotar automaticamente MUI X Date Pickers, máscaras ou bibliotecas de campos especializados. Confirmar primeiro os requisitos reais de datas, acessibilidade, localização e interação e verificar se a dependência adicional é necessária.
+
+Referências:
+- [MUI — Text Field](https://mui.com/material-ui/react-text-field/)
+- [MUI — Select](https://mui.com/material-ui/react-select/)
+- [MUI — Autocomplete](https://mui.com/material-ui/react-autocomplete/)
+- [MUI — Dialog e formulários](https://mui.com/material-ui/react-dialog/)
+- [React Hook Form — integração com componentes controlados](https://react-hook-form.com/get-started)
+- [React Hook Form — resolvers e validação por schema](https://react-hook-form.com/docs/useform)
+
 ## Reaproveitamento aprovado da auditoria do Orbe anterior
 
 O utilizador aprovou o reaproveitamento dos seguintes padrões técnicos do repositório `lc-curto/Orbe`, sem copiar automaticamente entidades, endpoints ou comportamentos funcionais:
