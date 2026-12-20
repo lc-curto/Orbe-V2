@@ -519,10 +519,10 @@ Não enviar números JavaScript para montantes financeiros. A interface formata 
 Responsabilidade: saldo atual por conta e saldo consolidado das contas ativas BANK/CASH/WALLET.
 
 Campos da resposta:
-- `as_of`: data de referência;
-- `currency`: moeda global;
-- `consolidated_balance`: saldo das contas ativas elegíveis;
-- `accounts[]`: id, nome, tipo, estado de ciclo de vida, saldo calculado, incluída_no_consolidado.
+- `data.as_of`: data de referência;
+- `data.currency`: moeda global;
+- `data.consolidated_balance`: saldo das contas ativas elegíveis;
+- `data.accounts[]`: `id`, `name`, `type`, `status`, `balance`, `included_in_consolidated`.
 
 Contas arquivadas podem aparecer na gestão/histórico com saldo próprio, mas não entram no consolidado nem na Rota. Cartões de crédito não aparecem como contas elegíveis.
 
@@ -530,10 +530,10 @@ Contas arquivadas podem aparecer na gestão/histórico com saldo próprio, mas n
 
 Responsabilidade: listar operações/obrigações e transferências como movimentos lógicos, sem duplicar liquidações ou efeitos.
 
-Resposta conceptual da listagem:
-- `items[]`: id, tipo, descrição, valor_total, total_liquidado, saldo_em_aberto, data_prevista, estado_derivado, categoria/subcategoria quando aplicável, natureza, referência de recorrência/plano quando aplicável;
-- para transferências: origem/destino, valor, data efetiva, sem categoria;
-- metadados de paginação, ordenação e filtros efetivamente aplicados.
+Campos da resposta da listagem:
+- `data.items[]`: `id`, `kind`, `description`, `amount`, `settled_amount`, `outstanding_amount`, `planned_date`, `status`, `category`, `nature`, `recurrence` e `installment_plan` quando aplicáveis;
+- para transferências, `transfer`: `source_account`, `destination_account`, `amount` e `effective_date`; não inclui categoria;
+- `meta.pagination`: cursor, limite efetivo e indicador de mais resultados; `meta.applied_filters` e `meta.sort` identificam filtros e ordenação aplicados.
 
 Regras:
 - uma despesa/receita comum é uma linha lógica; prestações fora do cartão são linhas individuais e herdam a categoria/natureza do plano, sem duplicar o plano como outro movimento;
@@ -543,18 +543,16 @@ Regras:
 - distinguir data prevista e data efetiva;
 - filtros limitam-se aos aprovados em `03`.
 
-Detalhe de despesa/receita:
-- dados do compromisso;
-- total, total liquidado e saldo em aberto;
-- histórico de liquidações: id, valor, conta, data efetiva;
-- categoria/natureza;
-- ações permitidas para o tipo e estado atual.
+Detalhe de operação (`data.operation`):
+- `id`, `kind`, `description`, `amount`, `planned_date`, `status`, `category` e `nature`;
+- `settled_amount` e `outstanding_amount` calculados pelo servidor;
+- `data.settlements[]`: `id`, `amount`, `account` e `effective_date`;
+- `data.available_actions[]`: apenas ações permitidas para o tipo e estado atuais.
 
-Detalhe de plano parcelado:
-- plano e prestações;
-- por prestação: valor, vencimento, total liquidado, saldo em aberto, estado;
-- histórico de pagamentos individuais;
-- resumo do saldo restante e configuração futura.
+Detalhe de plano parcelado (`data.plan` e `data.installments[]`):
+- plano: `id`, `kind`, `description`, `total_amount`, `category`, `frequency`, `installment_count` e `status`;
+- prestação: `id`, `sequence_number`, `amount`, `due_date`, `settled_amount`, `outstanding_amount` e `status`;
+- cada prestação inclui as respetivas liquidações individuais e as ações contextuais disponíveis.
 
 Detalhe de transferência:
 - origem, destino, valor e data efetiva;
@@ -564,12 +562,10 @@ Detalhe de transferência:
 
 Responsabilidade: resumo do cartão, não saldo bancário.
 
-Campos da resposta:
-- id, nome/identificação visual, bandeira opcional, estado do cartão, limite total, dia de fechamento, dia de vencimento, indicador de cartão padrão e conta preferida para pré-preenchimento (se definidas);
-- dívida atual;
-- saldo credor;
-- limite disponível derivado;
-- faturas relevantes com ciclo, fechamento, vencimento, estado, total bruto, créditos aplicados, total pago e saldo em aberto;
+Campos da resposta (`data.cards[]`):
+- `id`, `name`, `brand` (opcional), `status`, `credit_limit`, `closing_day`, `due_day`, `is_default` e `preferred_payment_account`;
+- `outstanding_debt`, `credit_balance` e `available_limit` derivados;
+- `invoices[]` com ciclo, fecho, vencimento, estado, valor bruto, créditos aplicados, total pago e saldo em aberto;
 - prestações futuras ainda não faturadas, quando necessárias ao detalhe/gestão.
 
 Dívida, crédito e disponível são valores distintos. Saldo credor nunca é apresentado como dinheiro numa conta.
@@ -578,14 +574,13 @@ Dívida, crédito e disponível são valores distintos. Saldo credor nunca é ap
 
 Responsabilidade: composição da obrigação de um ciclo e respetiva regularização.
 
-Campos da resposta:
-- fatura: id, cartão, ciclo, data de fechamento, vencimento, estado calculado;
-- resumo: valor bruto, créditos aplicados, total pago, saldo em aberto;
-- compras/prestações que compõem a fatura;
-- pagamentos individuais: id, valor, conta de origem, data efetiva, total revertido;
-- reversões: pagamento original, valor, data e conta de destino;
-- créditos aplicados: origem (estorno, desconto de antecipação ou saldo credor transportado), valor e ligação ao registo de origem;
-- saldo credor remanescente do cartão, quando aplicável.
+Campos da resposta (`data.invoice`):
+- `id`, `card`, `cycle`, `closing_date`, `due_date`, `status`, `gross_amount`, `credits_applied`, `paid_amount` e `outstanding_amount`;
+- `data.items[]`: compras, prestações e saldos anteriores que compõem a fatura;
+- `data.payments[]`: `id`, `amount`, `source_account`, `effective_date` e `reversed_amount`;
+- `data.reversals[]`: ligação ao pagamento original, valor, data e conta de destino;
+- `data.credits[]`: origem (estorno, desconto de antecipação ou saldo credor transportado), valor, aplicação e fatura de destino;
+- `credit_balance` remanescente do cartão, quando aplicável.
 
 A resposta deve permitir rastrear a origem de cada crédito sem duplicar a sua aplicação. Não somar pagamento de fatura como nova despesa de consumo.
 
@@ -713,7 +708,7 @@ A página de destino aplica os filtros no servidor. Não depender de estado loca
 
 A semântica dos comandos V1, os formatos, a idempotência, o envelope REST futuro, a classificação de erros e os campos dos read models estão fechados documentalmente. Não há autorização para criar uma API REST paralela na Web V1.
 
-Restam verificações de execução que dependem de a fundação existir:
+Restam verificações de execução que dependem de a fundação existir. Só podem ser iniciadas depois da Fase 7 e de autorização expressa do utilizador:
 1. Gerar o Laravel React Starter Kit na versão fixada e guardar `composer.lock` e `package-lock.json`; executar `php artisan route:list` e comparar rotas/controllers/middleware reais com o inventário de autenticação aprovado em 04. Não presumir nomes de rotas Fortify antes desse inventário.
 2. Inspecionar `config/fortify.php`, providers e middleware gerados; confirmar registo, recuperação, verificação de email e 2FA opcional com `confirm=true` e `confirmPassword=true`. Confirmar também os componentes MUI necessários para QR, confirmação TOTP, desafio e recovery codes.
 3. Provar os contratos Inertia com testes HTTP de página, redirect, flash e validação. Problem Details aplica-se a JSON/API futura, não substitui o protocolo Inertia.
