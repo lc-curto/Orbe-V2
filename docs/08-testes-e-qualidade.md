@@ -230,9 +230,9 @@ Organizar fixtures por contexto:
 
 Cada cenário deve indicar a premissa e o resultado esperado. Não usar dados de produção ou informação pessoal real.
 
-## 10. Critérios de conclusão da qualidade
+## 10. Critérios de aceitação da qualidade na implementação
 
-A Fase 6 só pode considerar a estratégia de qualidade fechada quando:
+A V1 só pode ser considerada tecnicamente aceite após a execução e aprovação das seguintes verificações:
 - cada invariante financeiro tem teste associado identificado;
 - cada comando crítico tem testes unitários e de integração;
 - concorrência e idempotência estão cobertas em MySQL 8.4;
@@ -242,7 +242,7 @@ A Fase 6 só pode considerar a estratégia de qualidade fechada quando:
 - CI executa verificações relevantes de backend, frontend e contratos;
 - critérios de aceitação da PWA estão cobertos por matriz de dispositivos/navegadores.
 
-A execução efetiva dos testes pertence à fase de implementação e só começa após Fase 7 e autorização expressa.
+A matriz e os critérios da estratégia de qualidade estão documentalmente fechados na Fase 6. A execução efetiva dos testes pertence à fase de implementação e só começa após Fase 7 e autorização expressa.
 
 ## 11. Matriz de rastreabilidade — comandos, invariantes e suites
 
