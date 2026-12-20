@@ -88,6 +88,8 @@ Testar os fluxos de formulários e páginas em React/MUI:
 - falha em qualquer perna faz rollback integral;
 - correção/remoção atua nas duas pernas;
 - transferência não altera saldo consolidado;
+- criação de conta sem saldo inicial inicia com saldo calculado zero;
+- criação de conta com saldo inicial cria `ACCOUNT_OPENING_BALANCE` na mesma transação;
 - saldo de abertura não é classificado como receita;
 - correção de abertura não cria movimento compensatório.
 
@@ -97,6 +99,9 @@ Testar os fluxos de formulários e páginas em React/MUI:
 - compra parcelada compromete o limite pelo principal total em dívida, incluindo prestações futuras não faturadas;
 - o ciclo inicial é validado como pertencente ao cartão e aberto a novas compras;
 - cartão e conta preferidos só pré-selecionam valores, nunca restringem a escolha;
+- no máximo um cartão padrão por utilizador;
+- conta preferida pertence ao mesmo utilizador e deixa de ser pré-selecionada quando arquivada;
+- dias de fechamento/vencimento 29, 30 e 31 respeitam o último dia válido dos meses mais curtos;
 - pagamento cria saída efetiva na conta pelo valor integral efetivamente pago e reduz a obrigação até zero;
 - pagamento superior à dívida preserva o excedente como crédito de cartão, sem fatura negativa ou entrada bancária;
 - pagamento de fatura não duplica despesa nos relatórios;
@@ -191,6 +196,7 @@ Testar:
 - datas civis sem conversão de instante;
 - timestamps convertidos pelo timezone persistido do utilizador;
 - mudança de timezone sem reescrever histórico;
+- ciclos de cartão com dias de fechamento/vencimento 29, 30 e 31 em fevereiro e meses de 30 dias, sempre com vencimento posterior ao fechamento;
 - vencimento e fecho junto da meia-noite;
 - deteção automática inválida e fallback explícito;
 - geração de recorrências semanais, mensais e anuais em meses com diferentes durações;
