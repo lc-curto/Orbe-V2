@@ -51,7 +51,7 @@ A forma de materializar ocorrências futuras de recorrência (criação antecipa
 
 #### Cartões, compras e faturas
 
-- **CreditCard:** cartão manual com nome/descrição, limite total, bandeira opcional, dia de fechamento, dia de vencimento e estado operacional (ativo/encerrado/arquivado). Pode guardar uma conta preferida para pré-preenchimento de pagamento e um indicador de cartão padrão para novas compras; ambos são opcionais e não restringem escolhas. A dívida atual, o limite utilizado, o limite disponível e o saldo credor são derivados; não são saldos bancários.
+- **CreditCard:** cartão manual com nome/descrição, limite total, bandeira opcional, dia de fechamento, dia de vencimento e estado operacional (ativo/encerrado/arquivado). Pode guardar uma conta preferida para pré-preenchimento de pagamento e um indicador de cartão padrão para novas compras; ambos são opcionais e não restringem escolhas. A conta preferida tem de pertencer ao mesmo utilizador; só é pré-selecionada enquanto estiver ativa. No máximo um cartão pode ser padrão por utilizador. A dívida atual, o limite utilizado, o limite disponível e o saldo credor são derivados; não são saldos bancários.
 - **CardInvoice:** fatura/ciclo de um cartão, com datas de fechamento e vencimento. O estado ABERTA/FECHADA/EM ATRASO/PAGA é calculado pelas datas e saldo em aberto, não alterado manualmente.
 - **CardPurchase:** compra original introduzida pelo utilizador, com descrição, data, valor total, categoria ativa de DESPESA e cartão. Uma compra à vista ou parcelada é a origem da obrigação no cartão; as prestações ficam distribuídas pelas faturas mensais correspondentes.
 - **CardOpeningBalance:** obrigação inicial de cartão que representa dívida anterior não identificada, associada a uma fatura/ciclo e a uma data de referência. Não é compra fictícia, despesa categorizada, pagamento nem saldo bancário.
@@ -79,6 +79,8 @@ A compra, as prestações, os estornos, os cancelamentos elegíveis, as antecipa
 - CardInvoice agrega prestações/obrigações e créditos atribuídos ao ciclo; InvoicePayment 1:N por fatura e cada pagamento referencia a conta e a data efetiva.
 - InstallmentAdvance referencia a compra/prestações selecionadas, ciclos de origem e fatura de destino; a seleção da V1 é contígua e não pode sobrepor antecipações ativas.
 - Cada referência entre entidades deve validar o mesmo proprietário/utilizador e, quando aplicável, o mesmo cartão. Integridade referencial não substitui autorização por utilizador.
+- `CreditCard.preferred_payment_account_id`, quando preenchido, deve referenciar uma conta BANK/CASH/WALLET do mesmo utilizador. A condição de conta ativa é validada ao selecionar/usar a preferência; se for arquivada posteriormente, deixa de ser sugerida no formulário, mas pagamentos históricos não são alterados.
+- A preferência `is_default` é opcional e exclusiva por utilizador; a troca do cartão padrão é atómica e não altera compras já registadas.
 - A soma das liquidações de uma operação não excede o valor total vigente. A edição do total nunca pode reduzi-lo abaixo do já liquidado.
 - O saldo em aberto de uma obrigação é derivado: valor vigente menos liquidações efetivas e demais créditos que, pelas regras próprias, reduzem essa obrigação.
 - Créditos de cartão são aplicados uma única vez. Saldo credor não pode tornar uma fatura negativa; o excedente permanece associado ao cartão para ciclos seguintes.
@@ -120,7 +122,7 @@ Esta proposta fecha uma primeira fronteira física para revisão. Não é ainda 
 - transfers: operação única com conta de origem, conta de destino, valor e data efetiva. Não criar entidade de pernas com estados independentes; os efeitos são derivados atomicamente da transferência.
 - recurrence_series e recurrence_occurrences: série e ocorrências materializadas individualmente, ligadas às respetivas operações. A chave de idempotência da ocorrência deve impedir duplicação por série/data.
 - installment_plans e installments: plano (tipo, descrição, valor total, categoria, quantidade, primeira data e periodicidade) e prestações individuais; cada prestação herda a categoria do plano e pode ter várias liquidações preservadas.
-- credit_cards, card_invoices, card_purchases, card_purchase_installments: cartão manual (nome, limite, bandeira, dias de fechamento/vencimento, conta preferida opcional e cartão padrão opcional), ciclos, compra original e prestações distribuídas por fatura.
+- credit_cards, card_invoices, card_purchases, card_purchase_installments: cartão manual (nome, limite, bandeira, dias de fechamento/vencimento, conta preferida opcional e cartão padrão opcional). A conta preferida tem FK composta para conta do mesmo utilizador; a preferência de cartão padrão é única por utilizador e validada transacionalmente. Inclui ciclos, compra original e prestações distribuídas por fatura.
 - card_opening_balances: obrigações de saldo anterior não identificado, sempre pendentes e associadas a um ciclo.
 - invoice_payments e invoice_payment_allocations: pagamentos individuais e alocações explícitas às obrigações que liquidam.
 - invoice_payment_reversals e invoice_payment_reversal_allocations: reversões efetivas ligadas ao pagamento original e às alocações repostas.
@@ -405,9 +407,10 @@ O mecanismo de invalidação/recomposição não deve residir num único serviç
 
 1. Validar o desenho físico das FKs tipadas, constraints e chaves compostas em MySQL 8.4, preservando a decisão aprovada de `account_effects`.
 2. Validar a relação tipada entre `settlements`, `financial_operations` e `installments` em MySQL 8.4; cada liquidação deve apontar para exatamente uma obrigação.
-3. Definir se algum read model, em particular Financial Route, exige materialização na V1 após desenho e medição das consultas.
-4. Fechar os payloads de cada página e os contratos de comando em `06 — API e contratos`.
-5. Definir o tratamento de reversão de sobrepagamento quando o crédito gerado já tiver sido aplicado a faturas posteriores.
-6. Definir a estratégia operacional de reconstrução, reconciliação e observabilidade sem criar uma interface de auditoria para o utilizador.
+3. Validar o modelo físico de origens de créditos, aplicações e reversões de sobrepagamentos em MySQL 8.4.
+4. Validar FKs e unicidade da conta preferida e do cartão padrão, preservando a regra de pré-preenchimento sem restringir escolhas.
+5. Definir se algum read model exige materialização na V1 após desenho e medição das consultas.
+6. Fechar os payloads finais dos read models e as convenções físicas das relações definidas em `06 — API e contratos`.
+7. Definir a estratégia operacional de reconstrução, reconciliação e observabilidade sem criar uma interface de auditoria para o utilizador.
 
 A escolha arquitetural da projeção derivada `account_effects` está aprovada. As pendências remanescentes são de desenho físico e operacional, não uma reabertura dessa escolha.
