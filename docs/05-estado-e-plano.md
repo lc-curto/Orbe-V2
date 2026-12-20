@@ -63,6 +63,8 @@ As pendências abaixo não reabrem as decisões funcionais já aprovadas na fase
 1. **Notificações:** canais de entrega, janela de antecedência, frequência de repetição para obrigações vencidas e preferências de ativação pelo utilizador. O âmbito dos eventos está aprovado; faltam os parâmetros de entrega.
 2. **Desktop:** completar, na revisão de interface, os detalhes responsivos das áreas e formulários sem alterar os comportamentos funcionais já aprovados.
 3. **Dados de referência:** instituições, bandeiras e lista de moedas suportadas. Categorias/subcategorias estão concluídas como decisão de produto; falta consolidar o modelo técnico.
+4. **Engenharia:** precisão decimal e arredondamento (validar a referência ARC-003 do Orbe anterior), política de timezone/datas civis, contratos, CI, branches, anexos e implantação.
+
 4. **Engenharia:** precisão decimal, contratos, CI, branches, anexos e implantação.
 5. **PWA e evolução nativa:** fechar desenho técnico e critérios de aceitação da PWA V1 (manifest, instalação, Service Worker, cache seguro, experiência offline, atualização e matriz de compatibilidade). Preparar os contratos da API para futura aplicação React Native + Expo, sem incluir essa aplicação no escopo da V1. Operações financeiras offline ficam fora da primeira entrega; Web Push depende da decisão dos canais e parâmetros de notificações.
 
