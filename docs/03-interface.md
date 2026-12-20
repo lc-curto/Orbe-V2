@@ -75,6 +75,13 @@ Não acrescentar atalhos no cabeçalho.
 Estados vazios são próprios de cada bloco, sem valores fictícios. Sem contas: orientar criação. Sem receitas/despesas: apresentar zero. Sem cartões: permitir adicionar. Sem dados por categoria: informar ausência de dados, sem gráfico artificial.
 
 ### Gestão de contas
+### Criar/editar conta
+
+- Campos: nome/descrição e tipo (BANK, CASH ou WALLET). No fluxo de criação, disponibilizar saldo inicial opcional e data de referência; ao confirmar, criar o registo de abertura correspondente, sem guardar saldo na conta como valor editável.
+- Saldo inicial omitido equivale a zero. A edição posterior do saldo inicial é feita exclusivamente pela ação própria `ACCOUNT_OPENING_BALANCE` no detalhe da conta.
+- Não apresentar opção para excluir uma conta ativa do saldo consolidado. Todas as contas ativas elegíveis integram automaticamente o consolidado.
+- Não apresentar seleção de banco/instituição, integração bancária, importação, cor personalizada ou notificação de adição rápida na V1.
+
 - A lista principal apresenta as contas ativas e disponibiliza acesso às contas arquivadas.
 - Arquivar está disponível independentemente do saldo ou da existência de operações pendentes. A confirmação informa que a conta sai da lista principal e que o seu saldo deixa de integrar o saldo consolidado e a Rota Financeira. O histórico e o saldo próprio permanecem preservados.
 - O utilizador pode consultar contas arquivadas e desarquivá-las. Operações pendentes e valores a receber continuam acessíveis e permanecem na Rota Financeira; o arquivo não os cancela nem altera os seus valores ou datas previstas. Ao registar uma liquidação, o utilizador escolhe uma conta ativa.
@@ -171,14 +178,23 @@ No formulário de despesa/receita, a categoria é obrigatória. Não permitir gu
 
 ## Movimentos
 - Seletor de mês.
-- Listagem cronológica agrupada por dia.
+- Listagem cronológica contínua, sem agrupamento visual por dia.
+- Filtros exclusivos: **Todos**, **Realizados** (`REALIZED`) e **Pendentes** (`PENDING`). Não acrescentar outros filtros.
 - Informação concisa; sem menus de três pontos por linha.
-- Não inventar filtros, abas, agrupamentos ou ações rápidas.
+- Não inventar abas ou ações rápidas.
 - Selecionar uma linha abre detalhes.
 - Ações ficam nos detalhes, conforme tipo e estado.
 - Distinguir inequivocamente receita/entrada de despesa/saída.
 
 Detalhes: Bottom Sheet no mobile e Drawer no desktop. A listagem permanece como contexto. Editar abre formulário completo. Não criar separadores sem decisão explícita.
+
+### Criação de despesa/receita comum
+
+- Campos do compromisso: valor, data prevista/vencimento e categoria ativa compatível; descrição é opcional.
+- O estado inicial é **Pendente**. Neste caso, não pedir conta nem data efetiva.
+- Disponibilizar a opção explícita **Já foi pago/recebido** no próprio fluxo. Ao ativá-la, pedir montante efetivamente liquidado, conta ativa e data efetiva. O valor pode ser inferior ao total; o restante permanece em aberto.
+- Guardar o compromisso e a liquidação inicial como uma única operação atómica. Não permitir que um estado visual de «Realizado» seja gravado sem o respetivo registo de liquidação.
+- As liquidações seguintes continuam a ser registadas individualmente no detalhe.
 
 ### Operações com pagamentos/recebimentos parciais
 No detalhe de uma despesa ou receita, apresentar de forma clara o valor total, o total já pago/recebido e o saldo em aberto, além do histórico de liquidações individuais.
@@ -188,6 +204,13 @@ No detalhe de uma despesa ou receita, apresentar de forma clara o valor total, o
 - A correção de uma liquidação individual é feita no próprio registo de pagamento/recebimento, não através da alteração da operação original.
 - A ação Excluir mantém uma única confirmação contextual, informando quanto saldo pendente será removido e quanto já pago/recebido permanecerá no histórico. Não pedir ao utilizador para recriar ou regularizar manualmente os movimentos preservados.
 - Não criar estados, separadores ou ações rápidas adicionais na listagem.
+
+### Criação de recorrência comum
+
+- No formulário de despesa/receita, permitir transformar o lançamento numa série semanal, mensal ou anual.
+- A série pode repetir indefinidamente ou por uma quantidade de ocorrências definida. A primeira ocorrência respeita a data escolhida.
+- Não confundir recorrência com natureza Fixa/Variável da categoria. Não disponibilizar frequência diária nem recorrência de transferências.
+- O utilizador pode indicar que a primeira ocorrência já foi parcialmente ou totalmente paga/recebida, usando a conta e a data efetiva; sem essa opção, a ocorrência começa pendente.
 
 ### Planos parcelados fora do cartão
 O detalhe do plano apresenta as prestações, o valor total liquidado, o saldo restante e o estado de cada prestação, incluindo o histórico de pagamentos parciais.
@@ -219,6 +242,23 @@ Referência visual Mobills: no mobile, páginas completas em vez de modais; cabe
 Edição reutiliza o formulário de criação preenchido. Após guardar, regressar ao contexto de origem, atualizar os dados e apresentar confirmação discreta. Em erro, manter os dados introduzidos.
 
 ## Cartões
+
+### Criar/editar cartão
+
+- Campos obrigatórios: nome/descrição, limite total, dia de fechamento e dia de vencimento/pagamento.
+- Bandeira/rede é opcional e serve apenas para identificação.
+- Permitir escolher uma conta preferida para pagamento, opcionalmente. Ela é pré-selecionada no formulário de pagamento, mas o utilizador pode escolher qualquer outra conta ativa.
+- Permitir marcar um único cartão como padrão para pré-seleção em novas compras; o utilizador pode sempre escolher outro cartão.
+- Não apresentar ligação obrigatória a banco, integração, importação ou sincronização de cartões.
+
+### Criar despesa no cartão
+
+- Campos: descrição, data da compra, valor total, categoria ativa de DESPESA, cartão e fatura/ciclo de destino apresentada pelo Orbe.
+- O cartão padrão é pré-selecionado quando existir; caso contrário, o utilizador escolhe o cartão.
+- A fatura é pré-selecionada conforme o ciclo atual e o fechamento. O formulário mostra o destino antes de guardar; não permite adicionar compras novas a faturas fechadas.
+- Disponibilizar a opção **Parcelada**; quando selecionada, pedir quantidade de prestações. O valor é distribuído pelas faturas mensais consecutivas, com residual na última quando necessário.
+- Não apresentar Tags, anexos, observações livres, «ignorar transação» ou despesa fixa/recorrente de cartão na V1.
+
 Página de cartão/fatura deve mostrar cartão, mês/ano da fatura com setas, pesquisa, fechamento, vencimento, estado, total e compras agrupadas por dia. Cada compra mostra descrição, categoria e prestação (ex.: 1/10). Selecionar compra abre detalhes e ações.
 
 Quando existir saldo credor no cartão, a interface deve apresentá-lo separadamente do saldo da fatura e do saldo das contas bancárias. O crédito transportado entre ciclos não pode ser apresentado como receita ou dinheiro disponível numa conta.
@@ -293,7 +333,7 @@ Fechamento determina a que ciclo pertencem as compras; vencimento determina a da
 
 A fatura apresenta total, total pago, saldo em aberto, datas de fechamento/vencimento e estado. Não criar indicadores ou estados adicionais para representar pagamento parcial.
 
-A única ação de pagamento é **Registar pagamento**. O formulário recolhe valor, conta de origem e data efetiva. Pode ser usado várias vezes na mesma fatura, antes ou depois do vencimento, para pagamentos parciais, múltiplos ou antecipados. Cada pagamento permanece visível no detalhe da fatura e reduz o saldo em aberto.
+A única ação de pagamento é **Registar pagamento**. O formulário recolhe valor, conta de origem e data efetiva. Se existir uma conta preferida no cartão, ela é pré-selecionada; o utilizador pode escolher qualquer outra conta ativa. Pode ser usado várias vezes na mesma fatura, antes ou depois do vencimento, para pagamentos parciais, múltiplos ou antecipados. Cada pagamento permanece visível no detalhe da fatura e reduz o saldo em aberto.
 
 No detalhe de cada pagamento existe uma única ação **Corrigir pagamento**. O fluxo identifica o que efetivamente aconteceu:
 - Se o pagamento foi registado por engano e o dinheiro nunca saiu, permite corrigir ou remover o registo original.
