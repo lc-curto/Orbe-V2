@@ -376,4 +376,4 @@ Testes devem cobrir saldos, pagamentos parciais/múltiplos, recebimentos parciai
 6. **Prova técnica:** validar migrations/constraints em MySQL 8.4, contratos, testes e CI.
 7. **Implementação por áreas:** avançar incrementalmente com testes, sem protótipos paralelos e sem duplicar regras financeiras.
 
-Não iniciar por protótipos paralelos.Não iniciar por protótipos paralelos.
+Não iniciar por protótipos paralelos.
