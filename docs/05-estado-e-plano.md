@@ -94,14 +94,17 @@ Antes de iniciar uma tarefa, ler README e documentos relevantes. Declarar o esco
 **Fase 6 — Arquitetura e API.** Foram criados dois documentos técnicos separados para evitar concentração de responsabilidades em `04 — Arquitetura`:
 
 - `07 — Módulos e responsabilidades`: propriedade de domínio, fronteiras entre módulos, dependências, organização interna e critérios para evitar ficheiros/serviços monolíticos.
-- `08 — Efeitos financeiros e read models`: fonte de verdade, alternativas para efeitos de conta, recomendação técnica, consistência, reconciliação e semântica dos read models.
+- `08 — Efeitos financeiros e read models`: fonte de verdade, `account_effects` aprovado, desenho físico recomendado, consistência, reconciliação e semântica dos read models.
+- `09 — Contratos de comando`: catálogo inicial de comandos por intenção e módulo.
+- `10 — Contratos de leitura`: payloads conceptuais dos read models por página.
 
 Próximos trabalhos:
-1. Validar o desenho físico de `account_effects` aprovado: FKs tipadas, constraint de exatamente uma origem, unicidade, chaves compostas e integridade de propriedade; não criar tabela antes da auditoria final e autorização expressa.
-2. Fechar contratos de comando por agregado em `06 — API`.
-3. Fechar payloads de leitura de Dashboard, Movimentos, Cartões/Faturas, Rota e Relatórios, respeitando a propriedade de cada módulo.
+1. Validar em MySQL 8.4 real o desenho físico recomendado de `account_effects`: FKs tipadas, CHECK de exatamente uma origem, unicidade, chaves compostas e integridade de propriedade.
+2. Rever e fechar campos obrigatórios/opcionais dos comandos de `09` com os formulários de `03` e a semântica de `02`.
+3. Rever e fechar payloads de leitura de `10`, com campos, granularidade temporal, paginação e filtros já aprovados.
 4. Definir estratégia de testes de domínio, integração, concorrência, idempotência e reconciliação.
-5. Validar o desenho físico relacional, constraints, índices e locks antes de migrations.
+5. Fechar envelopes de resposta/erro e a estratégia da API mobile futura em `06`.
 6. Concluir desenho técnico e critérios de aceitação da PWA.
+7. Validar o desenho físico relacional, constraints, índices e locks antes de migrations.
 
 As decisões funcionais já aprovadas não devem ser reabertas. A implementação continua bloqueada até à conclusão da Fase 7 — Auditoria final da documentação — e autorização expressa do utilizador.
