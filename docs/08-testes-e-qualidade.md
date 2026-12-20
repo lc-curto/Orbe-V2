@@ -2,7 +2,7 @@
 
 ## Estado e autoridade
 
-Este documento complementa `04 — Arquitetura`, `04 — Arquitetura`, `07 — Dados e efeitos financeiros`, `06 — API e contratos`.
+Este documento complementa `04 — Arquitetura`, `06 — API e contratos` e `07 — Dados e efeitos financeiros`.
 
 - **Estado:** proposta de estratégia de qualidade para a V1.
 - Não define implementação, framework de testes definitivo, migrations ou código.
@@ -73,7 +73,8 @@ Testar os fluxos de formulários e páginas em React/MUI:
 
 ### Operações e liquidações
 
-- soma das liquidações nunca excede o valor total;
+- soma das liquidações associadas a uma obrigação nunca excede o respetivo valor total;
+- cada liquidação referencia exatamente uma obrigação: operação comum ou prestação fora do cartão;
 - edição do total não pode ficar abaixo do já liquidado;
 - alteração de vencimento não muda datas efetivas;
 - exclusão remove apenas saldo não liquidado;
@@ -90,10 +91,12 @@ Testar os fluxos de formulários e páginas em React/MUI:
 
 ### Cartões e faturas
 
-- compra não cria saída bancária;
-- pagamento cria saída efetiva na conta e reduz obrigação;
+- criação de compra com cartão exige categoria ativa de DESPESA, atribuição ao ciclo correto e não cria saída bancária;
+- pagamento cria saída efetiva na conta pelo valor integral efetivamente pago e reduz a obrigação até zero;
+- pagamento superior à dívida preserva o excedente como crédito de cartão, sem fatura negativa ou entrada bancária;
 - pagamento de fatura não duplica despesa nos relatórios;
 - reversão está ligada ao pagamento original e não excede o montante ainda não revertido;
+- reversão restaura as alocações da fatura original e trata corretamente a parte de crédito excedente; o subcaso de crédito já consumido permanece pendente de decisão;
 - correção de pagamento sem saída real não cria entrada bancária;
 - estorno não excede valor original da compra;
 - crédito é aplicado uma única vez;
@@ -225,6 +228,7 @@ A execução efetiva dos testes pertence à fase de implementação e só começ
 ## Pendências
 
 1. Confirmar framework/ferramentas concretas de teste ao criar a fundação, respeitando o Starter Kit e Laravel 13.
-2. Fechar a lista final de casos por comando após congelar os contratos de 09 e 10.
-3. Definir matriz de browsers/dispositivos e estratégia de testes PWA.
-4. Definir métricas/limites de performance após consultas reais e volume de dados de referência.
+2. Fechar a lista final de casos por comando após congelar os contratos de `06 — API e contratos`.
+3. Acrescentar o cenário de reversão de sobrepagamento após consumo do crédito quando a regra correspondente for decidida.
+4. Definir matriz de browsers/dispositivos e estratégia de testes PWA.
+5. Definir métricas/limites de performance após consultas reais e volume de dados de referência.
