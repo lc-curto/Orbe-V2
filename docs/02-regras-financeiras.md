@@ -23,6 +23,14 @@ Este documento contém regras de domínio acordadas. Os acontecimentos financeir
 - É proibido utilizar `float`/`double` ou aritmética binária aproximada para cálculos financeiros.
 
 
+### Criação de conta — campos e saldo inicial
+
+- Criar uma conta manual exige **nome/descrição** e **tipo**: BANK, CASH ou WALLET.
+- O saldo inicial é opcional. Se informado, o utilizador indica o valor e a data de referência; o Orbe cria o registo original `ACCOUNT_OPENING_BALANCE` na mesma operação de criação da conta. Não guarda um saldo editável na linha da conta.
+- Sem saldo inicial informado, a conta começa com saldo calculado zero.
+- Não existe um seletor para excluir individualmente uma conta ativa do consolidado: todas as contas ativas BANK/CASH/WALLET integram o saldo consolidado. Arquivar é o mecanismo já aprovado para retirar uma conta dos totais atuais.
+- Não existe integração bancária, pesquisa de instituições, importação ou sincronização na V1. A conta é criada manualmente.
+
 ## Contas e saldos
 O saldo consolidado considera apenas contas ativas dos tipos BANK, CASH e WALLET (contas bancárias, dinheiro e carteiras). Contas arquivadas e cartões de crédito são excluídos.
 
@@ -116,6 +124,15 @@ Os relatórios permitem selecionar um período e filtrar/agrupar os resultados p
 A classificação usada é a atual da categoria/subcategoria associada ao movimento. Alterar a natureza de uma categoria atualiza a análise dos movimentos históricos associados, sem alterar os valores ou efeitos financeiros. Categorias arquivadas continuam representadas nos períodos históricos em que têm movimentos associados.
 
 ## Despesas e receitas
+### Criação de despesa/receita comum
+
+- A criação de uma despesa/receita comum exige valor, data prevista/vencimento e categoria ativa compatível. A descrição é opcional; quando estiver vazia, a interface identifica o movimento pela categoria selecionada.
+- O estado predefinido é **PENDENTE**. Uma operação pendente não exige conta e não cria efeito de conta.
+- O utilizador pode indicar que a operação já foi parcialmente ou totalmente paga/recebida no momento da criação. Nesse caso, o mesmo comando inclui uma liquidação inicial com montante, conta ativa e data efetiva. O compromisso, a liquidação e o efeito de conta são gravados atomicamente.
+- A liquidação inicial pode ser inferior ao valor total; o remanescente fica em aberto. Não existe um campo de estado independente que possa contradizer as liquidações.
+- Conta e data efetiva pertencem à liquidação, não ao compromisso. Cada liquidação posterior continua a ser um registo individual.
+- Anexos, etiquetas/Tags, observações livres, lembretes individuais e automatismos de categorização não integram a V1.
+
 Estados operacionais definidos para obrigações parceladas fora do cartão:
 - PENDENTE: não venceu e tem saldo em aberto.
 - PARCIALMENTE PAGA: recebeu pagamento parcial e não está vencida.
@@ -136,12 +153,12 @@ A edição e a exclusão de uma despesa ou receita continuam disponíveis mesmo 
 - A exclusão não cria um estado CANCELADA na listagem normal. Os registos efetivos preservados continuam consultáveis no histórico de movimentos, mantendo a ligação interna à operação de origem.
 - Estas regras aplicam-se simetricamente a despesas e receitas.
 
-Recorrências comuns aplicam-se a despesas e receitas, não a transferências. Frequências: semanal, mensal e anual. Edição: somente esta ocorrência, esta e futuras, todas. Exclusão: somente esta, esta e todas as pendentes, ou todas incluindo efetivadas. Em qualquer âmbito, as liquidações efetivas são preservadas; alterações financeiras só podem afetar o saldo ainda não liquidado, respeitando a regra de que o novo valor da ocorrência não pode ficar abaixo do que já foi liquidado. Excluir ocorrências remove apenas os respetivos compromissos ainda em aberto e mantém os movimentos efetivos.
+Recorrências comuns aplicam-se a despesas e receitas, não a transferências. Frequências V1: semanal, mensal e anual; não existe frequência diária. Uma série pode ser **indefinida** (sem limite de ocorrências) ou **finita** (quantidade de ocorrências definida pelo utilizador). A primeira ocorrência é criada no início escolhido e cada repetição gera uma obrigação independente; a geração nunca liquida automaticamente a ocorrência. A série não altera o significado da natureza Fixa/Variável das categorias. Edição: somente esta ocorrência, esta e futuras, todas. Exclusão: somente esta, esta e todas as pendentes, ou todas incluindo efetivadas. Em qualquer âmbito, as liquidações efetivas são preservadas; alterações financeiras só podem afetar o saldo ainda não liquidado, respeitando a regra de que o novo valor da ocorrência não pode ficar abaixo do que já foi liquidado. Excluir ocorrências remove apenas os respetivos compromissos ainda em aberto e mantém os movimentos efetivos.
 
 Não expor estado CANCELADA na listagem normal. Operações anuladas não devem continuar a produzir efeitos financeiros; os efeitos efetivos já registados permanecem preservados conforme as regras acima.
 
 ## Parcelamentos fora do cartão
-Cada prestação é uma linha independente em Transações, com valor, vencimento e estado próprios. A obrigação original pode ser consultada nos detalhes sem criar uma linha duplicada. Permitir pagamento individual, múltiplas prestações numa operação, pagamento parcial e antecipado, escolha livre das prestações e histórico de pagamentos.
+Cada prestação é uma linha independente em Transações, com valor, vencimento e estado próprios. A obrigação original pode ser consultada nos detalhes sem criar uma linha duplicada. O plano guarda tipo DESPESA/RECEITA, descrição, valor a parcelar, categoria/subcategoria, quantidade de prestações, primeira data de vencimento e periodicidade semanal, mensal ou anual. Todas as prestações herdam a classificação do plano; não existe escolha de categoria distinta por prestação na V1. A quantidade e distribuição são calculadas preservando o total exato, com eventual residual na última prestação. Permitir pagamento individual, múltiplas prestações numa operação, pagamento parcial e antecipado, escolha livre das prestações e histórico de pagamentos. A primeira prestação pode ser registada como parcialmente ou totalmente paga no ato de criação, com conta ativa e data efetiva; as restantes começam pendentes.
 
 ### Alteração do plano com prestações liquidadas — decisão aprovada
 O utilizador pode reconfigurar um plano mesmo depois de uma ou mais prestações terem sido pagas. Não exigir cancelar o plano inteiro e criar outro apenas para modificar o saldo restante.
@@ -170,7 +187,26 @@ A alteração e a exclusão do plano não se aplicam a compras parceladas no car
 ## Cartões e faturas
 A compra no cartão cria obrigação na fatura, não uma saída imediata de uma conta bancária. A Rota Financeira considera o valor da fatura, não cada compra individual. O pagamento da fatura reduz a obrigação e produz saída efetiva na conta escolhida.
 
-O limite utilizado representa a dívida atual do cartão; o disponível deriva do limite total menos a dívida atual, respeitando créditos/estornos e pagamentos.
+O limite utilizado considera a totalidade do capital ainda em dívida nas compras do cartão, incluindo prestações já faturadas e prestações futuras ainda não faturadas. Uma compra parcelada compromete o limite pelo seu valor total, não apenas pelo valor da prestação do ciclo atual; pagamentos e créditos aplicados reduzem a utilização. O limite disponível é o limite total menos a utilização, nunca inferior a zero. O saldo credor do cartão permanece apresentado separadamente e não é dinheiro numa conta bancária.
+
+### Configuração do cartão manual — decisão aprovada
+
+- A criação de um cartão manual exige nome/descrição, limite total, dia de fechamento e dia de vencimento/pagamento.
+- A bandeira/rede do cartão é opcional e apenas identificativa; não altera cálculos.
+- O dia de fechamento e o dia de vencimento são números de 1 a 31. Quando o mês não contém o dia escolhido, utiliza-se o último dia desse mês. O vencimento é sempre a primeira ocorrência do dia de vencimento posterior ao fechamento do ciclo correspondente.
+- O utilizador pode guardar uma conta ativa preferida para pagamento. Essa conta serve apenas como sugestão predefinida no formulário de pagamento; cada pagamento continua a exigir confirmação explícita de uma conta ativa e pode escolher outra.
+- O utilizador pode definir um cartão padrão para pré-seleção ao criar uma nova compra. É uma preferência de preenchimento, não limita a escolha de outro cartão.
+- A V1 utiliza cartões manuais. Não existe integração com bancos/emissores nem importação automática.
+
+### Registar compra com cartão — decisão aprovada
+
+- Campos obrigatórios: cartão, descrição, data da compra, valor total, categoria ativa de DESPESA e fatura/ciclo de destino.
+- A fatura de destino é pré-selecionada pelo Orbe com base no ciclo atual do cartão; o formulário mostra-a antes de guardar. Só são elegíveis faturas do mesmo cartão que ainda aceitem novas compras, respeitando o fechamento. Após o fechamento, uma nova compra é encaminhada para o próximo ciclo aberto; não se adiciona uma compra nova a uma fatura fechada.
+- A compra pode ser **à vista** (uma prestação) ou **parcelada**, com quantidade de prestações informada pelo utilizador. As prestações futuras são distribuídas por ciclos mensais consecutivos.
+- O valor total é dividido em cêntimos, preservando exatamente a soma; eventual diferença residual fica na última prestação.
+- A compra e as prestações não criam saída nem efeito numa conta BANK/CASH/WALLET. O pagamento da fatura é um acontecimento separado.
+- A compra parcelada consome limite pelo valor total ainda não reembolsado, incluindo prestações futuras não faturadas. O limite é recuperado à medida que a dívida é paga/reduzida.
+- Não existe despesa fixa/recorrente de cartão na V1. Não existem Tags, anexos, observações livres nem a opção «ignorar transação» no formulário de compra.
 
 ### Saldo anterior e reconstrução do histórico do cartão — decisão aprovada
 
@@ -323,6 +359,8 @@ A interface disponibiliza uma única ação: **Corrigir pagamento**. Não expõe
 - São permitidas reversões parciais e múltiplas. A soma das reversões não pode exceder o valor ainda não revertido do pagamento original.
 - Cada reversão mantém ligação ao pagamento original e às alocações/obrigações que esse pagamento liquidou. A reposição da dívida deve respeitar essas alocações, sem transferir o saldo para outra fatura.
 - O Orbe recalcula o saldo em aberto e o estado da fatura, o saldo da conta envolvida, o saldo credor do cartão quando aplicável e todos os dias afetados da Rota Financeira.
+- Se o pagamento original gerou sobrepagamento, a reversão recompõe primeiro a parte desse excedente que ainda esteja como crédito disponível. Se o crédito excedente já tiver sido aplicado a faturas posteriores, as aplicações originadas por esse crédito são desfeitas pela ordem inversa em que foram aplicadas (mais recente primeiro), restaurando o saldo em aberto das faturas de destino sem alterar os respetivos pagamentos. Só a parte restante da reversão repõe a obrigação liquidada na fatura original, segundo as alocações originais.
+- Esta regra evita manter simultaneamente o crédito do pagamento revertido e as faturas futuras abatidas por esse mesmo crédito. Cada remoção de aplicação fica ligada à reversão e à aplicação de crédito original.
 - Não apagar um pagamento que realmente aconteceu. Não criar entrada bancária quando o dinheiro nunca saiu. O utilizador regista o acontecimento real através da mesma ação de correção.
 
 
