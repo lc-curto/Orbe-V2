@@ -47,6 +47,40 @@ A documentação atual não contém ainda uma especificação completa dos endpo
 - O registo, edição ou remoção de liquidações, bem como alterações de valor ou vencimento, deve refletir-se no read model da Rota em todos os dias/meses afetados, incluindo datas anteriores à liquidação posteriormente registada.
 - Preservar compatibilidade entre operações, detalhes, Dashboard, Cartões e Rota.
 
+## Semântica comum dos contratos V1
+
+Esta secção define regras transversais para futuros contratos. Não fixa ainda caminhos HTTP, nomes finais de rotas nem payloads completos; esses elementos dependem da inspeção final das rotas/controllers Fortify e da matriz de compatibilidade.
+
+### Representação e validação
+- Montantes entram e saem como strings decimais com exatamente duas casas (por exemplo, "1234.56"). Não aceitar números JSON para dinheiro, separadores localizados, notação científica ou escala superior a duas casas.
+- IDs são serializados como strings, mesmo quando a chave interna é numérica.
+- Datas civis financeiras usam YYYY-MM-DD; timestamps de acontecimentos que exigem instante usam ISO 8601 com offset na entrada e UTC na persistência. A resposta deve indicar claramente se um campo é data civil ou instante.
+- A API nunca recebe do cliente saldos calculados, saldo em aberto, estado derivado de fatura, limite disponível ou projeção diária como valores para persistir. Esses campos são apenas leitura.
+- Campos de data prevista/vencimento e data efetiva são distintos. Não inferir um a partir do outro.
+- O backend valida proprietário, estado elegível, compatibilidade entre entidades e invariantes financeiros em cada comando. IDs recebidos não provam autorização.
+
+### Comandos e idempotência
+- Cada mutação representa uma intenção de domínio explícita (criar/editar operação, registar/editar/remover liquidação, criar transferência, corrigir saldo de abertura, pagar fatura, corrigir pagamento, registar estorno, antecipar prestações, etc.); evitar endpoints genéricos que aceitem qualquer alteração de saldo.
+- Comandos financeiros suscetíveis de repetição recebem uma chave de idempotência. A chave é única no âmbito do utilizador e do tipo de comando. Repetir a mesma chave e o mesmo conteúdo não duplica efeitos; repetir a chave com conteúdo diferente devolve conflito.
+- A resposta de sucesso devolve o recurso atualizado e os read models diretamente afetados ou uma indicação consistente para os consultar novamente. Não devolver sucesso antes do commit.
+- Erros de validação identificam o campo/regra que falhou sem expor dados de outro utilizador. Conflitos concorrentes devem ser distinguíveis de erros de validação.
+- Uma falha numa operação multi-registo não pode deixar alterações parciais. O cliente só atualiza a interface após confirmação do servidor.
+
+### Contratos de leitura e read models
+- Dashboard, Movimentos, Cartões/Faturas, Rota e Relatórios são contratos de leitura orientados às páginas, não espelhos das tabelas.
+- Cada read model deve declarar o contexto temporal usado: situação atual, período selecionado, data efetiva, data prevista ou horizonte de projeção.
+- Listagens devem suportar paginação no servidor, ordenação estável e filtros apenas aprovados para a respetiva página. O cursor/página não pode provocar duplicação ou omissão quando vários registos partilham a mesma data; usar desempate estável por ID.
+- Detalhes devem devolver a operação de origem, obrigações, liquidações, efeitos e ações permitidas de forma contextualizada, sem expor efeitos técnicos como movimentos independentes.
+- Drill-down de Dashboard/Relatórios preserva o período e filtros do total selecionado.
+- Rota devolve a sequência diária já calculada pelo servidor; o cliente não recompõe saldos.
+- A API futura da aplicação nativa consumirá os mesmos contratos de domínio e read models; a Web V1 usa Inertia e não deve criar uma API REST paralela apenas para uso interno.
+
+### Separação de escrita e leitura
+- Mutação e cálculo financeiro pertencem ao backend. React/Inertia apenas envia comandos e apresenta a resposta.
+- Read models podem ser calculados por consulta ou materializados, mas devem ser reconstruíveis a partir das tabelas de origem e reconciliáveis por processo técnico.
+- Se houver materialização assíncrona no futuro, a interface não pode apresentar um estado antigo como confirmado. A V1 deve manter consistência imediata para as operações financeiras confirmadas; a estratégia concreta de invalidação/reconstrução será fechada na arquitetura.
+- Respostas autenticadas/financeiras não devem ser armazenadas em cache genérico da PWA.
+
 ## Reaproveitamento aprovado e limites dos contratos anteriores
 
 O utilizador aprovou o reaproveitamento dos padrões técnicos identificados na auditoria do repositório lc-curto/Orbe. Estes elementos orientam a arquitetura V2, sem implicar copiar entidades, endpoints ou comportamentos funcionais antigos:
