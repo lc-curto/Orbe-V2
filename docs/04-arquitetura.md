@@ -125,6 +125,16 @@ Não copiar diretamente endpoints, payloads, estados ou entidades do Orbe anteri
 
 
 ## Dados financeiros
+
+- Todos os montantes financeiros definitivos são persistidos como `DECIMAL(19,2)`. O backend usa aritmética decimal exata; `float`/`double` e conversões para números binários JavaScript são proibidos no cálculo financeiro.
+- Cálculos intermediários podem usar até quatro casas decimais quando necessário. Essas casas adicionais nunca são persistidas como montante definitivo nem expostas na interface ou na API.
+- Política canónica de conversão para cêntimos: **HALF UP / HALF AWAY FROM ZERO**. Em caso de empate exato na metade do cêntimo, arredondar afastando o valor de zero, tanto para montantes positivos como negativos.
+- O arredondamento ocorre uma única vez, na fronteira em que o cálculo se transforma num montante financeiro definitivo. Não arredondar em cada etapa de uma fórmula. Para evitar duplo arredondamento, não reduzir prematuramente uma expressão intermédia a quatro casas quando isso puder alterar o cêntimo final.
+- Para divisões periódicas e distribuição de valores por prestações, usar cálculo em cêntimos inteiros ou quociente e resto, em vez de arredondar cada quociente isoladamente. A soma das prestações deve ser exatamente igual ao saldo distribuído; a diferença residual fica na última prestação, conforme a regra funcional aprovada.
+- O backend deve normalizar explicitamente o valor para duas casas antes de persistir. O arredondamento automático do MySQL é uma salvaguarda do tipo de coluna, não substitui a regra de domínio.
+- A implementação pode usar BCMath com strings decimais; `bcround()` com `RoundingMode::HalfAwayFromZero` está disponível a partir do PHP 8.4. Alternativamente, Brick Math oferece `BigDecimal` e `RoundingMode::HalfUp`, com suporte a PHP 8.2 ou superior. A escolha da dependência deve respeitar a versão PHP efetivamente fixada para o projeto; não usar `round()` sobre `float` para valores financeiros. <https://www.php.net/bcround> <https://github.com/brick/math>
+- Critérios mínimos de teste: fronteira imediatamente abaixo, exatamente no empate e imediatamente acima do meio cêntimo, para valores positivos e negativos; percentagens e descontos; distribuição de `100,00` por três prestações (`33,33`, `33,33`, `33,34`); soma exata de parcelas; pagamentos parciais, créditos e estornos; e confirmação de que nenhum valor com quatro casas chega à API ou à interface.
+
 ## PWA (Progressive Web App)
 
 A V1 deve ser concebida como uma PWA instalável, mantendo a aplicação web como produto principal e uma única base de código React/TypeScript/Inertia. A instalação é uma forma de acesso à mesma aplicação, não uma aplicação ou cliente financeiro separado. Esta é a primeira etapa da estratégia multiplataforma aprovada: no futuro, o produto poderá evoluir também para uma aplicação nativa com React Native + Expo, consumindo o mesmo backend e os mesmos contratos da API.
