@@ -86,6 +86,12 @@ Organização em grupos, não lista única. Estrutura preliminar:
 
 Contas também é acessível pelo bloco Contas do Dashboard. A estrutura final de Mais continua pendente.
 
+### Perfil
+- O perfil contém apenas nome de apresentação e e-mail de acesso.
+- O mesmo perfil é acessível pelo atalho no cabeçalho do Dashboard e pela área Configurações em Mais; os dois acessos conduzem à mesma informação.
+- A alteração do e-mail exige confirmação do novo endereço antes de este substituir o endereço de acesso atual.
+- Não apresentar campos para telefone, morada, data de nascimento ou outros dados pessoais na V1.
+
 ### Relatórios — primeira versão aprovada
 
 Disponibilizar três relatórios predefinidos, sem construtor livre:

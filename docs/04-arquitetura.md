@@ -59,6 +59,12 @@ A documentação oficial consultada para o Laravel React Starter Kit confirma a 
 - 2FA não obrigatório na primeira versão.
 - Aproveitar os fluxos de autenticação do Starter Kit, adaptando-os aos requisitos do produto.
 
+### Perfil de utilizador
+- O perfil de acesso da V1 contém apenas nome de apresentação e e-mail.
+- Reutilizar os mecanismos de conta do Starter Kit sempre que compatíveis; não criar um subsistema de perfil independente.
+- Uma alteração do e-mail só substitui o endereço de acesso atual depois da confirmação do novo endereço, aproveitando o fluxo de verificação de e-mail existente.
+- Não introduzir campos pessoais adicionais sem decisão de produto.
+
 ## Frontend
 - React + TypeScript + Inertia.
 - MUI como biblioteca principal.

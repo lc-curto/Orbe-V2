@@ -17,6 +17,7 @@ A documentação atual não contém ainda uma especificação completa dos endpo
 - Representar valores monetários numericamente com precisão definida no backend.
 - Distinguir data prevista/vencimento original de cada data efetiva de pagamento ou recebimento.
 - Suportar liquidações parciais, múltiplas e antecipadas, mantendo a associação de cada liquidação à operação/obrigação correspondente, com valor, conta e data efetiva individual.
+- Disponibilizar leitura e atualização dos dados mínimos do perfil: nome de apresentação e e-mail de acesso. A alteração do e-mail deve permanecer pendente de confirmação e só passar a endereço principal de acesso depois de verificado; não definir endpoints ou payloads antes da auditoria dos contratos existentes.
 - Fornecer a estrutura inicial de categorias de despesas e receitas uma única vez por utilizador, sem a recriar quando categorias forem editadas ou arquivadas.
 - Representar categorias com tipo obrigatório DESPESA/RECEITA, natureza obrigatória FIXA/VARIÁVEL, referência opcional à categoria principal para subcategorias e estado ativo/arquivado; limitar a hierarquia a um nível. A natureza é definida independentemente em cada categoria principal e subcategoria.
 - Exigir uma categoria ativa em todos os novos movimentos de despesa/receita. A API deve rejeitar categoria ausente, nula, arquivada ou incompatível com o tipo do movimento. Não existe categoria de sistema «Sem categoria» nem associação automática de fallback. Transferências não recebem categoria.

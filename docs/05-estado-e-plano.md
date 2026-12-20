@@ -15,6 +15,7 @@
 - Preferência persistente define o modo inicial.
 - Dashboard e ordem dos blocos estão definidos em 03-interface.md. O seletor de mês altera apenas receitas e despesas realizadas no período e a distribuição de despesas por categoria; saldo consolidado, pendências, contas e cartões/faturas representam sempre a situação atual.
 - Relatórios da V1 aprovados: Despesas, Receitas e Receitas versus Despesas. Permitem selecionar período, analisar por categoria/subcategoria e natureza Fixa/Variável e abrir os movimentos que compõem os resultados. Consideram valores realizados, sem tratar compromissos pendentes como realizados; compras de cartão são contadas uma vez e pagamentos de fatura não duplicam despesas. A diferença entre receitas e despesas é analítica, não representa saldo bancário nem substitui a Rota Financeira. Não haverá construtor livre nem relatórios de património líquido, investimentos ou previsões estatísticas na V1.
+- Perfil da V1 aprovado: apenas nome de apresentação e e-mail de acesso; a alteração do e-mail exige confirmação do novo endereço. Não recolher outros dados pessoais.
 - Planejamento mensal e Tags excluídos.
 - Compras no cartão são geridas em Cartões/Faturas; a Rota considera faturas consolidadas.
 - Compras parceladas no cartão: após criação, a unidade operacional é a prestação; editar uma prestação não redistribui automaticamente as restantes. Uma prestação já faturada não pode ser cancelada ou removida por ação autónoma; usar edição individual do valor, correção/remoção da compra original lançada por engano ou estorno quando houve devolução.
@@ -50,7 +51,7 @@
 
 ## Pendências prioritárias
 
-1. Mais: estrutura final e Configurações.
+1. Mais: estrutura final, preferências e segurança; perfil aprovado. Notificações permanecem como pendência própria.
 2. Desktop: experiência das áreas e formulários.
 3. Dados: instituições, bandeiras e moedas. Categorias/subcategorias concluídas como decisão de produto; falta apenas refletir o modelo nos contratos e no desenho técnico.
 4. Notificações: canais, antecedência e preferências.
