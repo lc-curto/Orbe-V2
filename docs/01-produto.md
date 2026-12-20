@@ -75,7 +75,7 @@ A V1 inclui lembretes de operações financeiras que continuem por liquidar. O �
 - Aceitar colagem de montantes formatados, como 1.250,75, normalizando a entrada.
 - Calculadora integrada com soma, subtração, multiplicação e divisão, apagar, cancelar e concluir.
 
-A escala monetária interna da V2 é de duas casas decimais (DECIMAL(19,2)), independentemente da moeda global selecionada. Valores são armazenados e calculados com precisão decimal exata; frações inferiores a um cêntimo exigem regras explícitas de arredondamento. A lista de moedas suportadas e a localização/formatação continuam a exigir definição técnica.
+Os montantes financeiros registados usam duas casas decimais (DECIMAL(19,2)), independentemente da moeda global selecionada. Em cálculos intermediários que exijam maior precisão, podem ser usadas até quatro casas decimais, sem as expor na interface. Antes de um resultado se tornar um montante financeiro registado, deve ser convertido para duas casas segundo uma regra de arredondamento definida. A interface apresenta sempre duas casas decimais; nunca apresenta as casas adicionais de cálculo. A lista de moedas suportadas e a localização/formatação continuam a exigir definição técnica.
 
 ## Flexibilidade e integridade
 O utilizador deve conseguir corrigir a sua vida financeira sem bloqueios artificiais. Uma alteração não pode fazer desaparecer dinheiro efetivamente pago ou recebido, nem produzir saldos incoerentes. A solução deve preservar esses efeitos de forma proporcional, sem expor mecanismos de auditoria contabilística.
