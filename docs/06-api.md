@@ -110,24 +110,90 @@ A matriz detalhada de compatibilidade entre o Orbe anterior, o Orbe V2 e o Mobil
 
 Os comandos representam intenções de domínio independentes do transporte. Controllers e páginas não implementam regras financeiras.
 
-### 1. Envelope comum
+### 1. Transporte, envelope comum e erros
 
-Cada comando deve identificar uma intenção explícita e conter apenas os dados que o utilizador pode decidir.
+#### Separação entre Web V1 e API REST futura
 
-Semântica comum:
-- Montantes: strings decimais com exatamente duas casas, ex. `"125.40"`.
+- **Web V1:** usar rotas Laravel de sessão e controllers Inertia. GET devolve páginas Inertia com props provenientes dos read models; mutações usam formulários, redirect/flash e validação do protocolo Inertia. Não criar endpoints JSON REST em paralelo para a própria Web. A interface nunca calcula nem persiste saldos.
+- **API REST futura:** destinada à aplicação React Native/Expo, fora da V1. Reutiliza os mesmos casos de uso, políticas, validações e read models; apenas a camada de transporte/serialização é distinta. Autenticação API segue Sanctum.
+- Os envelopes JSON abaixo são normativos para a futura API REST e para requests explicitamente negociados como JSON. Não substituem o protocolo Inertia.
+
+#### Convenções de request
+
+- Montantes: strings decimais com exatamente duas casas, ex. `"125.40"`; nunca números JSON.
 - IDs: strings.
-- Datas civis/financeiras: `YYYY-MM-DD`; timestamps de acontecimentos com offset ISO 8601 quando o instante for relevante.
+- Datas civis: `YYYY-MM-DD`. Instantes com offset ISO 8601 na entrada e UTC na persistência.
 - A moeda é global do utilizador; não enviar moeda por operação nem por conta.
-- A chave de idempotência é obrigatória em comandos financeiros sujeitos a repetição e é enviada no cabeçalho HTTP `Idempotency-Key`. Escopo: utilizador + tipo de comando + chave.
-- O registo da chave, o hash do payload e a referência do resultado são persistidos na mesma transação InnoDB que grava os factos financeiros e efeitos derivados.
-- Repetir a mesma chave e o mesmo payload não reexecuta o comando e devolve a mesma referência de resultado; repetir a chave com payload diferente devolve conflito estável (`IDEMPOTENCY_KEY_REUSED`).
-- Repetições concorrentes da mesma chave produzem no máximo uma execução confirmada. Se a primeira transação fizer rollback, a chave também não fica consumida.
-- O servidor valida propriedade, estado atual, relações, limites e invariantes; nunca confia apenas nos IDs do cliente.
-- Não aceitar saldos calculados, saldo em aberto, estado calculado, limite disponível, crédito transportado ou projeções como campos de escrita.
-- A confirmação só é devolvida após commit da transação.
+- Campos calculados (saldo, total liquidado, saldo em aberto, estado derivado, limite disponível e projeção) são apenas leitura e devem ser rejeitados em comandos.
+- IDs recebidos não provam autorização: cada agregado e relação é validado no âmbito do utilizador autenticado.
+- Paginação: cursor opaco emitido pelo servidor; ordenação estável com desempate por ID. O cursor é válido apenas com o mesmo contexto/filtros e proprietário. O servidor aplica limite máximo fixo por endpoint e devolve o limite efetivo.
 
-O cabeçalho de idempotência está definido como `Idempotency-Key`. O envelope universal de respostas/erros, a correspondência entre códigos de domínio e HTTP e os campos de correlação continuam pendentes de fecho.
+#### Chaves de idempotência
+
+- Comandos financeiros suscetíveis de repetição recebem obrigatoriamente `Idempotency-Key`; comandos estritamente de leitura não usam esta chave.
+- Escopo: utilizador + tipo de comando + chave. A chave é guardada com hash canónico do payload e referência do resultado confirmado na mesma transação InnoDB dos factos e efeitos.
+- A mesma chave e payload devolvem a resposta original sem repetir efeitos; a mesma chave e payload diferente devolvem HTTP 409 / `IDEMPOTENCY_KEY_REUSED`.
+- Não há TTL arbitrário: a chave mantém-se enquanto os factos de origem estiverem retidos. Chaves concorrentes para o mesmo comando são serializadas pela restrição UNIQUE e pela transação.
+- Uma chave ausente num comando que a exige devolve HTTP 400 / `IDEMPOTENCY_KEY_REQUIRED`.
+
+#### Envelope JSON de sucesso
+
+Para a API REST futura, a resposta de sucesso usa:
+
+```json
+{
+  "data": {},
+  "meta": {
+    "request_id": "opaque-request-id",
+    "generated_at": "2026-12-20T16:00:00Z"
+  }
+}
+```
+
+- `data` contém o recurso ou resultado específico do comando/read model. Não devolver modelos Eloquent completos.
+- `meta.request_id` permite correlacionar suporte e logs sem expor dados financeiros. `meta.generated_at` é timestamp UTC da resposta; read models podem incluir adicionalmente o respetivo contexto temporal.
+- Criação: HTTP 201 quando um novo recurso é criado. Consulta e atualização: HTTP 200. Remoção sem representação: HTTP 204; quando o comando devolver resultado/read models atualizados, usar HTTP 200.
+- Uma repetição idempotente devolve a mesma representação e resultado lógico do comando original. O servidor não confirma sucesso antes do commit.
+
+#### Envelope JSON de erro
+
+Requests JSON usam **Problem Details** do RFC 9457 (`Content-Type: application/problem+json`), com extensões estáveis do Orbe:
+
+```json
+{
+  "type": "https://orbe.app/problems/validation-error",
+  "title": "Request validation failed",
+  "status": 422,
+  "detail": "One or more fields failed validation.",
+  "instance": "/api/resource",
+  "code": "VALIDATION_ERROR",
+  "request_id": "opaque-request-id",
+  "errors": {
+    "amount": ["The amount must have exactly two decimal places."]
+  }
+}
+```
+
+- `type` identifica a classe de problema; `title` é estável e curto; `status` replica o HTTP status; `detail` é seguro; `instance` identifica o pedido; `code` é o código estável do Orbe; `request_id` é o identificador de correlação.
+- `errors` é opcional e associa campos a mensagens/códigos sem devolver valores sensíveis enviados.
+- Para recursos inexistentes ou pertencentes a outro utilizador, usar a mesma resposta 404 / `RESOURCE_NOT_FOUND`; não confirmar a existência de dados alheios.
+- Não devolver stack traces, SQL, mensagens do driver, tokens, códigos 2FA, recovery codes ou detalhes internos.
+
+#### Mapeamento HTTP e códigos de domínio estáveis
+
+| HTTP | Código(s) | Utilização |
+|---|---|---|
+| 400 | `BAD_REQUEST`, `IDEMPOTENCY_KEY_REQUIRED` | Corpo malformado, formato de transporte impossível ou chave obrigatória ausente. |
+| 401 | `AUTHENTICATION_REQUIRED` | Sessão/token ausente ou inválido na API negociada como JSON. |
+| 403 | `ACTION_FORBIDDEN` | Utilizador autenticado sem permissão para a ação; sem revelar recursos de terceiros. |
+| 404 | `RESOURCE_NOT_FOUND` | Recurso inexistente ou não pertencente ao utilizador. |
+| 409 | `RESOURCE_STATE_CONFLICT`, `IDEMPOTENCY_KEY_REUSED`, `CONCURRENT_MODIFICATION` | Estado incompatível, reutilização da chave com conteúdo diferente ou conflito concorrente não resolvido após retry limitado. |
+| 422 | `VALIDATION_ERROR`, `FINANCIAL_RULE_VIOLATION` | Campo inválido ou regra de domínio que rejeita comando sem conflito de versão/estado. |
+| 429 | `RATE_LIMITED` | Limite de pedidos excedido, com cabeçalho `Retry-After` quando aplicável. |
+| 500 | `INTERNAL_ERROR` | Falha inesperada; detalhe genérico e `request_id`. |
+| 503 | `FINANCIAL_READ_UNAVAILABLE`, `SERVICE_UNAVAILABLE` | Não foi possível produzir leitura financeira consistente ou o serviço está temporariamente indisponível. Nunca substituir saldo/projeção indisponível por zero. |
+
+Os códigos específicos de regra (conta inativa, categoria incompatível, montante acima do saldo em aberto ou ciclo de fatura inelegível) pertencem a `VALIDATION_ERROR` ou `FINANCIAL_RULE_VIOLATION` e são identificados por `code`/erro de campo estável, sem proliferar status HTTP.
 
 ### 2. Operações e liquidações
 
@@ -433,7 +499,7 @@ Os payloads seguintes são conceptuais; os campos finais devem corresponder às 
 
 ### 1. Regras transversais
 
-Todas as respostas:
+Todas as respostas de leitura são colocadas em `data` e `meta` na API REST futura; nas páginas Web são props Inertia equivalentes.
 - serializam IDs como strings;
 - serializam montantes como strings decimais com duas casas;
 - usam datas civis `YYYY-MM-DD` e timestamps ISO 8601 quando necessário;
@@ -442,8 +508,9 @@ Todas as respostas:
 - não expõem entidades Eloquent nem relações ilimitadas;
 - aplicam isolamento por utilizador no servidor;
 - devolvem apenas campos necessários à página/detalhe;
-- paginam no servidor quando a lista pode crescer, com ordenação estável e desempate por ID;
+- paginam no servidor por cursor opaco e ordenação estável com desempate por ID; `meta.pagination` contém `next_cursor`, `previous_cursor`, `per_page` e `has_more`;
 - não expõem `account_effects` como movimentos de utilizador.
+- `meta` identifica moeda/contexto temporal, filtros efetivamente aplicados, paginação e `request_id`, sem repetir dados de `data`.
 
 Não enviar números JavaScript para montantes financeiros. A interface formata strings monetárias sem recalcular regras.
 
@@ -521,6 +588,23 @@ Resposta conceptual:
 - saldo credor remanescente do cartão, quando aplicável.
 
 A resposta deve permitir rastrear a origem de cada crédito sem duplicar a sua aplicação. Não somar pagamento de fatura como nova despesa de consumo.
+
+### Normalização dos payloads não temporais
+
+Os campos seguintes fecham a forma externa dos read models restantes. São campos de leitura, não autorização para criar novos filtros ou métricas.
+
+- **Resumo de contas:** `data` contém `as_of`, `currency`, `consolidated_balance` e `accounts[]`; cada conta expõe `id`, `name`, `type`, `status`, `balance` e `included_in_consolidated`.
+- **Movimentos:** `items[]` usa `id`, `kind`, `description`, `amount`, `settled_amount`, `outstanding_amount`, `planned_date`, `status`, `category`, `nature`, `recurrence`/`installment_plan` quando aplicável e dados de transferência quando for transferência. Cursor opaco e ordenação estável. Filtros apenas Todos, Realizados e Pendentes. Sem agrupamento por dia, sem efeitos técnicos e sem liquidações como movimentos autónomos.
+- **Detalhe de operação:** `data.operation` contém o compromisso, categoria/natureza, datas e valores derivados; `data.settlements[]` contém `id`, `amount`, `account` e `effective_date`; `data.available_actions[]` contém apenas ações permitidas para aquele tipo/estado.
+- **Detalhe de plano parcelado:** `data.plan` contém configuração e saldo agregado; `data.installments[]` contém `id`, `sequence_number`, `amount`, `due_date`, `settled_amount`, `outstanding_amount`, `status` e liquidações individuais; as ações são contextuais.
+- **Cartões:** `data.cards[]` expõe identificação, estado, limite, fecho/vencimento, conta predefinida, `is_default`, dívida, saldo credor, limite disponível e faturas relevantes. Dívida, crédito e limite disponível são campos separados.
+- **Fatura:** `data.invoice` inclui cartão, ciclo, fecho, vencimento, estado, bruto, créditos aplicados, total pago e saldo em aberto; `data.items[]` identifica compras/prestações/saldos anteriores; `data.payments[]` identifica pagamento/alocação; `data.reversals[]` liga cada reversão ao pagamento; `data.credits[]` identifica origem e aplicação. Não expor crédito como compra nem pagamento como despesa.
+- **Dashboard:** `data` contém apenas blocos/indicadores já definidos em 01 e 03, com contexto temporal por bloco e referências de drill-down.
+- **Relatórios:** `data.period`, `data.report_type`, `data.totals`, `data.time_series[]`, `data.category_breakdown[]` e referências/contagens de origem. Cada movimento contribui uma vez; Despesas/Receitas usam valores realizados; o comparativo é analítico.
+- **Categorias:** `data.expenses[]` e `data.incomes[]`, cada categoria com `id`, `name`, `icon_key`, `nature`, `status` e `children[]`. Categorias arquivadas não aparecem nos seletores de novos movimentos.
+- **Perfil e preferências:** `data.profile` contém `display_name`, `email` e `email_verified`; `data.preferences` contém moeda global, timezone IANA, aparência, visibilidade e modo inicial de Transações. Estado e operações de 2FA são obtidos do Fortify, não duplicados neste recurso.
+
+Todos os payloads de lista declaram contexto temporal, ordenação, filtros aplicados e cursor. Os campos financeiros continuam strings decimais. Os identificadores de detalhe são sempre autorizados no servidor.
 
 ### 6. Financial Route — Rota Financeira
 
@@ -625,13 +709,17 @@ A página de destino aplica os filtros no servidor. Não depender de estado loca
 - Cache genérico da PWA não armazena estas respostas autenticadas/financeiras.
 
 
-## Pendências para fechar os contratos
+## Fecho dos contratos e verificações dependentes da fundação
 
-1. Auditar as rotas/controllers e os fluxos Fortify efetivamente presentes na versão fixada do Starter Kit; decidir a integração HTTP/Inertia sem criar uma API REST paralela para a Web V1.
-2. Fechar o envelope universal de sucesso/erro, códigos HTTP e códigos de domínio estáveis, incluindo autorização, validação, conflito concorrente e falha de idempotência.
-3. Fechar campos exatos e paginação/ordenação de cada payload de leitura; a semântica financeira e os filtros já aprovados não podem ser alterados.
-4. Definir o contrato de entrega de notificações após decisão de canais, antecedência, frequência e preferências; não implementar antes dessa decisão.
-5. Especificar a API REST futura para React Native apenas no nível necessário para manter os mesmos casos de uso do backend; RN/Expo não integra a V1.
-6. Para qualquer diferença face ao Orbe anterior, registar a incompatibilidade concreta e a decisão de adaptar/substituir; a matriz histórica está em [referências/compatibilidade-orbe-mobills.md](referencias/compatibilidade-orbe-mobills.md).
+A semântica dos comandos V1, os formatos, a idempotência, o envelope REST futuro, a classificação de erros e os campos dos read models estão fechados documentalmente. Não há autorização para criar uma API REST paralela na Web V1.
 
-Não inventar endpoints, payloads, estados ou campos além do que está aprovado. A Web V1 usa rotas/controladores Laravel com Inertia; os mesmos casos de uso devem poder ser expostos pela API REST futura da aplicação nativa, sem duplicar regras de domínio.
+Restam verificações de execução que dependem de a fundação existir:
+1. Gerar o Laravel React Starter Kit na versão fixada e guardar `composer.lock` e `package-lock.json`; executar `php artisan route:list` e comparar rotas/controllers/middleware reais com o inventário de autenticação aprovado em 04. Não presumir nomes de rotas Fortify antes desse inventário.
+2. Inspecionar `config/fortify.php`, providers e middleware gerados; confirmar registo, recuperação, verificação de email e 2FA opcional com `confirm=true` e `confirmPassword=true`. Confirmar também os componentes MUI necessários para QR, confirmação TOTP, desafio e recovery codes.
+3. Provar os contratos Inertia com testes HTTP de página, redirect, flash e validação. Problem Details aplica-se a JSON/API futura, não substitui o protocolo Inertia.
+4. Na futura API REST, provar envelopes, status e códigos definidos nesta secção através de testes de contrato. A REST mobile só será exposta quando o cliente nativo for aprovado.
+
+Fora deste fecho ficam os parâmetros de entrega de notificações (canais, antecedência, frequência e ativação), ainda sem decisão funcional. Não bloquear os restantes contratos da V1 nem criar endpoints de notificação por antecipação.
+
+A Web V1 usa rotas/controladores Laravel com Inertia; os mesmos casos de uso podem ser expostos no futuro pela API REST mobile, sem duplicar regras de domínio.
+
