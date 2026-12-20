@@ -145,7 +145,7 @@ A pesquisa desta revisão utilizou artigos oficiais da Central de Ajuda Mobills.
 ### Limites da adaptação
 
 - O Mobills usa um modelo em que o pagamento parcial de fatura pode encerrar a fatura e transportar o residual para o ciclo seguinte. O Orbe mantém o saldo na fatura original e permite vários pagamentos, por decisão funcional já aprovada.
-- O Mobills exige associar uma conta ao cartão para previsão e pergunta a conta efetivamente usada no pagamento. O Orbe exige uma conta ativa associada, mas usa-a apenas como valor predefinido; o utilizador pode escolher outra conta ativa em cada pagamento. A projeção consolidada do Orbe não é alterada por esta associação.
+- O Mobills exige associar uma conta ao cartão para previsão e pergunta a conta efetivamente usada no pagamento. O Orbe exige uma conta ativa associada e permite escolher outra conta ativa em cada pagamento. O efeito da conta associada sobre a Rota Financeira permanece por rever com o utilizador e não é decidido neste benchmark.
 - O Mobills aceita etiquetas/Tags, anexos, opções de ignorar transações e despesas fixas de cartão em determinados fluxos. O Orbe não incorpora esses elementos na V1.
 - O Mobills documenta a utilização do limite pelo valor total da compra parcelada. O Orbe adota essa semântica para o principal ainda em dívida, incluindo prestações futuras não faturadas.
 - O Mobills permite frequência diária em alguns fluxos. O Orbe V1 mantém apenas frequências semanais, mensais e anuais, conforme decisão de produto.
