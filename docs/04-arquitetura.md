@@ -85,6 +85,13 @@ A documentação oficial consultada para o Laravel React Starter Kit confirma a 
 - Reclassificar altera apenas a referência de categoria; não pode modificar valores, datas, contas, estados, liquidações ou efeitos financeiros.
 - Os read models devem agregar cada movimento uma única vez: movimentos diretamente associados à categoria principal mais movimentos associados às suas subcategorias. Devem permitir análise por tipo (DESPESA/RECEITA), natureza (FIXA/VARIÁVEL) e categoria, sem dupla contagem. Uma categoria principal pode agregar subcategorias de naturezas diferentes; a natureza do movimento é sempre a da categoria/subcategoria selecionada.
 
+## Relatórios e read models
+Os três relatórios da V1 (Despesas, Receitas e Receitas versus Despesas) devem ser alimentados por read models derivados da mesma fonte de verdade financeira usada por Movimentos, Dashboard, Cartões e Rota. Não criar cálculos financeiros paralelos no frontend nem uma segunda fonte de verdade.
+
+Os read models devem suportar seleção de período, agregação temporal e agrupamento por categoria, subcategoria e natureza Fixa/Variável, distinguindo valores realizados de compromissos ainda por liquidar. Devem devolver os movimentos de origem de cada total/agrupamento para permitir navegação até ao detalhe, preservando período e filtros. Devem excluir transferências e impedir que pagamentos de faturas sejam contabilizados como segunda despesa de consumo. Categorias arquivadas continuam disponíveis para leitura histórica.
+
+A diferença de Receitas versus Despesas é um indicador analítico do período, não um saldo de conta nem um substituto da Rota Financeira.
+
 ## Rota e read models
 Rota calculada no backend/read model. Movimentos e Rota consultam a mesma realidade: um apresenta operações, o outro a evolução do saldo e obrigações consolidadas.
 

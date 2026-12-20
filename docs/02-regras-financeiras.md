@@ -83,6 +83,18 @@ Os relatórios preservam a classificação histórica, incluindo movimentos asso
 
 O total apresentado para uma categoria principal corresponde à soma dos movimentos classificados diretamente nela com os movimentos das respetivas subcategorias. Cada movimento é contado uma única vez. Na análise por natureza, cada movimento é classificado segundo a natureza da categoria ou subcategoria que lhe foi efetivamente atribuída; o total agregado da categoria principal pode, por isso, incluir movimentos fixos e variáveis. Arquivar ou renomear uma categoria não altera o valor nem o período dos movimentos já registados.
 
+### Relatórios da primeira versão — decisão aprovada
+
+A V1 disponibiliza três relatórios predefinidos: **Despesas**, **Receitas** e **Receitas versus Despesas**. Os relatórios são leituras analíticas da mesma realidade financeira do Orbe; não criam movimentos nem alteram saldos ou operações.
+
+- **Despesas:** apresenta a evolução das despesas realizadas no período e a sua distribuição por categoria, subcategoria e natureza Fixa/Variável. Inclui apenas despesas efetivamente ocorridas/registadas segundo as regras do respetivo tipo de operação; compromissos ainda não liquidados não são apresentados como despesas realizadas. Pagamentos parciais são considerados pelas parcelas efetivamente liquidadas e respetivas datas efetivas. Compras no cartão são consideradas uma única vez como despesa, segundo os registos da compra/prestações; o pagamento da fatura não volta a ser contado como despesa.
+- **Receitas:** apresenta a evolução dos valores efetivamente recebidos no período e a sua distribuição por categoria, subcategoria e natureza Fixa/Variável. Valores ainda por receber não são apresentados como receitas realizadas. Recebimentos parciais são considerados pelas parcelas efetivamente recebidas e respetivas datas efetivas.
+- **Receitas versus Despesas:** compara, por mês, os totais realizados de receitas e despesas e apresenta a diferença entre ambos (receitas realizadas menos despesas realizadas). Não inclui transferências, saldos de abertura, compromissos por pagar, valores por receber nem pagamentos de faturas como uma segunda despesa. A diferença é um indicador analítico do período; não equivale ao saldo bancário nem substitui a Rota Financeira.
+
+Os relatórios permitem selecionar um período e filtrar/agrup ar os resultados por categoria, subcategoria e natureza Fixa/Variável, conforme aplicável. A partir de qualquer total, categoria ou período, o utilizador pode abrir os movimentos que compõem o valor apresentado. A lista de detalhe deve manter os filtros e o contexto do relatório.
+
+A classificação usada é a atual da categoria/subcategoria associada ao movimento. Alterar a natureza de uma categoria atualiza a análise dos movimentos históricos associados, sem alterar os valores ou efeitos financeiros. Categorias arquivadas continuam representadas nos períodos históricos em que têm movimentos associados.
+
 ## Despesas e receitas
 Estados operacionais definidos para obrigações parceladas fora do cartão:
 - PENDENTE: não venceu e tem saldo em aberto.

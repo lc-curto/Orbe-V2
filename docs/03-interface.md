@@ -86,6 +86,33 @@ Organização em grupos, não lista única. Estrutura preliminar:
 
 Contas também é acessível pelo bloco Contas do Dashboard. A estrutura final de Mais continua pendente.
 
+### Relatórios — primeira versão aprovada
+
+Disponibilizar três relatórios predefinidos, sem construtor livre:
+
+**Despesas**
+- Apresentar total realizado no período, evolução ao longo do tempo e distribuição por categoria/subcategoria.
+- Permitir analisar e filtrar por natureza Fixa/Variável.
+- Não incluir compromissos ainda não liquidados como despesas realizadas.
+- Compras no cartão são contadas uma única vez segundo os registos da compra/prestações; o pagamento da fatura não é contado novamente como despesa.
+
+**Receitas**
+- Apresentar total efetivamente recebido no período, evolução ao longo do tempo e distribuição por categoria/subcategoria.
+- Permitir analisar e filtrar por natureza Fixa/Variável.
+- Não incluir valores ainda por receber como receitas realizadas.
+
+**Receitas versus Despesas**
+- Comparar os totais realizados de receitas e despesas, agrupados por mês.
+- Apresentar a diferença do período: receitas realizadas menos despesas realizadas.
+- Identificar claramente que esta diferença é analítica e não corresponde ao saldo bancário nem à Rota Financeira.
+
+**Comportamento comum**
+- Permitir selecionar o período e filtrar/agrup ar por categoria, subcategoria e natureza Fixa/Variável, quando aplicável.
+- Permitir abrir os movimentos que compõem qualquer total ou agrupamento, mantendo o período e os filtros selecionados.
+- Movimentos associados a categorias arquivadas continuam incluídos nos relatórios históricos.
+- Alterações à natureza de uma categoria refletem-se na classificação dos movimentos associados, incluindo históricos, sem alterar efeitos financeiros.
+- Não criar relatórios de património líquido, investimentos, previsões estatísticas ou um construtor livre na primeira versão.
+
 ### Gestão de categorias
 - Apresentar duas áreas distintas: **Despesas** e **Receitas**.
 - Na primeira utilização, apresentar a estrutura predefinida aprovada em 02-regras-financeiras.md. O utilizador pode editar, arquivar, reativar e acrescentar categorias/subcategorias.

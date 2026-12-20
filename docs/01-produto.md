@@ -40,6 +40,9 @@ Recorrências comuns de despesas e receitas permanecem incluídas. Compras parce
 - A classificação fixa/variável é analítica. Não cria recorrências, não prevê automaticamente valores e não altera datas, saldos ou efeitos financeiros.
 - Tags permanecem excluídas.
 
+## Relatórios
+A V1 inclui três relatórios predefinidos: **Despesas**, **Receitas** e **Receitas versus Despesas**. Permitem selecionar o período, analisar os valores por categoria/subcategoria e natureza Fixa/Variável e consultar os movimentos que compõem cada resultado. Não existe construtor livre de relatórios nem relatórios de património líquido, investimentos ou previsões estatísticas na primeira versão.
+
 ## Moeda e valores
 - Moeda global escolhida no onboarding; não existe moeda individual por conta.
 - Alterar moeda muda símbolo/apresentação, sem conversão cambial ou recálculo de montantes armazenados.
