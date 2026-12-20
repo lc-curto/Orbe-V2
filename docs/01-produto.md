@@ -58,6 +58,14 @@ A V1 apresenta os valores monetários **visíveis por predefinição**. O utiliz
 ## Lembretes financeiros
 A V1 inclui lembretes de operações financeiras que continuem por liquidar. O âmbito aprovado abrange despesas e receitas pendentes próximas da respetiva data prevista/vencimento ou já vencidas, e faturas de cartão próximas do vencimento ou vencidas. Só são elegíveis operações com saldo em aberto. Pagamentos/recebimentos parciais reduzem o montante considerado; a liquidação integral elimina a elegibilidade. Movimentos realizados e transferências entre contas não geram lembretes. Recorrências e prestações seguem a mesma regra das obrigações correspondentes. Canais, antecedência, frequência de envio e preferências do utilizador ficam por definir.
 
+## Fuso horário
+- O fuso horário é detetado automaticamente no primeiro acesso e guardado no perfil do utilizador.
+- Em Mais → Configurações → Preferências, o utilizador pode consultar e alterar manualmente o fuso horário através de uma lista pesquisável de fusos IANA (ex.: `Europe/Lisbon`).
+- A deteção automática define o valor inicial; depois de guardado, o fuso horário permanece estável entre sessões e dispositivos. Não o alterar silenciosamente quando o utilizador acede a partir de outro dispositivo ou rede.
+- A alteração manual passa a ser a preferência persistente do utilizador e aplica-se às datas civis e à apresentação dos instantes, sem modificar timestamps ou datas históricas já registados.
+- Deve existir uma ação explícita para voltar a detetar o fuso horário do dispositivo e substituir a preferência atual, com confirmação clara do novo valor.
+
+
 ## Moeda e valores
 - Moeda global escolhida no onboarding; não existe moeda individual por conta.
 - Alterar moeda muda símbolo/apresentação, sem conversão cambial ou recálculo de montantes armazenados.
