@@ -305,7 +305,7 @@ Para compras parceladas, as ações **Editar prestação**, **Corrigir/remover c
 - Quando já existem prestações pagas, o detalhe e o fluxo de estorno devem permitir ao utilizador registar o valor que informa ter sido devolvido por essas prestações, creditando a fatura/ciclo escolhido. Não gerar o crédito automaticamente a partir da soma do calendário; o Orbe não verifica a devolução junto do emissor.
 - A interface deve apresentar os estornos já realizados, o montante ainda disponível para estornar e o valor das prestações futuras ainda elegíveis para cancelamento, sem confundir estes três valores.
 
-Não criar estas ações na linha da listagem nem agrupá-las numa ação genérica. A correção de compra lançada por engano também não deve ser confundida com estorno comercial. A disponibilidade concreta de cada ação depende das condições financeiras definidas em 02-regras-financeiras.md; os casos ainda pendentes nesse documento não devem ser presumidos pela interface.
+Não criar estas ações na linha da listagem nem agrupá-las numa ação genérica. A correção de compra lançada por engano também não deve ser confundida com estorno comercial. A disponibilidade concreta de cada ação depende das condições financeiras definidas em 02-regras-financeiras.md; a interface não deve presumir ações além das condições expressamente aprovadas.
 
 ### Antecipação de prestações
 O fluxo deve permitir ao utilizador:
