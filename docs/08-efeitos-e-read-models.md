@@ -89,6 +89,55 @@ A tabela uniforme foi aceite para servir as consultas temporais de saldo por con
 7. O desenho físico das FKs, constraints e chaves compostas será validado em MySQL 8.4 antes de migrations. Essa validação pode ajustar a forma física, mas não reabre a decisão de usar uma projeção derivada com integridade referencial.
 
 A aprovação é arquitetural. Não autoriza implementação; esta permanece bloqueada até à conclusão da Fase 7 e autorização expressa do utilizador.
+## 2.1. Desenho físico recomendado para account_effects
+
+### Colunas e origens tipadas
+
+A proposta física mantém uma linha por efeito de conta, com:
+- `id`;
+- `user_id` não nulo;
+- `account_id` não nulo;
+- `effective_date` (data efetiva civil);
+- `direction` (`IN` ou `OUT`);
+- `amount` DECIMAL(19,2), estritamente positivo;
+- referências de origem tipadas, anuláveis: `settlement_id`, `transfer_id`, `account_opening_balance_id`, `invoice_payment_id`, `invoice_payment_reversal_id`;
+- `transfer_leg` anulável, obrigatório apenas quando a origem é transferência.
+
+A constraint CHECK deve exigir exatamente uma das cinco referências de origem preenchida. Outra CHECK exige `transfer_leg` não nulo se e só se `transfer_id` estiver preenchido. Direção, conta, data e montante são projeção derivada e só podem ser escritos pelo caso de uso transacional que escreve o facto original.
+
+### Integridade referencial e propriedade
+
+- Cada tabela de origem deve expor uma chave única composta `(user_id, id)`.
+- `account_effects` deve ter FK composta `(user_id, account_id)` para `accounts(user_id, id)`.
+- Cada referência de origem deve ter FK composta `(user_id, <origin_id>)` para a respetiva tabela de origem.
+- Isto impede que um efeito de um utilizador aponte para conta ou origem de outro utilizador, mesmo que o ID isolado seja conhecido.
+- As colunas de FK devem ter tipos, sinal e tamanho compatíveis; os índices necessários devem ser explícitos e nomeados.
+- Usar RESTRICT/NO ACTION para impedir apagar factos com efeitos dependentes. A correção/remover do facto deve primeiro corrigir/remover os efeitos na mesma transação.
+
+### Unicidade
+
+- Cada liquidação, saldo de abertura, pagamento de fatura e reversão efetiva pode originar no máximo um efeito correspondente; criar UNIQUE sobre a referência tipada de cada uma dessas origens.
+- Transferência origina duas linhas; criar UNIQUE em `(user_id, transfer_id, transfer_leg)`, com `transfer_leg` limitado a `OUT` ou `IN`.
+- Índices UNIQUE com referências nulas devem ser verificados no schema real, considerando a semântica MySQL de valores NULL. A CHECK de exatamente uma origem impede linha sem origem ou com origens múltiplas.
+- Não criar coluna polimórfica `source_type/source_id` como substituto das FKs.
+
+### Limite da garantia relacional
+
+As constraints conseguem garantir origem tipada existente, uma única origem, propriedade por utilizador, unicidade e conta existente/proprietária. Não conseguem, com uma CHECK simples, validar que a conta de uma perna `OUT` é exatamente a conta de origem da transferência e que a perna `IN` é exatamente a conta de destino, pois essa comparação depende de outra tabela.
+
+Essa correspondência deve ser validada no comando de transferência, sob lock, e novamente pelo processo de reconciliação. Não introduzir triggers nesta fase para contornar essa fronteira. Se o desenho físico demonstrar uma forma relacional simples de impor também essa correspondência sem duplicar fonte de verdade, avaliá-la antes do congelamento do schema.
+
+### Compatibilidade MySQL 8.4
+
+A documentação oficial confirma suporte de InnoDB a FKs simples/compostas e suporte a CHECK constraints. As FKs exigem colunas compatíveis e índices; CHECK é avaliada em INSERT/UPDATE e não pode usar subqueries. O InnoDB verifica FKs imediatamente, não de forma diferida; por isso, comandos devem ordenar as escritas para satisfazer cada constraint a cada instrução, sem depender de validação apenas no commit. Não usar `MATCH FULL` como mecanismo de integridade: MySQL não lhe dá a semântica standard esperada.
+
+Referências oficiais:
+- [MySQL 8.4 — FOREIGN KEY Constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html)
+- [MySQL 8.4 — CHECK Constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html)
+- [MySQL 8.4 — FOREIGN KEY Constraint Differences](https://dev.mysql.com/doc/refman/8.4/en/ansi-diff-foreign-keys.html)
+
+O desenho é uma especificação técnica recomendada, não DDL aprovado. Antes de migrations, rever a viabilidade exata das constraints e testar a criação/atualização em MySQL 8.4 real.
+
 ### Account Balance
 
 - Devolve saldo por conta ativa e saldo consolidado das contas ativas BANK/CASH/WALLET.
