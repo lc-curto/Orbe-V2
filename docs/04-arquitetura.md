@@ -3,6 +3,8 @@
 ## Direção
 Monólito modular Laravel com frontend React integrado via Inertia. Não separar serviços sem necessidade comprovada.
 
+A arquitetura é documentada por responsabilidade: este ficheiro define direção tecnológica e princípios gerais; `07 — Módulos e responsabilidades` define fronteiras e organização do código; `08 — Efeitos financeiros e read models` define a projeção dos efeitos e as consultas de leitura; `06 — API` define contratos de transporte. Evitar concentrar especificações de domínio, consultas e organização de código num único documento.
+
 A fundação do projeto será criada a partir do **Laravel React Starter Kit oficial**, e não de uma instalação Laravel vazia com React/Inertia adicionados manualmente.
 
 Responsabilidades:
@@ -220,23 +222,16 @@ A compra, as prestações, os estornos, os cancelamentos elegíveis, as antecipa
 
 ### Efeitos e read models
 
-A camada de efeitos financeiros regista apenas consequências efetivas sobre contas. Obrigações futuras e créditos de cartão não são entradas/saídas bancárias. As projeções são calculadas a partir de:
-- efeitos efetivos por conta e data (saldos de contas e saldo consolidado);
-- compromissos e saldos ainda em aberto por data prevista (Rota Financeira);
-- compras/prestações, pagamentos, créditos e ciclos de fatura (Cartões/Faturas e dívida/disponível);
-- operações efetivamente realizadas por data efetiva e categoria/natureza (Dashboard e Relatórios).
+A separação entre factos de domínio, efeitos de conta derivados e read models é especificada em `08 — Efeitos financeiros e read models`. A proposta de módulos proprietários, dependências e responsabilidades de ficheiros está em `07 — Módulos e responsabilidades`.
 
-Read models iniciais necessários:
-- **AccountBalanceReadModel:** saldo por conta e saldo consolidado das contas ativas BANK/CASH/WALLET.
-- **DashboardReadModel:** totais e indicadores do Dashboard, com períodos e distinção entre valores atuais e realizados.
-- **TransactionReadModel:** listagem e detalhe das operações, prestações, liquidações e transferências sem duplicar linhas de obrigação e efeitos.
-- **CardReadModel:** limite, dívida, disponível, saldo credor e estado do cartão.
-- **InvoiceReadModel:** valor bruto, créditos aplicados, pagamentos, saldo em aberto e estado calculado de cada fatura.
-- **FinancialRouteReadModel:** sequência diária da Rota, reconstruível retroativamente a partir de efeitos efetivos e saldos em aberto nas datas originais.
-- **ReportReadModel:** totais realizados por período, tipo, categoria/subcategoria e natureza, com drill-down para movimentos de origem.
+Princípios obrigatórios:
+- factos de domínio são a fonte de verdade;
+- efeitos de conta são derivados e não editáveis;
+- read models são consultas/projeções reconstruíveis, sem autoridade para alterar o domínio;
+- consistência financeira confirmada na V1 é síncrona;
+- cada contexto de leitura tem contrato e responsabilidade próprios.
 
-Estes modelos são projeções de leitura, não tabelas de saldo independentes. Podem ser consultas calculadas ou materializações/cache, desde que sejam reconstruíveis, reconciliáveis e invalidadas/recompostas quando qualquer registo de origem for alterado. O frontend não recalcula regras financeiras nem mantém cópias autoritativas.
-
+Não duplicar aqui a especificação dos efeitos, payloads ou consultas. Consultar os documentos técnicos dedicados.
 ### Proposta de modelo físico relacional — consolidação técnica
 
 Esta proposta fecha uma primeira fronteira física para revisão. Não é ainda um schema de migrations. Os nomes são nomes lógicos de tabelas e devem ser confirmados contra as convenções do Laravel Starter Kit e os contratos antigos antes da Fase 7.
@@ -269,13 +264,8 @@ Esta proposta fecha uma primeira fronteira física para revisão. Não é ainda 
 Esta decomposição separa agregados com ciclos de vida distintos. Não exige que cada conceito tenha obrigatoriamente uma tabela se a auditoria de constraints demonstrar uma representação relacional mais simples sem perder integridade.
 
 #### Efeitos de conta e integridade referencial
-- Não permitir que financial_effects se torne uma segunda fonte de verdade editável. É uma representação derivada dos acontecimentos de origem: liquidação, transferência, saldo de abertura, pagamento de fatura e reversão efetiva.
-- A opção física preferencial é um registo de efeito com referência tipada ao evento de origem, conta, data efetiva, direção e montante. A relação deve impedir referência a mais de uma origem e evitar órfãos. Uma coluna polimórfica livre (source_type/source_id) sem integridade referencial não é suficiente como solução final.
-- Antes de fixar a tabela, comparar duas alternativas: (a) FKs tipadas opcionais com constraint que exige exatamente uma origem; (b) saldos calculados por consultas/UNION sobre tabelas de eventos tipadas, sem tabela genérica de efeitos. Escolher a alternativa que preserve integridade e desempenho sem duplicar dados autoritativos.
-- Se efeitos forem materializados, a sua criação, correção ou remoção ocorre na mesma transação do evento de origem. Nunca aceitar escrita direta do frontend nem edição independente do efeito.
-- Restrições de domínio devem ser protegidas em camadas: FKs/índices/check constraints para invariantes relacionais; serviços de domínio e transações para invariantes que dependem de somas, concorrência ou múltiplos registos. Locks devem ser adquiridos numa ordem consistente.
-- Índices devem começar pelas colunas de propriedade e filtros de leitura efetivamente usados (por exemplo, utilizador + estado/data, cartão + ciclo, operação + data efetiva). A definição final depende das consultas dos read models e do plano de execução, não de uma lista genérica de índices.
 
+A comparação das alternativas, recomendação para `account_effects`, FKs tipadas, constraints, transações, reconciliação e critérios de aceitação está em `08 — Efeitos financeiros e read models`. A decisão ainda requer aprovação técnica explícita; esta arquitetura não autoriza migrations.
 #### Transações e concorrência
 - Cada comando financeiro multi-registo é uma única transação InnoDB: validar propriedade/estado, bloquear os agregados afetados, recalcular limites/somas, persistir alterações e atualizar/inutilizar projeções antes do commit.
 - Para evitar corrida entre dois pagamentos simultâneos, bloquear a obrigação/fatura relevante antes de validar saldo em aberto e inserir liquidação/alocações. A validação não pode depender de uma leitura sem lock seguida de escrita.
@@ -292,17 +282,13 @@ Esta decomposição separa agregados com ciclos de vida distintos. Não exige qu
 
 ### Decisões técnicas ainda abertas nesta modelação
 
-A documentação funcional não determina, por si só, a estrutura física completa. Antes de migrations, especificar e validar:
-- validação da decomposição de tabelas proposta e decisão sobre a representação física dos efeitos de conta (FKs tipadas ou consultas sobre eventos de origem);
+As decisões de efeitos e read models estão centralizadas em `08 — Efeitos financeiros e read models`. Permanecem nesta arquitetura apenas as decisões físicas gerais:
+- confirmação da decomposição das tabelas de domínio e das fronteiras entre agregados;
 - confirmação da estratégia de IDs e chaves estrangeiras, incluindo compatibilidade com o Starter Kit e serialização segura na API;
 - política de exclusão física, arquivamento e retenção dos registos de origem, sem perda de efeitos efetivos;
-- estratégia de materialização, invalidação, consistência imediata e reconstrução dos read models;
-- estratégia concreta para geração idempotente de ocorrências de recorrência e reconfiguração de planos;
-- representação física dos créditos de cartão e prevenção de aplicação duplicada, incluindo constraints de unicidade e alocações;
-- índices e ordem de locks validados a partir das consultas e dos comandos financeiros reais.
+- índices e ordem de locks validados a partir das consultas e comandos financeiros reais.
 
-Estas decisões devem ser fechadas com base nos invariantes acima, sem acrescentar estados ou funcionalidades não aprovados.
-
+A especificação detalhada de módulos e responsabilidades está em `07 — Módulos e responsabilidades`. Estas decisões devem ser fechadas antes de migrations, sem acrescentar estados ou funcionalidades não aprovados.
 ### Implicações da auditoria de compatibilidade
 
 A matriz de compatibilidade e a investigação do Mobills estão documentadas em [06 — API](06-api.md), secção «Investigação comparativa — Orbe anterior, Orbe V2 e Mobills». Os findings seguintes afetam diretamente a consolidação do modelo; não constituem autorização para migrations nem decisões funcionais novas.
@@ -414,21 +400,15 @@ A V1 deve ser concebida como uma PWA instalável, mantendo a aplicação web com
 - Os read models devem agregar cada movimento uma única vez: movimentos diretamente associados à categoria principal mais movimentos associados às suas subcategorias. Devem permitir análise por tipo (DESPESA/RECEITA), natureza (FIXA/VARIÁVEL) e categoria, sem dupla contagem. Uma categoria principal pode agregar subcategorias de naturezas diferentes; a natureza do movimento é sempre a da categoria/subcategoria selecionada.
 
 ## Relatórios e read models
-Os três relatórios da V1 (Despesas, Receitas e Receitas versus Despesas) devem ser alimentados por read models derivados da mesma fonte de verdade financeira usada por Movimentos, Dashboard, Cartões e Rota. Não criar cálculos financeiros paralelos no frontend nem uma segunda fonte de verdade.
 
-Os read models devem suportar seleção de período, agregação temporal e agrupamento por categoria, subcategoria e natureza Fixa/Variável, distinguindo valores realizados de compromissos ainda por liquidar. Devem devolver os movimentos de origem de cada total/agrupamento para permitir navegação até ao detalhe, preservando período e filtros. Devem excluir transferências e impedir que pagamentos de faturas sejam contabilizados como segunda despesa de consumo. Categorias arquivadas continuam disponíveis para leitura histórica.
+Os contratos, semântica, fontes e limites dos read models de Reports estão especificados em `08 — Efeitos financeiros e read models`. As regras funcionais dos três relatórios permanecem em `02 — Regras financeiras` e a experiência de utilização em `03 — Interface`.
 
-A diferença de Receitas versus Despesas é um indicador analítico do período, não um saldo de conta nem um substituto da Rota Financeira.
-
+Este documento mantém apenas a direção arquitetural: os relatórios usam a mesma fonte de verdade financeira, não duplicam pagamentos de faturas como consumo e permitem drill-down para os movimentos de origem. Não implementar cálculos financeiros paralelos no frontend.
 ## Rota e read models
-Rota calculada no backend/read model. Movimentos e Rota consultam a mesma realidade: um apresenta operações, o outro a evolução do saldo e obrigações consolidadas.
 
-A Rota deve reconstruir a sequência diária a partir dos saldos de abertura, dos efeitos financeiros realizados nas respetivas datas efetivas e dos saldos ainda por liquidar nas datas originais previstas. Não deve depender de fotografias imutáveis de previsões anteriores nem usar apenas o saldo atual como ponto de partida para todos os dias.
+A semântica funcional da Rota permanece em `02 — Regras financeiras`. A responsabilidade do read model, recomposição retroativa, consistência e materialização estão detalhadas em `08 — Efeitos financeiros e read models`.
 
-O read model deve suportar recomposição retroativa: o registo, edição ou remoção de um pagamento/recebimento, ou a alteração do valor ou vencimento de uma operação, deve atualizar todos os dias e meses cujo saldo dependa dessa operação. Se forem utilizados resultados materializados ou cache, devem existir mecanismos de invalidação/reconstrução coerentes com esta regra. A escolha concreta da estratégia de cálculo e cache fica para a fase de desenho técnico, depois de concluída a documentação do produto.
-
-A regra é transversal a despesas, receitas, prestações, parcelamentos, faturas e quaisquer operações com saldo em aberto. Cada parcela liquidada deve aparecer apenas na sua data efetiva; apenas o saldo ainda não liquidado permanece projetado a partir da data original prevista. A recomposição não apaga nem altera os registos efetivos.
-
+O backend devolve a sequência diária calculada; o frontend não recompõe saldos. Não manter snapshots de previsões como fonte de verdade.
 ## Notificações e lembretes
 - A elegibilidade dos lembretes financeiros é determinada no backend a partir das operações registadas, das datas previstas/vencimentos e do saldo atualmente por liquidar. O frontend não deve reconstruir estes critérios.
 - O processamento deve considerar despesas e receitas pendentes, faturas de cartão com saldo em aberto, recorrências e prestações, conforme o âmbito funcional definido em 02 — Regras financeiras.
