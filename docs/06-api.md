@@ -1,8 +1,8 @@
-# 06 — API
+# 06 — API e contratos
 
 ## Fronteiras documentais
 
-Este documento especifica contratos de transporte, comandos e consultas, não a implementação interna dos módulos. Os catálogos de comandos e payloads de leitura foram separados em [09 — Contratos de comando](09-contratos-de-comando.md) e [10 — Contratos de leitura](10-contratos-de-leitura.md). As responsabilidades dos módulos e ficheiros estão em [07 — Módulos e responsabilidades](07-modulos-e-responsabilidades.md); a fonte de verdade, efeitos de conta e semântica dos read models estão em [08 — Efeitos financeiros e read models](08-efeitos-e-read-models.md). Evitar repetir aqui regras internas de domínio ou detalhes físicos de persistência.
+Este documento especifica os contratos externos da aplicação: comandos, consultas, payloads, erros e idempotência. A organização dos módulos está em `04 — Arquitetura`; o modelo relacional, efeitos e read models estão em `07 — Dados e efeitos financeiros`. Evitar repetir aqui regras internas de domínio ou detalhes físicos de persistência.
 
 ## Princípio
 Os registos explicitamente introduzidos pelo utilizador são a fonte de verdade operacional. Os contratos da API recebem esses dados, validam a sua consistência e aplicam os efeitos financeiros. A API não depende de consulta automática a bancos, comerciantes ou emissores para confirmar pagamentos, devoluções, créditos ou cancelamentos. Integrações externas futuras exigem decisão explícita.
@@ -72,7 +72,7 @@ Esta secção define regras transversais para futuros contratos. Não fixa ainda
 
 ### Contratos de leitura e read models
 
-A semântica e a propriedade arquitetural de cada read model estão em [08 — Efeitos financeiros e read models](08-efeitos-e-read-models.md). Este documento fecha apenas a forma do contrato externo: campos, filtros aprovados, paginação, ordenação, contexto temporal, drill-down e erros.
+A semântica e a propriedade arquitetural de cada read model estão em `07 — Dados e efeitos financeiros`. Este documento define a forma do contrato externo: campos, filtros aprovados, paginação, ordenação, contexto temporal, drill-down e erros.
 - Dashboard, Movimentos, Cartões/Faturas, Rota e Relatórios são contratos de leitura orientados às páginas, não espelhos das tabelas.
 - Cada read model deve declarar o contexto temporal usado: situação atual, período selecionado, data efetiva, data prevista ou horizonte de projeção.
 - Listagens devem suportar paginação no servidor, ordenação estável e filtros apenas aprovados para a respetiva página. O cursor/página não pode provocar duplicação ou omissão quando vários registos partilham a mesma data; usar desempate estável por ID.
