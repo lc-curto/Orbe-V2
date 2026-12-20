@@ -458,7 +458,7 @@ Regras de elegibilidade e cessação:
 
 A V1 não inclui lembretes promocionais, alertas genéricos de atividade ou notificações para cada alteração de movimento. A janela de antecedência, a frequência de repetição para obrigações vencidas, os canais de entrega e as preferências de ativação por utilizador continuam pendentes de decisão. Não assumir notificações push, e-mail, SMS ou notificações locais antes dessa decisão.
 
-## Regras a confirmar antes da implementação
-- Fórmulas históricas de saldo e ajustes do Orbe anterior.
+## Verificação histórica não bloqueante
+As fórmulas históricas de saldo e ajustes do Orbe anterior foram inventariadas na auditoria de compatibilidade. Só voltar a consultá-las se surgir uma divergência concreta entre os resultados esperados do Orbe V2 e um comportamento antigo; não as tratar como regras normativas nem reabrir as regras aprovadas neste documento.
 
 Não acrescentar camadas de auditoria visíveis ao utilizador sem necessidade concreta.
