@@ -36,6 +36,13 @@ Uma operação por pagar ou por receber continua a ser considerada na Rota Finan
 
 O saldo de abertura não é uma receita nem um campo de saldo isolado na conta. É registado no histórico financeiro como uma entrada do tipo `ACCOUNT_OPENING_BALANCE`, com estado `REALIZED`, efeito `INCREASE`, valor e data efetiva. O lançamento permanece no histórico mesmo quando a conta é arquivada; o seu efeito integra o saldo consolidado apenas enquanto a conta estiver ativa.
 
+### Correção do saldo de abertura — decisão aprovada
+- O utilizador pode corrigir ou remover o próprio registo `ACCOUNT_OPENING_BALANCE` da conta. Não existe edição direta do saldo calculado nem criação de receita, despesa ou transferência compensatória.
+- A correção substitui os dados incorretos do registo original (valor e, quando necessário, data efetiva) ou remove esse registo quando o saldo de abertura não deveria existir.
+- Após a alteração, os saldos da conta, o saldo consolidado e a Rota Financeira são recalculados, incluindo os períodos históricos afetados. Os restantes movimentos e efeitos efetivos permanecem intactos.
+- Se depois da data de abertura ocorreu uma entrada ou saída real, essa ocorrência continua registada como movimento próprio; não deve ser incorporada na correção do saldo inicial.
+- O backend mantém o histórico técnico da alteração para rastreabilidade, sem exigir uma interface de auditoria contabilística.
+
 O saldo de cada conta resulta dos efeitos financeiros realizados, considerados pela respetiva data efetiva. O saldo consolidado é a soma dos saldos calculados das contas ativas elegíveis.
 
 ## Categorias e subcategorias
@@ -337,8 +344,17 @@ A Rota Financeira apresenta a evolução diária do saldo consolidado das contas
 - Recorrências entram na projeção nas datas das respetivas ocorrências, sem duplicar ocorrências que já tenham sido realizadas ou liquidadas.
 - As projeções devem ser acumuladas diariamente sobre o saldo de referência, respeitando a ordem cronológica dos efeitos.
 
+### Transferências entre contas — decisão aprovada
+- Na V1, só se registam transferências efetivamente realizadas. Não existem transferências futuras/pendentes nem recorrentes.
+- Uma transferência liga duas contas distintas e ativas do mesmo utilizador. O utilizador informa conta de origem, conta de destino, valor e data efetiva.
+- A transferência é uma única operação atómica: cria simultaneamente a saída na origem e a entrada no destino, pelo mesmo valor e na mesma data. Ambas as pernas são confirmadas ou nenhuma é registada; não existem estados independentes por perna.
+- A transferência não é receita nem despesa, não recebe categoria e é neutra no saldo consolidado. Os saldos individuais das duas contas são atualizados pela mesma operação.
+- Se a transferência ainda não aconteceu, não deve ser registada como transferência. Quando acontecer, é registada na data efetiva real.
+- Uma transferência registada incorretamente pode ser corrigida ou removida como uma única operação, mantendo as duas pernas coerentes e recalculando saldos e Rota. Nunca corrigir apenas uma perna.
+- Se o dinheiro for posteriormente devolvido à conta de origem, registar uma nova transferência real em sentido inverso; não apagar nem reverter a transferência original.
+
 ### Cartões de crédito e transferências
-- Transferências entre contas mantêm as duas pernas e os efeitos individuais em cada conta, mas não alteram o saldo consolidado.
+- As transferências entre contas seguem as regras atómicas acima e não alteram o saldo consolidado.
 - Compras com cartão de crédito não reduzem o saldo consolidado na data da compra. O seu efeito na Rota ocorre através da fatura.
 - Faturas de cartão em aberto são consideradas pelo saldo em aberto, na data prevista de vencimento. Os pagamentos são refletidos nas respetivas datas efetivas; na data de vencimento permanece apenas a obrigação ainda não liquidada.
 - Pagamentos parciais de fatura reduzem o valor que permanece projetado para o vencimento. Pagamentos antecipados eliminam da projeção a parcela correspondente, sem voltar a descontar o mesmo valor na data de vencimento.
