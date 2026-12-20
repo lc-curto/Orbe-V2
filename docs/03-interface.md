@@ -319,3 +319,17 @@ Não tratar encerrar e arquivar como sinónimos nem oferecer exclusão definitiv
 
 ## Responsividade
 Mobile-first. Desktop com hierarquia e navegação coerentes. Detalhes em Drawer; formulários adaptados ao espaço disponível. Não assumir que padrões mobile devem ser simplesmente esticados.
+
+
+## Transferências entre contas
+- O formulário apresenta apenas conta de origem, conta de destino, valor e data efetiva.
+- As contas devem ser distintas, pertencer ao utilizador e estar ativas. Não apresentar categoria, recorrência, vencimento, estado pendente ou opção de agendamento.
+- A confirmação regista a saída e a entrada como uma única operação; a interface nunca permite confirmar ou editar apenas uma das pernas.
+- A edição/correção e a remoção são ações da transferência como um todo. Deve ficar claro que ambas as contas serão atualizadas pelo mesmo valor e data.
+- Se a transferência ainda não aconteceu, não a registar. A data introduzida corresponde ao acontecimento efetivo.
+
+## Saldo de abertura da conta
+- Na gestão/detalhe da conta, disponibilizar a ação de corrigir o registo `ACCOUNT_OPENING_BALANCE`.
+- Permitir corrigir valor e data efetiva ou remover o registo, quando aplicável. Não apresentar um campo para editar diretamente o saldo calculado da conta.
+- Antes de confirmar, identificar que a alteração recalcula o saldo da conta, o saldo consolidado e a Rota Financeira nos períodos afetados.
+- A ação não cria receita, despesa, transferência ou movimento compensatório. Movimentos reais posteriores ao saldo de abertura permanecem separados e inalterados.
