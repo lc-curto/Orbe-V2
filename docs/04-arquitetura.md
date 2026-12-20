@@ -84,6 +84,48 @@ A documentação oficial consultada para o Laravel React Starter Kit confirma a 
 - Não criar design system independente; definir tema MUI e componentes de domínio estritamente necessários.
 
 ## Dados financeiros
+## PWA (Progressive Web App)
+
+A V1 deve ser concebida como uma PWA instalável, mantendo a aplicação web como produto principal e uma única base de código React/TypeScript/Inertia. A instalação é uma forma de acesso à mesma aplicação, não uma aplicação ou cliente financeiro separado.
+
+### Objetivos
+- Permitir instalação no Android, iOS/iPadOS e desktop nos navegadores/plataformas compatíveis.
+- Abrir em modo standalone, com nome, ícones e cores do Orbe, respeitando os modos Claro/Escuro/Automático já aprovados.
+- Garantir carregamento rápido e uma experiência offline explícita, sem apresentar dados desatualizados como se fossem atuais.
+- Integrar notificações push apenas após fechar os parâmetros de notificações da V1 e verificar suporte por plataforma.
+- Manter todas as regras financeiras, autorização e validação no backend Laravel. A PWA não constitui fonte de verdade nem altera os contratos financeiros.
+
+### Fundação técnica
+- Implementar Web App Manifest com id, name, short_name, start_url, scope, display: standalone, cores de tema/fundo e ícones adequados, incluindo tamanhos 192×192 e 512×512 e variantes maskable quando aplicável.
+- Servir a aplicação exclusivamente por HTTPS em produção.
+- Implementar Service Worker com estratégia de atualização previsível e controlo de versões; avaliar Workbox ou integração equivalente com Vite, sem introduzir dependências redundantes.
+- Pré-cachear apenas o app shell e recursos estáticos versionados essenciais. Usar cache-first para assets imutáveis e network-first para navegação/documentos quando apropriado, com fallback offline próprio.
+- Não colocar respostas autenticadas, dados financeiros, saldos, transações, faturas, perfil ou respostas da API em cache HTTP/Cache Storage genérico do Service Worker. Definir explicitamente qualquer armazenamento local privado, por finalidade, utilizador, expiração e política de limpeza.
+- Ao terminar sessão, limpar dados locais privados e invalidar o contexto local do utilizador; nunca permitir que dados de uma sessão sejam apresentados a outro utilizador no mesmo dispositivo.
+- Não considerar IndexedDB ou Cache Storage como armazenamento seguro por si só. Qualquer cache local de dados financeiros exige avaliação de risco, proteção contra exposição por XSS, política de retenção e decisão explícita.
+
+### Comportamento offline e integridade financeira
+- Na primeira entrega, garantir abertura da aplicação, apresentação da interface offline e acesso aos recursos estáticos essenciais sem rede. Indicar claramente o estado de ligação e a última sincronização conhecida quando houver dados disponíveis.
+- Não permitir criar, editar, pagar, receber, transferir, liquidar faturas ou executar qualquer operação financeira offline na primeira entrega. Não simular sucesso nem alterar saldos localmente.
+- Não apresentar informação financeira em cache como atual; se futuramente for aprovado acesso offline de leitura, mostrar data/hora da última sincronização e distinguir dados locais desatualizados.
+- Qualquer futura escrita offline exige desenho próprio de outbox durável, chaves de idempotência, confirmação do servidor, deteção/resolução de conflitos, ordenação de operações dependentes, tratamento de falhas e reconciliação com a Rota Financeira. Não implementar sincronização otimista de operações financeiras sem essa especificação.
+- A recuperação da ligação deve atualizar os dados a partir do backend; não assumir que o evento online significa que o servidor está acessível.
+
+### Instalação, notificações e compatibilidade
+- Disponibilizar orientação de instalação contextual: usar o prompt nativo quando suportado e instruções específicas para iOS/Safari e navegadores sem prompt programático. Não insistir nem bloquear o uso web para quem não instalar.
+- Pedir permissão de notificações apenas após ação explícita e contexto compreensível do utilizador. Não pedir permissão no primeiro carregamento.
+- Web Push requer Service Worker, subscrição explícita e suporte do navegador/plataforma. Em iOS/iPadOS, considerar que notificações web push dependem de a aplicação estar adicionada ao ecrã inicial e de versões compatíveis do sistema.
+- O conteúdo de notificações financeiras deve minimizar dados sensíveis no ecrã bloqueado; preferir mensagens genéricas sem montantes, nomes de credores ou detalhes de transações.
+- Testar separadamente Android/Chrome, iOS/Safari (PWA instalada), Windows/Chrome ou Edge e macOS/Safari ou Chrome. Detetar capacidades em runtime e oferecer fallback; não presumir paridade entre plataformas.
+
+### Critérios de aceitação PWA
+- Manifest válido, identidade visual/ícones corretos e instalação verificável nos ambientes suportados.
+- Abertura standalone e navegação funcional após instalação.
+- App shell e página offline funcionam sem rede; a interface nunca apresenta operações financeiras offline como concluídas.
+- Service Worker atualiza sem deixar utilizadores presos a versões incompatíveis nem interromper formulários/operações em curso.
+- Nenhuma resposta financeira autenticada é armazenada em cache genérico; logout remove dados privados locais.
+- Testes de compatibilidade, atualização, perda/recuperação de rede, sessão expirada e isolamento entre utilizadores.
+- Notificações push ficam condicionadas à decisão final dos canais e parâmetros de lembretes; a ausência de suporte não compromete a funcionalidade web.
 - Valores armazenados numericamente, nunca como texto formatado.
 - Definir precisão e arredondamento no backend antes da implementação.
 - Backend calcula saldos, faturas e projeções.
