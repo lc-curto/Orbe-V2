@@ -90,8 +90,8 @@ A documentação consultada é útil como referência de utilização e de compo
 
 ### Lacunas que permanecem antes de fechar os contratos
 
-- **Contratos de comandos financeiros:** primeira especificação organizada em `09 — Contratos de comando`. Faltam fechar os campos obrigatórios/opcionais com os formulários de `03`, envelope externo, códigos estáveis de erro e revisão final.
-- **Read models:** primeira especificação organizada em `10 — Contratos de leitura`. Faltam confirmar campos exatos, granularidade temporal, paginação e filtros por página, sem criar filtros novos.
+- **Contratos de comandos financeiros:** foram inicialmente organizados em `09 — Contratos de comando` durante a fase de investigação e posteriormente integrados em `06 — API e contratos`. O fecho de campos, envelopes e códigos estáveis continua pendente conforme a secção de pendências desse documento.
+- **Read models:** foram inicialmente organizados em `10 — Contratos de leitura` durante a fase de investigação e posteriormente integrados em `06 — API e contratos`. O fecho dos campos, granularidade temporal, paginação e filtros continua pendente conforme a secção de pendências desse documento.
 - **API da futura aplicação nativa:** confirmar estratégia Sanctum, versionamento e envelope de erros/respostas quando os contratos de domínio estiverem definidos. A Web V1 continua em Inertia; não criar API REST paralela para a própria Web.
 - **Notificações:** permanecem pendentes os canais, antecedência, frequência de repetição e preferências. O âmbito de eventos elegíveis está aprovado.
 
