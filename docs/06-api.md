@@ -125,7 +125,7 @@ Semântica comum:
 - Não aceitar saldos calculados, saldo em aberto, estado calculado, limite disponível, crédito transportado ou projeções como campos de escrita.
 - A confirmação só é devolvida após commit da transação.
 
-O formato HTTP do cabeçalho de idempotência e o envelope universal de erros/respostas serão fechados em `06 — API` quando os contratos estiverem aprovados.
+O formato do cabeçalho de idempotência e o envelope universal de erros/respostas continuam pendentes de fecho neste documento. Não os tratar como definidos até existir uma especificação explícita.
 
 ### 2. Operações e liquidações
 
@@ -286,6 +286,26 @@ O comando declara o âmbito: apenas esta prestação, esta e seguintes, ou todas
 
 Os comandos deste módulo pertencem a Cards & Invoices. Não os implementar como variantes genéricas de Operations/Settlements.
 
+#### Registar compra com cartão
+
+Intenção: registar uma compra efetivamente realizada num cartão, através da ação de criação **Despesa cartão** aprovada em `03 — Interface`.
+
+Dados conceptuais mínimos derivados das regras atuais:
+- cartão;
+- descrição;
+- valor da compra;
+- categoria ativa de DESPESA;
+- data da compra, necessária para determinar o ciclo;
+- modalidade à vista ou parcelada e, no segundo caso, quantidade de prestações.
+
+Resultado esperado:
+- criar uma `CardPurchase` e as prestações correspondentes;
+- associar cada prestação à fatura/ciclo determinado pelas regras do cartão;
+- não criar saída nem efeito numa conta BANK/CASH/WALLET;
+- contabilizar o consumo uma única vez, sem o duplicar no pagamento da fatura.
+
+**Ainda não congelado:** campos exatos do formulário/payload, configuração obrigatória do cartão para determinar ciclos, regra de atribuição de compras aos ciclos em situações de fronteira e distribuição dos valores pelas prestações. Não inferir estes detalhes nem implementar o comando antes de os fechar com 02 e 03.
+
 #### Reconstruir histórico
 
 Comando único para adicionar:
@@ -302,7 +322,7 @@ Dados:
 - conta ativa de origem;
 - data efetiva.
 
-Permite pagamentos parciais, múltiplos ou antecipados. O pagamento é um facto próprio, com alocações à obrigação da fatura e efeito de saída na conta. Não transferir saldo por pagar para outro ciclo.
+Permite pagamentos parciais, múltiplos ou antecipados. O valor informado é o montante efetivamente debitado na conta e origina um efeito de saída pelo valor integral. O montante é alocado à obrigação da fatura até ao respetivo saldo em aberto; qualquer excedente não pode tornar a fatura negativa e passa a saldo credor do cartão, sem criar entrada bancária nem receita. Não transferir saldo por pagar para outro ciclo.
 
 #### Corrigir pagamento de fatura
 
@@ -311,7 +331,7 @@ Uma única intenção de interface: Corrigir pagamento. O domínio distingue:
 - **Erro de registo sem saída real:** corrigir/remover o pagamento original; não criar entrada bancária.
 - **Dinheiro saiu e voltou:** criar reversão parcial/total ligada ao pagamento original, com montante, data da devolução e conta ativa que recebeu o dinheiro.
 
-Reversões acumuladas não podem exceder o montante ainda não revertido do pagamento original. Repor a obrigação na mesma fatura e preservar a ligação às alocações originais. A conta que recebe a devolução pode ser diferente da conta de saída original se isso corresponder ao acontecimento real.
+Reversões acumuladas não podem exceder o montante ainda não revertido do pagamento original. A parte do pagamento alocada à obrigação repõe essa obrigação na mesma fatura, preservando a ligação às alocações originais. A conta que recebe a devolução pode ser diferente da conta de saída original se isso corresponder ao acontecimento real. **Pendente:** definir como reverter a parcela de sobrepagamento que originou saldo credor se esse crédito já tiver sido consumido por faturas posteriores.
 
 #### Estornar compra
 
@@ -356,9 +376,16 @@ Editar prestações selecionadas, destino e desconto, ou cancelar a antecipaçã
 
 ### 8. Ciclo de vida de contas, cartões e categorias
 
-Comandos de arquivar, desarquivar, encerrar e excluir devem ser específicos do agregado e validar as condições aprovadas em `02`. Não expor exclusão física onde exista histórico financeiro protegido.
+Os contratos abaixo ainda não estão especificados com dados de entrada e resultados completos; esta secção regista apenas o âmbito funcional já aprovado em `02` e `03`.
 
-Categorias: criar/editar/arquivar/reativar/excluir apenas conforme regras aprovadas. A exclusão definitiva é bloqueada quando existem movimentos associados; reclassificar não altera efeitos financeiros.
+- **Contas:** criar e editar dados da conta; arquivar/desarquivar; encerrar sob as condições aprovadas; excluir definitivamente apenas sem histórico. O saldo de abertura é um comando separado, especificado na secção 4.
+- **Cartões:** criar/editar dados e regras do ciclo; encerrar; arquivar/desarquivar; excluir definitivamente apenas sem operações financeiras. Os campos exatos de configuração do cartão e as regras de ciclo permanecem por fechar.
+- **Categorias:** criar/editar categorias e subcategorias; alterar nome, ícone e natureza dentro das regras; arquivar/reativar; excluir apenas sem movimentos associados; reclassificar movimentos individualmente ou em lote sem alterar efeitos.
+- **Perfil e preferências:** mapear nome/e-mail, moeda global, timezone, aparência, visibilidade de valores e modo inicial de Transações para os fluxos Laravel/Inertia existentes. A alteração de e-mail mantém confirmação antes de substituir o endereço principal.
+- **Segurança:** reutilizar os fluxos Fortify efetivamente disponíveis para palavra-passe, verificação de e-mail e 2FA; não inventar rotas próprias antes de auditar a versão do Starter Kit.
+- **Notificações:** os comandos de preferências/entrega ficam pendentes até decisão dos canais, antecedência, frequência e ativação.
+
+Não expor exclusão física onde exista histórico financeiro protegido. Não considerar esta lista uma autorização para adicionar campos ou funcionalidades além de `02` e `03`.
 
 ### 9. Transação e efeitos derivados
 
@@ -560,11 +587,13 @@ A página de destino aplica os filtros no servidor. Não depender de estado loca
 - Cache genérico da PWA não armazena estas respostas autenticadas/financeiras.
 
 
-## Antes de definir ou alterar endpoints
-1. Consultar contratos e documentação do Orbe anterior.
-2. Identificar incompatibilidade real com os requisitos aprovados do V2.
-3. Propor a alteração e explicar impacto.
-4. Obter decisão quando a alteração mudar comportamento de produto.
-5. Atualizar este documento e testes de contrato.
+## Pendências para fechar os contratos
+1. Auditar as rotas/controllers e os fluxos Fortify presentes no Starter Kit, sem criar uma API REST paralela para a Web V1.
+2. Completar os dados de entrada/saída de criação e edição de compras com cartão e configuração do cartão.
+3. Completar comandos de contas, categorias, perfil e preferências, mantendo as regras aprovadas de `02` e `03`.
+4. Fechar o formato HTTP da idempotência, envelopes de sucesso/erro, códigos estáveis e estratégia de conflito concorrente.
+5. Resolver o cenário de reversão de sobrepagamento quando o crédito gerado já foi aplicado a faturas posteriores.
+6. Fechar campos, ordenação, paginação, filtros e contexto temporal por read model, sem criar filtros novos.
+7. Para qualquer diferença face ao Orbe anterior, registar a incompatibilidade concreta e a decisão de adaptar/substituir; a matriz histórica está em [referências/compatibilidade-orbe-mobills.md](referencias/compatibilidade-orbe-mobills.md).
 
-Não inventar endpoints, payloads, estados ou campos antes de conhecer os contratos relevantes.
+Não inventar endpoints, payloads, estados ou campos além do que está aprovado. A Web V1 usa rotas/controladores Laravel com Inertia; os mesmos casos de uso devem poder ser expostos pela API REST futura da aplicação nativa, sem duplicar regras de domínio.
