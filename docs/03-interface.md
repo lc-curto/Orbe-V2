@@ -269,6 +269,19 @@ Critérios da primeira versão: o destino pode ser qualquer fatura/ciclo do mesm
 A edição de um estorno deve reutilizar o próprio registo e o formulário de edição, sem criar um fluxo autónomo de transferência de crédito. O utilizador pode escolher qualquer fatura/ciclo do mesmo cartão, independentemente de estar aberta, fechada ou paga. Alterar apenas o destino preserva automaticamente o valor, a data efetiva e a ligação à compra original; os restantes campos continuam editáveis no próprio registo.
 A confirmação deve deixar claro que o crédito será retirado da fatura de origem e aplicado à fatura de destino. O Orbe recalcula ambas, preserva os pagamentos já efetuados e aplica as regras existentes de saldo em aberto e saldo credor. Não apresentar a edição como um novo estorno, pagamento ou movimento bancário.
 
+### Reconstruir histórico do cartão
+
+Disponibilizar no contexto de gestão do cartão a ação **Reconstruir histórico**, para representar a dívida existente no momento de entrada do utilizador no Orbe.
+
+O fluxo aceita, numa única reconstrução:
+- compras anteriores identificadas, à vista ou parceladas, com distribuição automática pelas faturas correspondentes;
+- um ou mais valores de saldo anterior não identificado, associados à fatura/ciclo correspondente;
+- combinação dos dois tipos, desde que o utilizador não duplique o mesmo valor.
+
+Todos os valores adicionados pela reconstrução aparecem como obrigações **pendentes**. Não disponibilizar campos, opções ou etapas para registar pagamentos anteriores. Se existirem parcelas antigas já pagas, o utilizador inclui apenas a parte ainda em dívida. Pagamentos efetivos são registados depois, pela ação normal **Registar pagamento**.
+
+O resumo antes de confirmar deve mostrar as compras identificadas, as prestações/faturas geradas, o saldo anterior não identificado e o total reconstruído pendente. Deixar explícito que a reconstrução não altera saldos bancários nem cria pagamentos realizados.
+
 ### Ciclo de vida e pagamentos das faturas
 Apresentar apenas quatro estados, calculados pelo Orbe: **Aberta**, **Fechada**, **Em atraso** e **Paga**. Não criar um estado «Parcialmente paga» nem uma ação manual para reabrir a fatura.
 
@@ -282,6 +295,12 @@ Fechamento determina a que ciclo pertencem as compras; vencimento determina a da
 A fatura apresenta total, total pago, saldo em aberto, datas de fechamento/vencimento e estado. Não criar indicadores ou estados adicionais para representar pagamento parcial.
 
 A única ação de pagamento é **Registar pagamento**. O formulário recolhe valor, conta de origem e data efetiva. Pode ser usado várias vezes na mesma fatura, antes ou depois do vencimento, para pagamentos parciais, múltiplos ou antecipados. Cada pagamento permanece visível no detalhe da fatura e reduz o saldo em aberto.
+
+No detalhe de cada pagamento existe uma única ação **Corrigir pagamento**. O fluxo identifica o que efetivamente aconteceu:
+- Se o pagamento foi registado por engano e o dinheiro nunca saiu, permite corrigir ou remover o registo original.
+- Se o dinheiro saiu e depois voltou, permite registar uma reversão parcial ou total, ligada ao pagamento original, informando valor, data em que voltou e conta ativa que recebeu o dinheiro.
+- Não apresentar duas ações distintas para exclusão e reversão. Não apagar um pagamento efetivo nem criar uma entrada bancária para um pagamento que nunca aconteceu.
+- Apresentar o impacto da correção no saldo em aberto da fatura e nos saldos afetados antes de confirmar.
 
 Se o valor registado como pago exceder o saldo em aberto, o excesso é tratado como saldo credor do cartão. A saída da conta corresponde ao valor efetivamente registado como pago. Não criar receita nem entrada numa conta.
 
