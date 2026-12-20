@@ -50,16 +50,18 @@
 - Categorias e subcategorias: decisão aprovada. Duas áreas (Despesas e Receitas), categorias principais e um nível opcional de subcategorias; movimentos podem ser classificados diretamente na categoria principal. Todas as categorias principais e subcategorias têm natureza obrigatória Fixa ou Variável, definida independentemente em cada nível. Estrutura predefinida e naturezas: Alimentação (Variável: Supermercado, Restaurantes, Cafés — todos Variáveis); Habitação (Fixa: Renda Fixa, Eletricidade Variável, Água Variável); Rendimentos (Fixa: Salário Fixa, Comissões Variável); Outras receitas (Variável: Presentes Variável, Reembolsos Variável). Todo movimento de despesa/receita exige categoria ativa compatível; não existe «Sem categoria». Transferências não recebem categoria. Natureza deriva da categoria/subcategoria selecionada e não altera efeitos financeiros; não cria recorrências ou previsões automáticas. A natureza de uma categoria pode ser alterada e a alteração reflete-se nos relatórios dos movimentos associados, incluindo históricos. Arquivar uma categoria principal arquiva as subcategorias ativas e reativar a principal restaura apenas as que estavam ativas antes; movimentos históricos permanecem classificados e incluídos nos relatórios. Deve existir pelo menos uma categoria ativa de cada tipo. Excluir só é permitido sem movimentos associados; reclassificar nunca altera efeitos financeiros. O contrato de domínio e os requisitos da API já estão registados; o modelo de dados e a implementação dos read models serão detalhados na consolidação técnica, após concluir as restantes áreas.
 - Flexibilidade de edição deve coexistir com preservação dos pagamentos e saldos efetivos.
 - Arquitetura proposta: monólito modular Laravel + React/TypeScript/Inertia + MUI.
-
 ## Mapa de documentos
-| Documento | Responsabilidade |
-|---|---|
-| 01 — Produto | Objetivo, princípios, escopo e exclusões |
-| 02 — Regras financeiras | Comportamentos e efeitos financeiros |
-| 03 — Interface | Navegação, páginas, interação e experiência |
-| 04 — Arquitetura | Stack, responsabilidades e qualidade técnica |
-| 05 — Estado e plano | Decisões, estado, pendências e sequência |
-| 06 — API | Contratos e integração, a manter compatíveis salvo necessidade |
+
+- `01 — Produto`: visão, âmbito e exclusões.
+- `02 — Regras financeiras`: regras e invariantes do domínio financeiro.
+- `03 — Interface`: navegação, páginas, formulários e interações.
+- `04 — Arquitetura`: stack, módulos e organização do código.
+- `05 — Estado e plano`: decisões, pendências e sequência de trabalho.
+- `06 — API e contratos`: comandos, consultas e formatos de transporte.
+- `07 — Dados e efeitos financeiros`: modelo relacional, efeitos e read models.
+- `08 — Testes e qualidade`: estratégia e critérios de verificação.
+
+Material de investigação histórica fica em referências complementares e não integra a leitura obrigatória de cada tarefa.
 
 ## Referência observada
 - Referência observada (Mobills, artigo atualizado em 22/10/2026): permite escolher a fatura de destino, a quantidade de prestações a antecipar e informar um desconto, que gera crédito na fatura; o artigo informa que a operação confirmada não pode ser desfeita. Não especifica claramente os estados de fatura elegíveis nem seleção de parcelas dispersas. O Orbe permite editar/cancelar antecipações e adota os critérios próprios descritos em 02-regras-financeiras.md. Fonte: [Como antecipar parcelas no cartão de crédito?](https://ajuda.mobills.com.br/artigo/4405267061787-como-antecipar-parcelas-no-cartao-de-credito.html).
@@ -91,13 +93,13 @@ Antes de iniciar uma tarefa, ler README e documentos relevantes. Declarar o esco
 
 ## Próximo passo
 
-**Fase 6 — Arquitetura e API.** Foram criados dois documentos técnicos separados para evitar concentração de responsabilidades em `04 — Arquitetura`:
+**Fase 6 — Arquitetura e API.** A documentação técnica foi consolidada em documentos por responsabilidade:
 
-- `07 — Módulos e responsabilidades`: propriedade de domínio, fronteiras entre módulos, dependências, organização interna e critérios para evitar ficheiros/serviços monolíticos.
-- `08 — Efeitos financeiros e read models`: fonte de verdade, `account_effects` aprovado, desenho físico recomendado, consistência, reconciliação e semântica dos read models.
-- `09 — Contratos de comando`: catálogo inicial de comandos por intenção e módulo.
-- `10 — Contratos de leitura`: payloads conceptuais dos read models por página.
-- `11 — Testes e qualidade`: matriz de invariantes, testes de domínio/integração, concorrência, idempotência, reconciliação, precisão e timezone.
+- `04 — Arquitetura`: propriedade de domínio, fronteiras entre módulos, dependências, organização interna e critérios para evitar ficheiros/serviços monolíticos.
+- `07 — Dados e efeitos financeiros`: fonte de verdade, `account_effects` aprovado, desenho físico recomendado, consistência, reconciliação e semântica dos read models.
+- `06 — API e contratos`: catálogo inicial de comandos por intenção e módulo.
+- `06 — API e contratos`: payloads conceptuais dos read models por página.
+- `08 — Testes e qualidade`: matriz de invariantes, testes de domínio/integração, concorrência, idempotência, reconciliação, precisão e timezone.
 
 Próximos trabalhos:
 1. Validar em MySQL 8.4 real o desenho físico recomendado de `account_effects`: FKs tipadas, CHECK de exatamente uma origem, unicidade, chaves compostas e integridade de propriedade.
