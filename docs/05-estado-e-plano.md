@@ -1,8 +1,9 @@
 # 05 — Estado e plano
 
 ## Estado atual
-- Produto e direção visual em especificação.
-- Stack técnica definida como direção, ainda por validar.
+- **Fase 5 — Dashboard, Relatórios e Configurações: concluída no âmbito funcional da V1.** Dashboard/Principal, relatórios, navegação Mais, Preferências, Perfil, Segurança, aparência, visibilidade de valores e âmbito dos lembretes já foram discutidos e documentados. Não reabrir estas decisões sem contradição concreta ou novo pedido do utilizador.
+- **Fase atual: 6 — Arquitetura e API.** Consolidar modelo de dados, contratos, precisão monetária e estratégia de testes, respeitando as decisões aprovadas nos documentos de produto, regras e interface.
+- Stack técnica definida como direção, ainda por validar na consolidação arquitetural.
 - Nenhuma implementação funcional iniciada neste repositório.
 - Capturas Mobills analisadas e decisões incorporadas nos documentos de domínio.
 - Orbe anterior consultado seletivamente; não é base para migração direta.
@@ -54,12 +55,14 @@
 - Referências de categorias: Mobills documenta categorias iniciais para despesas e receitas, subcategorias e reclassificação entre categoria/subcategoria; também documenta arquivamento e alerta que a exclusão pode apagar transações associadas. Fontes: [Categorias e subcategorias predefinidas](https://www.mobills.com.br/blog/mobills/como-utilizar-o-mobills/), [Criar subcategoria](https://ajuda.mobills.com.br/artigo/360051312013-como-criar-uma-subcategoria), [Mover lançamentos](https://ajuda.mobills.com.br/artigo/360051410573-como-mover-lancamentos-entre-categorias-e-subcategorias.html), [Arquivar subcategoria](https://ajuda.mobills.com.br/artigo/19450459978651-como-arquivar-desarquivar-ou-excluir-uma-subcategoria).
 - Referências sobre natureza fixa/variável: Chase define despesas fixas como compromissos que tendem a manter-se estáveis e variáveis como despesas que oscilam, e indica que a mesma distinção pode ser aplicada a receitas (salário estável versus trabalho/ganhos variáveis). YNAB usa definições semelhantes para despesas fixas e variáveis. Monarch adota uma convenção diferente em alguns casos — por exemplo, utilities podem ser tratadas como despesas fixas no seu modelo de Flex Budget, mesmo quando o valor mensal varia ligeiramente. O Orbe usa a definição aprovada pelo utilizador: eletricidade e água são variáveis. Fontes: [Chase — Budget spreadsheet](https://www.chase.com/personal/banking/education/budgeting-saving/budget-spreadsheet), [YNAB — What is a Variable Expense?](https://www.ynab.com/blog/what-is-a-variable-expense), [Monarch — Using Flex Budgeting](https://help.monarch.com/hc/en-us/articles/32125337244052-Using-Flex-Budgeting).
 
-## Pendências prioritárias
+## Pendências para consolidação técnica e auditoria final
 
-1. Notificações: canais de entrega, janela de antecedência, frequência de repetição para obrigações vencidas e preferências de ativação pelo utilizador. O âmbito dos eventos está aprovado.
-2. Desktop: experiência das áreas e formulários.
-3. Dados: instituições, bandeiras e moedas. Categorias/subcategorias concluídas como decisão de produto; falta apenas refletir o modelo nos contratos e no desenho técnico.
-4. Engenharia: precisão decimal, contratos, CI, branches, anexos e implantação.
+As pendências abaixo não reabrem as decisões funcionais já aprovadas na fase 5:
+
+1. **Notificações:** canais de entrega, janela de antecedência, frequência de repetição para obrigações vencidas e preferências de ativação pelo utilizador. O âmbito dos eventos está aprovado; faltam os parâmetros de entrega.
+2. **Desktop:** completar, na revisão de interface, os detalhes responsivos das áreas e formulários sem alterar os comportamentos funcionais já aprovados.
+3. **Dados de referência:** instituições, bandeiras e lista de moedas suportadas. Categorias/subcategorias estão concluídas como decisão de produto; falta consolidar o modelo técnico.
+4. **Engenharia:** precisão decimal, contratos, CI, branches, anexos e implantação.
 
 ## Processo de decisão
 Para cada pendência:
@@ -74,4 +77,6 @@ Para cada pendência:
 Antes de iniciar uma tarefa, ler README e documentos relevantes. Declarar o escopo e as decisões que o fundamentam. Não preencher lacunas com invenções. Se houver conflito, parar nesse ponto e pedir decisão. Ao concluir, atualizar documentação e executar/verificar os testes aplicáveis.
 
 ## Próximo passo
-Blocos de cartões/faturas, Rota Financeira e regras financeiras de Transações com liquidações parciais e planos parcelados fora do cartão: especificados para a primeira versão. Próxima fase: concluir as restantes áreas do produto, a experiência das áreas/formulários e os contratos/documentos técnicos. Depois de toda a documentação dos seis documentos oficiais estar concluída, realizar uma revisão transversal, congelar o escopo funcional da primeira versão e só então iniciar a implementação. Até esse momento, não iniciar código funcional, migrations, endpoints ou testes de implementação. Não abrir novas pendências por detalhes já cobertos nem reabrir decisões aprovadas sem contradição concreta.
+**Fase 6 — Arquitetura e API.** Consolidar o modelo de dados, os contratos de leitura/escrita, a precisão monetária, os read models, a integridade transacional e os requisitos de testes. Usar como requisitos as decisões já aprovadas nos seis documentos oficiais; não voltar a discutir Cartões/Faturas, Rota Financeira, Transações, Contas/Categorias, Dashboard/Relatórios ou Configurações quando já estiverem especificados. Resolver lacunas técnicas reais e registar explicitamente qualquer incompatibilidade encontrada.
+
+Depois da consolidação técnica, executar a **Fase 7 — Auditoria final da documentação**: eliminar contradições, verificar cobertura dos critérios de aceitação e preparar o escopo congelado para implementação. Até concluir essa auditoria, não iniciar código funcional, migrations, endpoints ou testes de implementação. Não abrir novas pendências por detalhes já cobertos nem reabrir decisões aprovadas sem contradição concreta.
