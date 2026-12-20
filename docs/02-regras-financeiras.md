@@ -23,6 +23,9 @@ Este documento contém regras de domínio acordadas. Os acontecimentos financeir
 - É proibido utilizar `float`/`double` ou aritmética binária aproximada para cálculos financeiros.
 
 
+## Contas e saldos
+O saldo consolidado considera apenas contas ativas dos tipos BANK, CASH e WALLET (contas bancárias, dinheiro e carteiras). Contas arquivadas e cartões de crédito são excluídos.
+
 ### Criação de conta — campos e saldo inicial
 
 - Criar uma conta manual exige **nome/descrição** e **tipo**: BANK, CASH ou WALLET.
@@ -30,9 +33,6 @@ Este documento contém regras de domínio acordadas. Os acontecimentos financeir
 - Sem saldo inicial informado, a conta começa com saldo calculado zero.
 - Não existe um seletor para excluir individualmente uma conta ativa do consolidado: todas as contas ativas BANK/CASH/WALLET integram o saldo consolidado. Arquivar é o mecanismo já aprovado para retirar uma conta dos totais atuais.
 - Não existe integração bancária, pesquisa de instituições, importação ou sincronização na V1. A conta é criada manualmente.
-
-## Contas e saldos
-O saldo consolidado considera apenas contas ativas dos tipos BANK, CASH e WALLET (contas bancárias, dinheiro e carteiras). Contas arquivadas e cartões de crédito são excluídos.
 
 O estado operacional da conta controla a sua disponibilidade na interface e a sua inclusão nos saldos atuais, sem apagar nem reescrever o histórico financeiro:
 - **Ativa:** disponível para utilização corrente. O seu saldo calculado integra o saldo consolidado e a Rota Financeira.
