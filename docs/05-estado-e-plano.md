@@ -89,7 +89,18 @@ Antes de iniciar uma tarefa, ler README e documentos relevantes. Declarar o esco
 
 
 ## Próximo passo
-**Fase 6 — Arquitetura e API.** A primeira consolidação do modelo relacional e da semântica transversal dos contratos está documentada. Próximo trabalho: fechar a estratégia de efeitos financeiros e read models; definir contratos de comando por agregado (operações/liquidações, transferências, saldo de abertura, recorrências, planos, cartões/faturas, reconstrução, pagamentos/reversões e créditos); especificar payloads de leitura para Dashboard, Movimentos, Cartões/Faturas, Rota e Relatórios; e fechar estratégia de testes de domínio, integração, concorrência, idempotência e reconciliação. As decisões funcionais já aprovadas não devem ser reabertas.
-Incluir nesta fase a definição técnica da PWA: instalação como aplicação standalone, manifest e ícones, Service Worker, cache restrito ao app shell/recursos estáticos, fallback offline, atualização segura, compatibilidade Android/iOS/desktop e critérios de segurança. A primeira entrega não executa operações financeiras offline nem guarda respostas financeiras autenticadas em cache genérico. Web Push será integrado apenas depois de definidos os canais e parâmetros dos lembretes. Usar como requisitos as decisões já aprovadas nos seis documentos oficiais; não voltar a discutir Cartões/Faturas, Rota Financeira, Transações, Contas/Categorias, Dashboard/Relatórios ou Configurações quando já estiverem especificados. Resolver lacunas técnicas reais e registar explicitamente qualquer incompatibilidade encontrada.
 
-Depois da consolidação técnica, executar a **Fase 7 — Auditoria final da documentação**: eliminar contradições, verificar cobertura dos critérios de aceitação e preparar o escopo congelado para implementação. Até concluir essa auditoria, não iniciar código funcional, migrations, endpoints ou testes de implementação. Não abrir novas pendências por detalhes já cobertos nem reabrir decisões aprovadas sem contradição concreta.
+**Fase 6 — Arquitetura e API.** Foram criados dois documentos técnicos separados para evitar concentração de responsabilidades em `04 — Arquitetura`:
+
+- `07 — Módulos e responsabilidades`: propriedade de domínio, fronteiras entre módulos, dependências, organização interna e critérios para evitar ficheiros/serviços monolíticos.
+- `08 — Efeitos financeiros e read models`: fonte de verdade, alternativas para efeitos de conta, recomendação técnica, consistência, reconciliação e semântica dos read models.
+
+Próximos trabalhos:
+1. Rever e decidir a proposta de `account_effects` com FKs tipadas; não criar tabela antes de aprovação.
+2. Fechar contratos de comando por agregado em `06 — API`.
+3. Fechar payloads de leitura de Dashboard, Movimentos, Cartões/Faturas, Rota e Relatórios, respeitando a propriedade de cada módulo.
+4. Definir estratégia de testes de domínio, integração, concorrência, idempotência e reconciliação.
+5. Validar o desenho físico relacional, constraints, índices e locks antes de migrations.
+6. Concluir desenho técnico e critérios de aceitação da PWA.
+
+As decisões funcionais já aprovadas não devem ser reabertas. A implementação continua bloqueada até à conclusão da Fase 7 — Auditoria final da documentação — e autorização expressa do utilizador.
