@@ -1,5 +1,9 @@
 # 06 — API
 
+## Fronteiras documentais
+
+Este documento especifica contratos de transporte, comandos e consultas, não a implementação interna dos módulos. As responsabilidades dos módulos e ficheiros estão em [07 — Módulos e responsabilidades](07-modulos-e-responsabilidades.md); a fonte de verdade, efeitos de conta e semântica dos read models estão em [08 — Efeitos financeiros e read models](08-efeitos-e-read-models.md). Evitar repetir aqui regras internas de domínio ou detalhes físicos de persistência.
+
 ## Princípio
 Os registos explicitamente introduzidos pelo utilizador são a fonte de verdade operacional. Os contratos da API recebem esses dados, validam a sua consistência e aplicam os efeitos financeiros. A API não depende de consulta automática a bancos, comerciantes ou emissores para confirmar pagamentos, devoluções, créditos ou cancelamentos. Integrações externas futuras exigem decisão explícita.
 Usar os contratos do Orbe anterior como inventário e evidência histórica para comparação, não como contratos-padrão a copiar. Reutilizar apenas os conceitos e padrões cuja compatibilidade com as regras V2 esteja demonstrada; adaptar ou substituir os restantes conforme a matriz de compatibilidade deste documento. Não redesenhar contratos por preferência ou antecipação: qualquer mudança deve responder a uma incompatibilidade concreta com um requisito aprovado da V2.
@@ -67,6 +71,8 @@ Esta secção define regras transversais para futuros contratos. Não fixa ainda
 - Uma falha numa operação multi-registo não pode deixar alterações parciais. O cliente só atualiza a interface após confirmação do servidor.
 
 ### Contratos de leitura e read models
+
+A semântica e a propriedade arquitetural de cada read model estão em [08 — Efeitos financeiros e read models](08-efeitos-e-read-models.md). Este documento fecha apenas a forma do contrato externo: campos, filtros aprovados, paginação, ordenação, contexto temporal, drill-down e erros.
 - Dashboard, Movimentos, Cartões/Faturas, Rota e Relatórios são contratos de leitura orientados às páginas, não espelhos das tabelas.
 - Cada read model deve declarar o contexto temporal usado: situação atual, período selecionado, data efetiva, data prevista ou horizonte de projeção.
 - Listagens devem suportar paginação no servidor, ordenação estável e filtros apenas aprovados para a respetiva página. O cursor/página não pode provocar duplicação ou omissão quando vários registos partilham a mesma data; usar desempate estável por ID.
