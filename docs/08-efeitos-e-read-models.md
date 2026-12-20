@@ -138,6 +138,8 @@ Referências oficiais:
 
 O desenho é uma especificação técnica recomendada, não DDL aprovado. Antes de migrations, rever a viabilidade exata das constraints e testar a criação/atualização em MySQL 8.4 real.
 
+## 3. Semântica dos read models
+
 ### Account Balance
 
 - Devolve saldo por conta ativa e saldo consolidado das contas ativas BANK/CASH/WALLET.
@@ -192,7 +194,7 @@ O desenho é uma especificação técnica recomendada, não DDL aprovado. Antes 
 - Totais permitem drill-down para os factos de origem.
 - Receitas versus Despesas é um indicador analítico do período, não saldo de conta nem substituto da Rota.
 
-## 8. Estratégia de materialização e consistência
+## 4. Estratégia de materialização e consistência
 
 Recomendação V1:
 - Manter consultas de leitura específicas por contexto como primeira opção.
@@ -204,7 +206,7 @@ Recomendação V1:
 
 A escolha entre consulta direta e materialização será baseada em consultas reais, índices e planos de execução, não em pressupostos abstratos de escala.
 
-## 9. Recomposição retroativa e dependências
+## 5. Recomposição retroativa e dependências
 
 A alteração de um facto pode afetar vários dias, períodos e páginas. A recomposição deve ser explícita e limitada ao âmbito afetado:
 
@@ -216,7 +218,7 @@ A alteração de um facto pode afetar vários dias, períodos e páginas. A reco
 
 O mecanismo de invalidação/recomposição não deve residir num único serviço que conheça todos os módulos. Cada comando publica, dentro da fronteira da aplicação, o conjunto explícito de contextos de leitura afetados; os respetivos handlers atualizam ou invalidam apenas as suas projeções. Na V1, essa coordenação permanece síncrona e local ao monólito.
 
-## 10. Paginação, filtros e drill-down
+## 6. Paginação, filtros e drill-down
 
 - Paginação e ordenação são responsabilidade da query do read model, não do componente React.
 - Ordenação deve ser estável, com desempate por identificador.
@@ -225,7 +227,7 @@ O mecanismo de invalidação/recomposição não deve residir num único serviç
 - Drill-down preserva período e filtros do indicador/agrupamento.
 - Não devolver entidades Eloquent completas nem relações ilimitadas; devolver o payload específico da página/detalhe.
 
-## 11. Critérios de aceitação técnica
+## 7. Critérios de aceitação técnica
 
 - Não existe escrita independente em `account_effects`.
 - Cada efeito possui exatamente uma origem tipada e válida.
@@ -239,7 +241,7 @@ O mecanismo de invalidação/recomposição não deve residir num único serviç
 - Cada read model tem consulta, contrato, proprietário e testes próprios.
 - A camada de leitura não contém comandos nem regras de mutação.
 
-## 12. Decisões ainda pendentes
+## 8. Decisões ainda pendentes
 
 1. Validar o desenho físico das FKs tipadas, constraints e chaves compostas em MySQL 8.4, preservando a decisão aprovada de `account_effects`.
 2. Definir se algum read model, em particular Financial Route, exige materialização na V1 após desenho e medição das consultas.
