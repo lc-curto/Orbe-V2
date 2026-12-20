@@ -101,122 +101,464 @@ O utilizador aprovou o reaproveitamento dos padrões técnicos identificados na 
 
 A aplicação Web V2 usa sessão Laravel/Inertia. A futura aplicação React Native deverá consumir a API REST com autenticação API apropriada, na direção atual Sanctum. Não manter uma API REST paralela apenas para comunicação interna da Web.
 
-## Investigação comparativa — Orbe anterior, Orbe V2 e Mobills
 
-**Data de referência da investigação:** 20/12/2026.
+## Investigação histórica de compatibilidade
 
-### Premissas e fontes
+A matriz detalhada de compatibilidade entre o Orbe anterior, o Orbe V2 e o Mobills foi preservada como material de referência separado: [Referência de compatibilidade](referencias/compatibilidade-orbe-mobills.md). Não é necessário consultar esse material para tarefas normais de implementação, salvo quando a tarefa exigir compreender uma decisão de reaproveitamento.
 
-1. **Orbe V2:** prevalecem os documentos funcionais atuais: docs/01-produto.md, docs/02-regras-financeiras.md e docs/03-interface.md. São a autoridade para comportamento e âmbito. As propostas técnicas de docs/04 e os contratos deste documento não podem contrariá-los.
-2. **Orbe anterior:** foram consultados README.md, AGENTS.md, docs/06-contratos-api.md, schema SQL, migrations, rotas, models e serviços do repositório lc-curto/Orbe. O README desse repositório identifica 519319cca7b4e278da6048bb3145491204bf18dc como baseline de código escolhida após a PR #37; a branch main recebeu depois consolidações documentais. Os padrões do código anterior são evidência de implementação histórica, não prova de compatibilidade funcional com a V2.
-3. **Mobills:** foram consultados artigos públicos da Central de Ajuda oficial. As fontes descrevem o comportamento documentado do produto em datas específicas; não revelam a arquitetura interna nem demonstram que a aplicação use determinada tecnologia. Quando uma capacidade não está documentada, não se presume que exista.
-4. **Classificações da matriz:**
-   - **Reaproveitar:** padrão técnico ou conceito compatível, sujeito a nova implementação e testes.
-   - **Adaptar:** aproveitar apenas a parte compatível; regras, modelo ou contrato precisam de alterações.
-   - **Substituir / não reaproveitar:** o comportamento antigo contradiz a V2 ou está fora do escopo.
-   - **Investigar:** a documentação V2 ainda não define suficientemente a questão para fechar o contrato.
+## Catálogo de comandos V1
 
-### Matriz de compatibilidade do Orbe anterior
+Os comandos representam intenções de domínio independentes do transporte. Controllers e páginas não implementam regras financeiras.
 
-| Área | Evidência do Orbe anterior | Regra atual da V2 | Decisão |
-|---|---|---|---|
-| Base de dados | MySQL/InnoDB, FKs, constraints, índices e transações. | MySQL 8.4 LTS/InnoDB aprovado. | **Reaproveitar padrões**, rever cada constraint e índice no novo modelo. |
-| Precisão monetária | Schema e models antigos persistem DECIMAL(19,4); os serviços usam BCMath com escala 4. | Valores financeiros finais DECIMAL(19,2); até quatro casas apenas em cálculos internos; Brick Math; HALF UP. | **Substituir.** Não transportar colunas, casts, payloads ou exemplos de quatro casas como contratos finais. |
-| Operação e efeito financeiro | Modelos Operation e FinancialEntry; uma operação pode ter vários lançamentos e destinos explícitos. | V2 separa operação/obrigação, cada liquidação e efeitos financeiros, preservando pagamentos e recebimentos individuais. | **Adaptar.** É um precedente conceptual útil, mas não copiar a relação física 1:N antiga como se já satisfizesse Settlements. |
-| Despesas/receitas comuns | BasicOperationService cria operação PENDING sem conta ou REALIZED com uma conta e um único lançamento efetivo. A confirmação transforma a operação pendente em realizada. | Uma operação pode receber liquidações parciais, múltiplas e antecipadas, cada uma com valor, conta e data efetiva próprios. A edição/exclusão preserva as liquidações já realizadas. | **Substituir o fluxo de liquidação.** O serviço antigo não suporta várias liquidações de uma despesa/receita comum; o novo modelo precisa de registos de liquidação independentes. |
-| Edição/exclusão de compromissos | O serviço antigo substitui operações realizadas e invalida os lançamentos antigos. | A V2 preserva factos efetivos e altera/remove apenas o compromisso e o saldo ainda não liquidado; correções de liquidações atuam sobre a própria liquidação. | **Adaptar profundamente.** Não usar SUPERSEDED/CANCELLED como substituto automático do comportamento funcional V2 nem apagar efeitos confirmados. |
-| Alocação de pagamentos | PaymentAllocationService distribui um pagamento por obrigações de fatura e exige que a soma das alocações corresponda ao lançamento de liquidação. | V2 precisa de preservar a associação e o valor de cada liquidação à obrigação correspondente, também fora dos cartões. | **Reaproveitar o conceito**, generalizando-o para todas as obrigações e mantendo a precisão de duas casas. |
-| Saldos de contas | AccountBalanceService deriva saldos de lançamentos realizados; não mantém o saldo como fonte independente. | Saldo calculado a partir dos efeitos efetivos; contas arquivadas saem do consolidado, sem apagar histórico. | **Reaproveitar o princípio**, reescrever consultas e regras de inclusão de contas segundo V2. |
-| Arquivamento de contas | O modelo antigo tem estado da conta e preserva lançamentos associados. | Arquivar exclui saldo próprio do consolidado/Rota, mas não elimina operações pendentes nem valores a receber; novas liquidações exigem conta ativa. | **Adaptar e testar.** A projeção de compromissos não pode depender da conta arquivada continuar ativa. |
-| Saldo de abertura de conta | A referência antiga contém operações/lançamentos e serviços de saldo, mas o modelo de correção de abertura não corresponde integralmente à regra V2 documentada. | O registo original `ACCOUNT_OPENING_BALANCE` pode ser corrigido ou removido; saldos e Rota são recalculados nos períodos afetados, sem movimento compensatório e preservando outros acontecimentos reais. | **Adaptar.** Modelar correção/remoção do registo original e reconstrução dos read models; manter rastreabilidade técnica sem expor auditoria contabilística na interface. |
-| Categorias | A tabela antiga separa tipo da operação (nature) e classificação, mas não apresenta relação parent_id/modelo de subcategorias nos models e migrations consultados. A classificação foi adicionada posteriormente e podia ser nula. | Tipo DESPESA/RECEITA, natureza FIXA/VARIÁVEL obrigatória, categoria principal e subcategoria opcional num único nível; classificação independente em cada nó. | **Adaptar o domínio e substituir o schema.** Não reutilizar o campo antigo nature com a semântica de tipo, nem assumir que a categoria antiga já suporta hierarquia. |
-| Gestão de categorias | O sistema antigo tinha categorias arquiváveis, classificação e chaves de sistema. | Arquivamento preserva histórico; exclusão definitiva exige ausência de movimentos; reclassificação individual ou em conjunto não altera efeitos financeiros. | **Reaproveitar arquivamento como conceito; adaptar o resto.** A V2 proíbe que a exclusão de categoria elimine movimentos. |
-| Recorrências | RecurrenceSchedule e RecurrenceOccurrence, geração idempotente, unicidade por programação/data e ações para ocorrência isolada ou ocorrência e seguintes. Código antigo suporta DAILY, WEEKLY e MONTHLY; alterações em massa incidem em pendentes, não em todas as realizadas. | Recorrências apenas para despesas/receitas; frequências semanal, mensal e anual. A V2 define âmbitos somente esta, esta e futuras, ou todas; liquidações efetivas permanecem e apenas o saldo não liquidado pode mudar. | **Adaptar profundamente.** Reaproveitar programação/ocorrência e geração idempotente; substituir frequências e semântica de edição/exclusão. Recorrências de transferências não fazem parte da V2. |
-| Transferências | TransferService modela duas pernas, entrada e saída, com estados independentes; admite uma perna realizada e outra pendente e oferece confirmação por perna. | V1 só permite transferências efetivas entre duas contas distintas e ativas. Duas pernas de igual valor/data são uma operação atómica; sem futuro, recorrência ou estados independentes. Correção/remoção atua sobre a operação inteira. | **Adaptar.** Reaproveitar o padrão de duas pernas e atomicidade; eliminar confirmação por perna e semântica de transferências futuras. |
-| Parcelamentos fora do cartão | InstallmentPlan e Installment geram uma operação por prestação. O pagamento antigo é integral; o reajuste preserva a quantidade futura e altera valor restante e próxima data. | V2 permite pagamento parcial/múltiplo por prestação, preserva a parte paga, altera saldo e quantidade de prestações restantes, calendário e periodicidade. | **Adaptar profundamente.** O modelo de prestação individual é útil, mas a lógica de pagamento e reconfiguração antiga é insuficiente. |
-| Compras parceladas no cartão | PurchaseService distribui prestações por faturas e cria alocações/obrigações; o backend calcula o calendário e a distribuição. | V2 mantém a compra ligada às prestações e faturas; cada prestação é tratada segundo regras próprias e pode ser editada individualmente mesmo após faturação. | **Reaproveitar o conceito de distribuição**, reconstruindo entidades, transições e contratos para as regras da V2. |
-| Pagamentos de fatura | CardInvoicePaymentService suporta pagamentos parciais e alocações individuais, com idempotência e reversões. PaymentReversalAllocation relaciona a reversão com as alocações originais. | V2 aceita vários pagamentos parciais/antecipados e permite uma única ação de interface «Corrigir pagamento»: corrigir/remover se não houve saída efetiva; registar reversão ligada se o dinheiro saiu e voltou. Reversões parciais/múltiplas são limitadas ao valor ainda não revertido. | **Reaproveitar o padrão de alocação/reversão e adaptar.** Preservar pagamento e alocações originais numa reversão real; associar entrada à conta e data em que o dinheiro voltou. Manter correção de erro sem movimento compensatório. |
-| Estado e ciclo de fatura | Modelo antigo usa estados de ciclo como PLANNED, OPEN e CLOSED e deriva valores de obrigações/alocações; o tratamento de crédito pode manter saldo negativo na fatura. | V2 tem estados calculados ABERTA, FECHADA, EM ATRASO e PAGA. Não existe reabertura manual nem estado PARCIALMENTE PAGA. Saldo credor fica no cartão, não torna a obrigação da fatura negativa. | **Substituir o cálculo de estado e saldo.** Não copiar enums nem a semântica de saldo negativo por fatura. |
-| Estornos de cartão | PurchaseRefundService aceita destino INVOICE ou ACCOUNT e associa a devolução a ações KEEP/REDUCED/CANCELLED que podem ajustar prestações futuras. O crédito excedente podia ficar na fatura selecionada, sem transporte automático. | V2 regista estorno como crédito na fatura/ciclo escolhido; cancelamento de prestações futuras é ação separada. Créditos excedentes ficam no cartão e são transportados para faturas seguintes. Não há entrada bancária nem receita por estorno de cartão. | **Substituir o contrato de devolução.** Não transportar ACCOUNT como destino de estorno de cartão nem acoplar o estorno à redução/cancelamento automático do plano. |
-| Correção de compra e prestação faturada | PurchaseCancellationService bloqueia cancelamento simples quando a fatura está fechada; os contratos antigos condicionam edição/exclusão à situação da fatura. | V2 permite corrigir/remover compra lançada por engano e editar individualmente prestação faturada, mesmo em fatura fechada ou paga, preservando pagamentos já efetuados. | **Substituir as restrições antigas.** Ações de correção, edição de prestação e estorno têm semânticas distintas. |
-| Antecipação de prestações no cartão | O código antigo consultado não apresenta um agregado/serviço independente de antecipação com edição e cancelamento. No Mobills, a documentação diz que a antecipação confirmada não pode ser desfeita. | V2 exige antecipação contígua, destino anterior aos ciclos originais, desconto opcional e possibilidade de editar ou cancelar, preservando pagamentos. | **Novo fluxo/domínio V2.** Não copiar a irreversibilidade documentada do Mobills nem inventar reutilização de serviços antigos de estorno. |
-| Saldo inicial e reconstrução de dívida de cartão | O Orbe anterior tem CardOpeningBalance, distribuições por fatura e metadados para reconstrução de compras/prestações. | V2 permite combinar compras anteriores identificadas e saldo anterior não identificado; todos os valores reconstruídos são obrigações pendentes. Pagamentos anteriores não são aceites no fluxo. | **Adaptar e reaproveitar os conceitos.** Reutilizar como referência CardOpeningBalance, distribuição por fatura, reconstrução de compras/prestações e atomicidade; adaptar o modelo para aceitar saldo não identificado e garantir estado PENDING. Não transportar pagamentos/alocações históricas para a reconstrução. |
-| Rota Financeira | FinancialRouteReadService calcula uma sequência de até 24 meses a partir de saldos, operações pendentes, ocorrências e saldo em aberto de faturas. | V2 define recomposição diária retroativa após cada liquidação, com cada parcela na data efetiva e apenas o saldo ainda aberto na data original. Horizonte configurável até 24 meses. | **Reaproveitar o princípio de read model derivado; adaptar o cálculo e os dados de entrada.** Não copiar o serviço sem testes específicos para liquidações parciais, múltiplas, antecipadas e tardias. |
-| Dashboard | Existe DashboardReadService e um contrato agregado antigo. | V2 já define blocos, períodos e distinção entre situação atual e análise mensal. | **Reaproveitar a separação de leitura**, definir novo payload segundo docs/03; não copiar o contrato agregado antigo. |
-| Relatórios | Não foi encontrado um serviço dedicado de relatórios no inventário de serviços do backend antigo; a V2 define três relatórios e regras próprias de agregação. | Despesas, Receitas e Receitas versus Despesas, com drill-down, categorias arquivadas e natureza Fixa/Variável. | **Novo read model e contratos.** Não assumir que os endpoints antigos de operações são suficientes para relatórios. |
-| Perfil, preferências e timezone | User antigo expõe essencialmente nome, e-mail e password; não contém as preferências V2 de moeda, aparência, visibilidade e timezone IANA. | V2 exige preferências persistidas por utilizador, timezone IANA estável entre dispositivos e perfil mínimo. | **Novos contratos e persistência.** Mapear Fortify para 2FA; não copiar o fluxo antigo de autenticação Web. |
-| Autenticação e superfície REST | API antiga usa Sanctum para a aplicação anterior. | Web V2 usa sessão Laravel/Inertia; Sanctum é direção para o futuro cliente mobile. | **Substituir na Web.** A API REST futura deve ser definida para clientes independentes, não mantida só para o frontend Inertia. |
-| Testes | Existem testes de atomicidade, concorrência, integridade, pagamentos, estornos, cartões, recorrências e transferências. | V2 mantém essas exigências, mas os cenários e resultados esperados mudaram. | **Reaproveitar classes de risco e casos de teste como checklist**, reescrever fixtures, cálculos e expectativas conforme as regras V2. |
+### 1. Envelope comum
 
-### Leitura da documentação oficial do Mobills
+Cada comando deve identificar uma intenção explícita e conter apenas os dados que o utilizador pode decidir.
 
-A documentação consultada é útil como referência de utilização e de comportamento observável, mas não substitui as decisões do Orbe V2.
+Semântica comum:
+- Montantes: strings decimais com exatamente duas casas, ex. `"125.40"`.
+- IDs: strings.
+- Datas civis/financeiras: `YYYY-MM-DD`; timestamps de acontecimentos com offset ISO 8601 quando o instante for relevante.
+- A moeda é global do utilizador; não enviar moeda por operação nem por conta.
+- A chave de idempotência é obrigatória em comandos financeiros sujeitos a repetição. Escopo: utilizador + tipo de comando + chave.
+- Repetir a mesma chave e o mesmo payload devolve o resultado original; repetir a chave com payload diferente é conflito.
+- O servidor valida propriedade, estado atual, relações, limites e invariantes; nunca confia apenas nos IDs do cliente.
+- Não aceitar saldos calculados, saldo em aberto, estado calculado, limite disponível, crédito transportado ou projeções como campos de escrita.
+- A confirmação só é devolvida após commit da transação.
 
-| Área | Comportamento documentado do Mobills | Confronto com a V2 |
-|---|---|---|
-| Saldos e previsão | O saldo atual é calculado a partir dos saldos iniciais das contas ativas, entradas e saídas efetivas e transferências. O saldo previsto parte do saldo atual e considera receitas e despesas pendentes; a documentação também chama atenção para lançamentos pendentes em datas passadas e efetivados em datas futuras. | **Referência útil, não fórmula a copiar.** A Rota V2 trabalha dia a dia e recompõe retroativamente a sequência quando uma liquidação é registada depois da data prevista. |
-| Saldo diário | A documentação descreve cálculo diferente para passado e futuro: passado considera efeitos efetivados; futuro considera os lançamentos previstos. | **Compatível no princípio de distinguir efetivo e previsto.** V2 exige adicionalmente preservar o vencimento original e transferir cada parcela liquidada para a data efetiva, inclusive na recomposição histórica. |
-| Contas arquivadas | Arquivar mantém as transações visíveis no histórico; para voltar a analisar a projeção de saldo da conta, o artigo orienta desarquivá-la. | **Diferença funcional.** V2 retira o saldo de uma conta arquivada do consolidado/Rota, mas mantém obrigações e valores a receber pendentes projetados nas respetivas datas. |
-| Ajuste de saldo | O Mobills documenta duas alternativas: criar um lançamento de reajuste (receita ou despesa) ou alterar o saldo inicial, o que modifica o saldo dos meses passados até hoje. | **Não copiar a edição retroativa do saldo inicial.** A V2 trata o saldo de abertura como registo financeiro histórico; qualquer correção deve respeitar as regras de integridade e rastreabilidade, sem reescrever silenciosamente o passado. |
-| Despesas e receitas comuns | O formulário documentado contém valor, categoria, conta e indicação pago/recebido ou pendente; campos adicionais incluem descrição, observação, anexos, tipo fixo/repetido, tags e lembrete individual. | **Aproveitar a clareza do formulário como referência.** O modelo V2 exige categoria ativa e trata cada liquidação separadamente. Tags estão excluídas; lembretes V2 seguem elegibilidade por obrigação, não um lembrete arbitrário por lançamento. |
-| Fixo/repetido versus Fixa/Variável | No Mobills, fixo significa repetir mensalmente sem quantidade definida; repetido permite quantidade e período. | **Não confundir semânticas.** Na V2, FIXA/VARIÁVEL é natureza analítica obrigatória da categoria; recorrência é uma configuração independente da operação. |
-| Categorias | O Mobills documenta categorias de despesas/receitas e subcategorias, com movimentos que podem ser movidos entre categorias e subcategorias. A categorização é manual. | **Referência compatível** para hierarquia simples, seleção manual e reclassificação. A V2 acrescenta natureza fixa/variável independente em cada nó e proíbe excluir categorias que tenham movimentos associados. |
-| Exclusão de categoria | A documentação do Mobills alerta que excluir uma subcategoria/categoria pode excluir as transações associadas. | **Contrário à V2.** A V2 bloqueia a exclusão definitiva enquanto houver movimentos associados; arquivar ou reclassificar é a alternativa. |
-| Tags | O Mobills disponibiliza tags adicionais às categorias. | **Fora do âmbito.** Tags estão expressamente excluídas da V1 do Orbe. |
-| Compras no cartão | A documentação de cartão manual permite registar valor total, data de compra, descrição, cartão, fatura e número de prestações; cada prestação aparece na fatura correspondente. | **Referência útil** para o fluxo de compra e distribuição por fatura. V2 mantém a compra e as prestações ligadas, com correção/estorno/edição de prestação definidos separadamente. |
-| Data de despesa no cartão | Um artigo do Mobills informa que as despesas de cartão aparecem na lista geral na data do pagamento da fatura e que a compra pode ser consultada pela sua data na fatura. O artigo identifica esse comportamento como regime de caixa. | **Não copiar automaticamente a apresentação por caixa.** V2 distingue compra, obrigação da fatura e pagamento bancário; relatórios e Rota seguem as regras expressas em docs/02. |
-| Pagamento parcial de fatura | O artigo atualizado em 27/10/2026 descreve o exemplo de uma fatura de R$700 paga em R$500: a fatura fecha e os R$200 restantes são lançados como nova despesa na fatura seguinte. Também informa que as despesas são agrupadas num único lançamento “Pagamento Parcial”, que só é permitido um pagamento parcial por fatura e que o sistema não distingue quais compras foram pagas ou ficaram pendentes. | **Diferença crítica.** V2 preserva o saldo na fatura original, admite pagamentos individuais múltiplos e não agrupa as compras num lançamento que destrua a distinção por obrigação. |
-| Pagamento antecipado de fatura | O Mobills permite pagamentos antes do fechamento; podem existir vários, e crédito excedente pode ser transferido para a próxima fatura. | **Compatível apenas no resultado geral de crédito transportado.** V2 distingue o pagamento da fatura da antecipação de prestações, com contratos e efeitos próprios. |
-| Antecipação de prestações | O Mobills permite escolher a partir da primeira prestação, a quantidade a antecipar, a fatura destino e um desconto; a documentação informa que a antecipação confirmada não pode ser desfeita. | **Referência de fluxo**, mas V2 define destino anterior a todas as prestações selecionadas, seleção contígua e ações de editar/cancelar. A irreversibilidade do Mobills não se aplica. |
-| Edição de compras em cartão | A documentação do Mobills indica que, em cartão manual, editar uma despesa depende de a fatura estar aberta; numa fatura paga, recomenda reabrir. A exclusão também é condicionada pelo estado da fatura. | **Contrário à flexibilidade aprovada na V2.** O Orbe permite corrigir compra lançada por engano e editar o valor de prestação faturada mesmo depois de fatura fechada ou paga, sem reabertura e preservando pagamentos. |
-| Estorno de cartão | O Mobills permite lançar um crédito diretamente na fatura escolhida. | **Referência para a ação explícita de crédito.** V2 mantém a ligação à compra, suporta estornos parciais/múltiplos, edição do destino e transporte do saldo credor; estorno não cancela automaticamente prestações futuras. |
-| Recorrências | O Mobills diferencia transação fixa (repetição mensal) e repetida (número e período definidos). Ao editar, documenta “somente esta”, “todas as pendentes” e “todas, incluindo efetivadas”. | **Referência de seleção de âmbito**, mas V2 usa frequências semanal, mensal e anual e preserva liquidações efetivas, alterando apenas o saldo ainda não liquidado. |
-| Lembretes | A documentação consultada descreve lembretes individuais para despesas/receitas comuns, com dia e hora, disponíveis em Android/iOS; o próprio artigo exclui lançamentos fixos e parcelados. As notificações do Mobills Web documentadas são sobretudo atualizações da conta, cartão automático ou assinatura. | **Não transportar a regra.** V2 define lembretes de obrigações pendentes, incluindo faturas, recorrências e prestações; canais, antecedência e frequência continuam pendentes. |
-| Transferências | A transferência comum documentada não aceita data futura e pode deixar saldo negativo na conta de origem. O Mobills também documenta transferências fixas geradas mensalmente. | **Referência conceptual de duas contas, não de ciclo de vida.** V2 só permite transferências efetivas, atómicas e não recorrentes; as duas pernas são inseparáveis. |
-| Planejamento mensal | O Mobills tem uma área Planejamento com despesas pagas, previstas e excedentes. | **Fora do âmbito.** O planejamento mensal foi excluído do Orbe V2. |
-| Sincronização | A documentação descreve a Web como base principal dos dados na nuvem e os dispositivos móveis como clientes que sincronizam. Alerta para não terminar sessão antes de confirmar que dados locais foram sincronizados. | **Referência para centralidade do servidor, não para replicar a sincronização local.** A PWA V2 não executa operações financeiras offline e não pode apresentar dados financeiros em cache como atuais. |
-| PWA/offline | A documentação consultada confirma notificações do navegador e sincronização Web/mobile, mas não confirma que o Mobills Web seja uma PWA instalável nem documenta offline completo. | **Sem conclusão tecnológica sobre Mobills.** A PWA do Orbe deriva dos requisitos próprios já aprovados, não de uma alegada implementação PWA do concorrente. |
+O formato HTTP do cabeçalho de idempotência e o envelope universal de erros/respostas serão fechados em `06 — API` quando os contratos estiverem aprovados.
 
-### Conclusões da investigação
+### 2. Operações e liquidações
 
-1. O maior valor técnico reaproveitável do Orbe anterior está nos padrões de transações atómicas, isolamento por utilizador, idempotência, locks, FKs/constraints, alocações e read models derivados. O modelo físico e os serviços antigos não são um ponto de partida direto.
-2. O maior conflito funcional do Orbe anterior está na liquidação: operações comuns antigas têm um único lançamento realizado; V2 exige liquidações parciais/múltiplas por operação, mantendo cada uma com valor, conta e data.
-3. O modelo antigo de cartões tem conceitos úteis — compra, prestação, fatura, pagamento e alocação — mas não implementa a semântica V2 de saldo credor transportável, edição de prestação faturada e separação entre estorno e cancelamento futuro.
-4. A regra de pagamento parcial do Mobills é explicitamente diferente da V2 e não deve ser copiada: a V2 não transfere o saldo não pago para a próxima fatura nem agrupa as compras num pagamento parcial genérico.
-5. A interface do Mobills pode continuar a orientar a experiência mobile-first e a clareza dos formulários, mas as regras financeiras, a arquitetura de estado e as ações devem seguir docs/01–03 do Orbe.
-6. Tags, planejamento mensal, transferências recorrentes, lembretes individuais de hora e a integração automática de cartões por Open Finance não devem ser adicionados por comparação com o Mobills: não pertencem ao âmbito V1 atualmente aprovado.
-7. A existência de código antigo ou de documentação do Mobills nunca é suficiente para declarar uma funcionalidade V2 concluída. A decisão final continua nos documentos funcionais V2.
+#### Criar despesa/receita
 
-### Lacunas que permanecem antes de fechar os contratos
+Intenção: criar um compromisso de despesa ou receita.
 
-- **Contratos de comandos financeiros:** primeira especificação organizada em `09 — Contratos de comando`. Faltam fechar os campos obrigatórios/opcionais com os formulários de `03`, envelope externo, códigos estáveis de erro e revisão final.
-- **Read models:** primeira especificação organizada em `10 — Contratos de leitura`. Faltam confirmar campos exatos, granularidade temporal, paginação e filtros por página, sem criar filtros novos.
-- **API da futura aplicação nativa:** confirmar estratégia Sanctum, versionamento e envelope de erros/respostas quando os contratos de domínio estiverem definidos. A Web V1 continua em Inertia; não criar API REST paralela para a própria Web.
-- **Notificações:** permanecem pendentes os canais, antecedência, frequência de repetição e preferências. O âmbito de eventos elegíveis está aprovado.
+Dados conceptuais:
+- tipo: DESPESA ou RECEITA;
+- descrição;
+- valor total;
+- data prevista/vencimento;
+- categoria/subcategoria compatível;
+- conta não é selecionada na criação do compromisso;
+- dados de recorrência ou plano apenas quando o fluxo específico os exigir.
 
-### Referências oficiais do Mobills consultadas
+Não criar efeito de conta nesta operação. O compromisso começa com saldo total em aberto.
 
-- Saldos atual, previsto e diário — atualização indicada pela Central: 31/10/2026. https://ajuda.mobills.com.br/artigo/360050436554-como-sao-calculados-os-saldos-no-mobills-saldo-atual-previst.html
-- Pagamento parcial, adiantado e total — atualização indicada: 27/10/2026. https://ajuda.mobills.com.br/artigo/360051948374-qual-a-diferenca-entre-pagamento-parcial-adiantado-e-total.html
-- Pagar fatura — atualização indicada: 19/10/2026. https://ajuda.mobills.com.br/artigo/360052894033-como-pagar-uma-fatura-do-cartao-de-credito.html
-- Antecipar prestações no cartão — atualização indicada: 22/10/2026. https://ajuda.mobills.com.br/artigo/4405267061787-como-antecipar-parcelas-no-cartao-de-credito.html
-- Criar compra parcelada no cartão manual — atualização indicada: 22/10/2026. https://ajuda.mobills.com.br/artigo/44243003508123-como-criar-uma-transacao-parcelada-no-cartao-de-credito-manu.html
-- Editar despesa do cartão — atualização indicada: 28/08/2026. https://ajuda.mobills.com.br/artigo/360052041174-como-editar-uma-despesa-de-cartao-de-credito.html
-- Lançar estorno na fatura — atualização indicada: 24/10/2026. https://ajuda.mobills.com.br/artigo/360051795334-como-lancar-um-estorno-na-fatura-do-cartao.html
-- Categorias — atualização indicada: 20/08/2026. https://ajuda.mobills.com.br/artigo/360051317613-como-criar-categorias-para-despesas-e-receitas.html
-- Arquivar/excluir subcategoria — atualização indicada: 25/05/2026. https://ajuda.mobills.com.br/artigo/19450459978651-como-arquivar-desarquivar-ou-excluir-uma-subcategoria.html
-- Mover lançamentos entre categorias — atualização indicada: 23/09/2026. https://ajuda.mobills.com.br/artigo/360051410573-como-mover-lancamentos-entre-categorias-e-subcategorias.html
-- Editar recorrência — atualização indicada: 26/09/2026. https://ajuda.mobills.com.br/artigo/360049600313-como-editar-uma-receita-despesa-fixa-ou-repetida.html
-- Lembretes de despesas/receitas — atualização indicada: 29/08/2024. https://ajuda.mobills.com.br/artigo/360051910393-como-ativar-um-lembrete-de-despesa-receita.html
-- Transferências entre contas — atualização indicada: 23/07/2026. https://ajuda.mobills.com.br/artigo/360050819754-como-registrar-transferencia-entre-contas.html
-- Arquivar contas — atualização indicada: 29/08/2024. https://ajuda.mobills.com.br/artigo/360050781854-como-arquivar-uma-conta.html
-- Ajustar saldo — atualização indicada: 22/10/2026. https://ajuda.mobills.com.br/artigo/360051071313-como-ajustar-meu-saldo.html
-- Sincronização — atualização indicada: 05/11/2026. https://ajuda.mobills.com.br/artigo/360052096654-minhas-transacoes-nao-estao-sincronizando-o-que-devo-fazer.html
-- Notificações do navegador — atualização indicada: 07/08/2024. https://ajuda.mobills.com.br/artigo/8317667219995-como-habilitar-notificacoes-do-navegador.html
-- Data de despesa no cartão/regime de caixa — atualização indicada: 21/09/2026. https://ajuda.mobills.com.br/artigo/360051942134-despesas-do-cartao-de-credito-aparecem-no-dia-do-vencimento.html
-- Planejamento mensal — atualização indicada: 2026. https://ajuda.mobills.com.br/artigo/17042787020443-entendendo-melhor-o-planejamento-mensal.html
+#### Editar despesa/receita
 
-Esta investigação é uma referência de desenho e compatibilidade. Não autoriza migrations, endpoints ou implementação funcional e não altera as decisões V2 aprovadas.
+Intenção: alterar o compromisso sem reescrever liquidações existentes.
+
+Dados alteráveis conforme regras aprovadas: descrição, valor total, vencimento e classificação compatível.
+
+Pré-condições:
+- novo valor total não pode ser inferior à soma já liquidada;
+- vencimento alterado aplica-se apenas ao saldo em aberto;
+- liquidações existentes permanecem intactas.
+
+Resultado: compromisso atualizado, total liquidado preservado, saldo em aberto derivado e projeções afetadas recompostas.
+
+#### Excluir despesa/receita
+
+Intenção: remover o compromisso ainda não liquidado.
+
+Pré-condição: identificar a operação e confirmar o saldo que será removido. Liquidações já realizadas são preservadas como factos efetivos, sem movimento compensatório.
+
+Não criar estado CANCELADA na listagem normal.
+
+#### Registar liquidação
+
+Intenção: registar pagamento/recebimento total ou parcial de uma operação.
+
+Dados:
+- operação;
+- montante;
+- conta ativa;
+- data efetiva.
+
+Validações:
+- conta pertence ao utilizador e está ativa;
+- montante positivo;
+- montante não excede o saldo em aberto;
+- tipo de conta/efeito corresponde ao tipo de operação.
+
+Resultado: novo registo de liquidação, efeito de conta derivado e saldo em aberto atualizado. Pagamentos/recebimentos múltiplos são registos individuais.
+
+#### Corrigir liquidação
+
+Intenção: corrigir ou remover o próprio registo quando foi introduzido incorretamente.
+
+A correção preserva a distinção entre erro de registo e devolução real. Se o dinheiro efetivamente voltou, registar o acontecimento real segundo o fluxo de domínio apropriado; não apagar o facto original.
+
+O comando deve bloquear a operação e as contas afetadas, recalcular limites e atualizar o efeito derivado atomicamente.
+
+### 3. Transferências
+
+#### Criar transferência efetiva
+
+Dados:
+- conta de origem;
+- conta de destino;
+- montante;
+- data efetiva.
+
+Validações:
+- contas distintas, ativas e pertencentes ao utilizador;
+- montante positivo;
+- ambas as contas elegíveis;
+- não aceitar agendamento, vencimento, recorrência ou estado pendente.
+
+Resultado: uma transferência lógica e dois efeitos derivados (OUT na origem e IN no destino), mesma data e mesma transação. Ou ambos persistem, ou nenhum.
+
+#### Corrigir/remover transferência
+
+A intenção atua sobre a transferência inteira. Não existe comando para alterar uma perna isoladamente. Bloquear transferência e ambas as contas; recalcular os dois efeitos em conjunto.
+
+Uma transferência inversa posterior é uma nova transferência efetiva, não correção retroativa da primeira.
+
+### 4. Saldo de abertura de conta
+
+#### Criar/corrigir saldo de abertura
+
+O saldo de abertura é um facto de abertura da conta, não uma receita, despesa ou transferência.
+
+Dados:
+- conta;
+- valor;
+- data efetiva.
+
+A correção altera o registo original. A remoção elimina o registo de abertura quando aplicável. Não criar lançamentos compensatórios. Recalcular saldo da conta, consolidado e Rota nos períodos afetados.
+
+### 5. Recorrências
+
+#### Criar série
+
+Dados conceptuais:
+- tipo despesa/receita;
+- atributos do compromisso;
+- frequência semanal, mensal ou anual;
+- início e regra de término conforme a experiência aprovada.
+
+A série gera ocorrências idempotentes. A geração não liquida ocorrências nem cria efeitos de conta.
+
+#### Editar série/ocorrências
+
+O comando deve declarar o âmbito escolhido pelo utilizador: apenas esta ocorrência, esta e futuras, ou todas, conforme regra aprovada. Alterações não podem reduzir uma ocorrência abaixo do montante já liquidado. Liquidações existentes permanecem intactas.
+
+#### Excluir série/ocorrências
+
+O comando declara o âmbito aprovado: apenas esta, esta e futuras pendentes, ou todas incluindo efetivadas. Em qualquer âmbito, remover apenas compromissos não liquidados; preservar factos efetivos. Não criar estado CANCELADA na listagem normal.
+
+A estratégia técnica de geração idempotente e concorrência permanece detalhada em `04 — Arquitetura` e deve ser testada antes de implementação.
+
+### 6. Parcelamentos fora do cartão
+
+#### Criar plano
+
+Dados:
+- compromisso original;
+- saldo/valor a parcelar;
+- quantidade de prestações;
+- primeira data e periodicidade/datas;
+- configuração necessária para gerar as prestações.
+
+Cada prestação é uma linha de obrigação. Pagamentos são liquidações separadas.
+
+#### Reconfigurar plano
+
+Dados:
+- plano;
+- saldo ainda por liquidar;
+- quantidade de prestações restantes;
+- próxima data e periodicidade/datas futuras.
+
+Pré-condições e invariantes:
+- prestações totalmente pagas e respetivos pagamentos permanecem intactos;
+- numa prestação parcialmente paga, a parte liquidada permanece; apenas o saldo em aberto pode ser reprogramado;
+- o novo saldo é distribuído pelas prestações restantes;
+- a soma das novas prestações corresponde exatamente ao saldo redistribuído, com residual na última;
+- não criar plano paralelo.
+
+#### Excluir prestações/plano
+
+O comando declara o âmbito: apenas esta prestação, esta e seguintes, ou todas as prestações ainda em aberto. Preservar prestações totalmente pagas e partes já liquidadas. Não criar reembolso ou movimento compensatório.
+
+### 7. Cartões e faturas
+
+Os comandos deste módulo pertencem a Cards & Invoices. Não os implementar como variantes genéricas de Operations/Settlements.
+
+#### Reconstruir histórico
+
+Comando único para adicionar:
+- compras anteriores identificadas, à vista ou parceladas, com dados conhecidos; e/ou
+- saldo anterior não identificado, associado a fatura/ciclo.
+
+Todos os valores reconstruídos são pendentes. Não aceitar pagamentos anteriores nem alterar saldos bancários históricos. Validar que o mesmo valor não é contado simultaneamente como compra e saldo anterior.
+
+#### Registar pagamento de fatura
+
+Dados:
+- fatura;
+- montante;
+- conta ativa de origem;
+- data efetiva.
+
+Permite pagamentos parciais, múltiplos ou antecipados. O pagamento é um facto próprio, com alocações à obrigação da fatura e efeito de saída na conta. Não transferir saldo por pagar para outro ciclo.
+
+#### Corrigir pagamento de fatura
+
+Uma única intenção de interface: Corrigir pagamento. O domínio distingue:
+
+- **Erro de registo sem saída real:** corrigir/remover o pagamento original; não criar entrada bancária.
+- **Dinheiro saiu e voltou:** criar reversão parcial/total ligada ao pagamento original, com montante, data da devolução e conta ativa que recebeu o dinheiro.
+
+Reversões acumuladas não podem exceder o montante ainda não revertido do pagamento original. Repor a obrigação na mesma fatura e preservar a ligação às alocações originais. A conta que recebe a devolução pode ser diferente da conta de saída original se isso corresponder ao acontecimento real.
+
+#### Estornar compra
+
+Dados:
+- compra;
+- valor;
+- data efetiva;
+- fatura/ciclo de destino do mesmo cartão.
+
+Permitir estornos parciais/múltiplos; soma não excede o valor original. O crédito é aplicado uma única vez à fatura escolhida. Não alterar automaticamente o plano de prestações.
+
+#### Editar estorno
+
+Editar o próprio registo. Permitir alterar destino para qualquer fatura/ciclo do mesmo cartão, independentemente do estado, mantendo a ligação à compra. Remover a aplicação anterior e aplicar a nova na mesma transação; preservar pagamentos existentes.
+
+#### Cancelar prestações futuras de compra
+
+Apenas prestações ainda não incluídas em qualquer fatura. Comando explícito e separado do estorno. Não gerar crédito adicional pelas mesmas prestações.
+
+#### Corrigir compra lançada por engano
+
+Corrigir/remover a compra original mesmo após fecho/pagamento da fatura. Preservar pagamentos efetivos. Não classificar como estorno comercial nem criar movimento bancário. Excesso de pagamento após recálculo torna-se saldo credor do cartão.
+
+#### Editar prestação já faturada
+
+Editar apenas o valor da prestação selecionada, mesmo em fatura fechada/paga. Não reabrir fatura, alterar outras prestações ou modificar pagamentos. Excesso pago torna-se saldo credor.
+
+#### Antecipar prestações
+
+Dados:
+- compra/plano;
+- prestação inicial ainda não faturada;
+- quantidade de prestações consecutivas;
+- fatura/ciclo de destino elegível;
+- desconto opcional.
+
+Validar que as prestações são consecutivas e não faturadas, destino é do mesmo cartão e anterior aos ciclos originais, desconto entre zero e valor bruto. Transferir as prestações sem duplicar origem/destino. Desconto é crédito separado de estorno comercial.
+
+#### Editar/cancelar antecipação
+
+Editar prestações selecionadas, destino e desconto, ou cancelar a antecipação e devolver prestações aos ciclos de origem. Preservar pagamentos realizados; não criar movimentos bancários compensatórios.
+
+### 8. Ciclo de vida de contas, cartões e categorias
+
+Comandos de arquivar, desarquivar, encerrar e excluir devem ser específicos do agregado e validar as condições aprovadas em `02`. Não expor exclusão física onde exista histórico financeiro protegido.
+
+Categorias: criar/editar/arquivar/reativar/excluir apenas conforme regras aprovadas. A exclusão definitiva é bloqueada quando existem movimentos associados; reclassificar não altera efeitos financeiros.
+
+### 9. Transação e efeitos derivados
+
+Todo comando que afeta factos financeiros e `account_effects` deve:
+1. validar utilizador, propriedade, estado e relações;
+2. bloquear os agregados afetados em ordem consistente;
+3. validar limites/somas sob lock;
+4. persistir factos de domínio;
+5. criar/corrigir/remover os efeitos derivados correspondentes;
+6. atualizar/inutilizar projeções de leitura necessárias à consistência imediata;
+7. confirmar a transação;
+8. só então devolver sucesso.
+
+Uma falha em qualquer etapa faz rollback integral. Não permitir escrita direta em efeitos nem em read models.
+
+### 10. Erros de domínio mínimos
+
+Os contratos devem distinguir pelo menos:
+- recurso inexistente ou não pertencente ao utilizador;
+- estado atual incompatível;
+- montante inválido ou acima do saldo/limite permitido;
+- conta inativa ou incompatível;
+- referência entre agregados/cartões/faturas incompatível;
+- conflito de idempotência (mesma chave, payload diferente);
+- conflito de concorrência quando o estado mudou entre leitura e comando;
+- regra de calendário/recorrência inválida;
+- tentativa de alterar/remover facto protegido por uma regra funcional.
+
+A resposta não deve revelar existência de recursos pertencentes a outro utilizador.
+
+
+## Contratos de leitura V1
+
+Os payloads seguintes são conceptuais; os campos finais devem corresponder às páginas e regras aprovadas em 02 e 03.
+
+### 1. Regras transversais
+
+Todas as respostas:
+- serializam IDs como strings;
+- serializam montantes como strings decimais com duas casas;
+- usam datas civis `YYYY-MM-DD` e timestamps ISO 8601 quando necessário;
+- identificam moeda global e contexto temporal;
+- não devolvem valores calculados para o cliente persistir;
+- não expõem entidades Eloquent nem relações ilimitadas;
+- aplicam isolamento por utilizador no servidor;
+- devolvem apenas campos necessários à página/detalhe;
+- paginam no servidor quando a lista pode crescer, com ordenação estável e desempate por ID;
+- não expõem `account_effects` como movimentos de utilizador.
+
+Não enviar números JavaScript para montantes financeiros. A interface formata strings monetárias sem recalcular regras.
+
+### 2. Account Balance — resumo de contas
+
+Responsabilidade: saldo atual por conta e saldo consolidado das contas ativas BANK/CASH/WALLET.
+
+Resposta conceptual:
+- `as_of`: data de referência;
+- `currency`: moeda global;
+- `consolidated_balance`: saldo das contas ativas elegíveis;
+- `accounts[]`: id, nome, tipo, estado de ciclo de vida, saldo calculado, incluída_no_consolidado.
+
+Contas arquivadas podem aparecer na gestão/histórico com saldo próprio, mas não entram no consolidado nem na Rota. Cartões de crédito não aparecem como contas elegíveis.
+
+### 3. Transactions — Movimentos
+
+Responsabilidade: listar operações/obrigações e transferências como movimentos lógicos, sem duplicar liquidações ou efeitos.
+
+Resposta conceptual da listagem:
+- `items[]`: id, tipo, descrição, valor_total, total_liquidado, saldo_em_aberto, data_prevista, estado_derivado, categoria/subcategoria quando aplicável, natureza, referência de recorrência/plano quando aplicável;
+- para transferências: origem/destino, valor, data efetiva, sem categoria;
+- metadados de paginação, ordenação e filtros efetivamente aplicados.
+
+Regras:
+- uma despesa/receita é uma linha lógica; prestações fora do cartão seguem a granularidade aprovada na interface, sem duplicar o compromisso original;
+- liquidações individuais são apresentadas no detalhe, não como novas despesas/receitas na lista principal;
+- transferência é uma única linha lógica;
+- não mostrar efeitos de conta como movimentos técnicos;
+- distinguir data prevista e data efetiva;
+- filtros limitam-se aos aprovados em `03`.
+
+Detalhe de despesa/receita:
+- dados do compromisso;
+- total, total liquidado e saldo em aberto;
+- histórico de liquidações: id, valor, conta, data efetiva;
+- categoria/natureza;
+- ações permitidas para o tipo e estado atual.
+
+Detalhe de plano parcelado:
+- plano e prestações;
+- por prestação: valor, vencimento, total liquidado, saldo em aberto, estado;
+- histórico de pagamentos individuais;
+- resumo do saldo restante e configuração futura.
+
+Detalhe de transferência:
+- origem, destino, valor e data efetiva;
+- operação indivisível e ações contextuais aplicáveis.
+
+### 4. Cards — cartões
+
+Responsabilidade: resumo do cartão, não saldo bancário.
+
+Resposta conceptual:
+- id, nome/identificação visual, estado do cartão, limite total;
+- dívida atual;
+- saldo credor;
+- limite disponível derivado;
+- faturas relevantes com ciclo, fechamento, vencimento, estado, total bruto, créditos aplicados, total pago e saldo em aberto;
+- prestações futuras ainda não faturadas, quando necessárias ao detalhe/gestão.
+
+Dívida, crédito e disponível são valores distintos. Saldo credor nunca é apresentado como dinheiro numa conta.
+
+### 5. Invoices — detalhe de fatura
+
+Responsabilidade: composição da obrigação de um ciclo e respetiva regularização.
+
+Resposta conceptual:
+- fatura: id, cartão, ciclo, data de fechamento, vencimento, estado calculado;
+- resumo: valor bruto, créditos aplicados, total pago, saldo em aberto;
+- compras/prestações que compõem a fatura;
+- pagamentos individuais: id, valor, conta de origem, data efetiva, total revertido;
+- reversões: pagamento original, valor, data e conta de destino;
+- créditos aplicados: origem (estorno, desconto de antecipação ou saldo credor transportado), valor e ligação ao registo de origem;
+- saldo credor remanescente do cartão, quando aplicável.
+
+A resposta deve permitir rastrear a origem de cada crédito sem duplicar a sua aplicação. Não somar pagamento de fatura como nova despesa de consumo.
+
+### 6. Financial Route — Rota Financeira
+
+Responsabilidade: sequência diária consolidada calculada no backend.
+
+Resposta conceptual:
+- moeda;
+- data de início e fim do horizonte;
+- saldo inicial na data de referência;
+- meses[]: ano/mês, saldo inicial, saldo final e dias[];
+- cada dia: data, saldo projetado, entradas previstas, saídas previstas, efeitos efetivos e identificadores de origem necessários ao detalhe.
+
+Semântica:
+- saldo consolidado inclui apenas contas ativas BANK/CASH/WALLET;
+- efeitos efetivos aparecem na data efetiva;
+- saldo por liquidar permanece projetado na data original;
+- liquidação tardia recompõe retroativamente dias afetados;
+- transferências são neutras no consolidado;
+- compras de cartão afetam a Rota pelas faturas;
+- o cliente não recompõe nem acumula saldos;
+- indisponibilidade de cálculo é explícita; nunca substituir por zero.
+
+O horizonte e a navegação mensal respeitam `02` e `03`. A API devolve a sequência diária já calculada.
+
+### 7. Dashboard — Principal
+
+Responsabilidade: compor os indicadores aprovados para a página principal.
+
+Resposta conceptual:
+- data de referência e moeda;
+- saldo consolidado atual;
+- indicadores de entradas/saídas realizados e demais totais definidos em `01` e `03`;
+- contexto temporal explícito por indicador (atual, período selecionado ou realizado);
+- listas/resumos necessários aos blocos efetivamente aprovados;
+- referências para drill-down com período/filtros preservados.
+
+Não inventar métricas nem duplicar compras de cartão com pagamentos de fatura. O Dashboard consome semânticas de origem e não cria uma regra financeira paralela.
+
+### 8. Reports — relatórios
+
+Responsabilidade: agregações analíticas dos três relatórios V1: Despesas, Receitas e Receitas versus Despesas.
+
+Resposta conceptual:
+- período selecionado;
+- granularidade temporal aprovada;
+- totais por período;
+- agregações por categoria/subcategoria e natureza fixa/variável;
+- valores realizados, sem confundir compromisso pendente com movimento realizado;
+- identificadores/contagens dos movimentos de origem para drill-down.
+
+Regras:
+- transferências excluídas;
+- pagamento de fatura não contabilizado como segunda despesa de consumo;
+- categorias arquivadas permanecem disponíveis no histórico;
+- drill-down preserva período e agrupamento;
+- Receitas versus Despesas é indicador analítico, não saldo bancário nem substituto da Rota.
+
+### 9. Drill-down e navegação
+
+Cada total agregado que permite abrir movimentos deve fornecer contexto suficiente para reproduzir a seleção:
+- período inicial/final;
+- tipo de movimento;
+- categoria/subcategoria/natureza, quando aplicável;
+- demais filtros explicitamente aprovados para a página.
+
+A página de destino aplica os filtros no servidor. Não depender de estado local transitório para preservar o contexto.
+
+### 10. Consistência e atualização
+
+- Após comando financeiro confirmado, os read models necessários à resposta imediata devem refletir o novo estado.
+- Não apresentar sucesso com saldo, fatura ou Rota desatualizados.
+- Se uma materialização não puder ser atualizada na transação, recalcular antes de responder ou fazer a leitura seguinte diretamente da fonte consistente.
+- A resposta pode incluir versão/data de atualização técnica para diagnóstico, mas não expor mecanismo interno desnecessário ao utilizador.
+- Cache genérico da PWA não armazena estas respostas autenticadas/financeiras.
+
 
 ## Antes de definir ou alterar endpoints
 1. Consultar contratos e documentação do Orbe anterior.
