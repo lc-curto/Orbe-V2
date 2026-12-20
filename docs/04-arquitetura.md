@@ -91,7 +91,7 @@ A documentação oficial consultada para o Laravel React Starter Kit confirma a 
 O utilizador aprovou o reaproveitamento dos padrões técnicos identificados na auditoria do repositório `lc-curto/Orbe`. Estes elementos passam a ser decisões de arquitetura da V2, sem implicar copiar entidades, endpoints ou comportamentos funcionais antigos:
 
 - **MySQL 8.4 LTS com InnoDB** como base de dados transacional.
-- **Montantes financeiros registados em DECIMAL(19,2)** e aritmética decimal exata. Cálculos intermediários podem usar precisão de até quatro casas decimais quando necessário; essa precisão adicional é exclusivamente interna e nunca pode ser apresentada na interface nem persistida como montante financeiro final. Antes de gravar um efeito financeiro, o resultado deve ser arredondado para duas casas segundo uma política única, explícita e testada. É proibido utilizar float/double nos cálculos financeiros.
+- **Montantes financeiros registados em DECIMAL(19,2)** e aritmética decimal exata. Cálculos intermediários podem usar até quatro casas decimais quando necessário; essa precisão é exclusivamente interna e nunca pode ser apresentada na interface/API nem persistida como montante financeiro final. O método canónico é **HALF UP / HALF AWAY FROM ZERO**. Arredondar uma única vez no limite de criação do montante financeiro definitivo, preservar exatamente o total em divisões/parcelamentos e aplicar a regra explicitamente no backend antes da persistência. É proibido utilizar float/double nos cálculos financeiros.
 - **Transações atómicas** para operações financeiras que envolvam múltiplos registos; validações e verificações de integridade devem ocorrer no contexto transacional adequado.
 - **Idempotência** nos comandos financeiros suscetíveis de repetição, para impedir duplicação de efeitos.
 - **Isolamento por utilizador** aplicado e validado no backend em todas as consultas e mutações; nunca confiar apenas nos IDs enviados pelo cliente.
@@ -108,7 +108,7 @@ A documentação e o schema do repositório `lc-curto/Orbe` foram consultados co
 - Operações financeiras multi-registo executadas atomicamente, com validações dentro da transação, locks em ordem consistente e idempotência para comandos que podem ser repetidos.
 - Saldos e projeções derivados dos registos financeiros; qualquer materialização/cache deve ser reconstruível e reconciliável.
 - Isolamento por utilizador validado no servidor, sem confiar nos IDs enviados pelo cliente.
-- A referência ARC-003 do Orbe anterior utilizava DECIMAL(19,4). Na V2, os montantes financeiros finais usam DECIMAL(19,2); até quatro casas podem ser usadas apenas em cálculos intermediários, nunca na interface nem como valor financeiro final persistido. Mantêm-se aritmética decimal exata e proibição de float/double. Os casos de arredondamento continuam sujeitos a especificação.
+- A referência ARC-003 do Orbe anterior utilizava DECIMAL(19,4). Na V2, os montantes financeiros finais usam DECIMAL(19,2); até quatro casas podem ser usadas apenas em cálculos intermediários, nunca na interface/API nem como valor financeiro final persistido. O arredondamento aprovado é HALF UP / HALF AWAY FROM ZERO, com preservação exata dos totais em distribuições e parcelamentos.
 
 Não copiar diretamente endpoints, payloads, estados ou entidades do Orbe anterior. O contrato antigo foi desenvolvido por fases e contém comportamentos que não correspondem necessariamente às regras V2 já aprovadas. A reutilização exige matriz explícita de compatibilidade.
 
@@ -174,7 +174,7 @@ A V1 deve ser concebida como uma PWA instalável, mantendo a aplicação web com
 - Mobills — [Minhas transações não estão sincronizando](https://ajuda.mobills.com.br/artigo/360052096654-minhas-transacoes-nao-estao-sincronizando-o-que-devo-fazer.html): a documentação descreve a Web como base principal dos dados na nuvem e a necessidade de conectividade para sincronização; também alerta para risco de perda de registos locais ainda não sincronizados ao terminar sessão.
 - Limite da evidência: a documentação pública consultada do Mobills confirma notificações no navegador e uma arquitetura Web/mobile sincronizada, mas não confirma explicitamente que o Mobills Web seja uma PWA instalável nem documenta suporte offline completo. Não assumir essas capacidades sem evidência adicional.
 - Valores armazenados numericamente, nunca como texto formatado.
-- Especificar e testar os pontos de arredondamento no backend antes da implementação, mantendo DECIMAL(19,2) como escala monetária canónica.
+- Aplicar HALF UP / HALF AWAY FROM ZERO explicitamente no backend antes da persistência. Manter a precisão adicional apenas durante o cálculo, com testes de fronteira, sinais negativos e conservação de totais.
 - Backend calcula saldos, faturas e projeções.
 - Frontend apresenta resultados; não duplicar regras financeiras no cliente.
 
