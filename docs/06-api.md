@@ -47,7 +47,19 @@ A documentação atual não contém ainda uma especificação completa dos endpo
 - O registo, edição ou remoção de liquidações, bem como alterações de valor ou vencimento, deve refletir-se no read model da Rota em todos os dias/meses afetados, incluindo datas anteriores à liquidação posteriormente registada.
 - Preservar compatibilidade entre operações, detalhes, Dashboard, Cartões e Rota.
 
-## Auditoria dos contratos do Orbe anterior
+## Reaproveitamento aprovado e limites dos contratos anteriores
+
+O utilizador aprovou o reaproveitamento dos padrões técnicos identificados na auditoria do Orbe anterior: MySQL/InnoDB, DECIMAL(19,4) e aritmética decimal exata, proibição de float/double nos cálculos financeiros, transações atómicas, idempotência, isolamento por utilizador e separação entre operações/obrigações e efeitos financeiros. Estes requisitos devem orientar os contratos e a implementação da V2.
+
+O contrato `docs/06-contratos-api.md` do repositório `lc-curto/Orbe` foi consultado como baseline. Contém contratos concretos para contas, categorias, operações, transferências, recorrências, compras/prestações de cartão, estornos, pagamentos de faturas, planos parcelados e read models de contas, Dashboard e Rota.
+
+Regras para a V2:
+- Reutilizar os invariantes aprovados, mas não copiar endpoints ou payloads automaticamente. A V2 tem regras funcionais revistas para pagamentos parciais/múltiplos, edição de planos, cartões/faturas, categorias e Rota; cada contrato antigo precisa de comparação com essas regras.
+- A Web V2 usa sessão Laravel/Inertia. A futura aplicação React Native deverá usar autenticação API apropriada (direção atual: Sanctum), sem obrigar a Web a abandonar o fluxo de sessão.
+- Valores monetários devem circular como strings decimais nos contratos JSON; não serializar valores financeiros como números binários JavaScript nem convertê-los para `number` no cliente.
+- Contratos que dependem de data civil devem usar a política de timezone definida para o utilizador; não assumir UTC como timezone financeiro apenas por ser o timezone de armazenamento técnico.
+
+Esta auditoria é uma referência de desenho. Não autoriza a implementação de endpoints nem a adoção de payloads antigos sem validação de compatibilidade.
 
 O contrato `docs/06-contratos-api.md` do repositório `lc-curto/Orbe` foi consultado como baseline. Contém contratos concretos para contas, categorias, operações, transferências, recorrências, compras/prestações de cartão, estornos, pagamentos de faturas, planos parcelados e read models de contas, Dashboard e Rota.
 
