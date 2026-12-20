@@ -33,9 +33,11 @@ Transações é uma única área com duas visualizações mutuamente exclusivas:
 
 Não apresentar as duas simultaneamente nem criar dois acessos independentes na navegação.
 
-Em Mais → Configurações → Preferências haverá o interruptor **Visualização padrão de Transações**:
-- desligado: abrir Movimentos;
-- ligado: abrir Rota Financeira.
+Em Mais → Configurações → Preferências estarão disponíveis:
+- **Aparência:** Claro, Escuro ou Automático. Automático acompanha a preferência do sistema operativo/navegador em tempo real; Claro e Escuro são escolhas manuais e prevalecem sobre o sistema. A predefinição para novos utilizadores é Automático. A escolha persiste por utilizador entre sessões e dispositivos.
+- **Visualização padrão de Transações:**
+  - Movimentos: abrir a experiência de Movimentos ao entrar em Transações.
+  - Rota Financeira: abrir a experiência da Rota Financeira ao entrar em Transações.
 
 A preferência persiste por utilizador. Não altera operações e não cria uma segunda opção na navegação. O modo pode ser alterado pela preferência, não por uma segunda página independente.
 
@@ -91,6 +93,14 @@ Contas também é acessível pelo bloco Contas do Dashboard. A estrutura final d
 - O mesmo perfil é acessível pelo atalho no cabeçalho do Dashboard e pela área Configurações em Mais; os dois acessos conduzem à mesma informação.
 - A alteração do e-mail exige confirmação do novo endereço antes de este substituir o endereço de acesso atual.
 - Não apresentar campos para telefone, morada, data de nascimento ou outros dados pessoais na V1.
+
+### Direção visual e modos de cor
+- Manter uma única identidade visual do Orbe, com modos Claro, Escuro e Automático; não oferecer temas/skins alternativos na V1.
+- Modo Claro: cor primária azul `#315C99`, fundo `#F5F7FA`, superfícies `#FFFFFF`, verde semântico para receitas/positivo `#16835D` e vermelho semântico para despesas, exclusões e cancelamentos `#D14343`.
+- Modo Escuro mantém a mesma identidade, hierarquia e funções semânticas, com superfícies e fundos escuros e cores ajustadas para legibilidade/contraste. Não é uma simples inversão automática de cores.
+- Automático segue a preferência `prefers-color-scheme` do sistema operativo/navegador e acompanha alterações enquanto a aplicação está aberta.
+- A escolha de modo é persistente por utilizador, sincronizada entre sessões e dispositivos. A seleção manual prevalece sobre a preferência do sistema até o utilizador selecionar Automático.
+- O modo de cor altera apenas apresentação; não modifica dados nem efeitos financeiros.
 
 ### Segurança da conta
 - Disponibilizar a ativação e desativação voluntárias da autenticação de dois fatores (2FA); a utilização da aplicação não exige que o utilizador ative esta proteção.

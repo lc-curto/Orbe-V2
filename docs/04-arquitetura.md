@@ -73,6 +73,11 @@ A documentação oficial consultada para o Laravel React Starter Kit confirma a 
 - React + TypeScript + Inertia.
 - MUI como biblioteca principal.
 - Emotion para estilos.
+- Implementar os modos Claro/Escuro com `colorSchemes` do MUI e CSS theme variables; manter uma única identidade visual e tokens semânticos partilhados entre os dois esquemas.
+- Usar o modo `system` do MUI para o modo Automático, acompanhado por `prefers-color-scheme`; expor ao utilizador os rótulos Claro, Escuro e Automático.
+- Guardar a escolha (`light`, `dark` ou `system`) como preferência do utilizador no backend, para persistir e sincronizar entre sessões/dispositivos. Não depender apenas do `localStorage` como fonte de verdade da preferência autenticada.
+- Integrar a preferência persistida com o mecanismo de armazenamento/estado de cor do MUI. Garantir que o modo inicial e a hidratação não produzam flash de tema incorreto; quando aplicável, alinhar `InitColorSchemeScript` e `ThemeProvider` com a mesma predefinição Automático.
+- A paleta escura deve ser desenhada como esquema próprio, preservando hierarquia, cor da marca e semântica de estados; verificar contraste e legibilidade, sem inverter cores mecanicamente.
 - Não introduzir React Router, Redux ou Zustand sem necessidade arquitetural demonstrável.
 - Não criar design system independente; definir tema MUI e componentes de domínio estritamente necessários.
 
