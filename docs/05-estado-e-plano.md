@@ -97,12 +97,13 @@ Antes de iniciar uma tarefa, ler README e documentos relevantes. Declarar o esco
 - `08 — Efeitos financeiros e read models`: fonte de verdade, `account_effects` aprovado, desenho físico recomendado, consistência, reconciliação e semântica dos read models.
 - `09 — Contratos de comando`: catálogo inicial de comandos por intenção e módulo.
 - `10 — Contratos de leitura`: payloads conceptuais dos read models por página.
+- `11 — Testes e qualidade`: matriz de invariantes, testes de domínio/integração, concorrência, idempotência, reconciliação, precisão e timezone.
 
 Próximos trabalhos:
 1. Validar em MySQL 8.4 real o desenho físico recomendado de `account_effects`: FKs tipadas, CHECK de exatamente uma origem, unicidade, chaves compostas e integridade de propriedade.
 2. Rever e fechar campos obrigatórios/opcionais dos comandos de `09` com os formulários de `03` e a semântica de `02`.
 3. Rever e fechar payloads de leitura de `10`, com campos, granularidade temporal, paginação e filtros já aprovados.
-4. Definir estratégia de testes de domínio, integração, concorrência, idempotência e reconciliação.
+4. Rever e fechar a estratégia de testes e qualidade de `11`, associando cada invariante a casos concretos.
 5. Fechar envelopes de resposta/erro e a estratégia da API mobile futura em `06`.
 6. Concluir desenho técnico e critérios de aceitação da PWA.
 7. Validar o desenho físico relacional, constraints, índices e locks antes de migrations.
