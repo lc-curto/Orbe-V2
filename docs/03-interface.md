@@ -1,8 +1,8 @@
 # 03 — Interface
 
 ## Direção visual
-- Mobile-first; Mobills é a principal referência observável para mobile/tablet.
-- Desktop deve ser redesenhado de forma coerente, não ampliado mecanicamente.
+- O escopo atual de definição e referência visual é **mobile/tablet**; Mobills é a referência observável principal nestes formatos.
+- Desktop fica fora desta etapa e será desenhado de forma independente numa fase própria; não reproduzir a interface desktop do Mobills nem ampliar mecanicamente os ecrãs mobile.
 - Material UI como biblioteca de interface.
 - Identidade visual própria; não copiar marca, código ou elementos proprietários.
 - Não criar protótipos paralelos que se afastem da aplicação real.
@@ -81,7 +81,7 @@ Estas orientações traduzem a experiência aprovada para React + TypeScript + M
 - **Composição da página:** tratar a Principal como composição de secções independentes: saldo consolidado, resumo mensal, pendências/faturas vencidas, contas, cartões/faturas e despesas por categoria. A página coordena a composição; cada secção mantém a responsabilidade pela sua apresentação e interação. Não concentrar todos os cartões, estados, formatação e lógica de cada secção num único componente.
 - **Fonte dos dados:** receber do backend os valores e agregações apresentados, através do read model da Principal. O React não recalcula saldos, totais financeiros, vencimentos, elegibilidade de pendências ou distribuição por categoria. A seleção do mês e a preferência de ocultação apenas controlam a apresentação e solicitam/selecionam os dados correspondentes; não recriam regras financeiras no cliente.
 - **Estado partilhado:** manter o mês selecionado e a preferência de visibilidade num único ponto de controlo adequado à página/estado autenticado. Os componentes recebem os valores e callbacks de que precisam; não manter cópias independentes do mesmo estado em várias secções.
-- **Responsividade:** começar pela disposição mobile observada. Usar valores responsivos do tema e CSS/MUI (Grid, Box, Stack e CSS Grid quando a composição exigir áreas ou alinhamentos bidimensionais). Reservar useMediaQuery para situações em que seja realmente necessário alterar a estrutura ou comportamento React; não o usar para resolver espaçamentos e larguras que podem ser tratados por CSS. A disposição tablet deve aproveitar o espaço sem reduzir a legibilidade; a disposição desktop será desenhada de forma própria, conforme a regra geral.
+- **Responsividade:** começar pela disposição mobile observada. Usar valores responsivos do tema e CSS/MUI (Grid, Box, Stack e CSS Grid quando a composição exigir áreas ou alinhamentos bidimensionais). Reservar useMediaQuery para situações em que seja realmente necessário alterar a estrutura ou comportamento React; não o usar para resolver espaçamentos e larguras que podem ser tratados por CSS. A disposição tablet deve aproveitar o espaço sem reduzir a legibilidade. Não expandir o trabalho desta etapa para desenhar o desktop; preservar a estrutura semântica/responsiva necessária para uma experiência desktop própria numa fase posterior.
 - **Superfícies e cartões:** usar Card/CardContent quando a secção representar uma unidade de informação. Não transformar cada linha ou pequeno valor num cartão. Se uma superfície tiver vários controlos (por exemplo, alternar faturas e abrir gestão), manter as ações explícitas e evitar tornar toda a superfície clicável de forma ambígua.
 - **Gráfico por categoria:** a stack já prevê MUI X Charts Community. Avaliar PieChart com innerRadius para a rosca, mantendo legenda/nomes e valores em texto fora do gráfico para leitura e acessibilidade. O gráfico deve consumir a agregação do backend, adaptar-se à largura disponível e ter estado vazio real quando não existirem despesas no período. Não criar categorias ou fatias artificiais. Confirmar que a área envolvente tem dimensões próprias para o gráfico responsivo.
 - **Estados de interface:** cada secção deve representar de forma explícita carregamento, erro e estado vazio, sem valores fictícios. Não substituir falhas de carregamento por zeros, nem apresentar dados antigos como atuais. Respeitar a regra PWA de não tratar respostas financeiras autenticadas em cache como dados atuais.
@@ -372,7 +372,7 @@ No detalhe/gestão do cartão, disponibilizar ações distintas conforme as cond
 
 Não tratar encerrar e arquivar como sinónimos nem oferecer exclusão definitiva de cartões com histórico.
 
-## Responsividade
+## Responsividade mobile/tablet e fronteira desktop
 Mobile-first. Desktop com hierarquia e navegação coerentes. Detalhes em Drawer; formulários adaptados ao espaço disponível. Não assumir que padrões mobile devem ser simplesmente esticados.
 
 
