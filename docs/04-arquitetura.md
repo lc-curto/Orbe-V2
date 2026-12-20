@@ -245,11 +245,11 @@ A direção arquitetural e o inventário de auditoria estão fechados. A verific
 
 A documentação oficial Laravel 13 descreve o Starter Kit React com React 19, TypeScript, Inertia 3, Tailwind 4 e shadcn/ui. O Orbe preserva Laravel/React/Inertia/TypeScript/Vite, mas substitui shadcn/ui e Tailwind não necessários por MUI 9/Emotion.
 
-Os Starter Kits usam Fortify como backend headless de autenticação. Os fluxos base documentados incluem registo, login/logout, recuperação de palavra-passe e verificação de e-mail. A autenticação de dois fatores TOTP é suportada e configurada em config/fortify.php. A configuração confirm=true exige confirmar o TOTP antes de ativar; confirmPassword=true exige confirmar a palavra-passe para ativar/desativar. A V1 mantém 2FA voluntário, mas exige ambas as confirmações.
+Os Starter Kits usam Fortify como backend headless de autenticação. Os fluxos base documentados incluem registo, login/logout, recuperação de palavra-passe e verificação de e-mail. A autenticação de dois fatores TOTP é suportada e configurada em config/fortify.php. No Orbe, a configuração pretendida exige confirmação TOTP antes da ativação (`confirm=true`) e confirmação da palavra-passe para ativar/desativar (`confirmPassword=true`), conforme as opções suportadas pelo Fortify. A V1 mantém 2FA voluntário. A configuração e as rotas reais ainda terão de ser verificadas após o scaffold.
 
 Fortify fornece backend, rotas e lógica; não entrega a experiência MUI do Orbe. A interface tem de cobrir configuração/QR, confirmação TOTP, desafio no login, apresentação/regeneração dos recovery codes e desativação. Não presumir que todos os ecrãs já existem.
 
-Referências oficiais: [Laravel 13 — Starter Kits](https://laravel.com/php/docs/13.x/starter-kits) e [Laravel 13 — Fortify](https://laravel.com/php/docs/13.x/fortify). Estas fontes descrevem a capacidade do framework; não provam qual versão ou conjunto de rotas será gerado no repositório.
+Referências oficiais: [Laravel 13 — Starter Kits](https://laravel.com/php/docs/13.x/starter-kits) e [Laravel 13 — Fortify](https://laravel.com/php/docs/13.x/fortify). Fortify fornece backend e rotas; o Starter Kit inclui a interface inicial de autenticação, mas a presença/configuração de cada fluxo deve ser comprovada no código gerado. Estas fontes descrevem a capacidade do framework; não provam qual versão ou conjunto de rotas será gerado no repositório.
 
 ### Checklist obrigatório quando a fundação for criada
 
