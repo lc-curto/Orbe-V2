@@ -127,7 +127,7 @@ Semântica comum:
 - Não aceitar saldos calculados, saldo em aberto, estado calculado, limite disponível, crédito transportado ou projeções como campos de escrita.
 - A confirmação só é devolvida após commit da transação.
 
-O formato do cabeçalho de idempotência e o envelope universal de erros/respostas continuam pendentes de fecho neste documento. Não os tratar como definidos até existir uma especificação explícita.
+O cabeçalho de idempotência está definido como `Idempotency-Key`. O envelope universal de respostas/erros, a correspondência entre códigos de domínio e HTTP e os campos de correlação continuam pendentes de fecho.
 
 ### 2. Operações e liquidações
 
