@@ -86,7 +86,21 @@ A documentação oficial consultada para o Laravel React Starter Kit confirma a 
 - Não introduzir React Router, Redux ou Zustand sem necessidade arquitetural demonstrável.
 - Não criar design system independente; definir tema MUI e componentes de domínio estritamente necessários.
 
-## Auditoria técnica do Orbe anterior — referência, não migração
+## Reaproveitamento aprovado da auditoria do Orbe anterior
+
+O utilizador aprovou o reaproveitamento dos padrões técnicos identificados na auditoria do repositório `lc-curto/Orbe`. Estes elementos passam a ser decisões de arquitetura da V2, sem implicar copiar entidades, endpoints ou comportamentos funcionais antigos:
+
+- **MySQL 8.4 LTS com InnoDB** como base de dados transacional.
+- **Precisão monetária DECIMAL(19,4)** para armazenamento e aritmética decimal exata. É proibido utilizar float/double nos cálculos financeiros. A política de arredondamento em cada operação e a apresentação em duas casas decimais continuam a ser especificadas e testadas separadamente.
+- **Transações atómicas** para operações financeiras que envolvam múltiplos registos; validações e verificações de integridade devem ocorrer no contexto transacional adequado.
+- **Idempotência** nos comandos financeiros suscetíveis de repetição, para impedir duplicação de efeitos.
+- **Isolamento por utilizador** aplicado e validado no backend em todas as consultas e mutações; nunca confiar apenas nos IDs enviados pelo cliente.
+- **Separação entre operação/obrigação e efeitos financeiros efetivos**, preservando a distinção entre o compromisso e cada pagamento/recebimento/liquidação.
+- **Saldos e projeções derivados dos registos financeiros**; qualquer read model ou materialização deve ser reconstruível, reconciliável e não pode tornar-se fonte de verdade independente.
+
+Os contratos antigos permanecem referência para análise individual, não migração direta. Não copiar automaticamente endpoints, payloads, estados ou entidades que possam divergir das regras funcionais aprovadas para a V2.
+
+**Política de timezone:** a auditoria anterior identificou a ausência de preferência por utilizador e o uso de UTC como fallback. A V2 adota a política própria especificada nesta documentação: timezone IANA detetado no primeiro acesso, persistido por utilizador e configurável manualmente em Preferências.
 
 A documentação e o schema do repositório `lc-curto/Orbe` foram consultados como referência para a Fase 6. Os seguintes padrões técnicos são candidatos a reaproveitamento, sujeitos à compatibilidade com as regras da V2:
 - MySQL 8.4 LTS/InnoDB como base transacional; coerente com a direção atual da V2.
