@@ -39,13 +39,12 @@ Em Mais → Configurações → Preferências estarão disponíveis:
 - **Visualização padrão de Transações:**
   - Movimentos: abrir a experiência de Movimentos ao entrar em Transações.
   - Rota Financeira: abrir a experiência da Rota Financeira ao entrar em Transações.
-- **Ocultar valores:** preferência global que controla a apresentação dos valores monetários nas áreas da aplicação. Quando ativa, os montantes são ocultados visualmente; quando desativada, são apresentados normalmente. Não altera os dados nem os cálculos financeiros. A escolha persiste por utilizador entre sessões e dispositivos.
 
-A preferência persiste por utilizador. Não altera operações e não cria uma segunda opção na navegação. O modo pode ser alterado pela preferência, não por uma segunda página independente.
+As preferências desta área persistem por utilizador. Não alteram operações nem criam uma segunda opção na navegação.
 
 ## Dashboard / Principal
 Ordem aprovada:
-1. Saldo consolidado atual das contas ativas, excluindo cartões e contas arquivadas; respeitar o controlo global de ocultar/revelar valores; acesso a Contas.
+1. Saldo consolidado atual das contas ativas, excluindo cartões e contas arquivadas; acesso a Contas. O Dashboard disponibiliza um ícone de olho para alternar globalmente entre mostrar e ocultar os valores monetários apresentados na aplicação. Os valores começam visíveis; a escolha persiste por utilizador entre sessões e dispositivos.
 2. Receitas do mês selecionado e Despesas do mês selecionado lado a lado, apenas valores realizados pela respetiva data efetiva.
 3. Despesas pendentes e Faturas vencidas na situação atual, sem depender do mês selecionado; apresentar quantidade e valor, com acesso às operações.
 4. Contas: ícone/nome, saldo atual, atalho de operações, total consolidado e acesso à gestão. O utilizador escolhe quais contas aparecem neste bloco; a escolha afeta apenas a apresentação, nunca o saldo consolidado nem a Rota Financeira. Os saldos apresentados são sempre atuais.
@@ -93,7 +92,7 @@ A área Mais apresenta entradas organizadas em três grupos, sem uma lista únic
 - **Relatórios:** acesso aos três relatórios predefinidos da V1 — Despesas, Receitas e Receitas versus Despesas.
 
 **Configurações**
-- **Preferências:** aparência (Claro, Escuro ou Automático), moeda principal, visualização padrão de Transações e ocultação global de valores.
+- **Preferências:** aparência (Claro, Escuro ou Automático), moeda principal e visualização padrão de Transações.
 - **Perfil:** nome de apresentação e e-mail de acesso. Também é acessível pelo atalho no cabeçalho do Dashboard; ambos os acessos conduzem ao mesmo perfil.
 - **Segurança:** alteração e recuperação de palavra-passe, verificação de e-mail e autenticação de dois fatores opcional através do Laravel Fortify.
 - **Notificações:** gestão dos lembretes financeiros aprovados para a V1. A configuração de canais, antecedência, frequência e preferências ainda será definida.
