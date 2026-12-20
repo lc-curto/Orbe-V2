@@ -91,7 +91,7 @@ A documentação oficial consultada para o Laravel React Starter Kit confirma a 
 O utilizador aprovou o reaproveitamento dos padrões técnicos identificados na auditoria do repositório `lc-curto/Orbe`. Estes elementos passam a ser decisões de arquitetura da V2, sem implicar copiar entidades, endpoints ou comportamentos funcionais antigos:
 
 - **MySQL 8.4 LTS com InnoDB** como base de dados transacional.
-- **Precisão monetária DECIMAL(19,4)** para armazenamento e aritmética decimal exata. É proibido utilizar float/double nos cálculos financeiros. A política de arredondamento em cada operação e a apresentação em duas casas decimais continuam a ser especificadas e testadas separadamente.
+- **Precisão monetária DECIMAL(19,2)** para armazenamento e aritmética decimal exata. A V2 utiliza duas casas decimais tanto internamente como na apresentação monetária. É proibido utilizar float/double nos cálculos financeiros. A política de arredondamento nos casos em que uma operação produza frações inferiores a um cêntimo deve ser especificada e testada.
 - **Transações atómicas** para operações financeiras que envolvam múltiplos registos; validações e verificações de integridade devem ocorrer no contexto transacional adequado.
 - **Idempotência** nos comandos financeiros suscetíveis de repetição, para impedir duplicação de efeitos.
 - **Isolamento por utilizador** aplicado e validado no backend em todas as consultas e mutações; nunca confiar apenas nos IDs enviados pelo cliente.
@@ -108,7 +108,7 @@ A documentação e o schema do repositório `lc-curto/Orbe` foram consultados co
 - Operações financeiras multi-registo executadas atomicamente, com validações dentro da transação, locks em ordem consistente e idempotência para comandos que podem ser repetidos.
 - Saldos e projeções derivados dos registos financeiros; qualquer materialização/cache deve ser reconstruível e reconciliável.
 - Isolamento por utilizador validado no servidor, sem confiar nos IDs enviados pelo cliente.
-- Precisão anterior ARC-003: DECIMAL(19,4), aritmética decimal exata e proibição de float/double. Esta decisão é uma referência técnica anterior; a escala canónica e as regras de arredondamento da V2 continuam pendentes de validação específica.
+- A referência ARC-003 do Orbe anterior utilizava DECIMAL(19,4). Para a V2, essa escala foi substituída pela decisão explícita de DECIMAL(19,2). Mantêm-se aritmética decimal exata e proibição de float/double. Os casos de arredondamento continuam sujeitos a especificação.
 
 Não copiar diretamente endpoints, payloads, estados ou entidades do Orbe anterior. O contrato antigo foi desenvolvido por fases e contém comportamentos que não correspondem necessariamente às regras V2 já aprovadas. A reutilização exige matriz explícita de compatibilidade.
 
@@ -174,7 +174,7 @@ A V1 deve ser concebida como uma PWA instalável, mantendo a aplicação web com
 - Mobills — [Minhas transações não estão sincronizando](https://ajuda.mobills.com.br/artigo/360052096654-minhas-transacoes-nao-estao-sincronizando-o-que-devo-fazer.html): a documentação descreve a Web como base principal dos dados na nuvem e a necessidade de conectividade para sincronização; também alerta para risco de perda de registos locais ainda não sincronizados ao terminar sessão.
 - Limite da evidência: a documentação pública consultada do Mobills confirma notificações no navegador e uma arquitetura Web/mobile sincronizada, mas não confirma explicitamente que o Mobills Web seja uma PWA instalável nem documenta suporte offline completo. Não assumir essas capacidades sem evidência adicional.
 - Valores armazenados numericamente, nunca como texto formatado.
-- Definir precisão e arredondamento no backend antes da implementação.
+- Especificar e testar os pontos de arredondamento no backend antes da implementação, mantendo DECIMAL(19,2) como escala monetária canónica.
 - Backend calcula saldos, faturas e projeções.
 - Frontend apresenta resultados; não duplicar regras financeiras no cliente.
 
