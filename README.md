@@ -19,7 +19,7 @@ Aplicação de gestão de finanças pessoais. Este repositório mantém a especi
 7. [07 — Dados e efeitos financeiros](docs/07-dados-e-efeitos-financeiros.md)
 8. [08 — Testes e qualidade](docs/08-testes-e-qualidade.md)
 
-**Referências complementares:** [Compatibilidade Orbe anterior e Mobills](docs/referencias/compatibilidade-orbe-mobills.md). Consultar apenas quando a tarefa exigir contexto histórico. [Referências visuais da Principal](docs/referencias/interface/dashboard/README.md) são material de observação visual, não substituem as regras normativas de `01` a `03`.
+**Referências complementares:** [Compatibilidade Orbe anterior e Mobills](docs/referencias/compatibilidade-orbe-mobills.md). Consultar apenas quando a tarefa exigir contexto histórico. [Referências visuais da Principal](docs/referencias/interface/principal/README.md) são material de observação visual, não substituem as regras normativas de `01` a `03`.
 
 ## Regras obrigatórias para agentes
 1. Ler este README e os documentos relevantes antes de propor ou executar alterações.
