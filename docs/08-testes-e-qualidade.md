@@ -244,9 +244,65 @@ A Fase 6 só pode considerar a estratégia de qualidade fechada quando:
 
 A execução efetiva dos testes pertence à fase de implementação e só começa após Fase 7 e autorização expressa.
 
-## Pendências
+## 11. Matriz de rastreabilidade — comandos, invariantes e suites
 
-1. Confirmar framework/ferramentas concretas de teste ao criar a fundação, respeitando o Starter Kit e Laravel 13.
-2. Fechar a lista final de casos por comando após congelar os contratos de `06 — API e contratos`.
-3. Definir matriz de browsers/dispositivos e estratégia de testes PWA.
-4. Definir métricas/limites de performance após consultas reais e volume de dados de referência.
+A matriz liga os comandos do catálogo de 06 aos testes mínimos. Os identificadores são estáveis para a futura implementação. A execução real só começa depois da Fase 7 e autorização expressa.
+
+| Suite | Comandos/área cobertos | Invariantes e cenários obrigatórios |
+|---|---|---|
+| AUTH-01 | Registo, login/logout, reset, verificação de e-mail, alteração de e-mail e 2FA Fortify | Confirmação do endereço novo, throttling, sessão/CSRF, 2FA opcional, confirmação TOTP e password, recovery codes; segredos nunca aparecem em logs/respostas. |
+| ACC-01 | Criar/editar/arquivar/desarquivar/encerrar/excluir conta; criar/corrigir/remover saldo de abertura | Tipos permitidos, saldo zero por omissão, abertura atómica, uma abertura vigente, regras de encerramento/exclusão, efeito e consolidado corretos, histórico técnico preservado. |
+| CAT-01 | Criar/editar/arquivar/reativar/excluir/reclassificar categorias e subcategorias | Tipo e proprietário iguais, profundidade máxima um, natureza própria, pelo menos uma categoria ativa de cada tipo, exclusão recusada com histórico, reclassificação sem alteração financeira. |
+| OPS-01 | Criar/editar/excluir despesa/receita, com ou sem liquidação inicial | Pendente por omissão, categoria obrigatória, descrição opcional, liquidação inicial parcial/total atómica, total não inferior ao já liquidado, vencimento não reescreve liquidações, exclusão preserva factos efetivos. |
+| SET-01 | Registar/corrigir/remover liquidação de operação ou prestação | Uma origem por liquidação, conta ativa e do mesmo utilizador, valor positivo, soma não excede saldo sob lock, data efetiva independente do vencimento, efeito único. |
+| TRF-01 | Criar/corrigir/remover transferência | Contas distintas e ativas do mesmo utilizador, duas pernas opostas e mesmo valor/data, efeito neutro no consolidado, rollback integral em falha. |
+| REC-01 | Criar/editar/excluir série e ocorrências de recorrência | Semanal/mensal/anual, finita/indefinida, UNIQUE série+data, geração concorrente idempotente, sem pagamentos automáticos, preservar liquidações realizadas. |
+| INS-01 | Criar/reconfigurar/excluir plano e prestações fora do cartão | Soma exata, residual na última, categoria/natureza herdadas, prestações individuais, pagamento inicial opcional, reconfiguração apenas saldo/calendário não liquidado, pagamentos preservados. |
+| CARD-01 | Criar/editar/arquivar/desarquivar/encerrar/excluir cartão; associar conta; escolher padrão | Conta ativa BANK/CASH/WALLET no vínculo inicial/substituição, referência preservada após arquivamento, outra conta ativa permitida em cada pagamento, apenas um cartão padrão por utilizador. |
+| CARD-02 | Registar compra, compra à vista/parcelada e reconstruir histórico | Fatura elegível do mesmo cartão, alteração da data recalcula ciclos elegíveis, ciclos fechados rejeitados, principal total compromete limite, prestações únicas e soma exata, reconstrução pendente sem pagamentos/saldo bancário histórico. |
+| CARD-03 | Registar pagamento de fatura, pagamento múltiplo/parcial, corrigir pagamento e reverter valor efetivamente devolvido | Alocações não excedem pagamento nem obrigação, conta/data reais, pagamento e efeito atómicos, correção sem saída não cria entrada, reversão efetiva ligada ao original, excedente cria crédito e não saldo bancário. |
+| CARD-04 | Estornar compra, editar destino de estorno, cancelar prestações futuras e corrigir compra lançada por engano | Soma de estornos não excede compra, crédito aplicado uma vez, destino mesmo cartão, apenas prestações não faturadas canceláveis, pagamentos reais preservados após correção e excedentes tratados como crédito. |
+| CARD-05 | Editar prestação faturada, antecipar prestações e editar/cancelar antecipação | Edição só afeta prestação selecionada, antecipação contígua e ainda não faturada, sem duplicação nos ciclos, desconto limitado ao bruto, recomposição/cancelamento preserva pagamentos. |
+| CREDIT-01 | Aplicar/transportar/reverter crédito e sobrepagamento | Origem rastreável, aplicação nunca excede origem, saldo credor não é receita/conta, uma aplicação por origem/fatura, reversão desfaz aplicações posteriores em LIFO sem alterar pagamentos reais destino. |
+| IDEM-01 | Idempotência de todos os comandos financeiros suscetíveis de repetição | Chave obrigatória, mesma chave+hash devolve resultado original, hash diferente dá 409, concorrência não duplica, chave e factos persistem atomicamente e não expiram por TTL arbitrário. |
+| READ-01 | Account Balance, Movimentos, Cartões, Faturas, Dashboard, Relatórios, Categorias e Perfil/Preferências | Contratos e campos aprovados, IDs/valores string, paginação estável, filtros permitidos, isolamento multiutilizador, drill-down contextual, sem efeitos técnicos nem duplicação. |
+| ROUTE-01 | Rota Financeira | Preservar integralmente a especificação já aprovada; cobrir as regras existentes de datas efetivas/previstas, recomposição retroativa e disponibilidade explícita, sem modificar comportamento nesta consolidação. |
+| SEC-01 | Todas as leituras e mutações | Isolamento por utilizador em relações diretas e encadeadas, recurso alheio responde como 404, rate limits, CSRF/sessão, dados sensíveis ausentes de logs e cache. |
+| MONEY-01 | Todos os comandos e read models financeiros | Brick Math, HALF UP, negativos/positivos, sem float/double, API/persistência em duas casas, cálculo intermédio sem duplo arredondamento. |
+| TIME-01 | Contas, vencimentos, cartões, recorrências, relatórios e Rota | Datas civis sem conversão UTC, timestamps usam timezone do perfil, mudança de timezone não reescreve histórico, ciclos nos dias 29–31. |
+
+Esta matriz é a ligação normativa entre o catálogo de comandos de 06, os invariantes de domínio em 02/07 e as suites de QA. Um novo comando ou invariante só pode ser implementado depois de receber suite/casos correspondentes nesta matriz.
+
+## 12. Matriz PWA — critérios verificáveis
+
+| Ambiente | Verificação obrigatória |
+|---|---|
+| Android + Chrome atual | Manifest, instalação, standalone, ícones, fallback estático offline, navegação online e atualização do Service Worker. |
+| iOS/iPadOS + Safari atual | Adicionar ao ecrã principal, standalone, safe areas, retoma, sessão expirada e recuperação de rede. Push só se a plataforma suportar e após decisão funcional. |
+| Windows + Chrome/Edge atuais | Instalação quando suportada, standalone, atualizações e atalho; layout desktop é compatibilidade, não redefine o escopo mobile-first. |
+| macOS + Safari/Chrome atuais | Abertura, manifest, atualização e fallback; instalação apenas onde suportada. |
+
+Casos automatizados/manuais obrigatórios:
+- manifest carregado e validado, ícones 192/512 e display standalone;
+- HTTPS em produção e scope/start URL corretos;
+- app shell estático e página offline genérica acessíveis sem rede, sem conteúdo financeiro/privado;
+- páginas autenticadas, respostas Inertia privadas, JSON/API e mutations usam network-only e não surgem no Cache Storage;
+- Cache-Control: no-store, private nas respostas autenticadas/financeiras;
+- perda de rede durante leitura e envio: nenhuma mutation é assumida como concluída, duplicada ou guardada para envio automático;
+- atualização de Service Worker não interrompe formulário em curso nem deixa assets antigos incompatíveis com HTML novo;
+- restauração da rede força leitura atual do backend; evento online isolado não prova conectividade;
+- logout/sessão expirada e mudança de utilizador não expõem dados da sessão anterior;
+- permissões de notificação não são pedidas no primeiro carregamento; Push não bloqueia a aceitação base enquanto o escopo estiver pendente.
+
+Os testes PWA verificam comportamento e proteção de dados; uma pontuação isolada Lighthouse não substitui os critérios acima.
+
+## 13. Critérios de fecho documental da Fase 6
+
+A estratégia de qualidade fica documentalmente fechada quando:
+- todos os comandos/invariantes estão ligados a suites nesta matriz;
+- critérios de testes unitários, integração MySQL, contratos e interface estão definidos;
+- cenários concorrentes e idempotência estão explícitos;
+- a matriz PWA cobre plataformas e riscos de cache/atualização;
+- a execução é identificada como etapa posterior à Fase 7 e autorização expressa.
+
+Não declarar testes executados sem código, migrations, ambiente MySQL e resultados CI.
