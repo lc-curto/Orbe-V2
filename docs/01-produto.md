@@ -3,7 +3,7 @@
 ## Objetivo e posicionamento
 Orbe V2 é uma aplicação de finanças pessoais, não um sistema de contabilidade. Deve oferecer uma experiência simples, flexível e compreensível, mantendo coerência nos saldos e nos efeitos financeiros essenciais.
 
-Mobills é a principal referência funcional e visual observável, sobretudo em mobile/tablet. O desktop deve ser concebido de forma coerente, sem reproduzir limitações da versão desktop da referência. Usar padrões observáveis com identidade própria e MUI; não copiar código, marca ou elementos proprietários.
+Mobills é a principal referência funcional e visual observável para o trabalho atual de interface em **mobile/tablet**. O desktop não faz parte deste escopo de desenho: terá uma solução própria numa etapa independente e não deve ser uma ampliação mecânica da interface Mobills. Usar padrões observáveis com identidade própria e MUI; não copiar código, marca ou elementos proprietários.
 
 O repositório anterior [Orbe](https://github.com/lc-curto/Orbe) é fonte de consulta para recuperar regras e comportamentos úteis. Não é uma base de código a migrar diretamente.
 
