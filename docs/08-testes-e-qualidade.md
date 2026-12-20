@@ -142,6 +142,8 @@ Resultados exigidos:
 Verificar em MySQL 8.4:
 - rejeição de zero origens;
 - rejeição de duas ou mais origens;
+- rejeição simultânea de `financial_operation_id` e `installment_id` numa liquidação;
+- rejeição de ambas as referências vazias numa liquidação;
 - rejeição de origem inexistente;
 - rejeição de origem pertencente a outro utilizador;
 - rejeição de conta pertencente a outro utilizador;
