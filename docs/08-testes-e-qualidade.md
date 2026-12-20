@@ -4,7 +4,7 @@
 
 Este documento complementa `04 — Arquitetura`, `06 — API e contratos` e `07 — Dados e efeitos financeiros`.
 
-- **Estado:** proposta de estratégia de qualidade para a V1.
+- **Estado:** baseline consolidado da estratégia de qualidade para a V1.
 - Não define implementação, framework de testes definitivo, migrations ou código.
 - Os testes devem verificar regras aprovadas, não inventar comportamentos adicionais.
 
