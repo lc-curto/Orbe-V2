@@ -52,6 +52,9 @@ A V1 disponibiliza autenticação de dois fatores (2FA) como opção voluntária
 ## Aparência e tema
 A V1 oferece três modos de apresentação para a mesma identidade visual do Orbe: **Claro**, **Escuro** e **Automático**. O modo Automático acompanha a preferência de aparência do sistema operativo/navegador e atualiza-se quando essa preferência muda. Para novos utilizadores, Automático é o modo inicial. A seleção manual de Claro ou Escuro prevalece sobre a preferência do sistema. A escolha persiste por utilizador entre sessões e dispositivos. Não existem temas ou identidades visuais alternativos na V1.
 
+## Privacidade de apresentação
+A V1 oferece um controlo global para ocultar ou revelar valores monetários na interface. A preferência de ocultação é guardada por utilizador e mantém-se entre sessões e dispositivos. Ocultar valores altera apenas a apresentação: não modifica montantes armazenados, cálculos, saldos ou operações.
+
 ## Moeda e valores
 - Moeda global escolhida no onboarding; não existe moeda individual por conta.
 - Alterar moeda muda símbolo/apresentação, sem conversão cambial ou recálculo de montantes armazenados.
