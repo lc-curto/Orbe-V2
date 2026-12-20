@@ -126,6 +126,12 @@ A V1 deve ser concebida como uma PWA instalável, mantendo a aplicação web com
 - Nenhuma resposta financeira autenticada é armazenada em cache genérico; logout remove dados privados locais.
 - Testes de compatibilidade, atualização, perda/recuperação de rede, sessão expirada e isolamento entre utilizadores.
 - Notificações push ficam condicionadas à decisão final dos canais e parâmetros de lembretes; a ausência de suporte não compromete a funcionalidade web.
+### Referências técnicas e benchmark Mobills
+- MDN — [Progressive Web Apps](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps), [Making PWAs installable](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable), [Best practices](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Best_practices) e [Offline and background operation](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation).
+- web.dev — [Progressive Web Apps](https://web.dev/learn/pwa/progressive-web-apps) e [Getting started](https://web.dev/learn/pwa/getting-started).
+- Mobills — [Como habilitar notificações do navegador?](https://ajuda.mobills.com.br/artigo/8317667219995-como-habilitar-notificacoes-do-navegador.html): a documentação confirma notificações do Mobills Web através das permissões do navegador.
+- Mobills — [Minhas transações não estão sincronizando](https://ajuda.mobills.com.br/artigo/360052096654-minhas-transacoes-nao-estao-sincronizando-o-que-devo-fazer.html): a documentação descreve a Web como base principal dos dados na nuvem e a necessidade de conectividade para sincronização; também alerta para risco de perda de registos locais ainda não sincronizados ao terminar sessão.
+- Limite da evidência: a documentação pública consultada do Mobills confirma notificações no navegador e uma arquitetura Web/mobile sincronizada, mas não confirma explicitamente que o Mobills Web seja uma PWA instalável nem documenta suporte offline completo. Não assumir essas capacidades sem evidência adicional.
 - Valores armazenados numericamente, nunca como texto formatado.
 - Definir precisão e arredondamento no backend antes da implementação.
 - Backend calcula saldos, faturas e projeções.
