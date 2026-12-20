@@ -237,6 +237,59 @@ Read models iniciais necessários:
 
 Estes modelos são projeções de leitura, não tabelas de saldo independentes. Podem ser consultas calculadas ou materializações/cache, desde que sejam reconstruíveis, reconciliáveis e invalidadas/recompostas quando qualquer registo de origem for alterado. O frontend não recalcula regras financeiras nem mantém cópias autoritativas.
 
+### Proposta de modelo físico relacional — consolidação técnica
+
+Esta proposta fecha uma primeira fronteira física para revisão. Não é ainda um schema de migrations. Os nomes são nomes lógicos de tabelas e devem ser confirmados contra as convenções do Laravel Starter Kit e os contratos antigos antes da Fase 7.
+
+#### Identidade, propriedade e chaves
+- Manter as tabelas de identidade/autenticação fornecidas pelo Laravel Starter Kit. Preferências do Orbe ficam numa relação 1:1 com o utilizador (user_preferences), sem duplicar credenciais.
+- Para entidades financeiras, usar uma chave interna numérica BIGINT UNSIGNED e FKs InnoDB. IDs numéricos nunca substituem autorização: todas as consultas e mutações filtram pelo utilizador proprietário e verificam a propriedade de cada relação recebida.
+- A API deve serializar IDs como strings para evitar perda de precisão em clientes JavaScript. Não usar IDs sequenciais como mecanismo de segurança.
+- Entidades de negócio com dono direto devem guardar user_id. Entidades filhas devem validar também que o pai pertence ao mesmo utilizador; cartão, fatura, compra, prestação e crédito devem validar a mesma cadeia de propriedade/cartão.
+
+#### Tabelas de domínio propostas
+- user_preferences: moeda global, timezone IANA, aparência, visibilidade global dos valores e modo inicial de Transações.
+- accounts: dados da conta, tipo e estado operacional. Não persistir saldo corrente como fonte de verdade.
+- categories: tipo DESPESA/RECEITA, natureza FIXA/VARIÁVEL, estado e parent_category_id nullable para a hierarquia de um nível.
+- financial_operations: compromisso comum de despesa/receita, valor vigente, vencimento/data prevista, categoria e estado derivado. Não guardar o saldo em aberto como valor autoritativo.
+- settlements: cada pagamento/recebimento individual de uma operação, com valor, conta e data efetiva. Não incorporar várias liquidações num único campo agregado.
+- account_opening_balances: registo original de abertura por conta, corrigível/removível conforme regra aprovada. Deve existir no máximo um registo vigente por conta; correções preservam histórico técnico.
+- transfers: operação única com conta de origem, conta de destino, valor e data efetiva. Não criar entidade de pernas com estados independentes; os efeitos são derivados atomicamente da transferência.
+- recurrence_series e recurrence_occurrences: série e ocorrências materializadas individualmente, ligadas às respetivas operações. A chave de idempotência da ocorrência deve impedir duplicação por série/data.
+- installment_plans e installments: plano e prestações individuais; cada prestação pode ter várias liquidações preservadas.
+- credit_cards, card_invoices, card_purchases, card_purchase_installments: cartão, ciclos, compra original e prestações distribuídas por fatura.
+- card_opening_balances: obrigações de saldo anterior não identificado, sempre pendentes e associadas a um ciclo.
+- invoice_payments e invoice_payment_allocations: pagamentos individuais e alocações explícitas às obrigações que liquidam.
+- invoice_payment_reversals e invoice_payment_reversal_allocations: reversões efetivas ligadas ao pagamento original e às alocações repostas.
+- card_refunds: estornos comerciais ligados à compra e ao ciclo de destino; aplicações/créditos devem ser identificáveis sem duplicação.
+- card_credit_applications: aplicação individual de cada crédito a uma obrigação/fatura, com unicidade que impeça aplicar o mesmo crédito mais de uma vez.
+- installment_advances: antecipação e seleção contígua das prestações; a relação com prestações/ciclos deve permitir reconstruir a distribuição e cancelar/editar atomicamente.
+- future_installment_cancellations: registo de cancelamento explícito de prestações ainda não faturadas, quando necessário para preservar a origem e impedir regeneração.
+
+Esta decomposição separa agregados com ciclos de vida distintos. Não exige que cada conceito tenha obrigatoriamente uma tabela se a auditoria de constraints demonstrar uma representação relacional mais simples sem perder integridade.
+
+#### Efeitos de conta e integridade referencial
+- Não permitir que financial_effects se torne uma segunda fonte de verdade editável. É uma representação derivada dos acontecimentos de origem: liquidação, transferência, saldo de abertura, pagamento de fatura e reversão efetiva.
+- A opção física preferencial é um registo de efeito com referência tipada ao evento de origem, conta, data efetiva, direção e montante. A relação deve impedir referência a mais de uma origem e evitar órfãos. Uma coluna polimórfica livre (source_type/source_id) sem integridade referencial não é suficiente como solução final.
+- Antes de fixar a tabela, comparar duas alternativas: (a) FKs tipadas opcionais com constraint que exige exatamente uma origem; (b) saldos calculados por consultas/UNION sobre tabelas de eventos tipadas, sem tabela genérica de efeitos. Escolher a alternativa que preserve integridade e desempenho sem duplicar dados autoritativos.
+- Se efeitos forem materializados, a sua criação, correção ou remoção ocorre na mesma transação do evento de origem. Nunca aceitar escrita direta do frontend nem edição independente do efeito.
+- Restrições de domínio devem ser protegidas em camadas: FKs/índices/check constraints para invariantes relacionais; serviços de domínio e transações para invariantes que dependem de somas, concorrência ou múltiplos registos. Locks devem ser adquiridos numa ordem consistente.
+- Índices devem começar pelas colunas de propriedade e filtros de leitura efetivamente usados (por exemplo, utilizador + estado/data, cartão + ciclo, operação + data efetiva). A definição final depende das consultas dos read models e do plano de execução, não de uma lista genérica de índices.
+
+#### Transações e concorrência
+- Cada comando financeiro multi-registo é uma única transação InnoDB: validar propriedade/estado, bloquear os agregados afetados, recalcular limites/somas, persistir alterações e atualizar/inutilizar projeções antes do commit.
+- Para evitar corrida entre dois pagamentos simultâneos, bloquear a obrigação/fatura relevante antes de validar saldo em aberto e inserir liquidação/alocações. A validação não pode depender de uma leitura sem lock seguida de escrita.
+- Idempotência deve ser limitada ao âmbito do utilizador e do tipo de comando. A mesma chave com o mesmo conteúdo devolve o resultado original; a mesma chave com conteúdo diferente é conflito e não repete efeitos.
+- Correção/remoção de transferência bloqueia a transferência e ambas as contas; correção do saldo de abertura bloqueia a conta e o registo de abertura; correções de cartão bloqueiam cartão, faturas, pagamentos/alocações e créditos envolvidos numa ordem consistente.
+- Falha em qualquer passo implica rollback integral: nunca deixar uma perna de transferência, liquidação, alocação ou crédito aplicada isoladamente.
+
+#### Política de eliminação e histórico
+- Exclusão definitiva é exceção, permitida apenas onde as regras funcionais dizem que não há histórico associado.
+- Operações com liquidações efetivas não podem ser apagadas em cascata. A exclusão do compromisso preserva liquidações e efeitos reais.
+- Transferências podem ser corrigidas/removidas como operação inteira segundo a regra aprovada; os dois efeitos correspondentes são atualizados/removidos na mesma transação.
+- Saldo de abertura pode ser corrigido/removido no registo original, mantendo histórico técnico no backend. Esse histórico não constitui um movimento financeiro compensatório.
+- Preferir restrições FK explícitas (RESTRICT/NO ACTION) em relações financeiras; evitar CASCADE indiscriminado em entidades com efeitos, pagamentos, alocações ou histórico.
+
 ### Decisões técnicas ainda abertas nesta modelação
 
 A documentação funcional não determina, por si só, a estrutura física completa. Antes de migrations, especificar e validar:
