@@ -247,7 +247,7 @@ Edição reutiliza o formulário de criação preenchido. Após guardar, regress
 
 - Campos obrigatórios: nome/descrição, limite total, dia de fechamento e dia de vencimento/pagamento.
 - Bandeira/rede é opcional e serve apenas para identificação.
-- Permitir escolher uma conta preferida para pagamento, opcionalmente. Ela é pré-selecionada no formulário de pagamento, mas o utilizador pode escolher qualquer outra conta ativa.
+- Exigir a associação de uma conta ativa para pagamento do cartão. Essa conta é pré-selecionada no formulário, mas o utilizador pode escolher qualquer outra conta ativa no momento de pagar.
 - Permitir marcar um único cartão como padrão para pré-seleção em novas compras; o utilizador pode sempre escolher outro cartão.
 - Não apresentar ligação obrigatória a banco, integração, importação ou sincronização de cartões.
 
@@ -255,7 +255,7 @@ Edição reutiliza o formulário de criação preenchido. Após guardar, regress
 
 - Campos: descrição, data da compra, valor total, categoria ativa de DESPESA, cartão e fatura/ciclo de destino apresentada pelo Orbe.
 - O cartão padrão é pré-selecionado quando existir; caso contrário, o utilizador escolhe o cartão.
-- A fatura é pré-selecionada conforme o ciclo atual e o fechamento. O formulário mostra o destino antes de guardar; não permite adicionar compras novas a faturas fechadas.
+- A fatura é pré-selecionada conforme a data da compra e o ciclo/fechamento. O utilizador pode escolher entre as faturas elegíveis do mesmo cartão; alterar a data atualiza as opções. O formulário mostra o destino antes de guardar e não permite adicionar compras novas a faturas fechadas.
 - Disponibilizar a opção **Parcelada**; quando selecionada, pedir quantidade de prestações. O valor é distribuído pelas faturas mensais consecutivas, com residual na última quando necessário.
 - Não apresentar Tags, anexos, observações livres, «ignorar transação» ou despesa fixa/recorrente de cartão na V1.
 
