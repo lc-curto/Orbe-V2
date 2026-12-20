@@ -64,6 +64,7 @@ As pendências abaixo não reabrem as decisões funcionais já aprovadas na fase
 2. **Desktop:** completar, na revisão de interface, os detalhes responsivos das áreas e formulários sem alterar os comportamentos funcionais já aprovados.
 3. **Dados de referência:** instituições, bandeiras e lista de moedas suportadas. Categorias/subcategorias estão concluídas como decisão de produto; falta consolidar o modelo técnico.
 4. **Engenharia:** precisão decimal, contratos, CI, branches, anexos e implantação.
+5. **PWA:** fechar desenho técnico e critérios de aceitação para manifest, instalação, Service Worker, cache seguro, experiência offline, atualização e matriz de compatibilidade. Operações financeiras offline ficam fora da primeira entrega; Web Push depende da decisão dos canais e parâmetros de notificações.
 
 ## Processo de decisão
 Para cada pendência:
