@@ -247,7 +247,7 @@ A tabela uniforme foi aceite para servir as consultas temporais de saldo por con
 6. Existe processo idempotente de reconstrução e reconciliação que compara efeitos derivados com os factos de origem.
 7. O desenho físico das FKs, constraints e chaves compostas está consolidado no contrato MySQL 8.4 deste documento. A sua prova executável ocorre antes da aceitação das migrations, sem reabrir a decisão de usar uma projeção derivada com integridade referencial.
 
-A aprovação é arquitetural. Não autoriza implementação; esta permanece bloqueada até à conclusão da Fase 7 e autorização expressa do utilizador.
+A aprovação é arquitetural. Não autoriza implementação; esta permanece bloqueada até existir autorização expressa do utilizador.
 ## 2.1. Resumo da decisão física de account_effects
 
 A decisão de usar account_effects como projeção derivada com FKs tipadas está aprovada. A tabela contém uma linha por efeito, com utilizador, conta, data efetiva, direção, montante positivo e origem tipada exclusiva. Transferências usam duas linhas, identificadas por transfer_id + transfer_leg (OUT/IN).
