@@ -1,0 +1,444 @@
+# 07 — Dados e efeitos financeiros
+
+## Estado e autoridade
+
+Documento técnico complementar à arquitetura 04. Consolida modelo de domínio, modelo relacional, efeitos de conta e read models. As regras financeiras de produto em 02 prevalecem. Estado: proposta técnica, exceto a utilização de `account_effects` com FKs tipadas, que foi aprovada. Não autoriza migrations ou implementação.
+
+## Modelo de domínio e dados — proposta técnica em consolidação
+
+Esta secção traduz as regras aprovadas em conceitos de domínio e relações persistentes. É uma proposta de modelação para revisão técnica, não uma autorização para criar migrations ou código antes da Fase 7. Os nomes abaixo são nomes conceptuais; os nomes físicos de tabelas, colunas, chaves e enums serão fechados na especificação de implementação.
+
+### Princípios de modelação
+
+1. **Separar compromisso, liquidação e efeito financeiro.** Uma operação/obrigação descreve o que deve ser pago ou recebido; cada liquidação regista o valor, a conta e a data efetiva; os efeitos nas contas são derivados e ligados à liquidação que os originou.
+2. **Não guardar saldos como fonte de verdade.** Saldo de conta, saldo em aberto, dívida/disponível do cartão, saldo credor, totais de fatura e projeção da Rota são calculados a partir dos registos de origem. Materializações são read models reconstruíveis.
+3. **Preservar factos efetivos.** Alterar ou remover um compromisso não apaga pagamentos/recebimentos reais nem os respetivos efeitos nas contas. Corrigir uma liquidação incorreta significa alterar/remover o próprio registo de liquidação; uma devolução real é um novo acontecimento. Para pagamentos de fatura, a interface usa uma única ação de correção, mas o domínio distingue correção de registo sem saída efetiva e reversão de dinheiro que efetivamente voltou.
+4. **Distinguir operações com semânticas diferentes.** Pagamento de despesa, recebimento de receita, transferência, pagamento de fatura, estorno comercial, correção de compra e antecipação de prestações não são variantes intercambiáveis de um movimento genérico.
+5. **Isolar por utilizador.** Todas as entidades financeiras pertencem ao utilizador ou a um agregado inequivocamente pertencente a esse utilizador. Toda a leitura, escrita e relação entre IDs é autorizada no backend.
+6. **Usar montantes finais em DECIMAL(19,2)** e Brick Math para aritmética decimal. Não usar floats/doubles; datas civis e timestamps seguem a política de timezone já aprovada.
+
+### Núcleos do domínio
+
+#### Utilizador e preferências
+
+- **User:** identidade e propriedade dos dados.
+- **UserPreferences:** moeda global, timezone IANA, aparência, visibilidade global dos valores e modo inicial de Transações. Preferências pertencem ao utilizador; não são propriedades de contas financeiras.
+- Nome de apresentação e e-mail de acesso pertencem ao perfil do utilizador, respeitando a confirmação do novo e-mail.
+
+Não criar um perfil financeiro paralelo nem armazenar preferências globais em cada conta.
+
+#### Contas, categorias e operações comuns
+
+- **Account:** conta BANK, CASH ou WALLET, com ciclo de vida ativa/arquivada/encerrada. O saldo é derivado dos efeitos financeiros realizados associados à conta. Cartões de crédito não são contas elegíveis para o saldo consolidado.
+- **Category:** categoria de DESPESA ou RECEITA, com natureza FIXA/VARIÁVEL e estado ativo/arquivado. **Subcategory** é o mesmo conceito de categoria com referência a uma categoria principal compatível; a hierarquia máxima é de um nível. Uma categoria principal e as suas subcategorias mantêm naturezas independentes.
+- **FinancialOperation:** compromisso/operação de despesa ou receita, com valor total, data prevista/vencimento, categoria obrigatória compatível e estado operacional derivado do saldo em aberto e das datas. Não representa por si só uma saída/entrada efetiva na conta.
+- **Settlement:** registo individual de pagamento ou recebimento associado a uma operação. Cada registo guarda o valor liquidado, a conta ativa utilizada e a data efetiva. Uma operação pode ter zero, uma ou várias liquidações. O total liquidado não pode exceder o valor total vigente da operação.
+- **FinancialEffect:** representação persistida do efeito efetivo produzido numa conta por uma ação financeira confirmada. Deve manter referência ao acontecimento de origem (por exemplo, liquidação, transferência ou saldo de abertura), conta, data efetiva, direção e montante. É a base para reconstruir saldos; não é uma segunda operação editável de forma independente.
+- **Transfer:** agregado próprio que liga duas contas distintas e ativas do mesmo utilizador, com valor e data efetiva únicos. Na V1 só representa uma transferência já realizada; não há agendamento, recorrência ou pernas independentes. Produz atomicamente duas pernas/efeitos correspondentes (saída na origem e entrada no destino), ambas confirmadas ou nenhuma. É neutra no saldo consolidado e não recebe categoria. Correção/remoção atua sobre o agregado inteiro.
+- **AccountOpeningBalance:** lançamento efetivo de abertura, representado no histórico como `ACCOUNT_OPENING_BALANCE`, efeito `INCREASE`, associado a uma conta e data efetiva. Não é receita nem campo isolado de saldo inicial. O registo original pode ser corrigido ou removido; saldos e projeções são reconstruídos a partir dos efeitos válidos. A alteração mantém histórico técnico, sem exigir entidade de auditoria exposta na interface.
+
+A associação da categoria ao movimento é obrigatória para despesas/receitas. A natureza analítica é lida da categoria/subcategoria atualmente associada, conforme a regra aprovada para atualização de classificações históricas; não duplicar a natureza em cada operação sem necessidade demonstrada.
+
+#### Recorrências e parcelamentos fora do cartão
+
+- **RecurrenceSeries:** definição da recorrência comum de despesa ou receita (frequência semanal, mensal ou anual) e regras de edição/exclusão por âmbito.
+- **RecurrenceOccurrence:** ocorrência individual associada à série, com o compromisso correspondente e as suas próprias liquidações. Ocorrências efetivadas/liquidadas preservam os efeitos; alterações futuras afetam apenas o saldo não liquidado conforme as regras aprovadas.
+- **InstallmentPlan:** agrupador do plano parcelado fora do cartão, usado para consultar e reconfigurar o conjunto.
+- **Installment:** prestação individual do plano, com valor, vencimento, estado/saldo próprios e associação a liquidações. Cada prestação é uma unidade operacional em Transações; a obrigação original/plano é contexto, não uma segunda linha financeira.
+- Uma prestação parcialmente paga conserva as liquidações existentes; só o saldo restante pode ser reprogramado. Prestações totalmente pagas não podem ser redistribuídas nem recriadas pela edição do plano.
+
+A forma de materializar ocorrências futuras de recorrência (criação antecipada ou geração sob procura) e o detalhe físico da reconfiguração de prestações ainda exigem decisão de implementação; ambas as opções devem preservar a semântica acima e impedir duplicação.
+
+#### Cartões, compras e faturas
+
+- **CreditCard:** cartão, limite, datas/regras de ciclo e estado operacional (ativo/encerrado/arquivado). A dívida atual, o limite disponível e o saldo credor são derivados; não são saldos bancários.
+- **CardInvoice:** fatura/ciclo de um cartão, com datas de fechamento e vencimento. O estado ABERTA/FECHADA/EM ATRASO/PAGA é calculado pelas datas e saldo em aberto, não alterado manualmente.
+- **CardPurchase:** compra original introduzida pelo utilizador, associada a um cartão e à sua classificação de despesa. Uma compra à vista ou parcelada é a origem da obrigação no cartão.
+- **CardOpeningBalance:** obrigação inicial de cartão que representa dívida anterior não identificada, associada a uma fatura/ciclo e a uma data de referência. Não é compra fictícia, despesa categorizada, pagamento nem saldo bancário.
+- **CardHistoryReconstruction:** conceito de agrupamento/comando para registar atomicamente uma reconstrução que pode combinar compras anteriores identificadas e obrigações de saldo anterior não identificado. É uma fronteira de consistência; não implica necessariamente uma tabela própria.
+- **CardPurchaseInstallment:** prestação individual da compra parcelada, associada ao ciclo/fatura em que foi incluída. Depois de faturada, a prestação não pode ser cancelada/removida autonomamente; a edição do seu valor afeta apenas essa prestação.
+- **InvoicePayment:** pagamento individual de uma fatura, com valor, conta de origem ativa e data efetiva. Cada pagamento produz o efeito de saída correspondente na conta. Pagamentos múltiplos e parciais são preservados individualmente.
+- **InvoicePaymentReversal:** reversão efetiva, parcial ou total, ligada a um pagamento original, com valor, data em que o dinheiro voltou e conta ativa que recebeu a entrada. Repõe as obrigações segundo as alocações do pagamento original; não elimina o facto do pagamento inicial. Uma correção de pagamento que nunca saiu da conta atua sobre o próprio pagamento, não cria InvoicePaymentReversal.
+- **CardRefund:** estorno comercial individual ligado à compra original, com valor, data efetiva e fatura/ciclo de destino. Estornos parciais/múltiplos são permitidos; o acumulado não excede a compra original. O crédito é aplicado uma única vez à fatura indicada; excedentes integram o saldo credor do cartão, nunca uma receita ou entrada bancária.
+- **FutureInstallmentCancellation:** registo explícito de cancelamento de prestações ainda não incluídas em qualquer fatura. Não cria crédito adicional. Não se aplica a prestações já faturadas.
+- **InstallmentAdvance:** operação de antecipação que transfere prestações consecutivas ainda não faturadas dos ciclos originais para uma fatura de destino elegível do mesmo cartão. O desconto opcional é um crédito na fatura de destino. Editar/cancelar a antecipação recompõe a distribuição sem duplicar obrigações nem alterar pagamentos já feitos.
+- **CardCreditApplication / CardCreditBalance:** conceitos para representar a aplicação única de créditos (estornos, descontos de antecipação e excedentes de pagamentos/correções) e o saldo credor transportável entre faturas. O crédito permanece associado ao cartão; não é receita, dinheiro em conta ou pagamento. O modelo físico deve impedir que o mesmo crédito seja aplicado mais de uma vez.
+
+A compra, as prestações, os estornos, os cancelamentos elegíveis, as antecipações, os pagamentos de fatura e os créditos têm relações explícitas entre si. Não os colapsar num único registo genérico de movimento nem duplicar a obrigação entre ciclos.
+
+### Relações essenciais e invariantes
+
+- User 1:N Accounts, Categories, FinancialOperations, RecurrenceSeries, InstallmentPlans e CreditCards.
+- Category principal 1:N subcategorias; a subcategoria pertence ao mesmo utilizador e ao mesmo tipo da categoria principal.
+- FinancialOperation 1:N Settlements; cada Settlement utiliza uma Account ativa e origina o efeito efetivo correspondente.
+- Transfer liga duas Accounts ativas do mesmo utilizador e origina exatamente duas pernas/efeitos de sinal oposto, mesmo valor e mesma data efetiva. A operação é atómica e as pernas não têm ciclo de vida independente. Correção e remoção preservam a integridade do par.
+- AccountOpeningBalance é corrigível/removível como registo original. A alteração não pode ser representada por movimento compensatório; deve reconstruir saldos e read models históricos afetados, preservando todos os outros acontecimentos efetivos.
+- InstallmentPlan 1:N Installments; cada Installment pode ter várias liquidações, preservando cada parcela efetiva.
+- RecurrenceSeries 1:N RecurrenceOccurrences; cada ocorrência mantém a sua própria obrigação e liquidações.
+- CreditCard 1:N CardInvoices e CardPurchases; CardPurchase 1:N CardPurchaseInstallments e 1:N CardRefunds.
+- CardInvoice agrega prestações/obrigações e créditos atribuídos ao ciclo; InvoicePayment 1:N por fatura e cada pagamento referencia a conta e a data efetiva.
+- InstallmentAdvance referencia a compra/prestações selecionadas, ciclos de origem e fatura de destino; a seleção da V1 é contígua e não pode sobrepor antecipações ativas.
+- Cada referência entre entidades deve validar o mesmo proprietário/utilizador e, quando aplicável, o mesmo cartão. Integridade referencial não substitui autorização por utilizador.
+- A soma das liquidações de uma operação não excede o valor total vigente. A edição do total nunca pode reduzi-lo abaixo do já liquidado.
+- O saldo em aberto de uma obrigação é derivado: valor vigente menos liquidações efetivas e demais créditos que, pelas regras próprias, reduzem essa obrigação.
+- Créditos de cartão são aplicados uma única vez. Saldo credor não pode tornar uma fatura negativa; o excedente permanece associado ao cartão para ciclos seguintes.
+- A alteração de destino de estorno retira a aplicação do ciclo de origem e cria a aplicação no destino na mesma operação atómica, preservando o registo do estorno e todos os pagamentos.
+- A edição/cancelamento de antecipação recompõe os ciclos envolvidos numa transação atómica; não pode duplicar prestações nem apagar pagamentos.
+- A exclusão de compromissos remove apenas a parte não liquidada. Efeitos financeiros efetivos e respetivas ligações de origem permanecem preservados.
+- Nenhuma operação financeira multi-registo pode ficar parcialmente aplicada. Usar transação de base de dados, bloqueios coerentes e idempotência nos comandos suscetíveis de repetição.
+
+### Efeitos e read models
+
+A separação entre factos de domínio, efeitos de conta derivados e read models é especificada em `08 — Efeitos financeiros e read models`. A proposta de módulos proprietários, dependências e responsabilidades de ficheiros está em `07 — Módulos e responsabilidades`.
+
+Princípios obrigatórios:
+- factos de domínio são a fonte de verdade;
+- efeitos de conta são derivados e não editáveis;
+- read models são consultas/projeções reconstruíveis, sem autoridade para alterar o domínio;
+- consistência financeira confirmada na V1 é síncrona;
+- cada contexto de leitura tem contrato e responsabilidade próprios.
+
+Não duplicar aqui a especificação dos efeitos, payloads ou consultas. Consultar os documentos técnicos dedicados.
+### Proposta de modelo físico relacional — consolidação técnica
+
+Esta proposta fecha uma primeira fronteira física para revisão. Não é ainda um schema de migrations. Os nomes são nomes lógicos de tabelas e devem ser confirmados contra as convenções do Laravel Starter Kit e os contratos antigos antes da Fase 7.
+
+#### Identidade, propriedade e chaves
+- Manter as tabelas de identidade/autenticação fornecidas pelo Laravel Starter Kit. Preferências do Orbe ficam numa relação 1:1 com o utilizador (user_preferences), sem duplicar credenciais.
+- Para entidades financeiras, usar uma chave interna numérica BIGINT UNSIGNED e FKs InnoDB. IDs numéricos nunca substituem autorização: todas as consultas e mutações filtram pelo utilizador proprietário e verificam a propriedade de cada relação recebida.
+- A API deve serializar IDs como strings para evitar perda de precisão em clientes JavaScript. Não usar IDs sequenciais como mecanismo de segurança.
+- Entidades de negócio com dono direto devem guardar user_id. Entidades filhas devem validar também que o pai pertence ao mesmo utilizador; cartão, fatura, compra, prestação e crédito devem validar a mesma cadeia de propriedade/cartão.
+
+#### Tabelas de domínio propostas
+- user_preferences: moeda global, timezone IANA, aparência, visibilidade global dos valores e modo inicial de Transações.
+- accounts: dados da conta, tipo e estado operacional. Não persistir saldo corrente como fonte de verdade.
+- categories: tipo DESPESA/RECEITA, natureza FIXA/VARIÁVEL, estado e parent_category_id nullable para a hierarquia de um nível.
+- financial_operations: compromisso comum de despesa/receita, valor vigente, vencimento/data prevista, categoria e estado derivado. Não guardar o saldo em aberto como valor autoritativo.
+- settlements: cada pagamento/recebimento individual de uma operação, com valor, conta e data efetiva. Não incorporar várias liquidações num único campo agregado.
+- account_opening_balances: registo original de abertura por conta, corrigível/removível conforme regra aprovada. Deve existir no máximo um registo vigente por conta; correções preservam histórico técnico.
+- transfers: operação única com conta de origem, conta de destino, valor e data efetiva. Não criar entidade de pernas com estados independentes; os efeitos são derivados atomicamente da transferência.
+- recurrence_series e recurrence_occurrences: série e ocorrências materializadas individualmente, ligadas às respetivas operações. A chave de idempotência da ocorrência deve impedir duplicação por série/data.
+- installment_plans e installments: plano e prestações individuais; cada prestação pode ter várias liquidações preservadas.
+- credit_cards, card_invoices, card_purchases, card_purchase_installments: cartão, ciclos, compra original e prestações distribuídas por fatura.
+- card_opening_balances: obrigações de saldo anterior não identificado, sempre pendentes e associadas a um ciclo.
+- invoice_payments e invoice_payment_allocations: pagamentos individuais e alocações explícitas às obrigações que liquidam.
+- invoice_payment_reversals e invoice_payment_reversal_allocations: reversões efetivas ligadas ao pagamento original e às alocações repostas.
+- card_refunds: estornos comerciais ligados à compra e ao ciclo de destino; aplicações/créditos devem ser identificáveis sem duplicação.
+- card_credit_applications: aplicação individual de cada crédito a uma obrigação/fatura, com unicidade que impeça aplicar o mesmo crédito mais de uma vez.
+- installment_advances: antecipação e seleção contígua das prestações; a relação com prestações/ciclos deve permitir reconstruir a distribuição e cancelar/editar atomicamente.
+- future_installment_cancellations: registo de cancelamento explícito de prestações ainda não faturadas, quando necessário para preservar a origem e impedir regeneração.
+
+Esta decomposição separa agregados com ciclos de vida distintos. Não exige que cada conceito tenha obrigatoriamente uma tabela se a auditoria de constraints demonstrar uma representação relacional mais simples sem perder integridade.
+
+#### Efeitos de conta e integridade referencial
+
+A utilização de `account_effects` como projeção derivada com FKs tipadas foi aprovada pelo utilizador e está especificada em `08 — Efeitos financeiros e read models`. A validação física das FKs, constraints e chaves compostas em MySQL 8.4 continua pendente. Esta aprovação arquitetural não autoriza migrations.
+#### Transações e concorrência
+- Cada comando financeiro multi-registo é uma única transação InnoDB: validar propriedade/estado, bloquear os agregados afetados, recalcular limites/somas, persistir alterações e atualizar/inutilizar projeções antes do commit.
+- Para evitar corrida entre dois pagamentos simultâneos, bloquear a obrigação/fatura relevante antes de validar saldo em aberto e inserir liquidação/alocações. A validação não pode depender de uma leitura sem lock seguida de escrita.
+- Idempotência deve ser limitada ao âmbito do utilizador e do tipo de comando. A mesma chave com o mesmo conteúdo devolve o resultado original; a mesma chave com conteúdo diferente é conflito e não repete efeitos.
+- Correção/remoção de transferência bloqueia a transferência e ambas as contas; correção do saldo de abertura bloqueia a conta e o registo de abertura; correções de cartão bloqueiam cartão, faturas, pagamentos/alocações e créditos envolvidos numa ordem consistente.
+- Falha em qualquer passo implica rollback integral: nunca deixar uma perna de transferência, liquidação, alocação ou crédito aplicada isoladamente.
+
+#### Política de eliminação e histórico
+- Exclusão definitiva é exceção, permitida apenas onde as regras funcionais dizem que não há histórico associado.
+- Operações com liquidações efetivas não podem ser apagadas em cascata. A exclusão do compromisso preserva liquidações e efeitos reais.
+- Transferências podem ser corrigidas/removidas como operação inteira segundo a regra aprovada; os dois efeitos correspondentes são atualizados/removidos na mesma transação.
+- Saldo de abertura pode ser corrigido/removido no registo original, mantendo histórico técnico no backend. Esse histórico não constitui um movimento financeiro compensatório.
+- Preferir restrições FK explícitas (RESTRICT/NO ACTION) em relações financeiras; evitar CASCADE indiscriminado em entidades com efeitos, pagamentos, alocações ou histórico.
+
+### Decisões técnicas ainda abertas nesta modelação
+
+As decisões de efeitos e read models estão centralizadas em `08 — Efeitos financeiros e read models`. Permanecem nesta arquitetura apenas as decisões físicas gerais:
+- confirmação da decomposição das tabelas de domínio e das fronteiras entre agregados;
+- confirmação da estratégia de IDs e chaves estrangeiras, incluindo compatibilidade com o Starter Kit e serialização segura na API;
+- política de exclusão física, arquivamento e retenção dos registos de origem, sem perda de efeitos efetivos;
+- índices e ordem de locks validados a partir das consultas e comandos financeiros reais.
+
+A especificação detalhada de módulos e responsabilidades está em `07 — Módulos e responsabilidades`. Estas decisões devem ser fechadas antes de migrations, sem acrescentar estados ou funcionalidades não aprovados.
+### Implicações da auditoria de compatibilidade
+
+A matriz de compatibilidade e a investigação do Mobills estão documentadas em [06 — API](06-api.md), secção «Investigação comparativa — Orbe anterior, Orbe V2 e Mobills». Os findings seguintes afetam diretamente a consolidação do modelo; não constituem autorização para migrations nem decisões funcionais novas.
+
+#### Operações, liquidações e efeitos
+
+- O modelo antigo `Operation` + `FinancialEntry` é uma referência para separar o evento de negócio do efeito financeiro, mas não cobre a semântica V2 por si só. O antigo `BasicOperationService` só cria um lançamento para uma despesa/receita realizada; a V2 exige várias liquidações independentes para a mesma obrigação, cada uma com valor, conta e data efetiva.
+- O modelo físico V2 deve representar explicitamente cada liquidação e ligá-la à obrigação e aos efeitos que dela resultam. Não assumir que um único `FinancialEntry` por operação é suficiente, nem duplicar a regra de liquidação em despesas, receitas, prestações e faturas.
+- O antigo `PaymentAllocationService` oferece um padrão aproveitável: alocação explícita, soma controlada e associação da liquidação às obrigações. A generalização para a V2 tem de suportar liquidações comuns e prestações, mantendo a regra de duas casas decimais.
+- Os estados antigos `SUPERSEDED` e `CANCELLED`, usados para substituir operações realizadas ou invalidar lançamentos, não devem ser transportados automaticamente. A V2 exige preservar os pagamentos/recebimentos efetivos e remover ou reconfigurar apenas o compromisso ainda não liquidado, sem produzir efeitos artificiais.
+
+#### Persistência e categorias
+
+- O schema antigo persiste montantes em `DECIMAL(19,4)` e os models fazem casts para quatro casas. É incompatível com a escala canónica V2 de `DECIMAL(19,2)`; não o usar como schema de partida.
+- O saldo de abertura é um registo efetivo corrigível/removível, não um campo de saldo manual. O modelo físico deve permitir alterar/remover o registo original e reconstruir saldos/read models afetados, mantendo rastreabilidade técnica; não criar lançamentos compensatórios.
+- O modelo antigo de categorias usava `nature` para distinguir EXPENSE/INCOME e acrescentou posteriormente `classification`, inicialmente anulável, para a classificação analítica. Não foi identificada uma relação física de categoria principal/subcategoria nos models e migrations consultados. Na V2, tipo e natureza são campos semanticamente distintos e obrigatórios, e a hierarquia tem apenas um nível. Os campos e constraints terão de ser redesenhados.
+- A regra de destino explícito e único de cada lançamento, com FK própria e constraints, é um padrão técnico útil. As entidades de destino e relações físicas definitivas devem, porém, corresponder aos agregados V2 e à ligação liquidação→efeito; não copiar automaticamente os destinos antigos account/invoice/debt.
+
+#### Recorrências e parcelamentos
+
+- A implementação antiga de recorrências modela programação e ocorrência separadamente, gera ocorrências idempotentemente e protege a unicidade por programação/data. Esse desenho conceptual é reutilizável.
+- A implementação antiga só contempla DAILY, WEEKLY e MONTHLY, enquanto a V2 aprovou frequências semanal, mensal e anual. Os contratos e o gerador terão de mudar; não transportar DAILY nem omitir YEARLY.
+- A gestão antiga de ocorrências em massa incide essencialmente sobre pendentes. A V2 tem âmbitos funcionais mais amplos, mas preserva todos os efeitos liquidados e só altera saldo não liquidado. O novo modelo deve distinguir a ocorrência/compromisso do histórico de liquidações.
+- Os planos antigos criam uma operação por prestação, padrão útil para apresentar cada prestação como unidade operacional. Contudo, o serviço antigo paga cada prestação integralmente e a reconfiguração mantém a quantidade futura. A V2 suporta liquidações parciais/múltiplas por prestação e alteração do saldo e da quantidade futura. A relação física antiga não prova que estes casos estejam cobertos.
+
+#### Cartões, faturas e créditos
+
+- A antiga distribuição de compras por prestação/fatura e as alocações explícitas são padrões aproveitáveis. O novo modelo deve preservar a ligação compra→prestações→ciclos sem duplicar obrigações.
+- O serviço antigo de pagamento de fatura aceita pagamentos parciais, mas rejeita pagamento superior ao saldo em aberto. A V2 permite que o valor registado como pago exceda a obrigação; a saída da conta corresponde ao valor informado e o excesso passa a saldo credor do cartão. A entidade de saldo credor e a sua aplicação futura têm de ser modeladas sem tornar negativa a obrigação da fatura.
+- O resumo antigo calcula saldo em aberto por obrigação menos pagamentos líquidos e pode representar excedente como valor negativo na fatura. Na V2, separar obrigação em aberto (mínimo zero) de crédito disponível associado ao cartão, com aplicação única aos ciclos elegíveis.
+- O serviço antigo de devoluções ligava o estorno a ações KEEP/REDUCED/CANCELLED que podiam ajustar prestações futuras. Isto conflita com a V2: estorno comercial, cancelamento explícito de prestações futuras, edição de prestação faturada e correção de compra lançada por engano são operações distintas. O modelo V2 não pode executar redução/cancelamento automático do plano como consequência implícita de um estorno.
+- A antiga restrição que bloqueava cancelamento simples de compras quando a fatura estava fechada não é compatível com a correção V2 de compras lançadas por engano, disponível mesmo após fecho/pagamento e sem apagar pagamentos efetivos.
+- O código antigo inclui saldo inicial de cartão e reconstrução de compras/prestações. Como o âmbito funcional V2 consultado não especifica integralmente esse fluxo, manter o núcleo fora do modelo aprovado até confirmar se pertence à V1.
+
+#### Transferências e Rota
+
+- O antigo `TransferService` implementa duas pernas IN/OUT e permite estados independentes, incluindo uma transferência com apenas uma perna realizada. A V2 decidiu que transferências são apenas efetivas, atómicas e sem estados independentes: as duas pernas têm o mesmo valor/data e são registadas ou corrigidas/removidas em conjunto. Reaproveitar o padrão de duas pernas e atomicidade, rejeitando a semântica antiga de confirmação por perna e transferências futuras.
+- O antigo `FinancialRouteReadService` é um precedente útil para construir um read model diário a partir de efeitos realizados, compromissos pendentes, ocorrências e saldo em aberto de faturas. Não é reutilizável diretamente: a V2 exige recomposição retroativa de cada dia afetado quando uma liquidação parcial/múltipla/tardia é registada, com apenas o saldo remanescente na data original e cada parcela liquidada na respetiva data efetiva.
+- Os read models antigos de Dashboard e Rota podem servir de referência para organização de consultas, mas payloads, agregações e totais devem ser redesenhados segundo os documentos funcionais V2. A auditoria não identificou um serviço de relatórios independente no inventário antigo consultado.
+
+#### Consequência para o desenho físico
+
+A consolidação física deve partir dos conceitos V2 — operação/obrigação, liquidação, efeito financeiro, alocação, prestação, recorrência, compra, fatura, pagamento e crédito — e só então decidir tabelas, constraints e relações. Não converter mecanicamente os models antigos em entidades V2 nem manter tabelas antigas apenas porque já existiram. Os cenários de teste reutilizáveis são categorias de risco (atomicidade, concorrência, idempotência, isolamento, alocações, preservação histórica), não os payloads nem os resultados esperados antigos.
+
+
+## 1. Fonte de verdade e separação de conceitos
+
+A fonte de verdade são os registos operacionais que representam acontecimentos introduzidos e confirmados pelo utilizador: liquidações, transferências, saldos de abertura, pagamentos de fatura, reversões efetivas e demais factos de domínio.
+
+A arquitetura distingue três camadas:
+
+1. **Factos de domínio:** o que aconteceu ou foi assumido como compromisso pelo utilizador. São persistidos nos módulos proprietários.
+2. **Efeitos de conta:** representação derivada das consequências efetivas desses factos sobre contas BANK/CASH/WALLET.
+3. **Read models:** projeções específicas para responder às consultas de páginas, relatórios e à Rota Financeira.
+
+Efeitos e read models não podem ser alterados diretamente pelo utilizador nem tornar-se fontes independentes. Devem poder ser reconstruídos a partir dos factos de domínio.
+
+Uma obrigação pendente, compra de cartão, crédito de cartão ou previsão não é, por si só, um efeito efetivo numa conta bancária.
+
+## 2. Alternativas para representar efeitos de conta
+
+### Alternativa A — consultar diretamente eventos tipados
+
+Cada consulta de saldo combina, por `UNION ALL` ou mecanismo equivalente, os eventos que afetam contas: liquidações, pernas de transferências, saldos de abertura, pagamentos de fatura e reversões efetivas.
+
+**Vantagens**
+- Não duplica a representação dos efeitos em tabela própria.
+- A relação com o facto de origem é naturalmente tipada e referencial.
+- Não exige sincronizar uma tabela de efeitos adicional.
+
+**Desvantagens**
+- A lógica de composição repete-se em saldo por conta, saldo consolidado, Rota e reconciliação, salvo criação de views/consultas comuns.
+- A adição de um novo tipo de evento exige alterar várias consultas ou a view central.
+- Consultas temporais e agregações podem ficar mais complexas; performance e planos de execução precisam de validação com dados representativos.
+- Uma view SQL central pode tornar-se outro ponto de concentração se acumular regras e projeções de várias páginas.
+
+### Alternativa B — tabela derivada de efeitos com FKs tipadas
+
+Uma tabela conceptual `account_effects` representa cada consequência efetiva numa conta. Cada linha aponta para exatamente um facto de origem através de uma FK tipada; não usa `source_type/source_id` polimórfico sem FK.
+
+Origens possíveis na V1:
+- `settlement_id` para liquidações de despesas/receitas;
+- `transfer_id` + `transfer_leg` para cada uma das duas pernas de uma transferência;
+- `account_opening_balance_id` para saldo de abertura;
+- `invoice_payment_id` para pagamento de fatura;
+- `invoice_payment_reversal_id` para reversão efetiva de pagamento.
+
+Campos conceptuais mínimos: identificador, utilizador, conta, data efetiva, direção, montante, referências tipadas opcionais e papel da perna quando a origem for transferência. A direção e o montante são derivados do facto de origem; não são editáveis de forma independente.
+
+A estrutura deve impor:
+- exatamente uma FK de origem preenchida;
+- FK válida para impedir órfãos;
+- para transferência, exatamente uma linha por papel `OUT` e `IN`, com unicidade por transferência/papel;
+- unicidade adequada para impedir geração duplicada do efeito de um mesmo facto;
+- montante positivo e direção explícita, evitando sinal ambíguo;
+- isolamento por utilizador e compatibilidade entre utilizador, conta e origem, garantidos por constraints relacionais possíveis e validação transacional no backend.
+
+MySQL 8.4 suporta `CHECK` constraints e FKs; a forma final das constraints e chaves compostas deve ser validada no desenho físico. Uma constraint não substitui validações de domínio que dependem de várias linhas, somas ou concorrência.
+
+**Vantagens**
+- Saldo e Rota consultam uma representação uniforme, indexável por conta/data.
+- Uma única fonte de consulta para efeitos efetivos, sem duplicar a lógica de composição em cada read model.
+- FKs tipadas mantêm integridade referencial e permitem localizar a origem de cada efeito.
+- A tabela pode ser reconstruída e comparada com os factos de origem.
+
+**Desvantagens**
+- Duplica dados derivados e exige disciplina de escrita/reconstrução.
+- Cada novo tipo de origem exige nova FK/constraint e atualização da tabela.
+- A transação de cada comando tem de criar, corrigir ou remover os efeitos correspondentes atomicamente.
+- O modelo físico e as constraints são mais elaborados do que a alternativa A.
+
+### Decisão técnica — aprovada
+
+**Aprovada a Alternativa B para a V1:** utilizar `account_effects` como projeção derivada dos factos de domínio, com referências tipadas por FKs, não como ledger autoritativo.
+
+A tabela uniforme foi aceite para servir as consultas temporais de saldo por conta, saldo consolidado e Rota Financeira. A aprovação depende das seguintes condições obrigatórias:
+
+1. Os factos de origem continuam a ser a única fonte de verdade.
+2. Não existem comandos CRUD nem edição independente de `account_effects`.
+3. O efeito é criado, corrigido ou removido na mesma transação do facto de origem.
+4. Cada efeito tem exatamente uma origem tipada e válida; polimorfismo livre `source_type/source_id` sem FK não é aceite.
+5. Transferências produzem exatamente dois efeitos opostos, na mesma transação, um por cada perna.
+6. Existe processo idempotente de reconstrução e reconciliação que compara efeitos derivados com os factos de origem.
+7. O desenho físico das FKs, constraints e chaves compostas será validado em MySQL 8.4 antes de migrations. Essa validação pode ajustar a forma física, mas não reabre a decisão de usar uma projeção derivada com integridade referencial.
+
+A aprovação é arquitetural. Não autoriza implementação; esta permanece bloqueada até à conclusão da Fase 7 e autorização expressa do utilizador.
+## 2.1. Desenho físico recomendado para account_effects
+
+### Colunas e origens tipadas
+
+A proposta física mantém uma linha por efeito de conta, com:
+- `id`;
+- `user_id` não nulo;
+- `account_id` não nulo;
+- `effective_date` (data efetiva civil);
+- `direction` (`IN` ou `OUT`);
+- `amount` DECIMAL(19,2), estritamente positivo;
+- referências de origem tipadas, anuláveis: `settlement_id`, `transfer_id`, `account_opening_balance_id`, `invoice_payment_id`, `invoice_payment_reversal_id`;
+- `transfer_leg` anulável, obrigatório apenas quando a origem é transferência.
+
+A constraint CHECK deve exigir exatamente uma das cinco referências de origem preenchida. Outra CHECK exige `transfer_leg` não nulo se e só se `transfer_id` estiver preenchido. Direção, conta, data e montante são projeção derivada e só podem ser escritos pelo caso de uso transacional que escreve o facto original.
+
+### Integridade referencial e propriedade
+
+- Cada tabela de origem deve expor uma chave única composta `(user_id, id)`.
+- `account_effects` deve ter FK composta `(user_id, account_id)` para `accounts(user_id, id)`.
+- Cada referência de origem deve ter FK composta `(user_id, <origin_id>)` para a respetiva tabela de origem.
+- Isto impede que um efeito de um utilizador aponte para conta ou origem de outro utilizador, mesmo que o ID isolado seja conhecido.
+- As colunas de FK devem ter tipos, sinal e tamanho compatíveis; os índices necessários devem ser explícitos e nomeados.
+- Usar RESTRICT/NO ACTION para impedir apagar factos com efeitos dependentes. A correção/remover do facto deve primeiro corrigir/remover os efeitos na mesma transação.
+
+### Unicidade
+
+- Cada liquidação, saldo de abertura, pagamento de fatura e reversão efetiva pode originar no máximo um efeito correspondente; criar UNIQUE sobre a referência tipada de cada uma dessas origens.
+- Transferência origina duas linhas; criar UNIQUE em `(user_id, transfer_id, transfer_leg)`, com `transfer_leg` limitado a `OUT` ou `IN`.
+- Índices UNIQUE com referências nulas devem ser verificados no schema real, considerando a semântica MySQL de valores NULL. A CHECK de exatamente uma origem impede linha sem origem ou com origens múltiplas.
+- Não criar coluna polimórfica `source_type/source_id` como substituto das FKs.
+
+### Limite da garantia relacional
+
+As constraints conseguem garantir origem tipada existente, uma única origem, propriedade por utilizador, unicidade e conta existente/proprietária. Não conseguem, com uma CHECK simples, validar que a conta de uma perna `OUT` é exatamente a conta de origem da transferência e que a perna `IN` é exatamente a conta de destino, pois essa comparação depende de outra tabela.
+
+Essa correspondência deve ser validada no comando de transferência, sob lock, e novamente pelo processo de reconciliação. Não introduzir triggers nesta fase para contornar essa fronteira. Se o desenho físico demonstrar uma forma relacional simples de impor também essa correspondência sem duplicar fonte de verdade, avaliá-la antes do congelamento do schema.
+
+### Compatibilidade MySQL 8.4
+
+A documentação oficial confirma suporte de InnoDB a FKs simples/compostas e suporte a CHECK constraints. As FKs exigem colunas compatíveis e índices; CHECK é avaliada em INSERT/UPDATE e não pode usar subqueries. O InnoDB verifica FKs imediatamente, não de forma diferida; por isso, comandos devem ordenar as escritas para satisfazer cada constraint a cada instrução, sem depender de validação apenas no commit. Não usar `MATCH FULL` como mecanismo de integridade: MySQL não lhe dá a semântica standard esperada.
+
+Referências oficiais:
+- [MySQL 8.4 — FOREIGN KEY Constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html)
+- [MySQL 8.4 — CHECK Constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html)
+- [MySQL 8.4 — FOREIGN KEY Constraint Differences](https://dev.mysql.com/doc/refman/8.4/en/ansi-diff-foreign-keys.html)
+
+O desenho é uma especificação técnica recomendada, não DDL aprovado. Antes de migrations, rever a viabilidade exata das constraints e testar a criação/atualização em MySQL 8.4 real.
+
+## 3. Semântica dos read models
+
+### Account Balance
+
+- Devolve saldo por conta ativa e saldo consolidado das contas ativas BANK/CASH/WALLET.
+- Cartões de crédito e contas arquivadas ficam fora do consolidado, respeitando as regras aprovadas.
+- O saldo é a soma dos efeitos até à data de referência.
+- A resposta identifica a data de referência e a moeda global do utilizador.
+- A correção do saldo de abertura recompõe o saldo sem criar receita/despesa compensatória.
+
+### Transactions
+
+- Uma obrigação/operação é apresentada como uma linha lógica; as suas liquidações são detalhadas dentro do detalhe, não como despesas/receitas independentes na listagem.
+- Transferência é apresentada como uma operação lógica única, não duas linhas independentes.
+- A listagem não expõe `account_effects` como movimentos técnicos.
+- O detalhe pode combinar compromisso, liquidações, estado derivado e ações permitidas para aquele tipo/estado.
+- Data prevista e data efetiva permanecem distintas.
+- Filtros e estados devem corresponder estritamente aos aprovados em `03 — Interface` e `02 — Regras financeiras`.
+
+### Cards e Invoices
+
+- Compra de cartão é contabilizada como consumo uma única vez; pagamento da fatura é movimento de tesouraria, não nova despesa.
+- O read model distingue valor bruto, créditos aplicados, pagamentos e saldo em aberto.
+- Pagamentos e reversões são apresentados individualmente e associados às respetivas alocações.
+- Excesso de pagamento ou crédito comercial é representado como saldo credor do cartão, não como entrada numa conta bancária.
+- Reconstrução de histórico apresenta origem dos valores reconstruídos e mantém todos os valores introduzidos como pendentes, conforme decisão aprovada.
+- Limite disponível, dívida e saldo credor são derivados; não são campos editáveis.
+
+### Financial Route
+
+- Devolve a sequência diária já calculada pelo backend.
+- O consolidado inclui apenas contas ativas BANK/CASH/WALLET.
+- Efeitos efetivos são considerados na data efetiva.
+- Apenas o saldo ainda não liquidado permanece projetado na data original prevista/vencimento.
+- Liquidações tardias recompõem retroativamente os dias afetados: retiram o valor da previsão original e colocam-no na data efetiva.
+- Transferências são neutras no consolidado.
+- Compras de cartão afetam a Rota através das faturas, não no momento da compra.
+- Horizonte, granularidade e comportamento de datas seguem as decisões aprovadas em `02` e `03`.
+- Não guardar snapshots imutáveis de previsões como fonte de verdade.
+
+### Dashboard
+
+- Compõe apenas os indicadores definidos em `01` e `03`.
+- Cada indicador identifica o contexto temporal (valor atual, período realizado ou projeção).
+- Deve reutilizar semânticas de origem e evitar recalcular regras próprias.
+- Drill-down leva aos movimentos que compõem o indicador e preserva o período/filtros.
+
+### Reports
+
+- Agregam valores realizados por período, tipo, categoria/subcategoria e natureza.
+- Transferências são excluídas.
+- Pagamentos de fatura não são contabilizados como despesa de consumo.
+- Categorias arquivadas continuam disponíveis na leitura histórica.
+- Totais permitem drill-down para os factos de origem.
+- Receitas versus Despesas é um indicador analítico do período, não saldo de conta nem substituto da Rota.
+
+## 4. Estratégia de materialização e consistência
+
+Recomendação V1:
+- Manter consultas de leitura específicas por contexto como primeira opção.
+- Materializar apenas quando a medição demonstrar custo relevante ou quando a recomposição diária da Rota justificar uma projeção persistida.
+- Qualquer materialização deve ter chave/escopo explícito, versão ou marca de atualização e origem reconstruível.
+- Mutação financeira invalida ou atualiza as projeções afetadas de forma síncrona no mesmo fluxo transacional quando estas forem necessárias para resposta imediata.
+- Se a projeção de leitura não puder ser atualizada na mesma transação, a aplicação deve recalculá-la antes de devolver resposta confirmada ou ler de forma que garanta consistência com os factos acabados de gravar.
+- Não introduzir filas, eventos distribuídos, CQRS framework ou cache distribuído por antecipação.
+
+A escolha entre consulta direta e materialização será baseada em consultas reais, índices e planos de execução, não em pressupostos abstratos de escala.
+
+## 5. Recomposição retroativa e dependências
+
+A alteração de um facto pode afetar vários dias, períodos e páginas. A recomposição deve ser explícita e limitada ao âmbito afetado:
+
+- Liquidação adicionada/corrigida/removida: saldo da conta, consolidado, Movimentos, Dashboard/Relatórios aplicáveis e todos os dias da Rota dependentes da data efetiva e da obrigação.
+- Vencimento/valor da obrigação alterado: saldo em aberto, Movimentos, indicadores e sequência diária da Rota desde a data mais antiga afetada.
+- Transferência corrigida/removida: efeitos de ambas as contas e saldo consolidado; nunca recompor apenas uma perna.
+- Saldo de abertura corrigido/removido: saldo da conta e todos os períodos da Rota dependentes desse saldo inicial.
+- Pagamento/reversão de fatura: conta de origem/destino, fatura, cartão, créditos, Dashboard e Rota quando a obrigação da fatura mudar.
+
+O mecanismo de invalidação/recomposição não deve residir num único serviço que conheça todos os módulos. Cada comando publica, dentro da fronteira da aplicação, o conjunto explícito de contextos de leitura afetados; os respetivos handlers atualizam ou invalidam apenas as suas projeções. Na V1, essa coordenação permanece síncrona e local ao monólito.
+
+## 6. Paginação, filtros e drill-down
+
+- Paginação e ordenação são responsabilidade da query do read model, não do componente React.
+- Ordenação deve ser estável, com desempate por identificador.
+- O contrato declara contexto temporal, filtros aplicados e metadados de paginação.
+- Filtros só podem existir se aprovados para a página.
+- Drill-down preserva período e filtros do indicador/agrupamento.
+- Não devolver entidades Eloquent completas nem relações ilimitadas; devolver o payload específico da página/detalhe.
+
+## 7. Critérios de aceitação técnica
+
+- Não existe escrita independente em `account_effects`.
+- Cada efeito possui exatamente uma origem tipada e válida.
+- Transferência produz exatamente dois efeitos opostos na mesma transação.
+- Uma falha parcial não deixa apenas uma perna ou um efeito persistido.
+- Os efeitos podem ser reconstruídos e reconciliados sem alterar os factos de origem.
+- Uma mutação confirmada não deixa saldo, fatura ou Rota visivelmente desatualizados.
+- Movimentos não duplica obrigação e liquidação nem expõe efeitos técnicos.
+- Compra de cartão e pagamento de fatura não duplicam despesa nos relatórios.
+- Rota recompõe retroativamente liquidações tardias e alterações de vencimento/valor.
+- Cada read model tem consulta, contrato, proprietário e testes próprios.
+- A camada de leitura não contém comandos nem regras de mutação.
+
+## 8. Decisões ainda pendentes
+
+1. Validar o desenho físico das FKs tipadas, constraints e chaves compostas em MySQL 8.4, preservando a decisão aprovada de `account_effects`.
+2. Definir se algum read model, em particular Financial Route, exige materialização na V1 após desenho e medição das consultas.
+3. Fechar os payloads de cada página e os contratos de comando em `06 — API`.
+4. Definir a estratégia operacional de reconstrução, reconciliação e observabilidade sem criar uma interface de auditoria para o utilizador.
+
+A escolha arquitetural da projeção derivada `account_effects` está aprovada. As pendências remanescentes são de desenho físico e operacional, não uma reabertura dessa escolha.
