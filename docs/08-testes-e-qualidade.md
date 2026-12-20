@@ -98,6 +98,7 @@ Testar os fluxos de formulários e páginas em React/MUI:
 - criação de compra com cartão exige categoria ativa de DESPESA, atribuição ao ciclo correto e não cria saída bancária;
 - compra parcelada compromete o limite pelo principal total em dívida, incluindo prestações futuras não faturadas;
 - o ciclo inicial é validado como pertencente ao cartão e aberto a novas compras;
+- alterar a data da compra atualiza as faturas elegíveis; o servidor rejeita fatura de outro cartão ou ciclo fechado;
 - cada cartão novo exige uma conta de pagamento associada ativa;
 - a conta associada é pré-selecionada, mas cada pagamento pode usar outra conta ativa;
 - no máximo um cartão padrão por utilizador;
