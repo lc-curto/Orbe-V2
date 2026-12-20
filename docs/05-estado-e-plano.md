@@ -81,7 +81,7 @@ Material de investigação histórica fica em referências complementares e não
 
 As especificações técnicas da Fase 6 estão concluídas. Permanecem assuntos que pertencem a outras decisões/fases e não devem ser usados para reabrir a arquitetura fechada:
 
-1. **Rota Financeira:** preservar a especificação e a interface atuais. A revisão específica desta área fica reservada à validação do utilizador; não alterar regras, payloads, projeção, navegação ou interface da Rota antes dessa revisão.
+1. **Rota Financeira: definição funcional concluída.** As regras de domínio estão aprovadas em 02; a experiência e navegação em 03; a semântica do read model em 06/07; e os critérios-base de teste em 08. A questão da conta associada ao cartão não exige decisão adicional: a Rota apresenta o saldo consolidado, a conta associada serve apenas de pré-seleção e cada pagamento real regista a conta/data efetivamente usadas. Não há previsão por conta na Rota V1. Permanecem apenas o fecho do payload técnico específico e a expansão da suite ROUTE-01, sem alterar regras de produto.
 2. **Notificações:** o âmbito dos eventos elegíveis está aprovado. Canais, antecedência, repetição, permissões e preferências de ativação continuam por decidir. Não criar endpoints, jobs ou infraestrutura de push antes dessa decisão. A pendência não bloqueia a arquitetura/API financeira.
 3. **Desktop:** a experiência de desktop não deve copiar a implementação de desktop do Mobills. O trabalho de referência desta etapa mantém-se mobile/tablet; a experiência desktop exige desenho próprio e não bloqueia o fecho da Fase 6.
 4. **Catálogo de referência:** a lista exata de moedas suportadas e eventuais catálogos visuais (por exemplo, bandeiras de cartão) podem ser fechados na implementação/configuração, sem introduzir integrações externas nem alterar a regra de moeda global.
@@ -118,7 +118,7 @@ A auditoria cobriu o README, os oito documentos oficiais, o apêndice de compati
 
 ### Preservação da Rota Financeira
 
-Não foram alteradas as regras, a interface ou os payloads das secções da Rota Financeira em 02, 03, 06 e 07. A revisão do efeito da conta associada ao cartão na Rota continua reservada à validação específica do utilizador.
+Não foram alteradas as regras, a interface ou os payloads das secções da Rota Financeira em 02, 03, 06 e 07. A verificação confirmou que a especificação funcional está concluída. A conta associada ao cartão é apenas pré-seleção; a Rota é consolidada e os pagamentos efetivos usam a conta/data registadas pelo utilizador. Não permanece uma decisão de produto pendente sobre esse ponto.
 
 ### Exceções que permanecem para etapas posteriores
 
