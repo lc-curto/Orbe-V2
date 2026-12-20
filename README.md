@@ -18,8 +18,9 @@ Aplicação de gestão de finanças pessoais. Este repositório mantém a especi
 8. [08 — Efeitos financeiros e read models](docs/08-efeitos-e-read-models.md)
 9. [09 — Contratos de comando](docs/09-contratos-de-comando.md)
 10. [10 — Contratos de leitura](docs/10-contratos-de-leitura.md)
+11. [11 — Testes e qualidade](docs/11-testes-e-qualidade.md)
 
-Os documentos 07 a 10 são especificações técnicas complementares subordinadas à direção arquitetural de 04 e aos contratos transversais de 06. Não substituem nem reabrem as decisões funcionais de 01, 02 e 03.
+Os documentos 07 a 11 são especificações técnicas complementares subordinadas à direção arquitetural de 04 e aos contratos transversais de 06. Não substituem nem reabrem as decisões funcionais de 01, 02 e 03.
 
 ## Regras obrigatórias para agentes
 1. Ler este README e os documentos relevantes antes de propor ou executar alterações.
