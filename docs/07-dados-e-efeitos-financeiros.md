@@ -128,7 +128,7 @@ Este baseline fecha a fronteira lógica do modelo físico para a V1. Não é um 
 - invoice_payment_reversals e invoice_payment_reversal_allocations: reversões efetivas ligadas ao pagamento original e às alocações repostas.
 - card_refunds: estornos comerciais ligados à compra e ao ciclo de destino; aplicações/créditos devem ser identificáveis sem duplicação.
 - card_credit_applications: aplicação individual de cada crédito a uma obrigação/fatura, com unicidade que impeça aplicar o mesmo crédito mais de uma vez.
-- card_credit_sources: origens de crédito rastreáveis (estorno, desconto de antecipação, excedente de pagamento/correção), com montante total e saldo ainda não aplicado.
+- card_credit_sources: origens de crédito rastreáveis (estorno, desconto de antecipação, excedente de pagamento/correção), com montante original e saldo derivado ainda não aplicado.
 - card_credit_reversal_applications: ligação entre reversão de pagamento e aplicações de crédito que devem ser desfeitas; identifica a fatura cujo saldo em aberto é restaurado. Crédito ainda não aplicado é retirado diretamente da origem.
 
 - installment_advances: antecipação e seleção contígua das prestações; a relação com prestações/ciclos deve permitir reconstruir a distribuição e cancelar/editar atomicamente.
@@ -414,20 +414,31 @@ O desenho relacional necessário à V1 está fechado como contrato de implementa
 - Preferir ON DELETE RESTRICT/NO ACTION para factos financeiros; não usar CASCADE indiscriminado. Propriedade e autorização também são sempre validadas no backend.
 - Usar CHECK para invariantes locais, incluindo amount > 0, contas de transferência distintas e combinação de colunas nullable. Não usar CHECK para somas, relações entre tabelas, estado de outra linha ou autorização.
 - Não usar MATCH FULL/PARTIAL/SIMPLE nem source_type/source_id polimórfico como substituto de FKs tipadas.
-- Categories: UNIQUE(id, user_id, type); a FK da subcategoria referencia (parent_category_id, user_id, type). Profundidade de um nível é validada pelo caso de uso, bloqueando a categoria-pai.
-- Preferred payment account: FK composta para accounts(id,user_id). Tipo BANK/CASH/WALLET e estado ativo são validados na criação/substituição explícita; o vínculo continua válido historicamente depois de a conta ser arquivada.
-- Cartão padrão: unicidade por utilizador é representada por user_default_credit_cards, com user_id como PK e credit_card_id UNIQUE, FK composta para credit_cards(id,user_id). Ausência da linha significa nenhum cartão padrão; o read model deriva is_default. A troca bloqueia o utilizador e confirma que o cartão está ativo.
+- Categories: UNIQUE(user_id, id, type); a FK da subcategoria referencia (user_id, parent_category_id, type). Profundidade de um nível é validada pelo caso de uso, bloqueando a categoria-pai.
+- Preferred payment account: FK composta (user_id, preferred_payment_account_id) para accounts(user_id,id). Tipo BANK/CASH/WALLET e estado ativo são validados na criação/substituição explícita; o vínculo continua válido historicamente depois de a conta ser arquivada.
+- Cartão padrão: unicidade por utilizador é representada por user_default_credit_cards, com user_id como PK e credit_card_id UNIQUE, FK composta para credit_cards(user_id,id). Ausência da linha significa nenhum cartão padrão; o read model deriva is_default. A troca bloqueia o utilizador e confirma que o cartão está ativo.
 - Saldo de abertura: UNIQUE(account_id), permitindo no máximo um registo de abertura vigente por conta.
 
 ### Liquidações e account_effects
 
 - settlements tem financial_operation_id e installment_id individualmente nullable, mas exatamente um preenchido. CHECK obrigatório: ((financial_operation_id IS NOT NULL AND installment_id IS NULL) OR (financial_operation_id IS NULL AND installment_id IS NOT NULL)).
-- As FKs para a obrigação e a conta incluem user_id. settlements expõe UNIQUE(id,user_id,account_id) para permitir que account_effects confirme a mesma conta. amount é positivo.
+- As FKs para a obrigação e a conta incluem user_id. settlements expõe UNIQUE(user_id,id,account_id) para permitir que account_effects referencie a mesma liquidação, proprietário e conta pela FK composta (user_id, settlement_id, account_id). amount é positivo.
 - Cada settlement origina exatamente um account_effect, imposto por UNIQUE(settlement_id).
 - account_effects exige CHECK que aceite exatamente uma origem tipada: settlement_id; transfer_id + transfer_leg; account_opening_balance_id; invoice_payment_id; ou invoice_payment_reversal_id. transfer_id e transfer_leg estão ambos preenchidos ou ambos NULL; amount > 0; direção pertence a domínio fechado e é coerente com a perna.
 - Criar FKs compostas por proprietário e, onde aplicável, por proprietário + conta. Criar UNIQUE separado para cada coluna nullable de origem (settlement_id, account_opening_balance_id, invoice_payment_id, invoice_payment_reversal_id) e UNIQUE(transfer_id,transfer_leg). MySQL permite múltiplos NULL num índice UNIQUE, pelo que estes índices podem coexistir sem colisão entre tipos de origem.
 - Transferências exigem CHECK(source_account_id <> destination_account_id), FKs para ambas as contas do mesmo utilizador e exatamente dois efeitos na mesma transação. A correspondência OUT/origem e IN/destino é validada sob lock.
 - A soma de settlements, alocações de pagamentos, aplicações de créditos e reversões é uma regra entre várias linhas: nunca depende de CHECK. Bloquear o agregado pai com SELECT ... FOR UPDATE, validar total e inserir/corrigir factos e efeitos na mesma transação.
+
+### Integridade de pagamentos e créditos de cartão
+
+- Cada InvoicePayment pertence a exatamente uma fatura, cartão e utilizador; a conta de saída pertence ao mesmo utilizador e está ativa no registo do pagamento.
+- invoice_payment_allocations liga cada pagamento às obrigações efetivamente cobertas. Cada linha aponta para exatamente uma origem tipada de obrigação faturada (prestação de compra ou saldo anterior identificado como card_opening_balance), com FKs compostas por utilizador e cartão. Evitar origem polimórfica sem FK.
+- O total alocado não excede o pagamento; o total alocado a uma obrigação não excede o saldo em aberto. São invariantes entre linhas: bloquear pagamento, fatura e obrigações afetadas sob lock antes de validar e gravar.
+- Cada InvoicePayment gera um único account_effect de saída; cada reversão efetiva gera um único account_effect de entrada ligado ao seu registo de reversão. Uma correção de pagamento que nunca saiu da conta corrige/remove o original e não cria reversão/entrada.
+- card_credit_sources deve guardar origem rastreável através de referências tipadas: card_refund_id, installment_advance_id ou invoice_payment_id, exatamente uma por registo, com CHECK equivalente e FKs compostas por user_id/cartão quando aplicável. O tipo da origem diferencia estorno comercial, desconto de antecipação e excedente de pagamento/correção; não é uma receita.
+- card_credit_applications liga uma origem a uma fatura do mesmo cartão. Usar UNIQUE(card_credit_source_id, card_invoice_id), FKs compostas para proprietário/cartão e amount positivo. A soma de aplicações não pode exceder a origem, validada sob lock.
+- invoice_payment_reversal_allocations liga a reversão às alocações originais que estão a ser repostas. A soma revertida não excede o montante ainda reversível de cada alocação; validar sob lock. O crédito de sobrepagamento aplicado em faturas posteriores é desfeito LIFO, sem alterar pagamentos reais dessas faturas.
+- Reversões de pagamento, aplicações de crédito, origem do crédito e faturas afetadas são processadas na mesma transação InnoDB. O estado/total visível é atualizado ou lido novamente antes de devolver sucesso.
 
 ### Unicidade dos agregados e concorrência
 
