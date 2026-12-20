@@ -368,9 +368,9 @@ Testes devem cobrir saldos, pagamentos parciais/múltiplos, recebimentos parciai
 
 ## Sequência técnica
 
-1. **Fase 7 — Auditoria final da documentação:** verificar coerência, referências, responsabilidades e ausência de contradições nos documentos oficiais. Preservar as regras de Rota Financeira até à validação específica do utilizador.
-2. **Gate de autorização:** não iniciar criação da fundação sem autorização expressa do utilizador após a Fase 7.
-3. **Fundação:** criar o projeto a partir do Laravel React Starter Kit oficial; fixar versões e lockfiles.
+1. **Fase 7 — Auditoria final da documentação: concluída em 20/12/2026.** A coerência documental, as referências relativas, o escopo mobile/tablet e o estado das decisões foram revistos. A Rota Financeira foi preservada sem alterações.
+2. **Gate de autorização:** não iniciar criação da fundação sem autorização expressa do utilizador. A conclusão da Fase 7 não constitui essa autorização.
+3. **Fundação:** após autorização, criar o projeto a partir do Laravel React Starter Kit oficial; fixar versões e lockfiles.
 4. **Auditoria pós-scaffold:** validar rotas reais, Fortify, autenticação, perfil/e-mail e workflows de CI conforme o checklist deste documento.
 5. **Adaptação visual:** substituir shadcn/ui/Tailwind por MUI 9/Emotion, preservando a fundação Laravel/React/Inertia.
 6. **Prova técnica:** validar migrations/constraints em MySQL 8.4, contratos, testes e CI.
