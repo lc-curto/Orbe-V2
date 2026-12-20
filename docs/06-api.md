@@ -161,7 +161,7 @@ Requests JSON usam **Problem Details** do RFC 9457 (`Content-Type: application/p
 
 ```json
 {
-  "type": "https://orbe.app/problems/validation-error",
+  "type": "urn:orbe:problem:validation-error",
   "title": "Request validation failed",
   "status": 422,
   "detail": "One or more fields failed validation.",
