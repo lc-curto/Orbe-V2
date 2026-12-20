@@ -103,7 +103,7 @@ Princípios obrigatórios:
 Não duplicar aqui a especificação dos efeitos, payloads ou consultas. Consultar os documentos técnicos dedicados.
 ### Proposta de modelo físico relacional — consolidação técnica
 
-Esta proposta fecha uma primeira fronteira física para revisão. Não é ainda um schema de migrations. Os nomes são nomes lógicos de tabelas e devem ser confirmados contra as convenções do Laravel Starter Kit e os contratos antigos antes da Fase 7.
+Este baseline fecha a fronteira lógica do modelo físico para a V1. Não é um schema executável nem uma migration. Os nomes são nomes lógicos de tabelas; durante a implementação podem ser adaptados às convenções do Laravel Starter Kit desde que preservem as FKs, constraints, unicidade e invariantes definidas aqui.
 
 #### Identidade, propriedade e chaves
 - Manter as tabelas de identidade/autenticação fornecidas pelo Laravel Starter Kit. Preferências do Orbe ficam numa relação 1:1 com o utilizador (user_preferences), sem duplicar credenciais.
@@ -138,7 +138,7 @@ Esta decomposição separa agregados com ciclos de vida distintos. Não exige qu
 
 #### Efeitos de conta e integridade referencial
 
-A utilização de `account_effects` como projeção derivada com FKs tipadas foi aprovada pelo utilizador. A validação física das FKs, constraints e chaves compostas em MySQL 8.4 continua pendente. Esta aprovação arquitetural não autoriza migrations.
+A utilização de `account_effects` como projeção derivada com FKs tipadas foi aprovada. O desenho lógico das FKs, constraints e chaves compostas em MySQL 8.4 está consolidado nas secções seguintes e no fecho técnico deste documento. A instalação e prova DDL continuam dependentes da fundação e não autorizam migrations nesta fase.
 #### Transações e concorrência
 - Cada comando financeiro multi-registo é uma única transação InnoDB: validar propriedade/estado, bloquear os agregados afetados, recalcular limites/somas, persistir alterações e atualizar/inutilizar projeções antes do commit.
 - Para evitar corrida entre dois pagamentos simultâneos, bloquear a obrigação/fatura relevante antes de validar saldo em aberto e inserir liquidação/alocações. A validação não pode depender de uma leitura sem lock seguida de escrita.
@@ -218,7 +218,7 @@ A estrutura deve impor:
 - montante positivo e direção explícita, evitando sinal ambíguo;
 - isolamento por utilizador e compatibilidade entre utilizador, conta e origem, garantidos por constraints relacionais possíveis e validação transacional no backend.
 
-MySQL 8.4 suporta `CHECK` constraints e FKs; a forma final das constraints e chaves compostas deve ser validada no desenho físico. Uma constraint não substitui validações de domínio que dependem de várias linhas, somas ou concorrência.
+MySQL 8.4 suporta `CHECK` constraints e FKs; o desenho lógico final e as suas limitações estão fechados no contrato físico deste documento. A compatibilidade executável deve ser provada por migrations/testes em MySQL 8.4 depois da fundação. Uma constraint não substitui validações de domínio que dependem de várias linhas, somas ou concorrência.
 
 **Vantagens**
 - Saldo e Rota consultam uma representação uniforme, indexável por conta/data.
@@ -321,7 +321,7 @@ O desenho é uma especificação técnica recomendada, não DDL aprovado. Antes 
 - O limite utilizado considera prestações faturadas e futuras ainda em dívida; o limite é comprometido pelo principal total da compra parcelada e recuperado conforme pagamentos/créditos reduzem essa dívida.
 - Sobrepagamento cria uma origem de crédito ligada ao pagamento; reversão do sobrepagamento desfaz aplicações posteriores desse mesmo crédito pela ordem inversa, restaurando os saldos das faturas afetadas sem apagar pagamentos.
 - Um `InvoicePayment` produz efeito de saída na conta pelo montante integral efetivamente pago, mesmo quando esse montante excede a obrigação da fatura. As alocações reduzem a obrigação até zero; o excedente é registado como crédito do cartão, sem tornar a fatura negativa.
-- A reversão produz efeito de entrada na conta pelo montante efetivamente devolvido e repõe a obrigação da mesma fatura segundo as alocações originais. O tratamento da parcela de excedente já consumido em faturas posteriores permanece pendente.
+- A reversão produz efeito de entrada na conta pelo montante efetivamente devolvido e repõe a obrigação da mesma fatura segundo as alocações originais. Se a parcela excedente do pagamento tiver sido aplicada em faturas posteriores, a reversão desfaz essas aplicações por ordem inversa (LIFO, mais recente primeiro), restaura os saldos em aberto das faturas destino sem alterar os pagamentos reais nelas e só depois repõe o remanescente na obrigação original.
 - O read model distingue valor bruto, créditos aplicados, pagamentos e saldo em aberto.
 - Pagamentos e reversões são apresentados individualmente e associados às respetivas alocações.
 - Excesso de pagamento ou crédito comercial é representado como saldo credor do cartão, não como entrada numa conta bancária.
