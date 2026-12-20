@@ -606,7 +606,7 @@ Resposta conceptual:
 
 A alteração de e-mail só substitui o endereço principal após confirmação do novo endereço. O valor da moeda global altera símbolo/formatação, não converte montantes persistidos. A preferência de visibilidade é global e só é alterada pelo controlo de olho no Dashboard.
 
-### 11. Drill-down e navegação### 9. Drill-down e navegação
+### 11. Drill-down e navegação
 
 Cada total agregado que permite abrir movimentos deve fornecer contexto suficiente para reproduzir a seleção:
 - período inicial/final;
