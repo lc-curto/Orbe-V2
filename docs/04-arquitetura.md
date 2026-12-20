@@ -118,6 +118,14 @@ O read model deve suportar recomposição retroativa: o registo, edição ou rem
 
 A regra é transversal a despesas, receitas, prestações, parcelamentos, faturas e quaisquer operações com saldo em aberto. Cada parcela liquidada deve aparecer apenas na sua data efetiva; apenas o saldo ainda não liquidado permanece projetado a partir da data original prevista. A recomposição não apaga nem altera os registos efetivos.
 
+## Notificações e lembretes
+- A elegibilidade dos lembretes financeiros é determinada no backend a partir das operações registadas, das datas previstas/vencimentos e do saldo atualmente por liquidar. O frontend não deve reconstruir estes critérios.
+- O processamento deve considerar despesas e receitas pendentes, faturas de cartão com saldo em aberto, recorrências e prestações, conforme o âmbito funcional definido em 02 — Regras financeiras.
+- Pagamentos/recebimentos parciais atualizam o montante elegível; liquidação integral, cancelamento ou remoção da obrigação devem impedir o envio de lembretes futuros relativos à obrigação já resolvida/removida.
+- Movimentos realizados e transferências entre contas não são fontes de lembretes. Compras com cartão são tratadas através do saldo da fatura, sem duplicação.
+- A arquitetura deve permitir configurar canais, janela de antecedência, frequência e preferências por utilizador, mas não escolher nem implementar um canal ou calendário antes da respetiva decisão de produto.
+- A estratégia de agendamento, entrega, tentativas e idempotência será definida na consolidação técnica, após fechar canais e regras de envio.
+
 ## Qualidade
 Testes devem cobrir saldos, pagamentos parciais/múltiplos, recebimentos parciais/múltiplos, edição de valores e vencimentos após liquidações, exclusão de compromissos com preservação dos movimentos efetivos, reconfiguração e exclusão de planos parcelados com prestações pagas/parcialmente pagas, liquidações antecipadas e em atraso, recomposição retroativa de dias e meses anteriores, faturas, parcelamentos, estornos, recorrências, alterações e contratos de dados. Aproveitar os workflows de CI do Starter Kit como ponto de partida, validando-os após a adaptação para MUI.
 

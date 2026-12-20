@@ -55,6 +55,9 @@ A V1 oferece três modos de apresentação para a mesma identidade visual do Orb
 ## Privacidade de apresentação
 A V1 oferece um controlo global para ocultar ou revelar valores monetários na interface. A preferência de ocultação é guardada por utilizador e mantém-se entre sessões e dispositivos. Ocultar valores altera apenas a apresentação: não modifica montantes armazenados, cálculos, saldos ou operações.
 
+## Lembretes financeiros
+A V1 inclui lembretes de operações financeiras que continuem por liquidar. O âmbito aprovado abrange despesas e receitas pendentes próximas da respetiva data prevista/vencimento ou já vencidas, e faturas de cartão próximas do vencimento ou vencidas. Só são elegíveis operações com saldo em aberto. Pagamentos/recebimentos parciais reduzem o montante considerado; a liquidação integral elimina a elegibilidade. Movimentos realizados e transferências entre contas não geram lembretes. Recorrências e prestações seguem a mesma regra das obrigações correspondentes. Canais, antecedência, frequência de envio e preferências do utilizador ficam por definir.
+
 ## Moeda e valores
 - Moeda global escolhida no onboarding; não existe moeda individual por conta.
 - Alterar moeda muda símbolo/apresentação, sem conversão cambial ou recálculo de montantes armazenados.

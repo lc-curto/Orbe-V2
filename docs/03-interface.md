@@ -96,8 +96,9 @@ A área Mais apresenta entradas organizadas em três grupos, sem uma lista únic
 - **Preferências:** aparência (Claro, Escuro ou Automático), moeda principal, visualização padrão de Transações e ocultação global de valores.
 - **Perfil:** nome de apresentação e e-mail de acesso. Também é acessível pelo atalho no cabeçalho do Dashboard; ambos os acessos conduzem ao mesmo perfil.
 - **Segurança:** alteração e recuperação de palavra-passe, verificação de e-mail e autenticação de dois fatores opcional através do Laravel Fortify.
+- **Notificações:** gestão dos lembretes financeiros aprovados para a V1. A configuração de canais, antecedência, frequência e preferências ainda será definida.
 
-Cartões permanece como área principal na navegação inferior, não sendo duplicada em Mais. Notificações não são adicionadas à estrutura até estarem definidas e aprovadas.
+Cartões permanece como área principal na navegação inferior, não sendo duplicada em Mais.
 
 ### Perfil
 - O perfil contém apenas nome de apresentação e e-mail de acesso.
@@ -112,6 +113,13 @@ Cartões permanece como área principal na navegação inferior, não sendo dupl
 - Automático segue a preferência `prefers-color-scheme` do sistema operativo/navegador e acompanha alterações enquanto a aplicação está aberta.
 - A escolha de modo é persistente por utilizador, sincronizada entre sessões e dispositivos. A seleção manual prevalece sobre a preferência do sistema até o utilizador selecionar Automático.
 - O modo de cor altera apenas apresentação; não modifica dados nem efeitos financeiros.
+
+### Notificações — âmbito aprovado para a V1
+- Apresentar os lembretes financeiros aprovados: despesas e receitas pendentes próximas da data prevista/vencimento ou já vencidas, e faturas de cartão próximas do vencimento ou vencidas.
+- Os lembretes só são elegíveis quando existe saldo em aberto. Apresentar como referência o montante que continua por liquidar, incluindo o saldo residual após pagamentos/recebimentos parciais.
+- Deixar de apresentar/enviar lembretes de uma obrigação após a sua liquidação integral. Não gerar lembretes para movimentos realizados nem para transferências entre contas.
+- Recorrências e prestações seguem a regra da respetiva obrigação. Compras com cartão são lembradas através da fatura, não através de uma notificação duplicada da compra.
+- Canais de entrega, janela de antecedência, frequência de repetição de avisos de atraso e controlos de ativação pelo utilizador ficam pendentes.
 
 ### Segurança da conta
 - Disponibilizar a ativação e desativação voluntárias da autenticação de dois fatores (2FA); a utilização da aplicação não exige que o utilizador ative esta proteção.
