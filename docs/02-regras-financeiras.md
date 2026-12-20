@@ -194,14 +194,14 @@ O limite utilizado considera a totalidade do capital ainda em dívida nas compra
 - A criação de um cartão manual exige nome/descrição, limite total, dia de fechamento e dia de vencimento/pagamento.
 - A bandeira/rede do cartão é opcional e apenas identificativa; não altera cálculos.
 - O dia de fechamento e o dia de vencimento são números de 1 a 31. Quando o mês não contém o dia escolhido, utiliza-se o último dia desse mês. O vencimento é sempre a primeira ocorrência do dia de vencimento posterior ao fechamento do ciclo correspondente.
-- O utilizador pode guardar uma conta ativa preferida para pagamento. Essa conta serve apenas como sugestão predefinida no formulário de pagamento; cada pagamento continua a exigir confirmação explícita de uma conta ativa e pode escolher outra.
+- Cada cartão exige uma conta ativa associada para pagamento. Essa conta é a predefinição do formulário, não uma vinculação obrigatória de pagamentos: em cada pagamento o utilizador confirma a conta efetivamente utilizada e pode escolher outra conta ativa. Se a conta associada for arquivada, deixa de ser pré-selecionada, mas permanece preservada como referência histórica do cartão.
 - O utilizador pode definir um cartão padrão para pré-seleção ao criar uma nova compra. É uma preferência de preenchimento, não limita a escolha de outro cartão.
 - A V1 utiliza cartões manuais. Não existe integração com bancos/emissores nem importação automática.
 
 ### Registar compra com cartão — decisão aprovada
 
 - Campos obrigatórios: cartão, descrição, data da compra, valor total, categoria ativa de DESPESA e fatura/ciclo de destino.
-- A fatura de destino é pré-selecionada pelo Orbe com base no ciclo atual do cartão; o formulário mostra-a antes de guardar. Só são elegíveis faturas do mesmo cartão que ainda aceitem novas compras, respeitando o fechamento. Após o fechamento, uma nova compra é encaminhada para o próximo ciclo aberto; não se adiciona uma compra nova a uma fatura fechada.
+- A fatura de destino é pré-selecionada pelo Orbe com base na data da compra e no ciclo do cartão; o formulário mostra-a antes de guardar e permite escolher entre as faturas elegíveis do mesmo cartão. Alterar a data da compra atualiza as opções de fatura. Só são elegíveis ciclos que ainda aceitem novas compras, respeitando o fechamento. Após o fechamento, uma nova compra é encaminhada para o próximo ciclo aberto; não se adiciona uma compra nova a uma fatura fechada.
 - A compra pode ser **à vista** (uma prestação) ou **parcelada**, com quantidade de prestações informada pelo utilizador. As prestações futuras são distribuídas por ciclos mensais consecutivos.
 - O valor total é dividido em cêntimos, preservando exatamente a soma; eventual diferença residual fica na última prestação.
 - A compra e as prestações não criam saída nem efeito numa conta BANK/CASH/WALLET. O pagamento da fatura é um acontecimento separado.
