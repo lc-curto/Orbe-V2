@@ -75,6 +75,8 @@ Testar os fluxos de formulários e páginas em React/MUI:
 
 - soma das liquidações associadas a uma obrigação nunca excede o respetivo valor total;
 - cada liquidação referencia exatamente uma obrigação: operação comum ou prestação fora do cartão;
+- criação de operação com liquidação inicial grava operação, liquidação e efeito na mesma transação; sem liquidação inicial não exige conta nem cria efeito;
+- cada prestação herda a categoria/natureza do plano e mantém essa classificação nos relatórios; primeira prestação pode ter liquidação inicial parcial/total;
 - edição do total não pode ficar abaixo do já liquidado;
 - alteração de vencimento não muda datas efetivas;
 - exclusão remove apenas saldo não liquidado;
@@ -92,11 +94,14 @@ Testar os fluxos de formulários e páginas em React/MUI:
 ### Cartões e faturas
 
 - criação de compra com cartão exige categoria ativa de DESPESA, atribuição ao ciclo correto e não cria saída bancária;
+- compra parcelada compromete o limite pelo principal total em dívida, incluindo prestações futuras não faturadas;
+- o ciclo inicial é validado como pertencente ao cartão e aberto a novas compras;
+- cartão e conta preferidos só pré-selecionam valores, nunca restringem a escolha;
 - pagamento cria saída efetiva na conta pelo valor integral efetivamente pago e reduz a obrigação até zero;
 - pagamento superior à dívida preserva o excedente como crédito de cartão, sem fatura negativa ou entrada bancária;
 - pagamento de fatura não duplica despesa nos relatórios;
 - reversão está ligada ao pagamento original e não excede o montante ainda não revertido;
-- reversão restaura as alocações da fatura original e trata corretamente a parte de crédito excedente; o subcaso de crédito já consumido permanece pendente de decisão;
+- reversão restaura as alocações da fatura original; sobrepagamento não usado reduz o crédito disponível e sobrepagamento já aplicado é desfeito pela ordem inversa, restaurando as faturas de destino sem alterar os respetivos pagamentos;
 - correção de pagamento sem saída real não cria entrada bancária;
 - estorno não excede valor original da compra;
 - crédito é aplicado uma única vez;
@@ -125,7 +130,8 @@ Executar cenários concorrentes em MySQL 8.4 com transações separadas:
 - duas edições concorrentes de uma antecipação;
 - correção de transferência enquanto outra operação tenta alterar uma das contas;
 - geração concorrente da mesma ocorrência de recorrência;
-- repetição simultânea do mesmo comando com a mesma chave de idempotência.
+- repetição simultânea do mesmo comando com a mesma chave de idempotência;
+- repetição do mesmo comando depois de perder a resposta original;
 
 Resultados exigidos:
 - nunca ultrapassar limites por corrida;
@@ -133,6 +139,9 @@ Resultados exigidos:
 - nunca deixar transferência parcialmente registada;
 - nunca aplicar crédito mais de uma vez;
 - uma repetição idempotente não duplica factos nem efeitos;
+- a linha de idempotência e os factos/efeitos do comando são confirmados atomicamente;
+- repetir o comando após perder a resposta não duplica efeitos e recupera a referência original;
+- a chave permanece reservada enquanto os factos de origem forem retidos, incluindo após correção/arquivamento do agregado;
 - conflito concorrente é explícito e recuperável pelo cliente.
 
 ## 5. Testes de account_effects
@@ -193,7 +202,7 @@ Para cada read model:
 - fixture mínima e fixture com múltiplos utilizadores;
 - comparação do resultado com cálculo de referência independente;
 - paginação sem duplicar/omitir registos em datas iguais;
-- filtros permitidos e rejeição de filtros não previstos;
+- filtros permitidos e rejeição de filtros não previstos; para Movimentos, apenas Todos, Realizados e Pendentes, sem agrupamento por dia;
 - drill-down preserva período e agrupamento;
 - alteração de origem invalida/recompõe todos os contextos afetados;
 - nenhuma resposta financeira confirmada apresenta projeção antiga.
@@ -231,6 +240,5 @@ A execução efetiva dos testes pertence à fase de implementação e só começ
 
 1. Confirmar framework/ferramentas concretas de teste ao criar a fundação, respeitando o Starter Kit e Laravel 13.
 2. Fechar a lista final de casos por comando após congelar os contratos de `06 — API e contratos`.
-3. Acrescentar o cenário de reversão de sobrepagamento após consumo do crédito quando a regra correspondente for decidida.
-4. Definir matriz de browsers/dispositivos e estratégia de testes PWA.
-5. Definir métricas/limites de performance após consultas reais e volume de dados de referência.
+3. Definir matriz de browsers/dispositivos e estratégia de testes PWA.
+4. Definir métricas/limites de performance após consultas reais e volume de dados de referência.
