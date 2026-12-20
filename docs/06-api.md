@@ -2,7 +2,7 @@
 
 ## Fronteiras documentais
 
-Este documento especifica contratos de transporte, comandos e consultas, não a implementação interna dos módulos. As responsabilidades dos módulos e ficheiros estão em [07 — Módulos e responsabilidades](07-modulos-e-responsabilidades.md); a fonte de verdade, efeitos de conta e semântica dos read models estão em [08 — Efeitos financeiros e read models](08-efeitos-e-read-models.md). Evitar repetir aqui regras internas de domínio ou detalhes físicos de persistência.
+Este documento especifica contratos de transporte, comandos e consultas, não a implementação interna dos módulos. Os catálogos de comandos e payloads de leitura foram separados em [09 — Contratos de comando](09-contratos-de-comando.md) e [10 — Contratos de leitura](10-contratos-de-leitura.md). As responsabilidades dos módulos e ficheiros estão em [07 — Módulos e responsabilidades](07-modulos-e-responsabilidades.md); a fonte de verdade, efeitos de conta e semântica dos read models estão em [08 — Efeitos financeiros e read models](08-efeitos-e-read-models.md). Evitar repetir aqui regras internas de domínio ou detalhes físicos de persistência.
 
 ## Princípio
 Os registos explicitamente introduzidos pelo utilizador são a fonte de verdade operacional. Os contratos da API recebem esses dados, validam a sua consistência e aplicam os efeitos financeiros. A API não depende de consulta automática a bancos, comerciantes ou emissores para confirmar pagamentos, devoluções, créditos ou cancelamentos. Integrações externas futuras exigem decisão explícita.
@@ -189,7 +189,7 @@ A documentação consultada é útil como referência de utilização e de compo
 
 ### Lacunas que permanecem antes de fechar os contratos
 
-- **Contratos de comandos financeiros:** especificar individualmente entradas, pré-condições, resultados e erros para liquidações, transferências, saldo de abertura, recorrências, planos, reconstrução de cartão, pagamentos/reversões de fatura, estornos, créditos e antecipações. A semântica transversal está documentada; payloads completos ainda não.
+- **Contratos de comandos financeiros:** primeira especificação organizada em `09 — Contratos de comando`. Faltam fechar os campos obrigatórios/opcionais com os formulários de `03`, envelope externo, códigos estáveis de erro e revisão final.
 - **Read models:** fechar payloads concretos de Dashboard, Movimentos, Cartões/Faturas, Rota e Relatórios, incluindo filtros aprovados, paginação, ordenação estável, drill-down e consistência após mutações.
 - **API da futura aplicação nativa:** confirmar estratégia Sanctum, versionamento e envelope de erros/respostas quando os contratos de domínio estiverem definidos. A Web V1 continua em Inertia; não criar API REST paralela para a própria Web.
 - **Notificações:** permanecem pendentes os canais, antecedência, frequência de repetição e preferências. O âmbito de eventos elegíveis está aprovado.
