@@ -294,13 +294,23 @@ Nos formulários de despesa/receita, categoria ativa compatível é obrigatória
 
 Detalhes: Bottom Sheet no mobile e Drawer no desktop. A listagem permanece como contexto. Editar abre formulário completo. Não criar separadores sem decisão explícita.
 
-### Criação de despesa/receita comum
+### Criação e edição de despesa/receita comum
 
 - Campos do compromisso: valor, data prevista/vencimento e categoria ativa compatível; descrição é opcional.
-- O estado inicial é **Pendente**. Neste caso, não pedir conta nem data efetiva.
-- Disponibilizar a opção explícita **Já foi pago/recebido** no próprio fluxo. Ao ativá-la, pedir montante efetivamente liquidado, conta ativa e data efetiva. O valor pode ser inferior ao total; o restante permanece em aberto.
+- O formulário apresenta um toggle binário **Já foi pago/recebido**. Desligado representa uma operação ainda não integralmente liquidada; ligado representa uma operação integralmente liquidada.
+- Na criação, o toggle começa desligado. Ao ativá-lo, pedir montante efetivamente liquidado, conta ativa e data efetiva. O montante pode ser inferior ao total; nesse caso, a operação permanece parcialmente liquidada e o toggle não fica ligado após guardar.
 - Guardar o compromisso e a liquidação inicial como uma única operação atómica. Não permitir que um estado visual de «Realizado» seja gravado sem o respetivo registo de liquidação.
-- As liquidações seguintes continuam a ser registadas individualmente no detalhe.
+- Em edição, o toggle reflete o estado derivado das liquidações existentes. Se existir saldo em aberto, permanece desligado, mesmo quando já existem pagamentos/recebimentos parciais. Se o saldo em aberto for zero, fica ligado.
+- O toggle não é um campo de estado independente nem permite apagar, reverter ou reescrever liquidações existentes. A correção de uma liquidação é feita no próprio registo; uma devolução/restituição real é registada separadamente.
+- As liquidações seguintes continuam a ser registadas individualmente no detalhe, através da ação própria de registo de liquidação.
+
+### Comunicação visual de pagamentos/recebimentos parciais
+
+- Quando existir pelo menos uma liquidação e ainda houver saldo em aberto, apresentar uma barra horizontal proporcional ao total liquidado, acompanhada dos valores **Pago/Recebido** e **Em aberto**.
+- A barra começa vazia quando nada foi liquidado, fica parcialmente preenchida quando existe liquidação parcial e fica completa quando o saldo em aberto chega a zero.
+- A percentagem corresponde à razão entre o total liquidado e o valor total da operação. A barra é exclusivamente informativa e não é interativa.
+- Apresentar a barra no formulário de criação/edição quando aplicável e no detalhe da transação. Não a acrescentar às linhas da listagem principal.
+- A barra e o toggle são representações derivadas dos valores/liquidações persistidos; não criam nem alteram estados ou efeitos financeiros.
 
 ### Operações com pagamentos/recebimentos parciais
 No detalhe de uma despesa ou receita, apresentar de forma clara o valor total, o total já pago/recebido e o saldo em aberto, além do histórico de liquidações individuais.
