@@ -379,6 +379,22 @@ A Rota apresenta a evolução diária do saldo consolidado das contas ativas BAN
 - O horizonte é configurável até 24 meses, sendo 24 meses o padrão.
 - Se o saldo não puder ser calculado com segurança, apresentar indisponível; não substituir por zero.
 
+### Detalhe dos movimentos do dia
+
+A consulta dos movimentos de um dia utiliza apenas três filtros: **Todos**, **Entradas** e **Saídas**. Não apresentar filtros por receitas, despesas, fixas, variáveis ou outras classificações.
+
+- **Todos:** apresenta os efeitos financeiros associados ao dia que contribuem para a evolução do saldo consolidado.
+- **Entradas:** apresenta os efeitos que aumentam o saldo consolidado.
+- **Saídas:** apresenta os efeitos que reduzem o saldo consolidado.
+- A classificação é determinada pela direção do efeito sobre o saldo consolidado, e não pela natureza da operação (RECEITA/DESPESA).
+- O saldo inicial de uma conta, registado como `ACCOUNT_OPENING_BALANCE` com efeito `INCREASE`, é apresentado como **Entrada**, nunca como receita.
+- Recebimentos efetivos e valores projetados que aumentem o saldo são apresentados como **Entradas**; pagamentos efetivos e valores projetados que reduzam o saldo são apresentados como **Saídas**, respeitando as respetivas datas efetivas ou previstas.
+- Transferências entre contas não são classificadas como entradas ou saídas neste detalhe, porque as duas pernas são neutras no saldo consolidado.
+- Os filtros alteram apenas a coleção apresentada. Não alteram os valores da Rota, os saldos diários nem os registos financeiros.
+- A apresentação deve distinguir, quando aplicável, efeitos efetivos de efeitos projetados, sem duplicar o mesmo valor.
+
+A distinção é obrigatória: **Receitas/Despesas** identificam a natureza da operação; **Entradas/Saídas** identificam a direção do seu efeito no saldo consolidado.
+
 ## Formulários
 Referência visual Mobills: no mobile, páginas completas em vez de modais; cabeçalho com retorno e título; valor em destaque; campos em linhas com ícones/divisores; ação principal destacada; calculadora integrada. Detalhes secundários podem ser agrupados.
 
