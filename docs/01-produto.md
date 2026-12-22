@@ -31,6 +31,8 @@ Excluídos:
 
 Recorrências comuns de despesas e receitas permanecem incluídas. Compras parceladas no cartão também permanecem incluídas.
 
+As compras com cartão são geridas e consultadas no contexto da respetiva fatura, na área Cartões/Faturas; não aparecem como linhas individuais na listagem geral de Transações. Em Transações aparecem as faturas depois de fechadas, incluindo as que já estejam pagas, para preservar o histórico das obrigações e dos respetivos efeitos financeiros. A Rota Financeira projeta as faturas abertas e futuras na data de vencimento, considerando a composição e os valores conhecidos em cada momento.
+
 ## Categorias
 - A V1 inclui duas áreas independentes de categorias: **Despesas** e **Receitas**. Todas as categorias são independentes e planas; não existem categorias principais, subcategorias ou relações hierárquicas.
 - A primeira utilização disponibiliza uma estrutura inicial predefinida, criada uma única vez por utilizador e editável pelo utilizador.
