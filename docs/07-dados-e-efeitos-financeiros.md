@@ -116,7 +116,7 @@ Este baseline fecha a fronteira lógica do modelo físico para a V1. Não é um 
 #### Tabelas lógicas do baseline
 - user_preferences: moeda global, timezone IANA, aparência, visibilidade global dos valores e modo inicial de Transações.
 - accounts: nome/descrição, tipo BANK/CASH/WALLET e estado operacional. Não persistir saldo corrente como fonte de verdade. O saldo inicial é um registo separado em `account_opening_balances`, criado atomicamente quando informado.
-- categories: nome, `icon_key` opcional, tipo DESPESA/RECEITA, natureza FIXA/VARIÁVEL, estado e `parent_category_id` nullable para a hierarquia de um nível.
+- categories: nome, `icon_key` opcional, tipo DESPESA/RECEITA, natureza FIXA/VARIÁVEL e estado. Não existe `parent_category_id` nem relação hierárquica.
 - financial_operations: compromisso comum de despesa/receita, valor vigente, vencimento/data prevista, categoria e descrição opcional; estado derivado. Não guardar o saldo em aberto como valor autoritativo.
 - settlements: cada pagamento/recebimento individual, com valor, conta e data efetiva; `financial_operation_id` ou `installment_id` preenchido, nunca ambos. O contrato físico impõe exatamente uma origem com CHECK e FKs compostas por utilizador. Não incorporar várias liquidações num único campo agregado. O limite de soma é validado no caso de uso sob transação/lock, pois depende de múltiplas linhas.
 - idempotency_records: registo técnico de comandos financeiros por utilizador, tipo de comando e chave; guarda hash canónico do payload, referência do resultado confirmado e timestamp. UNIQUE `(user_id, command_type, idempotency_key)`. Não guarda o payload bruto nem dados desnecessários; permanece enquanto o facto financeiro de origem for retido.
