@@ -262,7 +262,6 @@ A granularidade deve ser suficiente para localizar uma regra e testar a sua resp
 | Cards & Invoices | Cartões, compras, prestações de cartão, faturas, pagamentos, reversões, estornos e créditos | Registar compras de cartão como saída bancária direta |
 | Account Effects | Representação derivada dos efeitos efetivos nas contas | Ser fonte de verdade editável ou receber escrita do frontend |
 | Read Models | Consultas e projeções de leitura por área/página | Introduzir regras de negócio ou aceitar mutações |
-| Notifications | Elegibilidade e entrega de lembretes, depois de aprovados os parâmetros | Alterar obrigações ou efeitos financeiros |
 
 ### Limites entre módulos
 
@@ -372,7 +371,6 @@ A V1 deve ser concebida como uma PWA instalável, mantendo a aplicação web com
 - Permitir instalação no Android, iOS/iPadOS e desktop nos navegadores/plataformas compatíveis.
 - Abrir em modo standalone, com nome, ícones e cores do Orbe, respeitando os modos Claro/Escuro/Automático já aprovados.
 - Garantir carregamento rápido e uma experiência offline explícita, sem apresentar dados desatualizados como se fossem atuais.
-- Integrar notificações push apenas após fechar os parâmetros de notificações da V1 e verificar suporte por plataforma.
 - Manter todas as regras financeiras, autorização e validação no backend Laravel. A PWA não constitui fonte de verdade nem altera os contratos financeiros.
 
 ### Fundação técnica
@@ -391,11 +389,8 @@ A V1 deve ser concebida como uma PWA instalável, mantendo a aplicação web com
 - Qualquer futura escrita offline exige desenho próprio de outbox durável, chaves de idempotência, confirmação do servidor, deteção/resolução de conflitos, ordenação de operações dependentes, tratamento de falhas e reconciliação com a Rota Financeira. Não implementar sincronização otimista de operações financeiras sem essa especificação.
 - A recuperação da ligação deve atualizar os dados a partir do backend; não assumir que o evento online significa que o servidor está acessível.
 
-### Instalação, notificações e compatibilidade
+### Instalação e compatibilidade
 - Disponibilizar orientação de instalação contextual: usar o prompt nativo quando suportado e instruções específicas para iOS/Safari e navegadores sem prompt programático. Não insistir nem bloquear o uso web para quem não instalar.
-- Pedir permissão de notificações apenas após ação explícita e contexto compreensível do utilizador. Não pedir permissão no primeiro carregamento.
-- Web Push requer Service Worker, subscrição explícita e suporte do navegador/plataforma. Em iOS/iPadOS, considerar que notificações web push dependem de a aplicação estar adicionada ao ecrã inicial e de versões compatíveis do sistema.
-- O conteúdo de notificações financeiras deve minimizar dados sensíveis no ecrã bloqueado; preferir mensagens genéricas sem montantes, nomes de credores ou detalhes de transações.
 - Testar separadamente Android/Chrome, iOS/Safari (PWA instalada), Windows/Chrome ou Edge e macOS/Safari ou Chrome. Detetar capacidades em runtime e oferecer fallback; não presumir paridade entre plataformas.
 
 ### Critérios de aceitação PWA
@@ -403,7 +398,7 @@ A V1 deve ser concebida como uma PWA instalável, mantendo a aplicação web com
 #### Matriz de plataformas
 
 - **Android + Chrome estável atual:** instalação, abertura standalone, ícones, arranque offline do fallback estático, navegação online e atualização do Service Worker.
-- **iOS/iPadOS + Safari estável atual:** Adicionar ao ecrã principal, standalone, safe areas, retoma após suspensão, sessão expirada e recuperação de rede. Push só é considerado quando a plataforma suportar e a decisão de produto existir.
+- **iOS/iPadOS + Safari estável atual:** Adicionar ao ecrã principal, standalone, safe areas, retoma após suspensão, sessão expirada e recuperação de rede.
 - **Windows + Chrome/Edge estáveis atuais:** instalação quando suportada, standalone, atualização e atalho.
 - **macOS + Safari/Chrome estáveis atuais:** abertura, manifest, atualização e fallback; instalação apenas onde o sistema/browser disponibilizar.
 - A matriz de release regista versões mínimas dos sistemas/navegadores suportados. A compatibilidade contínua usa a versão estável atual e a versão anterior ainda suportada pelo fabricante. Testar em dispositivo físico iOS e Android antes de release; emulação não basta para declarar suporte completo.
@@ -420,14 +415,12 @@ A V1 deve ser concebida como uma PWA instalável, mantendo a aplicação web com
 - A recuperação da rede provoca leitura atual do backend; o evento online isolado não prova que o servidor está acessível.
 - A atualização do Service Worker não interrompe um formulário/operação em curso, não reenvia automaticamente um comando e não combina HTML novo com assets incompatíveis. Aplicar a nova versão num estado seguro, com fallback/recarga controlada.
 - Testar perda/recuperação de rede, sessão expirada, logout, isolamento entre utilizadores, cache, instalação e atualização.
-- Push não é requisito de aceitação da PWA base enquanto canais e parâmetros de lembretes não forem decididos. A ausência de suporte não compromete a funcionalidade web.
 
 ### Referências técnicas e benchmark Mobills
 - MDN — [Caching](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Caching), [Using Service Workers](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers), [Progressive Web Apps](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps), [Making PWAs installable](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable), [Best practices](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Best_practices) e [Offline and background operation](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation).
 - web.dev — [Progressive Web Apps](https://web.dev/learn/pwa/progressive-web-apps) e [Getting started](https://web.dev/learn/pwa/getting-started).
-- Mobills — [Como habilitar notificações do navegador?](https://ajuda.mobills.com.br/artigo/8317667219995-como-habilitar-notificacoes-do-navegador.html): a documentação confirma notificações do Mobills Web através das permissões do navegador.
 - Mobills — [Minhas transações não estão sincronizando](https://ajuda.mobills.com.br/artigo/360052096654-minhas-transacoes-nao-estao-sincronizando-o-que-devo-fazer.html): a documentação descreve a Web como base principal dos dados na nuvem e a necessidade de conectividade para sincronização; também alerta para risco de perda de registos locais ainda não sincronizados ao terminar sessão.
-- Limite da evidência: a documentação pública consultada do Mobills confirma notificações no navegador e uma arquitetura Web/mobile sincronizada, mas não confirma explicitamente que o Mobills Web seja uma PWA instalável nem documenta suporte offline completo. Não assumir essas capacidades sem evidência adicional.
+- Limite da evidência: a documentação pública consultada do Mobills descreve uma arquitetura Web/mobile sincronizada, mas não confirma explicitamente que o Mobills Web seja uma PWA instalável nem documenta suporte offline completo. Não assumir essas capacidades sem evidência adicional.
 - Valores armazenados numericamente, nunca como texto formatado.
 - Aplicar HALF UP / HALF AWAY FROM ZERO explicitamente no backend antes da persistência. Manter a precisão adicional apenas durante o cálculo, com testes de fronteira, sinais negativos e conservação de totais.
 - Backend calcula saldos, faturas e projeções.
@@ -456,13 +449,8 @@ Este documento mantém apenas a direção arquitetural: os relatórios usam a me
 A semântica funcional da Rota permanece em `02 — Regras financeiras`. A responsabilidade do read model, recomposição retroativa, consistência e materialização estão detalhadas em `07 — Dados e efeitos financeiros`.
 
 O backend devolve a sequência diária calculada; o frontend não recompõe saldos. Não manter snapshots de previsões como fonte de verdade.
-## Notificações e lembretes
-- A elegibilidade dos lembretes financeiros é determinada no backend a partir das operações registadas, das datas previstas/vencimentos e do saldo atualmente por liquidar. O frontend não deve reconstruir estes critérios.
-- O processamento deve considerar despesas e receitas pendentes, faturas de cartão com saldo em aberto, recorrências e prestações, conforme o âmbito funcional definido em 02 — Regras financeiras.
-- Pagamentos/recebimentos parciais atualizam o montante elegível; liquidação integral, cancelamento ou remoção da obrigação devem impedir o envio de lembretes futuros relativos à obrigação já resolvida/removida.
-- Movimentos realizados e transferências entre contas não são fontes de lembretes. Compras com cartão são tratadas através do saldo da fatura, sem duplicação.
-- A arquitetura deve permitir configurar canais, janela de antecedência, frequência e preferências por utilizador, mas não escolher nem implementar um canal ou calendário antes da respetiva decisão de produto.
-- A estratégia de agendamento, entrega, tentativas e idempotência será definida na consolidação técnica, após fechar canais e regras de envio.
+## Notificações
+Notificações e lembretes estão descontinuados e excluídos do âmbito da V1. Não existe módulo de domínio, serviço de elegibilidade, agendamento, fila, canal, entrega ou integração Push nesta versão. A descontinuação não altera operações, vencimentos, estados, saldos ou regras de liquidação.
 
 ## Qualidade
 Testes devem cobrir saldos, pagamentos parciais/múltiplos, recebimentos parciais/múltiplos, edição de valores e vencimentos após liquidações, exclusão de compromissos com preservação dos movimentos efetivos, reconfiguração e exclusão de planos parcelados com prestações pagas/parcialmente pagas, liquidações antecipadas e em atraso, recomposição retroativa de dias e meses anteriores, faturas, parcelamentos, estornos, recorrências, alterações e contratos de dados. Aproveitar os workflows de CI do Starter Kit como ponto de partida, validando-os após a adaptação para MUI.
