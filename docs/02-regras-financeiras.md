@@ -439,25 +439,8 @@ No primeiro cenário, os 80 € continuam projetados desde o vencimento. No segu
 
 A mesma regra deve ser testada com recebimentos, operações em atraso, liquidações integrais, vários pagamentos/recebimentos parciais e operações que atravessem limites de mês.
 
-## Lembretes financeiros — âmbito aprovado para a V1
-Os lembretes são determinados pelos compromissos financeiros registados no Orbe e pelo respetivo saldo ainda por liquidar. O sistema não deve presumir confirmação externa de pagamentos ou recebimentos; a elegibilidade resulta dos dados que o utilizador registou.
-
-Eventos elegíveis para lembrete:
-- Despesa pendente cuja data prevista/vencimento esteja dentro da janela de antecedência configurada, ou cuja data já tenha passado e continue por liquidar.
-- Receita pendente cuja data prevista esteja dentro da janela de antecedência configurada, ou cuja data já tenha passado e continue por receber.
-- Fatura de cartão com saldo por pagar cuja data de vencimento esteja dentro da janela de antecedência configurada, ou cuja data já tenha passado e continue em aberto.
-
-Regras de elegibilidade e cessação:
-- Só existe lembrete elegível enquanto a obrigação mantiver saldo em aberto superior a zero.
-- Um pagamento ou recebimento parcial reduz o valor pendente considerado nos lembretes; não elimina a obrigação enquanto existir saldo por liquidar.
-- A liquidação integral retira a operação da elegibilidade e impede novos lembretes relativos a essa obrigação.
-- Recorrências e prestações seguem a mesma regra, considerando cada ocorrência/prestação e o respetivo saldo ainda por liquidar.
-- Movimentos já realizados não geram lembretes.
-- Transferências entre contas não geram lembretes.
-- A compra com cartão não gera lembrete de pagamento à parte; o lembrete relacionado com cartão incide sobre a fatura e o seu saldo por pagar.
-
-A V1 não inclui lembretes promocionais, alertas genéricos de atividade ou notificações para cada alteração de movimento. A janela de antecedência, a frequência de repetição para obrigações vencidas, os canais de entrega e as preferências de ativação por utilizador continuam pendentes de decisão. Não assumir notificações push, e-mail, SMS ou notificações locais antes dessa decisão.
-
+## Notificações e lembretes — fora do âmbito da V1
+Notificações e lembretes estão descontinuados na V1. Não existe comportamento de apresentação ou entrega associado às operações financeiras. Esta exclusão não altera a data prevista/vencimento, o estado da obrigação, o saldo por liquidar, a elegibilidade para liquidação nem os efeitos financeiros definidos neste documento.
 ## Verificação histórica não bloqueante
 As fórmulas históricas de saldo e ajustes do Orbe anterior foram inventariadas na auditoria de compatibilidade. Só voltar a consultá-las se surgir uma divergência concreta entre os resultados esperados do Orbe V2 e um comportamento antigo; não as tratar como regras normativas nem reabrir as regras aprovadas neste documento.
 
