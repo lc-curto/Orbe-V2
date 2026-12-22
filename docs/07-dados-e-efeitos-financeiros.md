@@ -283,8 +283,10 @@ As invariantes funcionais são:
 - Uma obrigação/operação é apresentada como uma linha lógica; as suas liquidações são detalhadas dentro do detalhe, não como despesas/receitas independentes na listagem.
 - Transferência é apresentada como uma operação lógica única, não duas linhas independentes.
 - A listagem não expõe `account_effects` como movimentos técnicos.
+- Cada item da listagem inclui `group_date`, calculada pelo servidor: data prevista enquanto a obrigação estiver pendente ou parcialmente liquidada; data efetiva da última liquidação quando estiver integralmente liquidada.
+- O cliente agrupa visualmente os itens por `group_date`; não calcula a data de agrupamento nem reconstrói a situação financeira. Uma operação parcialmente liquidada permanece numa única linha, independentemente do número de liquidações.
 - O detalhe pode combinar compromisso, liquidações, estado derivado e ações permitidas para aquele tipo/estado.
-- Data prevista e data efetiva permanecem distintas.
+- Data prevista e data efetiva permanecem distintas; as datas efetivas individuais das liquidações continuam disponíveis no detalhe.
 - Filtros e estados devem corresponder estritamente aos aprovados em `03 — Interface` e `02 — Regras financeiras`.
 
 ### Cards e Invoices
