@@ -404,6 +404,8 @@ Regras do contrato:
 - A leitura do contexto de gestão do cartão deve permitir identificar se existe rascunho retomável e recuperar os dados necessários para continuar.
 - A confirmação valida integralmente a distribuição e reconciliação e promove todos os factos financeiros numa única transação. Falha implica rollback integral, mantendo o rascunho disponível.
 - A confirmação deve ser idempotente e impedir duas reconstruções iniciais confirmadas para o mesmo cartão.
+- O rascunho guarda apenas os dados e o progresso da reconstrução; a edição da configuração do cartão usa o comando normal de edição do cartão.
+- A reconstrução atua sobre uma fatura de cada vez. A navegação entre faturas atribuídas pode ser feita pelas setas dentro da Etapa 3 ou regressando à Etapa 2 para selecionar outra fatura. O rascunho preserva as alterações; não há confirmação individual por fatura.
 - Depois de confirmada, a reconstrução inicial não pode ser repetida; operações normais posteriores sobre compras, prestações e compromissos continuam a usar os respetivos comandos próprios.
 
 #### Reconstruir compras identificadas por fatura
@@ -498,7 +500,7 @@ Editar prestações selecionadas, destino e desconto, ou cancelar a antecipaçã
 Os contratos conceptuais abaixo identificam os campos funcionais aprovados. Rotas HTTP, nomes finais de DTOs/Resources e detalhes dos envelopes permanecem por fechar após auditoria do Starter Kit.
 
 - **Contas:** criar com `name`, `type` (BANK/CASH/WALLET), `show_on_dashboard` opcional (predefinição `true`) e, opcionalmente, `opening_balance.amount` + `opening_balance.effective_date`; se o saldo inicial for omitido, saldo calculado zero. Criar conta e abertura na mesma transação. Editar `name`, tipo e `show_on_dashboard` conforme regras de ciclo de vida; arquivar/desarquivar; encerrar sob as condições aprovadas; excluir definitivamente apenas sem histórico. Alterar `show_on_dashboard` não produz efeitos financeiros.
-- **Cartões:** criar/editar `name`, `credit_limit`, `closing_day`, `due_day`, `preferred_payment_account_id` obrigatório na criação e `brand` opcional; `is_default` é opcional. Os dias são inteiros de 1 a 31; se o mês não tiver o dia, usar o último dia válido. Na criação do cartão e quando a associação for alterada, a conta tem de pertencer ao utilizador e estar ativa. Se for arquivada depois, a referência é preservada, deixa de ser pré-selecionada e não impede editar outros campos do cartão; cada pagamento continua a poder usar outra conta ativa. No máximo um cartão pode ser padrão por utilizador. Encerrar; arquivar/desarquivar; excluir definitivamente apenas sem operações financeiras.
+- **Cartões:** criar/editar `name`, `credit_limit`, `closing_day`, `due_day`, `preferred_payment_account_id` opcional/anulável e `brand` opcional; `is_default` é opcional. Se `preferred_payment_account_id` for informado, a conta tem de pertencer ao utilizador e estar ativa. Sem conta preferencial, o cartão pode ser criado; no pagamento, o formulário exige a escolha de uma conta ativa. Se existir conta preferencial ativa, é pré-selecionada; cada pagamento pode usar outra conta ativa. Se a conta preferencial for arquivada depois, a referência é preservada, deixa de ser pré-selecionada e não impede editar outros campos do cartão. No máximo um cartão pode ser padrão por utilizador. Os dias são inteiros de 1 a 31; se o mês não tiver o dia, usar o último dia válido. Alterar fechamento/vencimento preserva o ciclo atual já iniciado e faturas fechadas; a nova configuração aplica-se apenas a ciclos ainda não iniciados. Encerrar; arquivar/desarquivar; excluir definitivamente apenas sem operações financeiras.
 - **Categorias:** criar/editar `name`, `icon_key` opcional, `type` (DESPESA/RECEITA), `nature` (FIXA/VARIÁVEL) e `parent_category_id` opcional. A subcategoria herda o tipo da categoria principal, mas tem natureza própria. Arquivar/reativar; excluir apenas sem movimentos associados; reclassificar movimentos individualmente ou em lote sem alterar efeitos.
 - **Perfil e preferências:** atualizar `display_name`, e-mail (com confirmação do novo endereço), moeda global, timezone IANA, aparência, visibilidade global dos valores e modo inicial de Transações. As preferências são por utilizador e sincronizadas; não criar preferências por conta. Valores monetários não são convertidos quando a moeda global muda.
 - **Segurança:** reutilizar os fluxos Fortify efetivamente disponíveis para palavra-passe, verificação de e-mail e 2FA; não inventar rotas próprias antes de auditar a versão do Starter Kit.
@@ -622,7 +624,7 @@ Detalhe de transferência:
 Responsabilidade: resumo do cartão, não saldo bancário.
 
 Campos da resposta (`data.cards[]`):
-- `id`, `name`, `brand` (opcional), `status`, `credit_limit`, `closing_day`, `due_day`, `is_default` e `preferred_payment_account`;
+- `id`, `name`, `brand` (opcional), `status`, `credit_limit`, `closing_day`, `due_day`, `is_default` e `preferred_payment_account` (nullable; null quando não existe conta preferencial ou quando não há conta preferencial ativa para pré-seleção);
 - `billed_outstanding_debt`: dívida faturada ainda em aberto;
 - `future_identified_commitments`: capital de prestações futuras identificadas ainda em dívida;
 - `future_unidentified_commitment`: montante agregado de compromissos futuros cuja origem ainda não foi identificada;
