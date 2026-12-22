@@ -229,7 +229,7 @@ A granularidade deve ser suficiente para localizar uma regra e testar a sua resp
 |---|---|---|
 | Identity & Preferences | Identidade, autenticação, perfil e preferências do utilizador | Regras de movimentos ou cálculos financeiros |
 | Accounts | Contas financeiras, ciclo de vida e saldo de abertura | Criar receitas/despesas para ajustar saldo |
-| Categories | Categorias, subcategorias, natureza e ciclo de vida | Alterar montantes ou efeitos financeiros |
+| Categories | Categorias independentes, natureza e ciclo de vida | Alterar montantes ou efeitos financeiros |
 | Operations | Compromissos de despesas/receitas e respetivo saldo por liquidar | Registar efeitos de conta sem uma liquidação |
 | Settlements | Liquidações parciais/múltiplas de operações comuns e prestações fora do cartão, com correções próprias | Gerir pagamentos de faturas de cartão |
 | Transfers | Transferências efetivas, atómicas, entre contas | Ser tratadas como receita/despesa ou planeamento futuro |
@@ -416,11 +416,11 @@ A V1 deve ser concebida como uma PWA instalável, mantendo a aplicação web com
 - A natureza fixa/variável do movimento deriva da categoria independente selecionada. Alterar a natureza de uma categoria atualiza a classificação analítica dos movimentos associados, incluindo os históricos, sem alterar efeitos financeiros.
 - A estrutura predefinida de categorias é criada uma única vez por utilizador. Não recriar automaticamente categorias que o utilizador tenha editado ou arquivado.
 - Categorias arquivadas não podem ser usadas em novas classificações. Os movimentos históricos mantêm as referências originais e continuam incluídos nos relatórios.
-- Arquivar uma categoria principal arquiva as subcategorias que estavam ativas; a reativação restaura apenas as subcategorias que estavam ativas antes. Subcategorias previamente arquivadas mantêm-se arquivadas.
+- Arquivar uma categoria impede a sua utilização em novos movimentos. A reativação volta a disponibilizá-la para novas classificações.
 - Deve existir pelo menos uma categoria ativa de cada tipo (DESPESA e RECEITA); não permitir arquivar ou excluir a última categoria ativa de cada tipo.
 - A exclusão definitiva exige ausência de movimentos associados. Nunca apagar movimentos por efeito de exclusão de categorias.
 - Reclassificar altera apenas a referência de categoria; não pode modificar valores, datas, contas, estados, liquidações ou efeitos financeiros.
-- Os read models devem agregar cada movimento uma única vez: movimentos diretamente associados à categoria principal mais movimentos associados às suas subcategorias. Devem permitir análise por tipo (DESPESA/RECEITA), natureza (FIXA/VARIÁVEL) e categoria, sem dupla contagem. Uma categoria principal pode agregar subcategorias de naturezas diferentes; a natureza do movimento é sempre a da categoria/subcategoria selecionada.
+- Os read models devem agregar cada movimento uma única vez por categoria independente, tipo (DESPESA/RECEITA) e natureza (FIXA/VARIÁVEL), sem dupla contagem.
 
 ## Relatórios e read models
 
