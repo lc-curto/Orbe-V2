@@ -604,6 +604,7 @@ Regras:
 - transferência é uma única linha lógica;
 - não mostrar efeitos de conta como movimentos técnicos;
 - distinguir data prevista e data efetiva;
+- pesquisa opcional `search`, texto livre aplicado exclusivamente à descrição; após normalização de espaços, uma pesquisa vazia equivale à ausência do parâmetro. A pesquisa é combinada com os restantes filtros sem os substituir; não pesquisa notas, etiquetas ou campos financeiros;
 - filtros: `status` com valor único `ALL`, `REALIZED` ou `PENDING`; `category_ids[]` e `account_ids[]` como coleções opcionais de IDs, cada uma com seleção múltipla; ausência/vazio significa sem restrição e não se combina com uma opção especial «Todas» no payload; `date_from` e `date_to` são opcionais e devem ser enviados em conjunto quando o filtro de período estiver ativo, como datas civis `YYYY-MM-DD`, com `date_from <= date_to`. O backend valida propriedade, compatibilidade e elegibilidade dos IDs, aplica todos os critérios em conjunto (AND entre dimensões e OR dentro de cada coleção) e devolve os filtros efetivamente aplicados em `meta.applied_filters`.
 
 Detalhe de operação (`data.operation`):
