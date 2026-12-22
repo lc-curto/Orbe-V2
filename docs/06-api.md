@@ -675,26 +675,83 @@ Todos os payloads de lista declaram contexto temporal, ordenação, filtros apli
 
 ### 6. Financial Route — Rota Financeira
 
-Responsabilidade: sequência diária consolidada calculada no backend.
+Responsabilidade: fornecer à área Transações, no modo Rota Financeira, a sequência diária consolidada calculada pelo backend. Este contrato é um read model da Web V1 com Inertia; não cria uma API REST paralela.
 
-Resposta conceptual:
-- moeda;
-- data de início e fim do horizonte;
-- saldo inicial na data de referência;
-- meses[]: ano/mês, saldo inicial, saldo final e dias[];
-- cada dia: data, saldo projetado, entradas previstas, saídas previstas, efeitos efetivos e identificadores de origem necessários ao detalhe.
+#### Resposta de leitura — `data`
 
-Semântica:
-- saldo consolidado inclui apenas contas ativas BANK/CASH/WALLET;
-- efeitos efetivos aparecem na data efetiva;
-- saldo por liquidar permanece projetado na data original;
-- liquidação tardia recompõe retroativamente dias afetados;
-- transferências são neutras no consolidado;
-- compras de cartão afetam a Rota pelas faturas;
-- o cliente não recompõe nem acumula saldos;
-- indisponibilidade de cálculo é explícita; nunca substituir por zero.
+A resposta disponível contém os seguintes campos:
 
-O horizonte e a navegação mensal respeitam `02` e `03`. A API devolve a sequência diária já calculada.
+| Campo | Tipo | Semântica |
+|---|---|---|
+| `status` | `AVAILABLE` | Indica que a sequência foi calculada com segurança. |
+| `currency` | string | Código da moeda global do utilizador. |
+| `as_of` | data civil `YYYY-MM-DD` | Data de referência da situação financeira conhecida no cálculo. |
+| `horizon_start` | data civil `YYYY-MM-DD` | Primeiro dia incluído na sequência devolvida. |
+| `horizon_end` | data civil `YYYY-MM-DD` | Último dia incluído na sequência devolvida. |
+| `opening_balance` | string decimal | Saldo consolidado efetivamente disponível na referência que inicia a projeção. |
+| `months[]` | array | Meses abrangidos pelo horizonte, por ordem cronológica. |
+
+Cada elemento de `months[]` contém:
+
+| Campo | Tipo | Semântica |
+|---|---|---|
+| `year` | integer | Ano civil do mês. |
+| `month` | integer | Mês civil, de 1 a 12. |
+| `opening_balance` | string decimal | Saldo consolidado no início do segmento mensal devolvido. |
+| `closing_balance` | string decimal | Saldo consolidado no final do segmento mensal devolvido. |
+| `days[]` | array | Todos os dias civis incluídos nesse mês e dentro do horizonte solicitado, por ordem cronológica. |
+
+Cada elemento de `days[]` contém:
+
+| Campo | Tipo | Semântica |
+|---|---|---|
+| `date` | data civil `YYYY-MM-DD` | Dia a que os efeitos e o saldo final pertencem. |
+| `opening_balance` | string decimal | Saldo consolidado transportado do dia anterior ou saldo de referência no primeiro dia. |
+| `increases` | string decimal | Soma dos efeitos que aumentam o consolidado nesse dia. |
+| `decreases` | string decimal | Soma dos efeitos que reduzem o consolidado nesse dia, apresentada como valor positivo. |
+| `closing_balance` | string decimal | Saldo consolidado acumulado no final do dia. |
+| `effects[]` | array | Efeitos financeiros atribuídos ao dia e necessários ao detalhe dos movimentos. |
+
+Cada elemento de `effects[]` contém:
+
+| Campo | Tipo | Semântica |
+|---|---|---|
+| `source_type` | string | Tipo da origem financeira, por exemplo operação, prestação, ocorrência de recorrência, fatura ou saldo de abertura. |
+| `source_id` | string | Identificador da origem, autorizado no servidor para o utilizador autenticado. |
+| `effect_type` | string | Tipo do efeito de origem, incluindo `ACCOUNT_OPENING_BALANCE` quando aplicável. |
+| `description` | string | Descrição apresentada na linha do movimento. |
+| `amount` | string decimal | Valor do efeito atribuído exclusivamente a este dia. |
+| `direction` | `INCREASE` ou `DECREASE` | Direção do efeito no saldo consolidado. |
+| `recognition` | `REALIZED` ou `PROJECTED` | Distingue efeito efetivo de efeito ainda projetado. |
+| `settlement_status` | `SETTLED`, `PENDING` ou `PARTIAL` | Estado de liquidação da unidade operacional representada. |
+| `planned_date` | data civil ou null | Data original prevista/vencimento, quando aplicável. |
+| `effective_date` | data civil ou null | Data efetiva do efeito, quando realizado. |
+| `overdue_days` | integer ou null | Dias de atraso quando a obrigação mantém saldo em aberto e está vencida; caso contrário null. |
+
+Os campos financeiros são sempre strings decimais com duas casas. IDs são strings. Datas financeiras são datas civis, não timestamps UTC. Campos não aplicáveis são devolvidos como `null`, não como datas ou valores fictícios.
+
+#### Indisponibilidade
+
+Quando não for possível calcular a sequência completa com segurança, a leitura devolve estado explícito `UNAVAILABLE`, uma mensagem curta adequada à interface e não apresenta `opening_balance`, meses, dias ou saldos parciais como se fossem atuais. A indisponibilidade não é representada por saldo zero nem por uma sequência incompleta. O formato de erro/transporte segue as convenções gerais deste documento; não se cria um envelope financeiro alternativo.
+
+#### Regras de composição e consistência
+
+- O consolidado inclui apenas contas ativas BANK/CASH/WALLET; contas arquivadas e cartões de crédito não contribuem para o saldo consolidado.
+- Obrigações e valores a receber ainda não liquidados continuam projetados mesmo que a conta anteriormente utilizada tenha sido arquivada.
+- Efeitos efetivos são atribuídos à respetiva data efetiva. Apenas o saldo ainda não liquidado permanece projetado na data original prevista/vencimento.
+- Liquidações parciais e múltiplas são representadas pelo efeito efetivo de cada liquidação e pelo saldo residual projetado na data original. O mesmo valor não pode aparecer simultaneamente como realizado e projetado.
+- Uma liquidação tardia exige recomposição retroativa dos dias afetados: retirar da data prevista a parcela liquidada e atribuí-la apenas à data efetiva.
+- Alterações ou remoções de liquidações, valores, vencimentos, prestações, recorrências, faturas, créditos ou saldo de abertura recompõem todos os dias dependentes.
+- Transferências não produzem efeitos no consolidado e não aparecem em `effects[]` como entrada ou saída.
+- Compras com cartão afetam a Rota através das obrigações das faturas, não diretamente na data da compra. Pagamentos de fatura produzem o efeito efetivo na conta e data registadas.
+- O saldo de abertura é um efeito `INCREASE` do tipo `ACCOUNT_OPENING_BALANCE`; não é receita e não pode ser contado duas vezes quando já incorporado no saldo efetivo de referência.
+- `increases` e `decreases` correspondem à soma dos efeitos do dia por direção. `closing_balance` é o saldo consolidado acumulado ao final desse dia, incluindo o saldo transportado. Dias sem efeitos têm ambas as somas a zero e mantêm o saldo do dia anterior; a interface pode ocultá-los sem alterar os cálculos.
+- A soma dos efeitos e os saldos devolvidos devem reconciliar entre dia, mês e horizonte. O cliente apresenta os valores recebidos e não recompõe nem acumula saldos.
+- A sequência devolvida inclui todos os dias civis do horizonte, mesmo quando não existem efeitos num dia. O controlo «Só dias com lançamentos» é exclusivamente de apresentação.
+- A seleção de mês, o horizonte configurável (1 a 24 meses, padrão 24) e a navegação respeitam as decisões de `02` e `03`. O servidor limita a sequência ao horizonte solicitado; cada mês contém apenas os dias abrangidos.
+- Os identificadores de origem permitem abrir os detalhes consultivos definidos em `03`; o detalhe deve ser autorizado no servidor e devolver apenas os campos aplicáveis à origem. O read model não concede ações de mutação na Rota.
+
+Este contrato formaliza a resposta de leitura sem criar estados financeiros, efeitos ou regras de cálculo novos.
 
 ### 7. Dashboard — Principal
 
