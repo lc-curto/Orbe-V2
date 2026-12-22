@@ -388,6 +388,19 @@ A consulta dos movimentos de um dia utiliza apenas três filtros: **Todos**, **E
 - **Saídas:** apresenta os efeitos que reduzem o saldo consolidado.
 - A classificação é determinada pela direção do efeito sobre o saldo consolidado, e não pela natureza da operação (RECEITA/DESPESA).
 - O saldo inicial de uma conta, registado como `ACCOUNT_OPENING_BALANCE` com efeito `INCREASE`, é apresentado como **Entrada**, nunca como receita.
+
+#### Apresentação dos movimentos e estados
+
+A lista do detalhe do dia mantém a composição visual de linhas compactas: ícone identificador à esquerda; descrição e informação secundária; valor alinhado à direita; indicador circular de estado imediatamente abaixo do valor. A referência visual própria do Orbe está registada em `docs/referencias/interface/rota-financeira/Resumo financeiro diário em modo escuro.png`.
+
+- Os filtros são exclusivamente **Todos**, **Entradas** e **Saídas**, conforme a direção do efeito no saldo consolidado. Não apresentar filtros por receitas/despesas, fixas/variáveis ou outras classificações.
+- O valor de cada linha corresponde apenas ao efeito financeiro atribuído àquele dia, não necessariamente ao valor total da operação ou obrigação.
+- O indicador circular representa o estado de liquidação da obrigação de origem, com a mesma convenção visual transversal: **verde (check)** para integralmente liquidada; **vermelho (pin)** para sem liquidação efetiva, ainda projetada; **amarelo (relógio)** para parcialmente liquidada, com saldo em aberto.
+- A convenção aplica-se aos movimentos de despesas e receitas, ocorrências de recorrência, prestações de planos parcelados fora do cartão e faturas de cartão, respeitando a respetiva unidade operacional. Nas prestações, o estado é o da prestação individual; nas recorrências, o da ocorrência; nas faturas, o estado visual é derivado dos pagamentos e do saldo em aberto. Não criar um novo estado financeiro «Parcialmente paga» para faturas.
+- A situação de atraso é independente do estado de liquidação. Quando existir saldo em aberto após o vencimento, apresentar uma etiqueta textual complementar **«Em atraso · X dias»** junto à descrição/informação secundária. A etiqueta não altera a cor nem o significado do indicador circular.
+- Uma obrigação parcialmente liquidada e vencida mantém o indicador amarelo e apresenta também a etiqueta de atraso. O valor projetado na Rota continua a ser apenas o saldo em aberto, associado à data original de vencimento, segundo as regras financeiras aprovadas.
+- O rodapé apresenta **Saldo do dia**, correspondente ao saldo consolidado acumulado no final desse dia, incluindo o saldo transportado dos dias anteriores. Não apresentar «Total do dia», nem somar apenas os movimentos visíveis como se fossem um total autónomo.
+- Os indicadores e etiquetas são elementos de apresentação de estados derivados dos dados financeiros; não criam estados, liquidações ou efeitos financeiros novos.
 - Recebimentos efetivos e valores projetados que aumentem o saldo são apresentados como **Entradas**; pagamentos efetivos e valores projetados que reduzam o saldo são apresentados como **Saídas**, respeitando as respetivas datas efetivas ou previstas.
 - Transferências entre contas não são classificadas como entradas ou saídas neste detalhe, porque as duas pernas são neutras no saldo consolidado.
 - Os filtros alteram apenas a coleção apresentada. Não alteram os valores da Rota, os saldos diários nem os registos financeiros.
