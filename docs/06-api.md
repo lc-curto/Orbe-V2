@@ -32,7 +32,7 @@ A semântica dos comandos, os formatos dos payloads e os read models V1 estão d
 - Representar categorias com tipo obrigatório DESPESA/RECEITA, natureza obrigatória FIXA/VARIÁVEL, referência opcional à categoria principal para subcategorias e estado ativo/arquivado; limitar a hierarquia a um nível. A natureza é definida independentemente em cada categoria principal e subcategoria.
 - Exigir uma categoria ativa em todos os novos movimentos de despesa/receita. A API deve rejeitar categoria ausente, nula, arquivada ou incompatível com o tipo do movimento. Não existe categoria de sistema «Sem categoria» nem associação automática de fallback. Transferências não recebem categoria.
 - A estrutura predefinida de categorias deve ser criada uma única vez por utilizador e não ser reposta automaticamente após personalização.
-- A natureza fixa/variável do movimento deriva da categoria/subcategoria selecionada. Atualizar a natureza de uma categoria altera a classificação analítica dos movimentos associados, incluindo históricos, sem alterar valores, datas, contas, estados, liquidações ou efeitos financeiros.
+- A natureza fixa/variável do movimento deriva da categoria selecionada. Atualizar a natureza de uma categoria altera a classificação analítica dos movimentos associados, incluindo históricos, sem alterar valores, datas, contas, estados, liquidações ou efeitos financeiros.
 - Ao arquivar uma categoria principal, arquivar as subcategorias ativas e preservar quais estavam previamente arquivadas, para que a reativação da principal restaure apenas as subcategorias anteriormente ativas.
 - Garantir que existe pelo menos uma categoria ativa de cada tipo (DESPESA e RECEITA); rejeitar operações de arquivamento ou exclusão que deixem um dos tipos sem categorias ativas.
 - A exclusão de uma categoria/subcategoria exige ausência de movimentos associados; a exclusão nunca pode eliminar movimentos. Suportar reclassificação sem alteração dos valores, datas, contas, estados, liquidações ou efeitos financeiros.
@@ -663,7 +663,7 @@ Os campos seguintes fecham a forma externa dos read models restantes. São campo
 - **Fatura:** `data.invoice` inclui cartão, ciclo, fecho, vencimento, estado, bruto, créditos aplicados, total pago e saldo em aberto; `data.items[]` identifica compras/prestações/saldos anteriores; `data.payments[]` identifica pagamento/alocação; `data.reversals[]` liga cada reversão ao pagamento; `data.credits[]` identifica origem e aplicação. Não expor crédito como compra nem pagamento como despesa.
 - **Dashboard:** `data` contém apenas blocos/indicadores já definidos em 01 e 03, com contexto temporal por bloco e referências de drill-down.
 - **Relatórios:** `data.period`, `data.report_type`, `data.totals`, `data.time_series[]`, `data.category_breakdown[]` e referências/contagens de origem. Cada movimento contribui uma vez; Despesas/Receitas usam valores realizados; o comparativo é analítico.
-- **Categorias:** `data.expenses[]` e `data.incomes[]`, cada categoria com `id`, `name`, `icon_key`, `nature`, `status` e `children[]`. Categorias arquivadas não aparecem nos seletores de novos movimentos.
+- **Categorias:** `data.expenses[]` e `data.incomes[]`, cada categoria com `id`, `name`, `icon_key`, `nature` e `status`, sem `children`. Categorias arquivadas não aparecem nos seletores de novos movimentos.
 - **Perfil e preferências:** `data.profile` contém `display_name`, `email` e `email_verified`; `data.preferences` contém moeda global, timezone IANA, aparência, visibilidade e modo inicial de Transações. Estado e operações de 2FA são obtidos do Fortify, não duplicados neste recurso.
 
 Todos os payloads de lista declaram contexto temporal, ordenação, filtros aplicados e cursor. Os campos financeiros continuam strings decimais. Os identificadores de detalhe são sempre autorizados no servidor.
@@ -726,21 +726,20 @@ Regras:
 
 ### 9. Categories — gestão de categorias
 
-Responsabilidade: carregar a estrutura de categorias para gestão e seleção nos formulários.
+Responsabilidade: carregar categorias independentes para gestão e seleção nos formulários.
 
 Campos da resposta:
 - áreas separadas DESPESA e RECEITA;
-- categorias principais: id, nome, icon_key, natureza, estado;
-- subcategorias: id, nome, icon_key, natureza, estado e parent_category_id;
-- metadados para identificar categorias arquivadas e subcategorias que estavam ativas antes do arquivamento da categoria principal;
+- categorias independentes: id, nome, icon_key, tipo, natureza e estado;
 - referência/contagem de movimentos associados apenas quando necessária para habilitar/desabilitar exclusão e reclassificação.
 
 Regras:
-- uma subcategoria pertence a categoria principal do mesmo utilizador e tipo;
-- a profundidade máxima é um nível;
-- cada categoria/subcategoria tem natureza própria;
+- cada categoria pertence ao utilizador e a uma única área/tipo;
+- não existe parent_category_id, categoria principal, subcategoria ou hierarquia;
 - categorias arquivadas não entram em seletores de novos movimentos, mas permanecem na gestão e nos relatórios históricos;
-- reclassificação muda apenas a categoria, nunca efeitos financeiros;
+- deve existir pelo menos uma categoria ativa em cada área;
+- reclassificação individual ou em lote muda apenas a categoria, nunca efeitos financeiros;
+- exclusão definitiva apenas sem movimentos associados;
 - não criar filtros ou estatísticas adicionais sem aprovação.
 
 ### 10. Profile and Preferences — perfil e preferências
