@@ -131,34 +131,55 @@ A captura do Mobills mostra a opção «Incluir na tela inicial» no detalhe e n
 
 Esta interpretação é uma inferência de produto baseada na opção observada e na regra já aprovada de que todas as contas ativas elegíveis integram o consolidado. Não reproduz a lógica interna do Mobills.
 
-#### Ações da lista e do detalhe de contas — inferência
+#### Listagem de contas
 
-A partir das capturas disponíveis e das regras de ciclo de vida já definidas, a interface deve manter as ações no contexto da conta, sem depender de um menu cuja lista completa de opções não foi possível observar:
+- A página apresenta um resumo consolidado no topo com **Saldo atual** e **Saldo previsto**.
+- O saldo atual consolidado corresponde aos saldos efetivos das contas ativas elegíveis e não muda quando o utilizador navega entre meses.
+- O saldo previsto é exclusivamente consolidado. Corresponde à projeção da Rota Financeira até ao final do mês selecionado. O seletor de mês altera o horizonte temporal dessa projeção; não altera os saldos atuais nem cria uma fotografia histórica.
+- A projeção não é recalculada na interface nem implementada por uma lógica paralela. A página reutiliza a projeção consolidada da Rota Financeira para o horizonte selecionado.
+- A lista principal apresenta apenas contas ativas, ordenadas alfabeticamente pelo nome. A V1 não disponibiliza reordenação manual.
+- Cada linha apresenta identificação (ícone/tipo e nome) e apenas o saldo atual individual. Não apresenta saldo previsto individual, porque obrigações e valores a receber pendentes não estão associados antecipadamente a uma conta; a conta só é identificada na liquidação efetiva.
+- Tocar numa conta abre o detalhe. Ações destrutivas não ficam expostas diretamente na linha.
+- Disponibilizar acesso separado às contas arquivadas. Contas encerradas são consultáveis numa vista histórica, sem disponibilidade para novas operações.
+- Cartões de crédito não aparecem nesta página.
 
-- Na lista, tocar numa conta abre o respetivo detalhe. A lista mantém apenas identificação, saldo atual e, quando aplicável, saldo previsto; ações destrutivas não ficam expostas diretamente na linha.
-- No detalhe, disponibilizar «Editar conta» e «Reajustar saldo» quando aplicáveis.
-- «Reajustar saldo» conduz à edição do registo de abertura (ACCOUNT_OPENING_BALANCE), com valor e data de referência; não cria uma receita ou despesa comum.
+#### Detalhe da conta
+
+- Apresentar nome, tipo, estado, saldo atual e informações de abertura quando existirem: valor e data do lançamento ACCOUNT_OPENING_BALANCE.
+- Disponibilizar «Reajustar saldo» como botão visível junto ao saldo atual, fora do menu de opções.
+- A ação abre um formulário específico para corrigir o valor e/ou a data efetiva do registo original ACCOUNT_OPENING_BALANCE, ou removê-lo quando aplicável. Não permite editar diretamente o saldo calculado nem cria movimentos compensatórios.
+- A confirmação informa que os saldos afetados e a Rota Financeira serão recalculados. Os restantes movimentos e efeitos efetivos permanecem intactos.
+- Apresentar três indicadores de histórico: **Receitas**, **Despesas** e **Transferências**. Contar apenas movimentos efetivos associados à conta, sem contar o saldo de abertura como receita. Cada indicador abre Movimentos com contexto da conta e tipo correspondente, preservando os filtros aplicados.
+- Apresentar a preferência «Mostrar na Principal», editável no detalhe. Esta preferência altera apenas a apresentação na Principal.
+- O detalhe disponibiliza «Editar conta» e as ações de ciclo de vida permitidas pelo backend.
+
+#### Ações da lista e do detalhe — inferência
+
 - Disponibilizar «Arquivar» para contas ativas e «Desarquivar» para contas arquivadas.
-- «Encerrar» só aparece quando os critérios de saldo zero e ausência de operações pendentes estão satisfeitos.
+- «Encerrar» só aparece quando os critérios de saldo zero e ausência de operações pendentes explicitamente dependentes da conta estão satisfeitos.
 - «Excluir definitivamente» só aparece quando não existe histórico financeiro associado.
-- Ações indisponíveis não devem ser apresentadas como executáveis. Quando relevante, explicar no detalhe o critério que impede a ação.
+- Ações indisponíveis não devem ser apresentadas como executáveis. Quando relevante, explicar o critério que impede a ação.
 - Não inferir nem reproduzir opções do menu Mobills que não estejam legíveis nas capturas.
 
-Estas ações decorrem das regras de contas já definidas neste documento; a sua organização visual é uma inferência para fechar o fluxo sem exigir acesso a uma conta Mobills.
-### Criar/editar conta
+#### Criar/editar conta
 
-- Campos: nome/descrição e tipo (BANK, CASH ou WALLET). No fluxo de criação, disponibilizar saldo inicial opcional e data de referência; ao confirmar, criar o registo de abertura correspondente, sem guardar saldo na conta como valor editável.
-- Saldo inicial omitido equivale a zero. A edição posterior do saldo inicial é feita exclusivamente pela ação própria `ACCOUNT_OPENING_BALANCE` no detalhe da conta.
-- Não apresentar opção para excluir uma conta ativa do saldo consolidado. Todas as contas ativas elegíveis integram automaticamente o consolidado.
+- Campos: nome e tipo (BANK, CASH ou WALLET). Disponibilizar «Mostrar na Principal», com predefinição true.
+- Na criação, disponibilizar saldo inicial opcional. Se for informado, exigir valor e data efetiva; a data é preenchida inicialmente com a data atual, mas permanece editável. Se o saldo inicial for omitido, a conta começa com saldo calculado zero e não solicita data.
+- Criar a conta e o respetivo lançamento ACCOUNT_OPENING_BALANCE na mesma operação. Não guardar saldo editável na entidade Account.
+- Na edição, permitir alterar nome, tipo e show_on_dashboard; não incluir campos de saldo inicial. A correção do saldo inicial é exclusiva da ação «Reajustar saldo».
 - Não apresentar seleção de banco/instituição, integração bancária, importação, cor personalizada ou notificação de adição rápida na V1.
+- Não apresentar opção para excluir uma conta ativa do saldo consolidado. Todas as contas ativas elegíveis integram automaticamente o consolidado.
 
-- A lista principal apresenta as contas ativas e disponibiliza acesso às contas arquivadas.
-- Arquivar está disponível independentemente do saldo ou da existência de operações pendentes. A confirmação informa que a conta sai da lista principal e que o seu saldo deixa de integrar o saldo consolidado e a Rota Financeira. O histórico e o saldo próprio permanecem preservados.
-- O utilizador pode consultar contas arquivadas e desarquivá-las. Operações pendentes e valores a receber continuam acessíveis e permanecem na Rota Financeira; o arquivo não os cancela nem altera os seus valores ou datas previstas. Ao registar uma liquidação, o utilizador escolhe uma conta ativa.
-- Uma conta arquivada não pode ser escolhida para novas operações nem para novas liquidações. Pode ser desarquivada para voltar a estar disponível.
-- Encerrar exige saldo calculado igual a zero e ausência de operações pendentes que ainda dependam da conta. Se existir saldo, a interface deve orientar o registo da movimentação real correspondente, sem criar um ajuste automático. O encerramento preserva o histórico e impede novas operações.
-- Excluir definitivamente só está disponível quando não existe qualquer histórico financeiro associado. Contas com histórico devem ser arquivadas ou encerradas, nunca eliminadas.
+#### Estados e navegação da gestão de contas
 
+- A lista principal apresenta contas ativas por ordem alfabética e acesso separado às contas arquivadas.
+- Contas arquivadas mantêm histórico e saldo próprio, mas não integram o consolidado nem a Rota enquanto arquivadas; podem ser consultadas e desarquivadas.
+- Contas encerradas permanecem consultáveis no histórico e não podem ser usadas em novas operações.
+- Sem contas ativas, apresentar estado vazio com acesso à criação e às contas arquivadas.
+- Carregamento, erro e vazio são estados distintos; não apresentar zeros fictícios nem dados antigos como atuais.
+- A confirmação de arquivamento explica que a conta sai da lista principal e deixa de integrar o consolidado e a Rota. O arquivamento não cancela obrigações pendentes.
+- O encerramento exige saldo calculado zero e ausência de operações pendentes dependentes da conta. Não criar ajustes ou transferências automáticos.
+- A exclusão definitiva só é permitida sem qualquer histórico financeiro.
 ## Mais — estrutura aprovada para a V1
 A área Mais apresenta entradas organizadas em três grupos, sem uma lista única e sem níveis adicionais desnecessários:
 
