@@ -234,6 +234,7 @@ Para cada read model:
 - fixture mínima e fixture com múltiplos utilizadores;
 - comparação do resultado com cálculo de referência independente;
 - paginação sem duplicar/omitir registos em datas iguais;
+- exclusão de transferência: a confirmação remove a operação lógica inteira, recalcula os efeitos das duas contas atomicamente e não permite remover uma única perna; cancelamento da confirmação não altera dados nem saldos;
 - filtros permitidos e rejeição de filtros não previstos; na página Transações, apenas Todos, Realizados e Pendentes; pesquisa opcional limitada à descrição, pesquisa vazia equivalente à ausência, combinação da pesquisa com filtros ativos e limpeza da pesquisa sem perder filtros; verificar agrupamento por `group_date` devolvida pelo servidor: pendentes e parcialmente liquidadas usam a data prevista, integralmente liquidadas usam a data da última liquidação; verificar que liquidações múltiplas não criam linhas autónomas e que a data do grupo muda corretamente quando a última liquidação é registada, corrigida ou removida;
 - drill-down preserva período e agrupamento;
 - alteração de origem invalida/recompõe todos os contextos afetados;
