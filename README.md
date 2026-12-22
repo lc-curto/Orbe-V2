@@ -4,9 +4,9 @@ Aplicação de gestão de finanças pessoais. Este repositório mantém a especi
 
 ## Estado atual
 - **Fase 6 — Arquitetura e API: concluída documentalmente em 20/12/2026.**
-- **Fase 7 — Auditoria final da documentação: concluída documentalmente em 20/12/2026.**
+- **Fase 7 — Auditoria final da documentação: concluída documentalmente em 22/12/2026**, após auditoria complementar das interfaces secundárias, formalização de Relatórios, descontinuação de Notificações e fecho das regras de identificação de compras passadas na reconstrução de cartões.
 - Próxima etapa: aguardar autorização expressa para criar a fundação; a implementação funcional ainda não começou e permanece bloqueada.
-- A conclusão da Fase 6 fecha especificações e critérios; não afirma que existam migrations, aplicação Laravel gerada, testes MySQL/CI ou rotas executadas.
+- A conclusão das Fases 6 e 7 é documental; não afirma que existam migrations, aplicação Laravel gerada, testes MySQL/CI ou rotas executadas.
 - A documentação é a fonte de verdade para decisões de produto, regras, interface, arquitetura, estado do projeto e API.
 ## Documentos oficiais
 
