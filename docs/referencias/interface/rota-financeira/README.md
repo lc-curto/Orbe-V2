@@ -26,7 +26,7 @@ Captura do Mobills utilizada como referência visual para a apresentação do de
 
 Referência visual própria do Orbe V2 para a alternância entre os dois modos da mesma área. Orienta o switch deslizante animado, os estados «Transações» e «Rota» e a apresentação visual da transição entre as experiências.
 
-![Transações e Rota Financeira no Orbe](Transações e Rota Financeira no Orbe.png)
+![Transações e Rota Financeira no Orbe](Transações%20e%20Rota%20Financeira%20no%20Orbe.png)
 
 ## Âmbito e interpretação
 
@@ -34,4 +34,4 @@ A primeira imagem é uma proposta funcional do Orbe V2, não uma captura do Mobi
 
 As capturas servem para estudar hierarquia visual, organização e fluxos observáveis. Não aprovam automaticamente funcionalidades do Mobills para o Orbe V2. As decisões e regras do Orbe V2 em `docs/01-produto.md`, `docs/02-regras-financeiras.md` e `docs/03-interface.md` prevalecem sempre.
 
-O âmbito visual desta recolha é mobile/tablet. A experiência desktop será desenhada de forma independente.
+O âmbito visual desta recolha é mobile/tablet. A experiência desktop será desenhada de forma independente
