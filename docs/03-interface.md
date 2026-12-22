@@ -280,7 +280,7 @@ Disponibilizar três relatórios predefinidos, sem construtor livre:
 
 **Comportamento comum**
 - Permitir selecionar um período e filtrar/agrupar por categoria independente e natureza Fixa/Variável, quando aplicável. Categorias não têm subcategorias nem hierarquia.
-- Despesas e Receitas apresentam totais realizados, evolução temporal mensal e distribuição por categoria. O período inicial predefinido ainda não está decidido e não deve ser fixado por inferência.
+- Despesas e Receitas apresentam totais realizados, evolução temporal mensal e distribuição por categoria. Ao abrir qualquer relatório, apresentar por predefinição o mês civil atual, permitindo ao utilizador alterar livremente o período de análise.
 - Receitas versus Despesas compara os totais realizados agrupados por mês e apresenta receitas menos despesas como diferença analítica do período.
 - Permitir abrir os movimentos que compõem qualquer total ou agrupamento, mantendo período, relatório, categoria/natureza e filtros selecionados. O destino deve apresentar apenas os movimentos que compõem o valor selecionado; regressar ao relatório preserva o contexto.
 - Registos associados a categorias arquivadas continuam incluídos nos relatórios históricos.
