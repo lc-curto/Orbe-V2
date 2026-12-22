@@ -414,14 +414,15 @@ Regras do contrato:
 
 Intenção: identificar opcionalmente a origem de parte da obrigação agregada de uma fatura, sem aumentar o seu total.
 
-O comando atua sobre uma fatura de cada vez e pode ser repetido independentemente para outras faturas. Permite adicionar compras anteriores identificadas, à vista ou parceladas, com os dados conhecidos. O servidor valida que:
+O comando atua sobre uma fatura de cada vez e pode ser repetido independentemente para outras faturas. Permite identificar exclusivamente compras passadas anteriores à data de registo do cartão, à vista ou parceladas, com os dados conhecidos. Não permite registar compras novas nem alterar diretamente o saldo anterior não identificado. O servidor valida que:
 - a soma das compras identificadas não excede a obrigação faturada atribuída;
 - cada compra identificada substitui igual montante do saldo agregado não identificado, em vez de criar dívida adicional;
-- numa compra parcelada, prestações anteriores à prestação de referência são apenas informativas e não criam obrigações nem movimentos;
+- a compra identificada tem de ser anterior à data de registo do cartão e já estar representada na dívida inicial distribuída; não pode aumentar o total comprometido reconstruído;
+- numa compra parcelada, prestações anteriores à prestação de referência são apenas informativas e não criam obrigações nem movimentos; as prestações seguintes são associadas aos ciclos/faturas correspondentes, incluindo ciclos atuais e futuros;
 - a prestação de referência entra pelo valor ainda em dívida e as prestações futuras são associadas aos ciclos correspondentes;
 - os valores futuros revistos preservam o total do plano e não duplicam compromissos já registados.
 
-O remanescente permanece como saldo anterior não identificado na fatura. Todos os valores continuam pendentes; não aceitar pagamentos históricos. O comando de identificação pode ser utilizado depois da confirmação da reconstrução inicial, no contexto normal da fatura, sem reabrir a reconstrução. Cada compra identificada substitui igual montante do saldo não identificado, com validação sob lock e atualização atómica; o remanescente continua agregado à mesma fatura.
+O remanescente permanece como saldo anterior não identificado na fatura. Todos os valores continuam pendentes; não aceitar pagamentos históricos. A identificação de uma compra parcelada pode criar/associar prestações nos ciclos atuais e futuros, substituindo apenas a parcela correspondente do saldo agregado e preservando o total da obrigação. O comando de identificação pode ser utilizado depois da confirmação da reconstrução inicial, no contexto normal da fatura, sem reabrir a reconstrução. Cada compra identificada substitui igual montante do saldo não identificado, com validação sob lock e atualização atómica; o remanescente continua agregado à mesma fatura.
 
 #### Registar compromisso futuro não identificado
 
