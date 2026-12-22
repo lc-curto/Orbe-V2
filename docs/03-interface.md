@@ -38,7 +38,7 @@ Em Mais → Configurações → Preferências estarão disponíveis:
 - **Moeda principal:** permite alterar a moeda global escolhida no onboarding. A alteração muda a apresentação dos montantes, sem conversão cambial nem recálculo dos valores armazenados. Não existe seleção de moeda por conta.
 - **Fuso horário:** apresenta o fuso detetado automaticamente no primeiro acesso (por exemplo, `Europe/Lisbon`) e permite selecioná-lo manualmente através de uma lista pesquisável. Inclui a ação explícita «Detetar novamente» para substituir a escolha pelo fuso atualmente detetado no dispositivo. A escolha persiste por utilizador e sincroniza entre sessões/dispositivos.
 - **Visualização padrão de Transações:**
-  - Transações: abrir a experiência de Transações ao entrar em Transações.
+  - Transações: abrir a listagem de transações ao entrar na área Transações.
   - Rota Financeira: abrir a experiência da Rota Financeira ao entrar em Transações.
 
 As preferências desta área persistem por utilizador. Não alteram operações nem criam uma segunda opção na navegação.
@@ -249,7 +249,7 @@ Disponibilizar três relatórios predefinidos, sem construtor livre:
 **Comportamento comum**
 - Permitir selecionar o período e filtrar/agrupar por categoria e natureza Fixa/Variável, quando aplicável.
 - Permitir abrir os movimentos que compõem qualquer total ou agrupamento, mantendo o período e os filtros selecionados.
-- Transações associados a categorias arquivadas continuam incluídos nos relatórios históricos.
+- Registos associados a categorias arquivadas continuam incluídos nos relatórios históricos.
 - Alterações à natureza de uma categoria refletem-se na classificação dos movimentos associados, incluindo históricos, sem alterar efeitos financeiros.
 - Não criar relatórios de património líquido, investimentos, previsões estatísticas ou um construtor livre na primeira versão.
 
@@ -557,4 +557,4 @@ Mobile-first. Desktop com hierarquia e navegação coerentes. Detalhes em Drawer
 - Na gestão/detalhe da conta, disponibilizar a ação de corrigir o registo `ACCOUNT_OPENING_BALANCE`.
 - Permitir corrigir valor e data efetiva ou remover o registo, quando aplicável. Não apresentar um campo para editar diretamente o saldo calculado da conta.
 - Antes de confirmar, identificar que a alteração recalcula o saldo da conta, o saldo consolidado e a Rota Financeira nos períodos afetados.
-- A ação não cria receita, despesa, transferência ou movimento compensatório. Transações reais posteriores ao saldo de abertura permanecem separados e inalterados.
+- A ação não cria receita, despesa, transferência ou movimento compensatório. As operações reais posteriores ao saldo de abertura permanecem separadas e inalteradas.
