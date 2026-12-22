@@ -286,7 +286,7 @@ Nos formulários de despesa/receita, categoria ativa compatível é obrigatória
   - **Período:** filtro opcional por data inicial e final; permanece inativo por omissão. Quando ativado, exige intervalo válido, com data inicial não posterior à final.
 - O botão inferior **Aplicar filtros** confirma os critérios e atualiza a listagem. A aplicação dos filtros não altera operações nem efeitos financeiros.
 - Não incluir Tags, filtros guardados ou outros critérios.
-- A listagem permanece cronológica e contínua, sem agrupamento visual por dia.
+- A listagem permanece cronológica e agrupada visualmente por dia, com a data como cabeçalho de cada grupo.
 - Informação concisa; sem menus de três pontos por linha.
 - Selecionar uma linha abre detalhes. Ações ficam nos detalhes, conforme tipo e estado.
 - Distinguir inequivocamente receita/entrada de despesa/saída.
