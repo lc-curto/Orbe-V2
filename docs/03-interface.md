@@ -107,7 +107,7 @@ Estas decisões são inferências de interface. Os efeitos financeiros e as cond
 #### Pendências
 O bloco apresenta apenas duas classes de pendência: despesas ainda não liquidadas e faturas de cartão vencidas com saldo em aberto. Não incluir receitas pendentes neste bloco.
 
-- Tocar no indicador de despesas pendentes abre Transações → Transações com o contexto de navegação `kind=EXPENSE` e `status=PENDING`. A listagem mantém os filtros visíveis aprovados (Todos, Realizados, Pendentes); o contexto restringe os resultados a despesas pendentes sem criar um novo filtro visual.
+- Tocar no indicador de despesas pendentes abre a página Transações com o contexto de navegação `kind=EXPENSE` e `status=PENDING`. A listagem mantém os filtros visíveis aprovados (Todos, Realizados, Pendentes); o contexto restringe os resultados a despesas pendentes sem criar um novo filtro visual.
 - Tocar no indicador de faturas vencidas abre a área Cartões com a coleção de faturas no estado EM ATRASO. Selecionar uma fatura abre o respetivo detalhe.
 - Quantidade e valor representam a mesma coleção de obrigações elegíveis; o valor corresponde ao saldo ainda por liquidar, não ao valor original.
 - Uma despesa parcialmente paga continua na coleção pelo saldo residual. Uma despesa integralmente paga deixa de aparecer.
