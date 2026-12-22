@@ -44,19 +44,20 @@ A mudança entre Transações e Rota Financeira é feita através de um **switch
 - A navegação inferior global permanece inalterada.
 - A alternância nunca apresenta as duas experiências simultaneamente.
 
-#### Independência dos modos
+#### Independência dos modos e transição
 
-- Transações e Rota Financeira mantêm estruturas de apresentação, componentes específicos, consultas e estados de interface próprios.
-- Pesquisa e filtros de Transações não alteram a Rota Financeira.
-- O mês selecionado e os controlos de cada modo mantêm o seu contexto independente; não partilhar estado quando o significado ou comportamento for diferente.
-- A alternância não altera operações, dados financeiros, cálculos ou regras de domínio.
-- A preferência «Visualização padrão de Transações» continua a determinar o modo inicial ao entrar na área. Alternar manualmente entre os modos não altera essa preferência.
+- Transações e Rota Financeira são dois modos da mesma área e partilham o mesmo ponto de entrada e a mesma navegação inferior. O switch é o único controlo de alternância entre eles; não criar um item próprio para Rota na navegação inferior, um segundo separador global ou uma rota de navegação independente.
+- Ao alternar, substituir integralmente o cabeçalho, os controlos e o conteúdo central pelo modo escolhido, mantendo a navegação inferior global. O switch permanece no cabeçalho dos dois modos, com o indicador animado no estado ativo.
+- A transição é de apresentação e navegação: não cria, edita, liquida, exclui nem reclassifica operações; não altera saldos, projeções ou regras de domínio.
+- Cada modo mantém filtros, pesquisa, seleção temporal e estado de consulta próprios. Ao alternar, preservar o contexto anterior de cada modo para que, ao regressar, o utilizador encontre a vista onde estava. Não transferir filtros ou seleções entre modos.
+- A preferência «Visualização padrão de Transações» determina apenas qual modo abre ao entrar na área. A alternância manual não altera essa preferência.
+- A Rota é consultiva. Ações de gestão financeira (criar, editar, excluir, registar/corrigir liquidação e gerir recorrências/prestações/faturas) continuam nos contextos operacionais próprios. Quando existir uma ligação entre um movimento da Rota e a operação de origem, a navegação para Transações deve abrir o contexto adequado sem converter a Rota numa interface de gestão.
 
 #### Referência visual aprovada
 
 A imagem seguinte regista a direção visual aprovada para a relação entre os dois modos. É uma referência de composição e alternância; não substitui as especificações próprias de cada experiência nem autoriza alterações às regras financeiras ou à interface aprovada da Rota Financeira.
 
-![Referência visual — Transações e Rota Financeira no Orbe](referencias/interface/rota-financeira/Transa%C3%A7%C3%B5es%20e%20Rota%20Financeira%20no%20Orbe.png)
+![Referência visual — Transações e Rota Financeira no Orbe](referencias/interface/rota-financeira/04-orbe-alternancia-transacoes-rota.png)
 
 
 Em Mais → Configurações → Preferências estarão disponíveis:
@@ -424,6 +425,36 @@ O detalhe individual adota a composição visual compacta da referência Mobills
 - Ao regressar, preservar o dia, mês e filtro selecionados no detalhe dos movimentos do dia.
 
 A referência visual Mobills orienta a composição e hierarquia, não determina regras financeiras nem ações do Orbe.
+
+### Componentes e ações comuns aos modos
+
+A reutilização deve ocorrer onde existe o mesmo significado e comportamento, não apenas semelhança visual.
+
+**Partilhados entre Transações e Rota Financeira:**
+- O cabeçalho de área que contém o switch animado, com o rótulo e estado ativo adequados. É um componente comum; o conteúdo abaixo dele é fornecido pelo modo ativo.
+- A estrutura de página, alinhamentos, espaçamentos, tipografia, tokens de tema, ícones e padrões responsivos do sistema visual.
+- A navegação inferior global e os mecanismos globais de acessibilidade/ocultação de valores, quando aplicáveis.
+- Primitivas visuais neutras (por exemplo, linha/divisor, ícone, valor monetário formatado e indicador de carregamento/erro), desde que não incorporem regras financeiras ou semântica específica de um modo.
+
+**Específicos de Transações:**
+- Pesquisa, filtros da listagem, agrupamento e ordenação de transações.
+- Linhas/cartões de operação e respetivos detalhes operacionais.
+- Ações de criação, edição, exclusão, registo/correção de liquidações e gestão de recorrências, prestações e faturas, conforme os fluxos já aprovados.
+
+**Específicos da Rota Financeira:**
+- Resumo mensal, navegação temporal e controlo «Só dias com lançamentos».
+- Evolução diária, linha de dia, detalhe dos movimentos do dia e respetivos filtros Todos/Entradas/Saídas.
+- Indicadores circulares verde/check, vermelho/pin e amarelo/relógio; etiqueta de atraso.
+- Detalhe individual consultivo do movimento e estados especiais próprios da projeção.
+
+**Não reutilizar como se fossem equivalentes:**
+- Os filtros de Transações e os filtros Todos/Entradas/Saídas da Rota: os nomes, significado e critérios são diferentes.
+- O seletor temporal de Transações e a navegação mensal da Rota, salvo se existir uma primitiva visual neutra; os estados e consultas permanecem independentes.
+- A linha de transação operacional e a linha de efeito financeiro da Rota: podem partilhar primitivas visuais, mas não o mesmo componente semântico nem ações.
+- O detalhe operacional de uma transação e o detalhe consultivo de um movimento da Rota.
+- Botões/ações de gestão com controlos de consulta da Rota.
+
+A reutilização de componentes não deve fazer o frontend duplicar regras financeiras. Valores, estados, classificações, saldos e projeções são fornecidos pelo backend; os componentes comuns limitam-se à apresentação e interação de interface explicitamente definida.
 
 ### Estados especiais da Rota Financeira
 
