@@ -408,6 +408,23 @@ A lista do detalhe do dia mantém a composição visual de linhas compactas: íc
 
 A distinção é obrigatória: **Receitas/Despesas** identificam a natureza da operação; **Entradas/Saídas** identificam a direção do seu efeito no saldo consolidado.
 
+### Detalhe individual do movimento na Rota Financeira
+
+O detalhe individual adota a composição visual compacta da referência Mobills `03-mobills-detalhe-do-movimento.jpeg`, adaptada ao contexto exclusivamente consultivo da Rota. Não criar uma página de gestão paralela à área Transações.
+
+- Cabeçalho simples com ação de regresso e identificação do tipo de operação (por exemplo, Despesa ou Receita).
+- Valor do efeito financeiro apresentado em destaque.
+- Informação em linhas compactas, com ícone discreto, texto e divisores: data relevante, descrição, categoria e conta, quando aplicáveis.
+- O estado de liquidação é apresentado de forma informativa, sem controlo interativo. Não permitir alterar liquidações a partir da Rota.
+- Quando existir liquidação parcial, apresentar discretamente os valores total liquidado e saldo em aberto. Não acrescentar cartões, secções expansíveis, barras de progresso ou histórico detalhado de liquidações neste ecrã.
+- Quando existir atraso, apresentar a indicação textual **«Em atraso · X dias»** junto à informação da data. O atraso continua independente do estado de liquidação.
+- Não apresentar ações de editar, excluir ou registar liquidação neste detalhe. A gestão da operação pertence à experiência Transações.
+- Não acrescentar botões de ação inferiores nem elementos que afastem a composição simples da referência.
+- A estrutura é comum aos tipos de movimento. Mostrar apenas os campos aplicáveis à origem; não inventar campos vazios nem criar variantes visuais desnecessárias.
+- Ao regressar, preservar o dia, mês e filtro selecionados no detalhe dos movimentos do dia.
+
+A referência visual Mobills orienta a composição e hierarquia, não determina regras financeiras nem ações do Orbe.
+
 ## Formulários
 Referência visual Mobills: no mobile, páginas completas em vez de modais; cabeçalho com retorno e título; valor em destaque; campos em linhas com ícones/divisores; ação principal destacada; calculadora integrada. Detalhes secundários podem ser agrupados.
 
