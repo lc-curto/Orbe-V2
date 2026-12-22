@@ -1,22 +1,31 @@
 # Referências visuais — Rota Financeira
 
-Capturas mobile/tablet da projeção cronológica do saldo consolidado e dos seus controlos.
-
-As capturas são referências observadas do Mobills em mobile/tablet, não requisitos funcionais autónomos. As decisões e regras do Orbe V2 em `docs/01-produto.md`, `docs/02-regras-financeiras.md` e `docs/03-interface.md` prevalecem sempre.
+Esta pasta reúne a proposta funcional original do Orbe V2 e referências visuais do Mobills utilizadas para orientar a experiência da Rota Financeira.
 
 ## Capturas
 
-Adicionar nesta pasta apenas ecrãs efetivamente observados. Preservar os ficheiros originais, sem recortar nem recomprimir. Usar nomes numerados e descritivos, por exemplo:
+### 01 — Proposta principal do Orbe V2
 
-- `01-lista-principal.png`
-- `02-detalhe.png`
-- `03-criacao-ou-edicao.png`
-- `04-opcoes-e-acoes.png`
+A imagem apresenta a proposta original da página Rota Financeira, exclusiva do Orbe V2. O Mobills não possui uma página equivalente. Esta captura orienta a estrutura principal e a evolução diária pretendida.
 
-Atualizar este README com a descrição e a imagem incorporada em Markdown quando as capturas forem adicionadas. Não criar imagens ou comportamentos que não tenham sido observados.
+![Proposta principal do Orbe V2](01-orbe-rota-principal.png)
+
+### 02 — Referência Mobills: movimentos do dia
+
+Captura do Mobills utilizada como referência visual para a consulta dos movimentos associados a um dia.
+
+![Movimentos do dia — Mobills](02-mobills-movimentos-do-dia.jpeg)
+
+### 03 — Referência Mobills: detalhe do movimento
+
+Captura do Mobills utilizada como referência visual para a apresentação do detalhe de uma operação.
+
+![Detalhe do movimento — Mobills](03-mobills-detalhe-do-movimento.jpeg)
 
 ## Âmbito e interpretação
 
-As imagens servem para estudar hierarquia visual, organização e fluxos observáveis. Não aprovam automaticamente funcionalidades do Mobills para o Orbe V2. Não acrescentar funcionalidades excluídas nem transformar observações em requisitos sem decisão explícita.
+A primeira imagem é uma proposta funcional do Orbe V2, não uma captura do Mobills. As duas restantes são referências visuais observadas no Mobills.
+
+As capturas servem para estudar hierarquia visual, organização e fluxos observáveis. Não aprovam automaticamente funcionalidades do Mobills para o Orbe V2. As decisões e regras do Orbe V2 em `docs/01-produto.md`, `docs/02-regras-financeiras.md` e `docs/03-interface.md` prevalecem sempre.
 
 O âmbito visual desta recolha é mobile/tablet. A experiência desktop será desenhada de forma independente.
