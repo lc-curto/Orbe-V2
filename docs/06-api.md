@@ -609,6 +609,10 @@ Regras:
 Detalhe de operação (`data.operation`):
 - `id`, `kind`, `description`, `amount`, `planned_date`, `status`, `category` e `nature`;
 - `settled_amount` e `outstanding_amount` calculados pelo servidor;
+- `settlement_progress_percentage`, percentagem inteira entre 0 e 100 calculada pelo servidor a partir do montante total e do montante liquidado; serve exclusivamente para apresentação da barra informativa;
+- o toggle «Já foi pago/recebido» é uma representação da liquidação integral: a interface apresenta-o ligado apenas quando `outstanding_amount` é zero; não existe campo de estado independente nem comando para alterar o estado diretamente;
+- quando `outstanding_amount` é superior a zero e `settled_amount` é superior a zero, a operação está parcialmente liquidada: o toggle permanece desligado e a interface pode apresentar a barra informativa com os valores liquidado/em aberto;
+- a barra não é apresentada na listagem principal. A interface não calcula saldos, percentagens financeiras ou estado; utiliza os valores derivados devolvidos pelo servidor;
 - `data.settlements[]`: `id`, `amount`, `account` e `effective_date`;
 - `data.available_actions[]`: apenas ações permitidas para o tipo e estado atuais.
 
