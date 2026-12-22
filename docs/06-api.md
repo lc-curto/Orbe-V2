@@ -394,6 +394,18 @@ O comando recebe o cartão, o total de dívida faturada declarado e a distribui�
 
 Resultado: obrigações iniciais pendentes associadas às faturas indicadas, preservando a origem como saldo agregado ainda não identificado.
 
+#### Rascunho da reconstrução inicial de cartão
+
+A reconstrução inicial é preparada num rascunho persistente, separado dos factos financeiros efetivos. O contrato deve permitir guardar/atualizar o progresso não confirmado, consultar e retomar o rascunho e confirmar a reconstrução completa numa única operação atómica. Os nomes finais de rotas, payloads e campos serão formalizados na especificação técnica da implementação; esta decisão não os fixa antecipadamente.
+
+Regras do contrato:
+- Dados de rascunho não são lidos pelos read models financeiros como obrigações, compras, prestações, créditos ou compromissos efetivos.
+- Guardar/atualizar o rascunho não altera saldos, limite utilizado/disponível, faturas nem `account_effects`.
+- A leitura do contexto de gestão do cartão deve permitir identificar se existe rascunho retomável e recuperar os dados necessários para continuar.
+- A confirmação valida integralmente a distribuição e reconciliação e promove todos os factos financeiros numa única transação. Falha implica rollback integral, mantendo o rascunho disponível.
+- A confirmação deve ser idempotente e impedir duas reconstruções iniciais confirmadas para o mesmo cartão.
+- Depois de confirmada, a reconstrução inicial não pode ser repetida; operações normais posteriores sobre compras, prestações e compromissos continuam a usar os respetivos comandos próprios.
+
 #### Reconstruir compras identificadas por fatura
 
 Intenção: identificar opcionalmente a origem de parte da obrigação agregada de uma fatura, sem aumentar o seu total.
