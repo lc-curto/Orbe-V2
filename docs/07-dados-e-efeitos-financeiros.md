@@ -30,14 +30,14 @@ Não criar um perfil financeiro paralelo nem armazenar preferências globais em 
 #### Contas, categorias e operações comuns
 
 - **Account:** conta BANK, CASH ou WALLET, com nome/descrição, preferência `show_on_dashboard` (boolean, predefinição `true`) e ciclo de vida ativa/arquivada/encerrada. `show_on_dashboard` controla apenas a apresentação da conta na Principal; não altera a inclusão no saldo consolidado, a Rota Financeira, o saldo calculado nem a disponibilidade da conta para operações. Contas arquivadas não são apresentadas na Principal, independentemente desta preferência. O saldo é derivado dos efeitos financeiros realizados associados à conta. O saldo inicial, quando informado na criação, é um `AccountOpeningBalance` separado, nunca uma coluna de saldo. Cartões de crédito não são contas elegíveis para o saldo consolidado.
-- **Category:** categoria de DESPESA ou RECEITA, com nome, chave de ícone (`icon_key`), natureza FIXA/VARIÁVEL e estado ativo/arquivado. **Subcategory** é o mesmo conceito de categoria com referência a uma categoria principal compatível; a hierarquia máxima é de um nível. Uma categoria principal e as suas subcategorias mantêm naturezas independentes.
+- **Category:** categoria de DESPESA ou RECEITA, com nome, chave de ícone (`icon_key`), natureza FIXA/VARIÁVEL e estado ativo/arquivado. Não existe hierarquia, categoria-pai ou subcategoria; cada categoria é independente.
 - **FinancialOperation:** compromisso/operação de despesa ou receita, com valor total, data prevista/vencimento, categoria obrigatória compatível, descrição opcional e estado operacional derivado do saldo em aberto e das datas. Não representa por si só uma saída/entrada efetiva na conta.
 - **Settlement:** registo individual de pagamento ou recebimento associado a exatamente uma obrigação: uma `FinancialOperation` comum ou uma `Installment` de plano fora do cartão. Guarda o valor liquidado, a conta ativa utilizada e a data efetiva. Cada obrigação pode ter zero, uma ou várias liquidações. A soma não pode exceder o respetivo valor em aberto.
 - **FinancialEffect:** representação persistida do efeito efetivo produzido numa conta por uma ação financeira confirmada. Deve manter referência ao acontecimento de origem (por exemplo, liquidação, transferência ou saldo de abertura), conta, data efetiva, direção e montante. É a base para reconstruir saldos; não é uma segunda operação editável de forma independente.
 - **Transfer:** agregado próprio que liga duas contas distintas e ativas do mesmo utilizador, com valor e data efetiva únicos. Na V1 só representa uma transferência já realizada; não há agendamento, recorrência ou pernas independentes. Produz atomicamente duas pernas/efeitos correspondentes (saída na origem e entrada no destino), ambas confirmadas ou nenhuma. É neutra no saldo consolidado e não recebe categoria. Correção/remoção atua sobre o agregado inteiro.
 - **AccountOpeningBalance:** lançamento efetivo de abertura, representado no histórico como `ACCOUNT_OPENING_BALANCE`, efeito `INCREASE`, associado a uma conta e data efetiva. Não é receita nem campo isolado de saldo inicial. O registo original pode ser corrigido ou removido; saldos e projeções são reconstruídos a partir dos efeitos válidos. A alteração mantém histórico técnico, sem exigir entidade de auditoria exposta na interface.
 
-A associação da categoria ao movimento é obrigatória para despesas/receitas. A natureza analítica é lida da categoria/subcategoria atualmente associada, conforme a regra aprovada para atualização de classificações históricas; não duplicar a natureza em cada operação sem necessidade demonstrada.
+A associação da categoria ao movimento é obrigatória para despesas/receitas. A natureza analítica é lida da categoria atualmente associada, conforme a regra aprovada para atualização de classificações históricas; não duplicar a natureza em cada operação sem necessidade demonstrada.
 
 #### Recorrências e parcelamentos fora do cartão
 
@@ -71,7 +71,7 @@ A compra, as prestações, os estornos, os cancelamentos elegíveis, as antecipa
 ### Relações essenciais e invariantes
 
 - User 1:N Accounts, Categories, FinancialOperations, RecurrenceSeries, InstallmentPlans e CreditCards.
-- Category principal 1:N subcategorias; a subcategoria pertence ao mesmo utilizador e ao mesmo tipo da categoria principal.
+- Category pertence a User e possui tipo DESPESA/RECEITA; não existem relações hierárquicas entre categorias.
 - FinancialOperation 1:N Settlements e Installment 1:N Settlements; cada Settlement referencia exatamente uma destas duas origens, utiliza uma Account ativa e origina um único efeito efetivo correspondente. A soma de liquidações é validada sob transação/lock contra o saldo em aberto da obrigação.
 - Transfer liga duas Accounts ativas do mesmo utilizador e origina exatamente duas pernas/efeitos de sinal oposto, mesmo valor e mesma data efetiva. A operação é atómica e as pernas não têm ciclo de vida independente. Correção e remoção preservam a integridade do par.
 - AccountOpeningBalance é corrigível/removível como registo original. A alteração não pode ser representada por movimento compensatório; deve reconstruir saldos e read models históricos afetados, preservando todos os outros acontecimentos efetivos.
@@ -386,7 +386,7 @@ O desenho relacional necessário à V1 está fechado como contrato de implementa
 - Preferir ON DELETE RESTRICT/NO ACTION para factos financeiros; não usar CASCADE indiscriminado. Propriedade e autorização também são sempre validadas no backend.
 - Usar CHECK para invariantes locais, incluindo amount > 0, contas de transferência distintas e combinação de colunas nullable. Não usar CHECK para somas, relações entre tabelas, estado de outra linha ou autorização.
 - Não usar MATCH FULL/PARTIAL/SIMPLE nem source_type/source_id polimórfico como substituto de FKs tipadas.
-- Categories: UNIQUE(user_id, id, type); a FK da subcategoria referencia (user_id, parent_category_id, type). Profundidade de um nível é validada pelo caso de uso, bloqueando a categoria-pai.
+- Categories: UNIQUE(user_id, id, type). Não existe FK parent_category_id nem restrição de profundidade.
 - Preferred payment account: FK composta (user_id, preferred_payment_account_id) para accounts(user_id,id). Tipo BANK/CASH/WALLET e estado ativo são validados na criação/substituição explícita; o vínculo continua válido historicamente depois de a conta ser arquivada.
 - Cartão padrão: unicidade por utilizador é representada por user_default_credit_cards, com user_id como PK e credit_card_id UNIQUE, FK composta para credit_cards(user_id,id). Ausência da linha significa nenhum cartão padrão; o read model deriva is_default. A troca bloqueia o utilizador e confirma que o cartão está ativo.
 - Saldo de abertura: UNIQUE(account_id), permitindo no máximo um registo de abertura vigente por conta.
