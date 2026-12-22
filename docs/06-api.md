@@ -405,7 +405,7 @@ Regras do contrato:
 - A confirmação valida integralmente a distribuição e reconciliação e promove todos os factos financeiros numa única transação. Falha implica rollback integral, mantendo o rascunho disponível.
 - A confirmação deve ser idempotente e impedir duas reconstruções iniciais confirmadas para o mesmo cartão.
 - O rascunho guarda apenas os dados e o progresso da reconstrução; a edição da configuração do cartão usa o comando normal de edição do cartão.
-- A reconstrução atua sobre uma fatura de cada vez. A navegação entre faturas atribuídas pode ser feita pelas setas dentro da Etapa 3 ou regressando à Etapa 2 para selecionar outra fatura. O rascunho preserva as alterações; não há confirmação individual por fatura.
+- A reconstrução atua sobre uma fatura/ciclo de cada vez. Na Etapa 3, as setas percorrem os ciclos até ao último que contenha valores da compra em reconstrução, mesmo que esses ciclos não tenham recebido dívida faturada na Etapa 2. O rascunho preserva as alterações; não há confirmação individual por fatura.
 - Depois de confirmada, a reconstrução inicial não pode ser repetida; operações normais posteriores sobre compras, prestações e compromissos continuam a usar os respetivos comandos próprios.
 
 #### Reconstruir compras identificadas por fatura
@@ -419,7 +419,7 @@ O comando atua sobre uma fatura de cada vez e pode ser repetido independentement
 - a prestação de referência entra pelo valor ainda em dívida e as prestações futuras são associadas aos ciclos correspondentes;
 - os valores futuros revistos preservam o total do plano e não duplicam compromissos já registados.
 
-O remanescente permanece como saldo anterior não identificado na fatura. Todos os valores continuam pendentes; não aceitar pagamentos históricos.
+O remanescente permanece como saldo anterior não identificado na fatura. Todos os valores continuam pendentes; não aceitar pagamentos históricos. O comando de identificação pode ser utilizado depois da confirmação da reconstrução inicial, no contexto normal da fatura, sem reabrir a reconstrução. Cada compra identificada substitui igual montante do saldo não identificado, com validação sob lock e atualização atómica; o remanescente continua agregado à mesma fatura.
 
 #### Registar compromisso futuro não identificado
 
@@ -431,7 +431,9 @@ O montante:
 - é apresentado separadamente da dívida faturada;
 - integra o capital comprometido e o cálculo do limite utilizado/disponível.
 
-Quando a origem de parte do montante for identificada, o comando de reconciliação substitui essa parcela por compras/prestações identificadas, sem duplicar nem aumentar o compromisso total. Os contratos de transporte completos e os campos finais permanecem sujeitos à especificação detalhada da implementação, sem antecipar nomes de rotas ou payloads.
+Quando a origem de parte do montante for identificada, o comando de reconciliação substitui essa parcela por compras/prestações identificadas, sem duplicar nem aumentar o compromisso total. Pode ser utilizado depois da confirmação inicial, no contexto normal de gestão do cartão, sem reabrir a reconstrução. A operação bloqueia o cartão e o agregado afetado, valida que a parcela identificada não excede o saldo agregado ainda não identificado e reduz esse agregado na mesma transação em que cria as compras/prestações. Os contratos de transporte completos e os campos finais permanecem sujeitos à especificação detalhada da implementação, sem antecipar nomes de rotas ou payloads.
+
+A alteração livre do valor declarado que permaneça não identificado (sem identificação de origem) não tem comando nem comportamento funcional aprovado nesta versão; não deve ser confundida com a reconciliação por identificação.
 
 
 
