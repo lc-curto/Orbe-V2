@@ -272,7 +272,7 @@ Nos formulários de despesa/receita, categoria ativa compatível é obrigatória
 - Abaixo do cabeçalho, apresentar um seletor de mês com navegação para o mês anterior e seguinte.
 - **Não apresentar cartões ou indicadores de saldo/balanço no topo da listagem.** A listagem começa após o seletor de mês.
 - Cada linha apresenta, por esta ordem visual: ícone identificador; descrição e informação secundária de categoria/conta; montante e situação. Distinguir visualmente receitas e despesas através das cores semânticas do tema, sem depender apenas da cor para comunicar o tipo.
-- Manter a listagem cronológica e contínua, sem agrupamento visual por dia. A linha abre o detalhe; não apresentar menus de três pontos nem ações rápidas adicionais na linha.
+- Agrupar visualmente as transações por dia, apresentando a data como cabeçalho de cada grupo e as respetivas linhas por baixo. Manter a ordenação cronológica; não apresentar menus de três pontos nem ações rápidas adicionais nas linhas. A regra que determina a data usada para agrupar (prevista ou efetiva, conforme a situação) permanece por especificar.
 - Manter a navegação inferior aprovada: Principal, Transações, criação central (+), Cartões e Mais.
 - A composição aplica-se a mobile/tablet. Não define a experiência desktop, que será desenhada separadamente.
 - Os nomes, montantes e quantidades apresentados em protótipos são ilustrativos; não constituem dados ou valores predefinidos.
