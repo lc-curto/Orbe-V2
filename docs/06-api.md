@@ -382,13 +382,44 @@ Resultado:
 
 Não há campos Tags, anexos, observações livres, transação ignorada ou despesa fixa/recorrente de cartão na V1.
 
-#### Reconstruir histórico
+#### Distribuir dívida faturada inicial
 
-Comando único para adicionar:
-- compras anteriores identificadas, à vista ou parceladas, com dados conhecidos; e/ou
-- saldo anterior não identificado, associado a fatura/ciclo.
+Intenção: registar a dívida já existente nas faturas emitidas, sem reconstruir compras nem pagamentos históricos.
 
-Todos os valores reconstruídos são pendentes. Não aceitar pagamentos anteriores nem alterar saldos bancários históricos. Validar que o mesmo valor não é contado simultaneamente como compra e saldo anterior.
+O comando recebe o cartão, o total de dívida faturada declarado e a distribuição desse total pelos ciclos elegíveis. O servidor valida que:
+- cada fatura pertence ao cartão e é fechada com saldo por liquidar ou corresponde ao ciclo atual ainda aberto;
+- faturas totalmente liquidadas e ciclos sem obrigação não são aceites;
+- a soma dos valores distribuídos coincide exatamente com o total declarado;
+- não são criados pagamentos, movimentos bancários ou efeitos realizados.
+
+Resultado: obrigações iniciais pendentes associadas às faturas indicadas, preservando a origem como saldo agregado ainda não identificado.
+
+#### Reconstruir compras identificadas por fatura
+
+Intenção: identificar opcionalmente a origem de parte da obrigação agregada de uma fatura, sem aumentar o seu total.
+
+O comando atua sobre uma fatura de cada vez e pode ser repetido independentemente para outras faturas. Permite adicionar compras anteriores identificadas, à vista ou parceladas, com os dados conhecidos. O servidor valida que:
+- a soma das compras identificadas não excede a obrigação faturada atribuída;
+- cada compra identificada substitui igual montante do saldo agregado não identificado, em vez de criar dívida adicional;
+- numa compra parcelada, prestações anteriores à prestação de referência são apenas informativas e não criam obrigações nem movimentos;
+- a prestação de referência entra pelo valor ainda em dívida e as prestações futuras são associadas aos ciclos correspondentes;
+- os valores futuros revistos preservam o total do plano e não duplicam compromissos já registados.
+
+O remanescente permanece como saldo anterior não identificado na fatura. Todos os valores continuam pendentes; não aceitar pagamentos históricos.
+
+#### Registar compromisso futuro não identificado
+
+Intenção: declarar, ao nível do cartão, o montante agregado de prestações futuras que já comprometem o limite, mas cuja origem detalhada não é conhecida.
+
+O montante:
+- não é associado a uma fatura/ciclo futuro;
+- não cria compra fictícia, despesa categorizada, pagamento ou efeito bancário;
+- é apresentado separadamente da dívida faturada;
+- integra o capital comprometido e o cálculo do limite utilizado/disponível.
+
+Quando a origem de parte do montante for identificada, o comando de reconciliação substitui essa parcela por compras/prestações identificadas, sem duplicar nem aumentar o compromisso total. Os contratos de transporte completos e os campos finais permanecem sujeitos à especificação detalhada da implementação, sem antecipar nomes de rotas ou payloads.
+
+
 
 #### Registar pagamento de fatura
 
