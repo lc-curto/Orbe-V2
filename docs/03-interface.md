@@ -365,8 +365,6 @@ O conteúdo da lista e o resumo são alimentados pelos read models do backend. A
 
 ### Criar/editar cartão
 
-### Criar/editar cartão
-
 - Campos obrigatórios: nome/descrição, limite total, dia de fechamento e dia de vencimento/pagamento.
 - Bandeira/rede é opcional e serve apenas para identificação.
 - Exigir a associação de uma conta ativa para pagamento do cartão. Essa conta é pré-selecionada no formulário, mas o utilizador pode escolher qualquer outra conta ativa no momento de pagar.
