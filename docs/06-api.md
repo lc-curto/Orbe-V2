@@ -528,8 +528,19 @@ Contas arquivadas podem aparecer na gestão/histórico com saldo próprio, mas n
 
 Detalhe de conta (`data.account`):
 - `id`, `name`, `type`, `status`, `balance`, `included_in_consolidated` e `show_on_dashboard`;
-- `data.available_actions[]` contém apenas ações permitidas pelo estado e histórico da conta (`EDIT`, `ADJUST_OPENING_BALANCE`, `ARCHIVE`, `UNARCHIVE`, `CLOSE`, `DELETE` quando elegíveis). O backend determina a elegibilidade; a interface não reproduz as regras.
-- Atualizar `show_on_dashboard` é uma preferência de apresentação da conta, sem qualquer efeito financeiro.
+- `data.account.opening_balance`, quando existir: `amount` e `effective_date`, referentes ao lançamento original ACCOUNT_OPENING_BALANCE; não representa uma coluna de saldo editável na conta;
+- `data.account.activity_counts`: contagens de receitas, despesas e transferências efetivamente realizadas e associadas à conta. ACCOUNT_OPENING_BALANCE não conta como receita. Cada transferência conta uma vez para cada conta participante;
+- `data.available_actions[]` contém apenas ações permitidas pelo estado e histórico da conta (`EDIT`, `ADJUST_OPENING_BALANCE`, `ARCHIVE`, `UNARCHIVE`, `CLOSE`, `DELETE` quando elegíveis). O backend determina a elegibilidade; a interface não reproduz as regras;
+- os indicadores de atividade permitem drill-down para Movimentos com contexto da conta e tipo correspondente. O contexto não cria filtros visuais novos;
+- atualizar `show_on_dashboard` é uma preferência de apresentação da conta, sem qualquer efeito financeiro.
+
+A consulta da página Contas combina:
+- saldo atual consolidado e saldos atuais individuais provenientes de Account Balance;
+- saldo previsto consolidado proveniente da Rota Financeira, calculado até ao final do mês selecionado;
+- lista de contas ativas ordenada alfabeticamente por nome, sem ordenação manual na V1;
+- coleção separada de contas arquivadas e consulta histórica das encerradas.
+
+O mês selecionado altera apenas o horizonte da projeção consolidada. Não altera o saldo atual, não cria snapshots históricos e não produz projeção individual por conta. Não associar compromissos pendentes a uma conta antes da liquidação; a conta utilizada é conhecida no Settlement efetivo.
 
 ### 3. Transactions — Movimentos
 
