@@ -124,7 +124,11 @@ Testar os fluxos de formulários e páginas em React/MUI:
 - prestações não podem estar simultaneamente nos ciclos de origem e destino após antecipação;
 - pagamentos preservados após edição/correção continuam intactos;
 - após confirmação inicial, identificar parcialmente saldo anterior não identificado substitui igual montante por compras/prestações, preserva o remanescente e não aumenta a dívida da fatura;
-- após confirmação inicial, identificar parcialmente compromisso futuro não identificado reduz o agregado na mesma transação em que cria compras/prestações, preservando o capital comprometido e o limite utilizado;
+- após confirmação inicial, identificar parcialmente compromisso futuro não identificado reduz `future_unidentified_commitment_amount` na mesma transação em que cria compras/prestações, preservando o capital comprometido e o limite utilizado;
+- o montante agregado do compromisso futuro não identificado persiste no próprio cartão, aceita zero por omissão e rejeita valores negativos;
+- reconciliação parcial e total reduz o agregado pelo valor exato identificado, sem alterar o capital comprometido total nem duplicar obrigações;
+- tentativa de reconciliar montante superior ao remanescente é rejeitada sem alterações;
+- falha durante a criação de compras/prestações ou atualização do agregado provoca rollback integral;
 - identificação posterior não reabre nem duplica a reconstrução inicial e é idempotente;
 - não implementar edição livre do montante ainda não identificado sem decisão funcional adicional.
 
@@ -146,6 +150,7 @@ Executar cenários concorrentes em MySQL 8.4 com transações separadas:
 - dois estornos simultâneos próximos do limite acumulado da compra;
 - duas reversões simultâneas do mesmo pagamento;
 - duas edições concorrentes de uma antecipação;
+- duas reconciliações concorrentes do compromisso futuro não identificado do mesmo cartão, incluindo pedidos cuja soma exceda o remanescente;
 - correção de transferência enquanto outra operação tenta alterar uma das contas;
 - geração concorrente da mesma ocorrência de recorrência;
 - repetição simultânea do mesmo comando com a mesma chave de idempotência;
@@ -156,6 +161,8 @@ Resultados exigidos:
 - nunca duplicar efeitos;
 - nunca deixar transferência parcialmente registada;
 - nunca aplicar crédito mais de uma vez;
+- reconciliações concorrentes nunca reduzem o agregado abaixo de zero nem criam obrigações acima do compromisso disponível;
+- uma reconciliação concorrente perdedora revalida o remanescente após obter o lock e falha sem efeitos parciais se o montante já não estiver disponível;
 - uma repetição idempotente não duplica factos nem efeitos;
 - a linha de idempotência e os factos/efeitos do comando são confirmados atomicamente;
 - repetir o comando após perder a resposta não duplica efeitos e recupera a referência original;
