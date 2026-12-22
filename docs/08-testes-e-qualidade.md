@@ -228,7 +228,7 @@ Para cada read model:
 - fixture mínima e fixture com múltiplos utilizadores;
 - comparação do resultado com cálculo de referência independente;
 - paginação sem duplicar/omitir registos em datas iguais;
-- filtros permitidos e rejeição de filtros não previstos; na página Transações, apenas Todos, Realizados e Pendentes, sem agrupamento por dia;
+- filtros permitidos e rejeição de filtros não previstos; na página Transações, apenas Todos, Realizados e Pendentes; verificar agrupamento visual por dia na interface;
 - drill-down preserva período e agrupamento;
 - alteração de origem invalida/recompõe todos os contextos afetados;
 - nenhuma resposta financeira confirmada apresenta projeção antiga.
