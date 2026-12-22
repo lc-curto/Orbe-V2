@@ -294,6 +294,13 @@ Nos formulários de despesa/receita, categoria ativa compatível é obrigatória
 
 
 ## Transações
+### Âmbito dos registos apresentados — decisão aprovada
+- A listagem geral apresenta operações de despesa/receita e faturas de cartão já fechadas. As faturas aparecem como obrigações próprias, para acompanhar o respetivo pagamento e preservar o histórico.
+- Incluir faturas nos estados **FECHADA**, **EM ATRASO** e **PAGA**. As faturas PAGA permanecem na listagem; não são removidas depois da liquidação.
+- Não apresentar nesta listagem as compras individuais feitas com cartão, nem as faturas que ainda estejam no estado **ABERTA**. As compras individuais são consultadas e geridas exclusivamente no contexto da respetiva fatura, na área Cartões/Faturas.
+- A apresentação de uma fatura em Transações não transforma cada compra numa despesa adicional nem duplica o consumo. O pagamento da fatura continua a ser a liquidação da obrigação do cartão, não uma segunda despesa de consumo.
+- Esta regra define apenas a visibilidade na listagem geral. Não altera os estados/ciclos da fatura nem as condições de pagamento permitidas na área Cartões/Faturas.
+
 ### Composição da listagem principal — aprovada
 - O cabeçalho apresenta o título **Transações**, um acesso à pesquisa e um ícone discreto para abrir o painel de filtros já especificado. A presença visual da pesquisa fica aprovada; o seu comportamento e contrato de pesquisa serão especificados separadamente, sem inferir critérios ou resultados nesta decisão.
 - A pesquisa abre um campo simples e pesquisa por descrição da transação. Os resultados permanecem na listagem cronológica e agrupada por dia; os filtros já aplicados continuam ativos. Disponibilizar uma ação clara para limpar a pesquisa. Não acrescentar critérios avançados, etiquetas, notas ou filtros próprios da pesquisa.
@@ -368,7 +375,9 @@ O detalhe do plano apresenta as prestações, o valor total liquidado, o saldo r
 ## Rota Financeira
 A Rota apresenta a evolução diária do saldo consolidado das contas ativas BANK, CASH e WALLET, excluindo contas arquivadas e cartões de crédito. Arquivar uma conta retira o saldo dessa conta do saldo consolidado e da projeção; não remove operações pendentes nem valores a receber, que continuam projetados nas datas previstas.
 
-- Partir do saldo efetivamente disponível e projetar receitas e despesas pendentes, recorrências e faturas de cartão em aberto nas respetivas datas previstas.
+- Partir do saldo efetivamente disponível e projetar receitas e despesas pendentes, recorrências e faturas de cartão abertas e futuras nas respetivas datas de vencimento.
+- Para cartões, projetar a obrigação agregada da fatura na data de vencimento, incluindo os valores das prestações já associados ao ciclo. Nas faturas abertas e nos ciclos futuros, o valor projetado evolui à medida que são registadas compras e prestações elegíveis. Não apresentar cada compra como efeito separado nem na data da compra.
+- As faturas fechadas também permanecem representadas na Rota pelo saldo ainda em aberto e respetivo vencimento; pagamentos efetivos reduzem a obrigação e produzem saída na conta apenas na data efetiva. Uma fatura integralmente paga deixa de gerar projeção de saldo em aberto, sem apagar o seu histórico em Transações e Cartões/Faturas.
 - Distinguir saldo efetivo de valores projetados, sem contar operações realizadas novamente como pendentes.
 - Aplicar pagamentos e recebimentos parciais pelo saldo que permanece em aberto; cada parcela liquidada afeta o saldo apenas na respetiva data efetiva.
 - Enquanto existir saldo por pagar ou receber, mantê-lo projetado a partir da data original de vencimento/data prevista.
@@ -409,20 +418,17 @@ A lista do detalhe do dia mantém a composição visual de linhas compactas: íc
 
 A distinção é obrigatória: **Receitas/Despesas** identificam a natureza da operação; **Entradas/Saídas** identificam a direção do seu efeito no saldo consolidado.
 
-### Detalhe individual do movimento na Rota Financeira
+### Detalhe individual do efeito na Rota Financeira
 
-O detalhe individual adota a composição visual compacta da referência Mobills `03-mobills-detalhe-do-movimento.jpeg`, adaptada ao contexto exclusivamente consultivo da Rota. Não criar uma página de gestão paralela à área Transações.
+Ao selecionar um efeito, abrir o detalhe operacional da operação/obrigação de origem, reutilizando o mesmo detalhe e os mesmos fluxos de gestão disponíveis quando a operação é aberta em Transações. Não criar um detalhe consultivo paralelo.
 
-- Cabeçalho simples com ação de regresso e identificação do tipo de operação (por exemplo, Despesa ou Receita).
-- Valor do efeito financeiro apresentado em destaque.
-- Informação em linhas compactas, com ícone discreto, texto e divisores: data relevante, descrição, categoria e conta, quando aplicáveis.
-- O estado de liquidação é apresentado de forma informativa, sem controlo interativo. Não permitir alterar liquidações a partir da Rota.
-- Quando existir liquidação parcial, apresentar discretamente os valores total liquidado e saldo em aberto. Não acrescentar cartões, secções expansíveis, barras de progresso ou histórico detalhado de liquidações neste ecrã.
-- Quando existir atraso, apresentar a indicação textual **«Em atraso · X dias»** junto à informação da data. O atraso continua independente do estado de liquidação.
-- Não apresentar ações de editar, excluir ou registar liquidação neste detalhe. A gestão da operação pertence à experiência Transações.
-- Não acrescentar botões de ação inferiores nem elementos que afastem a composição simples da referência.
-- A estrutura é comum aos tipos de movimento. Mostrar apenas os campos aplicáveis à origem; não inventar campos vazios nem criar variantes visuais desnecessárias.
-- Ao regressar, preservar o dia, mês e filtro selecionados no detalhe dos movimentos do dia.
+- O detalhe apresenta os dados completos aplicáveis à origem, incluindo valor, categoria, datas, estado, total liquidado, saldo em aberto e histórico individual de liquidações, conforme o tipo de operação.
+- Disponibilizar as ações permitidas para a origem: registar/corrigir liquidação, editar e excluir, além dos fluxos próprios de recorrências, prestações e faturas quando aplicáveis. A elegibilidade é determinada pelas regras financeiras e pelos fluxos operacionais já aprovados; não apresentar ações indisponíveis.
+- O efeito selecionado na Rota não é uma operação independente. Deve manter a referência à operação de origem e, quando aplicável, à prestação, fatura ou liquidação específica que originou o efeito.
+- Ao regressar, preservar o dia, mês, filtro e posição de consulta na Rota. Após uma mutação confirmada, atualizar a projeção a partir dos dados devolvidos pelo backend, sem cálculo financeiro paralelo no cliente.
+- A composição visual pode adaptar-se ao contexto de entrada, mas não pode omitir ações ou informação operacional que estejam disponíveis no mesmo detalhe aberto a partir de Transações.
+
+A navegação e os fluxos de gestão são partilhados; a Rota mantém apenas a sua experiência própria de consulta cronológica.
 
 A referência visual Mobills orienta a composição e hierarquia, não determina regras financeiras nem ações do Orbe.
 
@@ -439,20 +445,20 @@ A reutilização deve ocorrer onde existe o mesmo significado e comportamento, n
 **Específicos de Transações:**
 - Pesquisa, filtros da listagem, agrupamento e ordenação de transações.
 - Linhas/cartões de operação e respetivos detalhes operacionais.
-- Ações de criação, edição, exclusão, registo/correção de liquidações e gestão de recorrências, prestações e faturas, conforme os fluxos já aprovados.
+- Ações e fluxos de criação, edição, exclusão, registo/correção de liquidações e gestão de recorrências, prestações e faturas. Os mesmos fluxos operacionais podem ser iniciados a partir de ambos os modos, respeitando a elegibilidade da operação.
 
 **Específicos da Rota Financeira:**
 - Resumo mensal, navegação temporal e controlo «Só dias com lançamentos».
 - Evolução diária, linha de dia, detalhe dos movimentos do dia e respetivos filtros Todos/Entradas/Saídas.
 - Indicadores circulares verde/check, vermelho/pin e amarelo/relógio; etiqueta de atraso.
-- Detalhe individual consultivo do movimento e estados especiais próprios da projeção.
+- Entrada contextual no detalhe operacional partilhado, preservando a referência ao efeito selecionado e os estados especiais próprios da projeção.
 
 **Não reutilizar como se fossem equivalentes:**
 - Os filtros de Transações e os filtros Todos/Entradas/Saídas da Rota: os nomes, significado e critérios são diferentes.
 - O seletor temporal de Transações e a navegação mensal da Rota, salvo se existir uma primitiva visual neutra; os estados e consultas permanecem independentes.
 - A linha de transação operacional e a linha de efeito financeiro da Rota: podem partilhar primitivas visuais, mas não o mesmo componente semântico nem ações.
-- O detalhe operacional de uma transação e o detalhe consultivo de um movimento da Rota.
-- Botões/ações de gestão com controlos de consulta da Rota.
+- A linha de transação operacional e a linha de efeito financeiro da Rota: representam conceitos diferentes, embora conduzam ao mesmo detalhe operacional da origem.
+- Controlos de consulta cronológica da Rota com ações operacionais da origem: a partilha não deve misturar as responsabilidades visuais dos dois contextos.
 
 A reutilização de componentes não deve fazer o frontend duplicar regras financeiras. Valores, estados, classificações, saldos e projeções são fornecidos pelo backend; os componentes comuns limitam-se à apresentação e interação de interface explicitamente definida.
 
@@ -468,11 +474,11 @@ Os estados especiais devem manter a hierarquia e a linguagem visual já aprovada
 
 ### Navegação e preservação do contexto
 
-A navegação de consulta segue a sequência **Rota Financeira → Movimentos do dia → Detalhe individual do movimento**.
+A navegação segue a sequência **Rota Financeira → Movimentos do dia → Detalhe operacional da origem**. A seleção de um efeito abre diretamente o detalhe partilhado, preservando a referência ao dia e ao efeito selecionado para regressar ao contexto exato.
 
 - Selecionar um dia na evolução abre o respetivo detalhe dos movimentos.
 - Alterar o filtro Todos/Entradas/Saídas atualiza apenas a lista do dia.
-- Selecionar um movimento abre o detalhe individual em modo de consulta.
+- Selecionar um efeito abre o detalhe operacional partilhado da origem, com as ações permitidas para essa operação.
 - Regressar do detalhe individual restaura o dia e o filtro anteriormente selecionados, bem como a posição de consulta na lista quando aplicável.
 - Regressar à Rota restaura o mês selecionado e a posição de consulta na evolução diária, incluindo o estado do controlo «Só dias com lançamentos».
 - A navegação entre estes níveis não altera a preferência persistente do modo Transações/Rota nem os filtros independentes de cada experiência.
