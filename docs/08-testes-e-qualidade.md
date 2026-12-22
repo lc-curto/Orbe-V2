@@ -291,12 +291,44 @@ A matriz liga os comandos do catálogo de 06 aos testes mínimos. Os identificad
 | CREDIT-01 | Aplicar/transportar/reverter crédito e sobrepagamento | Origem rastreável, aplicação nunca excede origem, saldo credor não é receita/conta, uma aplicação por origem/fatura, reversão desfaz aplicações posteriores em LIFO sem alterar pagamentos reais destino. |
 | IDEM-01 | Idempotência de todos os comandos financeiros suscetíveis de repetição | Chave obrigatória, mesma chave+hash devolve resultado original, hash diferente dá 409, concorrência não duplica, chave e factos persistem atomicamente e não expiram por TTL arbitrário. |
 | READ-01 | Account Balance, Transações, Cartões, Faturas, Dashboard, Relatórios, Categorias e Perfil/Preferências | Contratos e campos aprovados, IDs/valores string, paginação estável, pesquisa de Transações limitada à descrição, filtros de situação, categorias múltiplas, contas múltiplas e intervalo de datas; combinações AND/OR, validação de IDs, limites de datas e filtros aplicados reportados; isolamento multiutilizador, drill-down contextual, sem efeitos técnicos nem duplicação. |
-| ROUTE-01 | Rota Financeira | Preservar integralmente a especificação já aprovada; cobrir as regras existentes de datas efetivas/previstas, recomposição retroativa e disponibilidade explícita, sem modificar comportamento nesta consolidação. |
+| ROUTE-01 | Rota Financeira | Suite de cenários detalhada na secção 11.1: elegibilidade do consolidado, projeções, liquidações parciais/múltiplas/antecipadas/tardias, recomposição, contas arquivadas, transferências, faturas, saldo de abertura, estados vazios, indisponibilidade, horizonte, consistência mensal e contratos de leitura. Validar resultados contra dados esperados independentes e sem recalcular a regra a partir do código testado. |
 | SEC-01 | Todas as leituras e mutações | Isolamento por utilizador em relações diretas e encadeadas, recurso alheio responde como 404, rate limits, CSRF/sessão, dados sensíveis ausentes de logs e cache. |
 | MONEY-01 | Todos os comandos e read models financeiros | Brick Math, HALF UP, negativos/positivos, sem float/double, API/persistência em duas casas, cálculo intermédio sem duplo arredondamento. |
 | TIME-01 | Contas, vencimentos, cartões, recorrências, relatórios e Rota | Datas civis sem conversão UTC, timestamps usam timezone do perfil, mudança de timezone não reescreve histórico, ciclos nos dias 29–31. |
 
 Esta matriz é a ligação normativa entre o catálogo de comandos de 06, os invariantes de domínio em 02/07 e as suites de QA. Um novo comando ou invariante só pode ser implementado depois de receber suite/casos correspondentes nesta matriz.
+
+### 11.1. ROUTE-01 — cenários detalhados
+
+Os cenários seguintes verificam a Rota Financeira sem introduzir regras novas. Cada teste deve preparar factos financeiros controlados, calcular o resultado esperado independentemente da implementação e comparar a sequência diária e os agregados mensais devolvidos pelo backend.
+
+| ID | Cenário e preparação | Resultado esperado |
+|---|---|---|
+| ROUTE-01.01 | Saldo inicial com contas ativas BANK, CASH e WALLET; incluir também uma conta arquivada e um cartão de crédito com saldos próprios. | O saldo consolidado inicial soma apenas as contas ativas elegíveis. Conta arquivada e cartão não contribuem. |
+| ROUTE-01.02 | Despesa pendente com vencimento dentro do horizonte e sem liquidações. | O valor integral reduz o saldo projetado na data original; não existe efeito realizado duplicado. |
+| ROUTE-01.03 | Receita pendente com data prevista dentro do horizonte e sem recebimentos. | O valor integral aumenta o saldo projetado na data original; não é apresentado como recebido. |
+| ROUTE-01.04 | Despesa integralmente liquidada numa data efetiva anterior, coincidente ou posterior ao vencimento. | A redução efetiva ocorre apenas na data efetiva; não permanece projeção para a mesma obrigação. |
+| ROUTE-01.05 | Despesa de 200,00 €, vencimento em 10/12, saldo de referência de 1.000,00 € e pagamento parcial de 120,00 € em 08/12. | Em 08/12 o saldo passa a 880,00 €; em 10/12 o residual de 80,00 € reduz o saldo para 800,00 €. O residual permanece associado ao vencimento original. |
+| ROUTE-01.06 | No cenário anterior, registar o pagamento dos 80,00 € restantes em 12/12. | Após a recomposição, 10/12 e 11/12 apresentam 880,00 €; em 12/12 o saldo passa a 800,00 €. Os 80,00 € não permanecem projetados em 10/12. |
+| ROUTE-01.07 | Uma obrigação recebe várias liquidações parciais em datas efetivas diferentes, incluindo uma liquidação integral final. | Cada parcela afeta o saldo apenas na sua data efetiva; o saldo residual permanece projetado na data original até ficar integralmente liquidado. |
+| ROUTE-01.08 | Liquidar integralmente uma obrigação antes da data prevista. | O efeito é atribuído à data efetiva antecipada; a data prevista deixa de produzir efeito projetado para essa obrigação. |
+| ROUTE-01.09 | Corrigir e remover uma liquidação previamente registada, sem devolução real de dinheiro. | A sequência é recomposta a partir dos factos corrigidos; não é criado efeito compensatório fictício e os dias dependentes são atualizados. |
+| ROUTE-01.10 | Alterar valor e/ou vencimento de obrigação parcialmente liquidada. | Liquidações efetivas permanecem intactas; apenas o saldo em aberto e a sua data prevista são refletidos na sequência recalculada. |
+| ROUTE-01.11 | Arquivar a conta que era usada como referência operacional de uma obrigação ainda pendente. | O saldo da conta arquivada deixa de integrar o consolidado; a obrigação continua projetada na data prevista. Uma liquidação futura exige conta ativa e usa a conta/data efetivamente registadas. |
+| ROUTE-01.12 | Criar, corrigir e remover transferência entre duas contas elegíveis. | Os efeitos opostos nas contas não alteram o saldo consolidado; a transferência não surge como entrada ou saída na Rota. |
+| ROUTE-01.13 | Compra de cartão com prestação em fatura e posterior pagamento parcial da fatura. | A compra não reduz diretamente o saldo na data da compra. A obrigação da fatura é projetada e o pagamento reduz o saldo da conta apenas na data efetiva, mantendo o residual da fatura. |
+| ROUTE-01.14 | Criar saldo de abertura e, depois, corrigir valor ou data efetiva. | O saldo de abertura aparece como aumento, nunca como receita. A correção recompõe os dias dependentes sem duplicar o valor já incorporado no saldo de referência. |
+| ROUTE-01.15 | Período inteiro sem efeitos e dias individuais sem efeitos. | Não são criados movimentos artificiais. Os saldos mantêm-se; as somas diárias de aumentos/reduções são zero e a interface pode apresentar «Sem movimentos». |
+| ROUTE-01.16 | Forçar falha ou impossibilidade de cálculo de uma dependência necessária à sequência. | A resposta indica indisponibilidade explícita; não apresenta zero, saldo antigo como atual nem projeção parcial como válida. |
+| ROUTE-01.17 | Horizonte mínimo/máximo configurado e navegação entre meses nos limites disponíveis. | A sequência respeita 1–24 meses e o padrão de 24; não devolve dias fora do horizonte e os saldos de abertura/fecho mensal reconciliam com os dias incluídos. |
+| ROUTE-01.18 | Alterações financeiras com efeitos em dois ou mais meses, incluindo liquidação tardia, alteração de vencimento e pagamento de fatura. | Todos os dias e meses dependentes são recompostos; saldos diários, mensais e do horizonte reconciliam sem duplicação. |
+| ROUTE-01.19 | Validar a leitura devolvida para dias com efeitos realizados, projetados, parciais e em atraso. | IDs de origem, direção, valor atribuído ao dia, datas previstas/efetivas, estado de liquidação e atraso correspondem aos factos e à unidade operacional aplicável. |
+| ROUTE-01.20 | Validar datas civis e timezone do perfil em operações previstas e efetivas, incluindo mudança de timezone após o registo. | Datas financeiras mantêm a semântica civil aprovada; a mudança de timezone não reescreve datas históricas nem desloca efeitos entre dias. |
+| ROUTE-01.21 | Validar resposta com vários dias e meses, incluindo dias sem efeitos. | Todos os dias civis do horizonte estão presentes e ordenados; totais diários, saldos de fecho diários e agregados mensais são consistentes. O cliente não necessita de acumular saldos. |
+
+Os cenários que envolvem falhas devem usar mecanismos de teste controlados, sem depender de falhas aleatórias de infraestrutura. Testes de concorrência e idempotência das mutações de origem permanecem também cobertos por IDEM-01, SET-01, CARD-03 e pelas suites correspondentes; ROUTE-01 verifica que a leitura resultante reflete uma única vez os factos confirmados.
+
+A cobertura de contrato deve ainda validar tipos, nulabilidade, strings decimais com duas casas, IDs string, datas civis e a distinção explícita entre resposta disponível e indisponível.
 
 ## 12. Matriz PWA — critérios verificáveis
 
