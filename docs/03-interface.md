@@ -334,6 +334,37 @@ Edição reutiliza o formulário de criação preenchido. Após guardar, regress
 
 ## Cartões
 
+### Listagem de cartões e faturas
+
+A página apresenta os cartões e permite consultar as respetivas faturas através de duas vistas mutuamente exclusivas: **Abertas** e **Fechadas**.
+
+#### Resumo superior
+
+Apresentar dois indicadores agregados, independentes da vista selecionada:
+
+- **Limite disponível total:** soma dos limites disponíveis dos cartões ativos apresentados na lista principal. O limite disponível de cada cartão respeita a regra financeira já definida: considera o principal total das compras parceladas ainda em dívida, incluindo prestações futuras, e é recuperado à medida que pagamentos e créditos reduzem essa dívida.
+- **Valor em dívida:** compromisso total ainda por liquidar nos cartões, incluindo prestações futuras já comprometidas, mesmo quando ainda não foram incluídas numa fatura emitida.
+
+Estes indicadores representam dimensões diferentes. O **Valor em dívida** não corresponde apenas à soma dos saldos em aberto das faturas atualmente emitidas. Não o apresentar nem o designar como «Total de faturas abertas». O saldo em aberto de cada fatura continua a ser apresentado individualmente no respetivo cartão/detalhe.
+
+O resumo representa a situação atual e não é alterado pelo seletor global de mês da Principal.
+
+#### Alternância e conteúdo da lista
+
+- **Abertas:** apresenta exclusivamente faturas no estado ABERTA.
+- **Fechadas:** apresenta faturas nos estados FECHADA, EM ATRASO e PAGA.
+- A alternância altera apenas a coleção apresentada; não altera o estado financeiro nem o ciclo das faturas.
+- O estado individual de cada fatura permanece visível. Em particular, uma fatura PAGA nunca deve ser confundida com uma fatura EM ATRASO.
+- Cada cartão apresenta bandeira/rede, nome, fatura de referência, estado, saldo em aberto e vencimento quando aplicável.
+- Quando a fatura tiver pagamentos parciais, apresentar o progresso de pagamento de forma visual, acompanhado dos valores relevantes. Não criar um estado adicional «Parcialmente paga».
+- Cartões ativos sem fatura aberta continuam visíveis na lista, sem criar uma fatura fictícia ou uma dívida inexistente. O limite disponível continua a refletir os compromissos futuros ainda em dívida.
+- A ação principal sobre o cartão abre o respetivo detalhe/listagem de faturas. A criação de cartão fica disponível através da ação «+».
+- Não apresentar uma recomendação automática de «melhor cartão para comprar»: o limite disponível, isoladamente, não determina qual cartão é mais adequado.
+
+O conteúdo da lista e o resumo são alimentados pelos read models do backend. A interface não calcula limites, dívidas, prestações, estados ou agregações financeiras.
+
+### Criar/editar cartão
+
 ### Criar/editar cartão
 
 - Campos obrigatórios: nome/descrição, limite total, dia de fechamento e dia de vencimento/pagamento.
