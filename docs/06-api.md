@@ -594,7 +594,7 @@ O mês selecionado altera apenas o horizonte da projeção consolidada. Não alt
 Responsabilidade: listar operações/obrigações e transferências como movimentos lógicos, sem duplicar liquidações ou efeitos.
 
 Campos da resposta da listagem:
-- `data.items[]`: `id`, `kind`, `description`, `amount`, `settled_amount`, `outstanding_amount`, `planned_date`, `status`, `category`, `nature`, `recurrence` e `installment_plan` quando aplicáveis;
+- `data.items[]`: `id`, `kind`, `description`, `amount`, `settled_amount`, `outstanding_amount`, `planned_date`, `group_date`, `status`, `category`, `nature`, `recurrence` e `installment_plan` quando aplicáveis;
 - para transferências, `transfer`: `source_account`, `destination_account`, `amount` e `effective_date`; não inclui categoria;
 - `meta.pagination`: cursor, limite efetivo e indicador de mais resultados; `meta.applied_filters` e `meta.sort` identificam filtros e ordenação aplicados.
 
