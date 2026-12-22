@@ -464,16 +464,37 @@ A confirmação deve deixar claro que o crédito será retirado da fatura de ori
 
 ### Reconstruir histórico do cartão
 
-Disponibilizar no contexto de gestão do cartão a ação **Reconstruir histórico**, para representar a dívida existente no momento de entrada do utilizador no Orbe.
+Disponibilizar no contexto de gestão do cartão o fluxo **Reconstruir histórico**, organizado em quatro etapas: configuração do cartão, distribuição da dívida faturada, reconstrução opcional por fatura e revisão final.
 
-O fluxo aceita, numa única reconstrução:
-- compras anteriores identificadas, à vista ou parceladas, com distribuição automática pelas faturas correspondentes;
-- um ou mais valores de saldo anterior não identificado, associados à fatura/ciclo correspondente;
-- combinação dos dois tipos, desde que o utilizador não duplique o mesmo valor.
+**1. Configuração do cartão**
+Reutilizar os campos e comportamentos já definidos em **Criar/editar cartão**. Não criar um ecrã intermédio de detalhe do cartão.
 
-Todos os valores adicionados pela reconstrução aparecem como obrigações **pendentes**. Não disponibilizar campos, opções ou etapas para registar pagamentos anteriores. Se existirem parcelas antigas já pagas, o utilizador inclui apenas a parte ainda em dívida. Pagamentos efetivos são registados depois, pela ação normal **Registar pagamento**.
+**2. Distribuição da dívida faturada**
+- Pedir o montante total que permanece em dívida nas faturas já emitidas.
+- Apresentar os ciclos elegíveis: faturas fechadas com saldo por liquidar e a fatura atual aberta. Não apresentar faturas totalmente liquidadas.
+- Permitir distribuir o total pelas faturas elegíveis. A soma tem de coincidir exatamente com o total declarado antes de avançar.
+- Não criar ciclos nem obrigações sem dívida real.
+- Todos os valores ficam pendentes; não disponibilizar campos para pagamentos anteriores.
 
-O resumo antes de confirmar deve mostrar as compras identificadas, as prestações/faturas geradas, o saldo anterior não identificado e o total reconstruído pendente. Deixar explícito que a reconstrução não altera saldos bancários nem cria pagamentos realizados.
+**3. Reconstrução opcional por fatura e compromisso futuro**
+- Após a distribuição, apresentar as faturas elegíveis com o valor de dívida atribuído, o valor já identificado em compras e o saldo ainda sem origem identificada.
+- Cada fatura tem a ação **Reconstruir esta fatura**. A reconstrução é independente: o utilizador pode detalhar uma, várias ou nenhuma fatura.
+- Dentro da fatura, permitir registar compras anteriores identificadas, à vista ou parceladas. Cada compra identificada substitui parte do saldo agregado da fatura; não aumenta a dívida total.
+- Para uma compra parcelada, recolher os dados necessários para identificar a prestação correspondente à fatura selecionada e o total de prestações. As prestações anteriores são apenas informativas e não criam obrigações nem movimentos; a prestação atual entra pelo valor ainda em dívida e as futuras são distribuídas pelos ciclos correspondentes. Permitir rever/ajustar valores futuros antes de confirmar.
+- A parte cuja origem não for identificada permanece como saldo anterior não identificado na própria fatura.
+- No contexto do cartão, permitir informar um único montante agregado de **compromissos futuros não identificados**. Não o distribuir por faturas futuras nem o representar como compra. Apresentá-lo separado da dívida faturada e incluí-lo no limite utilizado.
+- Se o utilizador identificar posteriormente a origem de parte desse compromisso, a revisão deve substituir essa parte por compras/prestações identificadas, sem duplicar o valor.
+
+**4. Revisão final**
+Apresentar separadamente:
+- dívida faturada total distribuída pelas faturas;
+- compras identificadas dentro dessa dívida;
+- saldo faturado ainda sem origem identificada;
+- compromissos futuros identificados em prestações;
+- compromisso futuro agregado ainda sem origem identificada;
+- total comprometido no cartão e limite disponível.
+
+Deixar explícito que todos os valores reconstruídos são obrigações pendentes. A reconstrução não regista pagamentos históricos, não cria movimentos bancários e não altera saldos de contas. Pagamentos reais são registados posteriormente pela ação normal **Registar pagamento**.
 
 ### Ciclo de vida e pagamentos das faturas
 Apresentar apenas quatro estados, calculados pelo Orbe: **Aberta**, **Fechada**, **Em atraso** e **Paga**. Não criar um estado «Parcialmente paga» nem uma ação manual para reabrir a fatura.
