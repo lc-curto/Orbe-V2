@@ -379,7 +379,41 @@ O conteúdo da lista e o resumo são alimentados pelos read models do backend. A
 - Disponibilizar a opção **Parcelada**; quando selecionada, pedir quantidade de prestações. O valor é distribuído pelas faturas mensais consecutivas, com residual na última quando necessário.
 - Não apresentar Tags, anexos, observações livres, «ignorar transação» ou despesa fixa/recorrente de cartão na V1.
 
-Página de cartão/fatura deve mostrar cartão, mês/ano da fatura com setas, pesquisa, fechamento, vencimento, estado, total e compras agrupadas por dia. Cada compra mostra descrição, categoria e prestação (ex.: 1/10). Selecionar compra abre detalhes e ações.
+### Navegação e detalhe da fatura
+
+Não existe um ecrã intermédio de detalhe do cartão. O fluxo é **Listagem de cartões → Detalhe da fatura → Operações específicas**.
+
+- Ao selecionar um cartão na área Cartões, abrir diretamente a fatura atualmente relevante.
+- Selecionar a fatura para abertura pela seguinte prioridade: (1) fatura do ciclo atual no estado ABERTA; (2) na ausência desta, fatura FECHADA ou EM ATRASO com saldo em aberto, escolhendo a de vencimento mais recente; (3) na ausência destas, fatura mais recente, incluindo PAGA.
+- Em empate de vencimento, prevalece o ciclo mais recente. Se o cartão nunca teve faturas, apresentar a experiência vazia, sem criar registos financeiros artificiais.
+- Esta seleção é exclusivamente de navegação; não altera ciclos, estados ou valores financeiros.
+- A navegação entre ciclos é feita no próprio detalhe da fatura. O menu contextual dá acesso à gestão/configuração do cartão, sem criar uma página intermédia nem duplicar indicadores financeiros.
+
+#### Estrutura do detalhe da fatura
+
+A página é minimalista e orientada ao trabalho sobre a fatura. A estrutura aprovada é:
+
+1. **Cabeçalho e navegação entre ciclos:** nome do cartão, pesquisa, menu contextual, mês/ano da fatura e controlos para navegar entre ciclos. A pesquisa limita-se à fatura selecionada; para pesquisar outro ciclo, o utilizador navega primeiro para essa fatura.
+2. **Resumo da fatura:** identificação do cartão/bandeira, datas de fechamento e vencimento, estado e total da fatura em destaque. Apresentar uma barra horizontal proporcional ao montante efetivamente pago, com «Pago» à esquerda e «Em aberto» à direita. A barra fica vazia quando nada foi pago, parcialmente preenchida quando existe pagamento parcial e completa quando o saldo em aberto é zero. Esta representação não cria um estado financeiro adicional.
+3. **Compras:** secção principal, sempre visível, agrupada por dia em ordem cronológica decrescente. Cada linha apresenta ícone da categoria, descrição, categoria, número da prestação quando aplicável e valor alinhado à direita. Selecionar uma compra abre o respetivo detalhe e ações. Não expor ações de edição, estorno ou antecipação diretamente nas linhas.
+4. **Pagamentos:** secção compacta, apresentada apenas quando existirem pagamentos e recolhida inicialmente. Expandir permite consultar os pagamentos; selecionar um pagamento abre o respetivo detalhe, onde está disponível «Corrigir pagamento» segundo as regras aprovadas.
+5. **Créditos e estornos:** secção compacta, apresentada apenas quando existirem créditos relevantes aplicados/transportados para a fatura e recolhida inicialmente. Distinguir a origem de cada crédito (por exemplo, estorno comercial, desconto de antecipação ou crédito transportado). Nunca apresentar créditos como compras negativas, pagamentos ou receitas.
+6. **Adicionar compra:** apresentar a ação «+» apenas quando a fatura aceitar novas compras, segundo as regras de ciclo e fechamento. Não disponibilizar em faturas fechadas.
+
+#### Comportamento visual por estado da fatura
+
+Os quatro estados são calculados pelo Orbe e mantêm as regras financeiras definidas em 02-regras-financeiras.md:
+
+- **ABERTA:** manter a estrutura comum; permitir adicionar compras e registar pagamentos. A fatura continua ABERTA até ao fechamento, mesmo que o saldo chegue a zero antes dessa data.
+- **FECHADA:** manter a estrutura comum; não permitir adicionar compras; permitir registar pagamentos e manter as operações de consulta/correção/edição já aprovadas.
+- **EM ATRASO:** manter a estrutura comum, com destaque visual próprio para o estado de atraso e indicação junto ao vencimento. Dar maior destaque ao saldo em aberto para evidenciar a obrigação por regularizar. Permitir registar pagamentos e manter as restantes operações já aprovadas.
+- **PAGA:** apresentar a barra completa e os valores total/pago; não disponibilizar ações de pagamento nem de adicionar compras. Manter a consulta dos movimentos e as ações de correção/edição já aprovadas, respeitando as respetivas condições.
+
+Não criar o estado «Parcialmente paga». O pagamento parcial é representado pelos valores e pela barra, mantendo-se o estado determinado pelas datas e pelo saldo em aberto. Não disponibilizar uma ação manual para reabrir a fatura.
+
+A ação «Registar pagamento» só está disponível nas faturas ABERTA, FECHADA ou EM ATRASO quando existir saldo em aberto. O formulário recolhe valor, conta de origem e data efetiva, conforme o contrato financeiro existente. Não apresentar uma ação de pagamento sem valor por liquidar.
+
+O menu contextual do cabeçalho destina-se à gestão/configuração do cartão. As operações financeiras são acedidas nos respetivos contextos: compra, pagamento, estorno ou antecipação. Não concentrar todas as operações num menu global nem duplicar ações nas linhas da lista.
 
 Quando existir saldo credor no cartão, a interface deve apresentá-lo separadamente do saldo da fatura e do saldo das contas bancárias. O crédito transportado entre ciclos não pode ser apresentado como receita ou dinheiro disponível numa conta.
 
