@@ -269,6 +269,7 @@ Nos formulários de despesa/receita, categoria ativa compatível é obrigatória
 ## Transações
 ### Composição da listagem principal — aprovada
 - O cabeçalho apresenta o título **Transações**, um acesso à pesquisa e um ícone discreto para abrir o painel de filtros já especificado. A presença visual da pesquisa fica aprovada; o seu comportamento e contrato de pesquisa serão especificados separadamente, sem inferir critérios ou resultados nesta decisão.
+- A pesquisa abre um campo simples e pesquisa por descrição da transação. Os resultados permanecem na listagem cronológica e agrupada por dia; os filtros já aplicados continuam ativos. Disponibilizar uma ação clara para limpar a pesquisa. Não acrescentar critérios avançados, etiquetas, notas ou filtros próprios da pesquisa.
 - Abaixo do cabeçalho, apresentar um seletor de mês com navegação para o mês anterior e seguinte.
 - **Não apresentar cartões ou indicadores de saldo/balanço no topo da listagem.** A listagem começa após o seletor de mês.
 - Cada linha apresenta, por esta ordem visual: ícone identificador; descrição e informação secundária de categoria/conta; montante e situação. Distinguir visualmente receitas e despesas através das cores semânticas do tema, sem depender apenas da cor para comunicar o tipo.
@@ -577,6 +578,10 @@ Mobile-first. Desktop com hierarquia e navegação coerentes. Detalhes em Drawer
 - As contas devem ser distintas, pertencer ao utilizador e estar ativas. Não apresentar categoria, recorrência, vencimento, estado pendente ou opção de agendamento.
 - A confirmação regista a saída e a entrada como uma única operação; a interface nunca permite confirmar ou editar apenas uma das pernas.
 - A edição/correção e a remoção são ações da transferência como um todo. Deve ficar claro que ambas as contas serão atualizadas pelo mesmo valor e data.
+- O detalhe segue o padrão visual aprovado: bottom sheet no mobile, listagem preservada como contexto, barra superior de ações circulares, informação em duas colunas e botão inferior **EDITAR TRANSFERÊNCIA**.
+- As ações do detalhe são **Editar** e **Excluir**, além da identificação da transferência. Não acrescentar ações ou campos não aprovados.
+- A exclusão apresenta confirmação contextual curta com origem, destino e valor, informando que os saldos das duas contas serão recalculados. A confirmação remove a transferência inteira; nunca permite remover apenas uma das pernas.
+- A edição reutiliza o formulário de transferência preenchido. Origem, destino, valor e data efetiva são alterados como uma única operação.
 - Se a transferência ainda não aconteceu, não a registar. A data introduzida corresponde ao acontecimento efetivo.
 
 ## Saldo de abertura da conta
