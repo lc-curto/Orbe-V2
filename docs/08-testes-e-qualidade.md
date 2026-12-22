@@ -340,6 +340,38 @@ Os cenários que envolvem falhas devem usar mecanismos de teste controlados, sem
 
 A cobertura de contrato deve ainda validar tipos, nulabilidade, strings decimais com duas casas, IDs string, datas civis e a distinção explícita entre resposta disponível e indisponível.
 
+
+### 11.2. Perfil, Preferências, Segurança e Relatórios
+
+**Perfil**
+- O read model e a interface expõem apenas nome de apresentação e e-mail de acesso; não existem campos pessoais adicionais.
+- Alterar o nome apresenta estado de gravação e só atualiza o valor confirmado após resposta de sucesso; erros preservam o valor introduzido e não apresentam falso sucesso.
+- Submeter um novo e-mail não substitui o endereço principal; a substituição só ocorre após confirmação válida do novo endereço.
+- Um endereço pendente ou não verificado é apresentado com o estado correto; falhas de confirmação não deixam o perfil parcialmente alterado.
+
+**Preferências**
+- Aparência aceita apenas Claro/Escuro/Automático e mantém a escolha por utilizador entre sessões/dispositivos; Automático acompanha a preferência do sistema.
+- Moeda principal altera apenas símbolo/formatação; os valores armazenados e os resultados financeiros permanecem idênticos.
+- Fuso horário aceita apenas identificadores IANA suportados; «Detetar novamente» só substitui a preferência após confirmação explícita.
+- Visualização padrão aceita apenas Transações/Rota Financeira e afeta apenas a entrada inicial na área.
+- Cada alteração só é considerada persistida após confirmação do servidor; falha mantém a preferência anteriormente confirmada.
+- Não existe preferência de ocultação de valores: o controlo global continua exclusivo do Dashboard.
+
+**Segurança**
+- Alteração e recuperação de palavra-passe reutilizam os fluxos Fortify; validar erros, throttling e ausência de divulgação da existência de contas de terceiros.
+- Estado de verificação de e-mail corresponde ao estado confirmado pelo Fortify.
+- 2FA permanece opcional; a ativação só fica concluída após confirmação TOTP válida, e a desativação exige confirmação da palavra-passe.
+- Regenerar códigos de recuperação invalida o conjunto anterior conforme o resultado Fortify; segredos, QR payloads e códigos não aparecem em logs nem em respostas não autorizadas.
+- Erros ou falhas durante configuração não apresentam 2FA como ativo.
+
+**Relatórios**
+- Despesas e Receitas incluem apenas valores realizados no período; compromissos pendentes e valores por receber ficam excluídos.
+- Compras de cartão são contadas uma única vez; pagamentos de fatura não duplicam despesas.
+- Filtros/agregações por categoria e natureza respeitam a classificação plana; categorias arquivadas continuam no histórico.
+- Drill-down devolve exatamente os movimentos que compõem o total/agrupamento e preserva período e filtros ao regressar.
+- Receitas versus Despesas agrega por mês e a diferença é identificada como analítica, nunca como saldo bancário.
+- A granularidade temporal das séries de Despesas/Receitas e o período inicial predefinido permanecem sem teste de valor fixo até existir decisão explícita; os testes devem provar apenas os contratos já definidos e não inventar defaults.
+
 ## 12. Matriz PWA — critérios verificáveis
 
 | Ambiente | Verificação obrigatória |
