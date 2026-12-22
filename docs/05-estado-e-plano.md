@@ -140,3 +140,16 @@ Estas exceções não impedem o fecho documental da Fase 7: são dependências d
 ### Estado da implementação
 
 Nenhum código funcional, migration, endpoint ou teste de implementação foi criado nesta fase. A Fase 7 conclui a auditoria documental, mas **não autoriza a criação da fundação**. A implementação permanece bloqueada até autorização expressa do utilizador.
+
+## Auditoria complementar das interfaces secundárias — 22/12/2026
+
+A revisão complementar formalizou as áreas que ainda precisavam de maior detalhe e aplicou a decisão posterior de descontinuação de Notificações.
+
+- **Perfil:** especificados os dados permitidos, acessos, edição do nome, estados de gravação/erro e confirmação obrigatória do novo e-mail antes de substituir o endereço principal.
+- **Preferências:** formalizados os quatro grupos aprovados — aparência, moeda principal, fuso horário e visualização padrão de Transações —, persistência por utilizador, confirmação do servidor e comportamento de erro. A ocultação de valores continua exclusiva do Dashboard.
+- **Segurança:** formalizados os fluxos de alteração/recuperação de palavra-passe, verificação de e-mail e 2FA opcional com Fortify, incluindo confirmação TOTP, códigos de recuperação e confirmação da palavra-passe. Não foram definidos endpoints próprios.
+- **Relatórios:** reforçados os três relatórios existentes, valores realizados, categorias planas, natureza Fixa/Variável, drill-down, preservação de contexto e estados vazios. Permanecem por decidir a granularidade temporal das séries de Despesas/Receitas e o período inicial predefinido; a implementação não pode inferi-los.
+- **Notificações:** descontinuadas e removidas do escopo funcional, navegação, contratos, arquitetura de entrega e testes específicos da V1. Não há parâmetros de entrega pendentes.
+- **Preservação:** não foram alteradas as especificações funcionais de Principal, Contas, Cartões, Categorias, Transações ou Rota Financeira. O modelo financeiro em 07 não foi alterado.
+
+A auditoria complementar é documental. Não foram criados código, migrations, endpoints ou testes executáveis, nem foi iniciada a Fase 8.
