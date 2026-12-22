@@ -464,7 +464,20 @@ A confirmação deve deixar claro que o crédito será retirado da fatura de ori
 
 ### Reconstruir histórico do cartão
 
-Disponibilizar no contexto de gestão do cartão o fluxo **Reconstruir histórico**, organizado em quatro etapas: configuração do cartão, distribuição da dívida faturada, reconstrução opcional por fatura e revisão final.
+Disponibilizar a ação **Reconstruir histórico** no menu contextual de gestão do cartão. Após a criação do cartão, apresentar também a possibilidade de iniciar a reconstrução ou fazê-la mais tarde. A ação permanece acessível enquanto não existir uma reconstrução inicial confirmada. Não criar um ecrã intermédio de detalhe do cartão.
+
+Antes das quatro etapas, apresentar uma introdução breve que explique o objetivo, as etapas e que nenhum pagamento histórico será criado. O fluxo mantém as quatro etapas: configuração do cartão, distribuição da dívida faturada, reconstrução opcional por fatura e revisão final. Usar indicação discreta de progresso (etapa atual e total), sem acrescentar etapas funcionais.
+
+**Rascunho persistente**
+- Permitir interromper e retomar a reconstrução noutra sessão/dispositivo.
+- Guardar como rascunho os dados introduzidos e ainda não confirmados, preservando a etapa/contexto necessário para retomar.
+- Identificar visualmente que existe uma reconstrução em rascunho e distinguir dados não confirmados de obrigações efetivas.
+- Enquanto for rascunho, não criar compras, prestações, saldos anteriores, compromissos financeiros efetivos ou efeitos bancários; não alterar dívida, limite utilizado ou limite disponível.
+- Ao regressar, permitir continuar e rever/alterar os dados do rascunho sem duplicação.
+- A confirmação final valida o conjunto completo e promove os dados numa única operação atómica. Se falhar, nenhum efeito financeiro é confirmado e o rascunho permanece disponível para correção.
+- Apenas após confirmação bem-sucedida a reconstrução inicial fica concluída e deixa de ser possível iniciá-la novamente. A reconstrução inicial não é confundida com a gestão posterior normal de compras, prestações e compromissos.
+
+A confirmação final continua a ser a única fronteira que produz obrigações financeiras efetivas.
 
 **1. Configuração do cartão**
 Reutilizar os campos e comportamentos já definidos em **Criar/editar cartão**. Não criar um ecrã intermédio de detalhe do cartão.
