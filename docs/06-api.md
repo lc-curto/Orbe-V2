@@ -774,7 +774,7 @@ Responsabilidade: agregações analíticas dos três relatórios V1: Despesas, R
 
 Campos da resposta:
 - período selecionado;
-- granularidade mensal das séries de Despesas/Receitas; o período inicial predefinido permanece por definir;
+- granularidade mensal das séries de Despesas/Receitas; período selecionado por predefinição correspondente ao mês civil atual;
 - totais por período;
 - agregações por categoria e natureza fixa/variável;
 - valores realizados, sem confundir compromisso pendente com movimento realizado;
