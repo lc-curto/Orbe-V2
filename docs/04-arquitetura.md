@@ -410,12 +410,12 @@ A V1 deve ser concebida como uma PWA instalável, mantendo a aplicação web com
 - Frontend apresenta resultados; não duplicar regras financeiras no cliente.
 
 ### Categorias e classificação
-- Categorias têm tipo explícito DESPESA ou RECEITA e natureza obrigatória FIXA ou VARIÁVEL. Subcategorias pertencem a uma categoria principal do mesmo tipo e a profundidade máxima é um nível.
-- A natureza é independente em cada categoria e subcategoria. Não é herdada da categoria principal; uma categoria principal e as suas subcategorias podem ter naturezas diferentes.
+- Categorias têm tipo explícito DESPESA ou RECEITA e natureza obrigatória FIXA ou VARIÁVEL. Não existem categorias principais, subcategorias ou relações hierárquicas.
+- A natureza pertence à categoria independente; não é herdada de outra categoria.
 - Cada movimento de despesa/receita tem obrigatoriamente uma referência a uma categoria ativa compatível com o seu tipo. Não existe categoria sem classificação nem fallback «Sem categoria». Transferências não recebem categoria.
-- A natureza fixa/variável do movimento deriva da categoria/subcategoria efetivamente selecionada. Alterar a natureza de uma categoria atualiza a classificação analítica dos movimentos associados, incluindo os históricos, sem alterar efeitos financeiros.
+- A natureza fixa/variável do movimento deriva da categoria independente selecionada. Alterar a natureza de uma categoria atualiza a classificação analítica dos movimentos associados, incluindo os históricos, sem alterar efeitos financeiros.
 - A estrutura predefinida de categorias é criada uma única vez por utilizador. Não recriar automaticamente categorias que o utilizador tenha editado ou arquivado.
-- Categorias e subcategorias arquivadas não podem ser usadas em novas classificações. Os movimentos históricos mantêm as referências originais e continuam incluídos nos relatórios.
+- Categorias arquivadas não podem ser usadas em novas classificações. Os movimentos históricos mantêm as referências originais e continuam incluídos nos relatórios.
 - Arquivar uma categoria principal arquiva as subcategorias que estavam ativas; a reativação restaura apenas as subcategorias que estavam ativas antes. Subcategorias previamente arquivadas mantêm-se arquivadas.
 - Deve existir pelo menos uma categoria ativa de cada tipo (DESPESA e RECEITA); não permitir arquivar ou excluir a última categoria ativa de cada tipo.
 - A exclusão definitiva exige ausência de movimentos associados. Nunca apagar movimentos por efeito de exclusão de categorias.
