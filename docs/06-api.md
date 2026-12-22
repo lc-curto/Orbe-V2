@@ -774,7 +774,7 @@ Responsabilidade: agregações analíticas dos três relatórios V1: Despesas, R
 
 Campos da resposta:
 - período selecionado;
-- granularidade temporal aprovada;
+- granularidade temporal das séries de Despesas/Receitas, a definir por decisão funcional; não inferir a unidade nem o período inicial predefinido;
 - totais por período;
 - agregações por categoria e natureza fixa/variável;
 - valores realizados, sem confundir compromisso pendente com movimento realizado;
