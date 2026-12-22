@@ -446,8 +446,11 @@ A reutilização deve ocorrer onde existe o mesmo significado e comportamento, n
 
 **Específicos de Transações:**
 - Pesquisa, filtros da listagem, agrupamento e ordenação de transações.
-- Linhas/cartões de operação e respetivos detalhes operacionais.
-- Ações e fluxos de criação, edição, exclusão, registo/correção de liquidações e gestão de recorrências, prestações e faturas. Os mesmos fluxos operacionais podem ser iniciados a partir de ambos os modos, respeitando a elegibilidade da operação.
+- Linhas/cartões de operação da listagem.
+
+**Fluxos operacionais partilhados, acessíveis a partir de ambos os modos:**
+- Detalhe operacional da operação de origem.
+- Ações e fluxos de criação, edição, exclusão, registo/correção de liquidações e gestão de recorrências, prestações e faturas, respeitando a elegibilidade da operação.
 
 **Específicos da Rota Financeira:**
 - Resumo mensal, navegação temporal e controlo «Só dias com lançamentos».
