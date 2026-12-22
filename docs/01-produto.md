@@ -47,7 +47,7 @@ As compras com cartão são geridas e consultadas no contexto da respetiva fatur
 - Tags permanecem excluídas.
 
 ## Relatórios
-A V1 inclui três relatórios predefinidos: **Despesas**, **Receitas** e **Receitas versus Despesas**. Permitem selecionar o período, analisar os valores por categoria/subcategoria e natureza Fixa/Variável e consultar os movimentos que compõem cada resultado. Não existe construtor livre de relatórios nem relatórios de património líquido, investimentos ou previsões estatísticas na primeira versão.
+A V1 inclui três relatórios predefinidos: **Despesas**, **Receitas** e **Receitas versus Despesas**. Permitem selecionar o período, analisar os valores por categoria independente e natureza Fixa/Variável e consultar os movimentos que compõem cada resultado. Não existe hierarquia de categorias. Não existe construtor livre de relatórios nem relatórios de património líquido, investimentos ou previsões estatísticas na primeira versão. A granularidade temporal das séries de Despesas e Receitas e o período inicial predefinido permanecem por decidir; não devem ser inferidos pela implementação.
 
 ## Perfil e dados de acesso
 A V1 mantém um perfil mínimo, limitado a **nome de apresentação** e **e-mail de acesso**. Não recolhe outros dados pessoais sem necessidade funcional aprovada. A alteração do e-mail exige confirmação do novo endereço antes de este passar a ser o endereço de acesso principal.
@@ -61,8 +61,8 @@ A V1 oferece três modos de apresentação para a mesma identidade visual do Orb
 ## Privacidade de apresentação
 A V1 apresenta os valores monetários **visíveis por predefinição**. O utilizador pode ocultar ou revelar valores através de um **ícone de olho no Dashboard**. Este é o único controlo de interface para alternar a visibilidade; não existe uma opção de ocultação em Preferências. A escolha é global, guardada por utilizador e mantida entre sessões e dispositivos. Quando os valores estão ocultos, a regra aplica-se às áreas da aplicação. A ocultação altera apenas a apresentação: não modifica montantes armazenados, cálculos, saldos ou operações.
 
-## Lembretes financeiros
-A V1 inclui lembretes de operações financeiras que continuem por liquidar. O âmbito aprovado abrange despesas e receitas pendentes próximas da respetiva data prevista/vencimento ou já vencidas, e faturas de cartão próximas do vencimento ou vencidas. Só são elegíveis operações com saldo em aberto. Pagamentos/recebimentos parciais reduzem o montante considerado; a liquidação integral elimina a elegibilidade. Movimentos realizados e transferências entre contas não geram lembretes. Recorrências e prestações seguem a mesma regra das obrigações correspondentes. Canais, antecedência, frequência de envio e preferências do utilizador ficam por definir.
+## Notificações
+Notificações e lembretes estão descontinuados e excluídos do âmbito funcional da V1. Não existe página, entrada de navegação, preferência, canal de entrega, push, agendamento ou infraestrutura de notificações nesta versão. Esta decisão não altera vencimentos, estados pendentes/atrasados, saldos em aberto nem qualquer regra financeira das operações e faturas. Uma eventual inclusão numa versão futura exige nova decisão explícita.
 
 ## Fuso horário
 - O fuso horário é detetado automaticamente no primeiro acesso e guardado no perfil do utilizador.
