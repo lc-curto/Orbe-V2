@@ -94,10 +94,11 @@ A divisão final em componentes e ficheiros deve seguir a responsabilidade real 
 
 #### Cartões
 - Tocar no cartão abre o respetivo detalhe/listagem de faturas.
-- Quando a fatura selecionada tiver saldo em aberto superior a zero, o atalho principal é «Registar pagamento», abrindo o formulário normal de pagamento dessa fatura.
-- Quando a fatura não tiver saldo em aberto, o atalho é «Ver fatura»; não apresentar «Pagar» nem uma ação de pagamento sem valor por liquidar.
-- Faturas abertas, fechadas e em atraso podem receber pagamentos segundo as regras da área Cartões.
-- A alternância «Faturas abertas / Faturas fechadas» altera apenas a coleção apresentada no bloco. Não altera o estado financeiro nem o ciclo.
+- Para cada cartão, a fatura apresentada por predefinição é escolhida nesta ordem: (1) fatura do ciclo atual no estado ABERTA; (2) fatura FECHADA ou EM ATRASO com saldo em aberto, escolhendo a de vencimento mais recente; (3) na ausência destas, a fatura mais recente, incluindo PAGA. Esta seleção serve apenas a apresentação da Principal e não altera os ciclos nem o estado das faturas.
+- Quando a fatura apresentada tiver saldo em aberto superior a zero, o atalho principal é «Registar pagamento», abrindo o formulário normal de pagamento dessa fatura.
+- Quando a fatura apresentada não tiver saldo em aberto, o atalho é «Ver fatura»; não apresentar «Pagar» nem uma ação de pagamento sem valor por liquidar.
+- Faturas ABERTA, FECHADA e EM ATRASO podem receber pagamentos segundo as regras da área Cartões. Faturas PAGA não disponibilizam a ação de pagamento.
+- A alternância «Faturas abertas / Faturas fechadas» altera apenas a coleção apresentada no bloco. «Abertas» inclui exclusivamente faturas no estado ABERTA. «Fechadas» inclui faturas FECHADA, EM ATRASO e PAGA. O estado individual continua visível em cada fatura; a alternância não altera o estado financeiro nem o ciclo.
 - A ação de gestão do cartão conduz à área Cartões. Não duplicar na Principal ações de editar, encerrar, arquivar ou excluir.
 - Não criar pagamento direto sem confirmação, nem uma ação genérica que misture pagamento da fatura com gestão do cartão.
 
@@ -106,8 +107,8 @@ Estas decisões são inferências de interface. Os efeitos financeiros e as cond
 #### Pendências
 O bloco apresenta apenas duas classes de pendência: despesas ainda não liquidadas e faturas de cartão vencidas com saldo em aberto. Não incluir receitas pendentes neste bloco.
 
-- Tocar no indicador de despesas pendentes abre Transações → Movimentos na visualização «Pendentes», apresentando as despesas que ainda têm saldo por liquidar.
-- Tocar no indicador de faturas vencidas abre a área Cartões com a lista de faturas em atraso. Selecionar uma fatura abre o respetivo detalhe.
+- Tocar no indicador de despesas pendentes abre Transações → Movimentos com o contexto de navegação `kind=EXPENSE` e `status=PENDING`. A listagem mantém os filtros visíveis aprovados (Todos, Realizados, Pendentes); o contexto restringe os resultados a despesas pendentes sem criar um novo filtro visual.
+- Tocar no indicador de faturas vencidas abre a área Cartões com a coleção de faturas no estado EM ATRASO. Selecionar uma fatura abre o respetivo detalhe.
 - Quantidade e valor representam a mesma coleção de obrigações elegíveis; o valor corresponde ao saldo ainda por liquidar, não ao valor original.
 - Uma despesa parcialmente paga continua na coleção pelo saldo residual. Uma despesa integralmente paga deixa de aparecer.
 - Uma fatura deixa de aparecer em «Vencidas» assim que o saldo em aberto chega a zero, independentemente de o pagamento ter sido total ou coberto por créditos.
@@ -125,7 +126,7 @@ A captura do Mobills mostra a opção «Incluir na tela inicial» no detalhe e n
 - A opção controla apenas a presença da conta no bloco Contas da Principal. Não altera o estado ativo/arquivado, o saldo consolidado, a Rota Financeira nem a disponibilidade da conta para operações.
 - Por predefinição, as contas ativas são apresentadas na Principal. O utilizador pode ocultar individualmente uma conta sem a arquivar.
 - Contas arquivadas não aparecem no bloco, independentemente desta preferência.
-- A preferência é persistida por conta e por utilizador. A alteração deve refletir-se imediatamente na Principal.
+- A preferência é persistida no registo da conta (propriedade do respetivo utilizador), com predefinição `true` para novas contas. A alteração deve refletir-se imediatamente na Principal.
 - O acesso à gestão completa das contas permanece disponível mesmo quando uma conta está oculta na Principal.
 
 Esta interpretação é uma inferência de produto baseada na opção observada e na regra já aprovada de que todas as contas ativas elegíveis integram o consolidado. Não reproduz a lógica interna do Mobills.
