@@ -1,6 +1,6 @@
 # Referências visuais — Rota Financeira
 
-Esta pasta reúne a proposta funcional original do Orbe V2 e referências visuais do Mobills utilizadas para orientar a experiência da Rota Financeira.
+Esta pasta reúne a proposta funcional original do Orbe V2 e referências visuais utilizadas para orientar a experiência da Rota Financeira e a alternância entre Transações e Rota Financeira.
 
 ## Capturas
 
@@ -22,9 +22,15 @@ Captura do Mobills utilizada como referência visual para a apresentação do de
 
 ![Detalhe do movimento — Mobills](03-mobills-detalhe-do-movimento.jpeg)
 
+### 04 — Alternância entre Transações e Rota Financeira no Orbe
+
+Referência visual própria do Orbe V2 para a alternância entre os dois modos da mesma área. Orienta o switch deslizante animado, os estados «Transações» e «Rota» e a apresentação visual da transição entre as experiências.
+
+![Transações e Rota Financeira no Orbe](Transações e Rota Financeira no Orbe.png)
+
 ## Âmbito e interpretação
 
-A primeira imagem é uma proposta funcional do Orbe V2, não uma captura do Mobills. As duas restantes são referências visuais observadas no Mobills.
+A primeira imagem é uma proposta funcional do Orbe V2, não uma captura do Mobills. As imagens 02 e 03 são referências visuais observadas no Mobills. A imagem 04 é uma referência visual própria do Orbe V2 para a alternância entre modos.
 
 As capturas servem para estudar hierarquia visual, organização e fluxos observáveis. Não aprovam automaticamente funcionalidades do Mobills para o Orbe V2. As decisões e regras do Orbe V2 em `docs/01-produto.md`, `docs/02-regras-financeiras.md` e `docs/03-interface.md` prevalecem sempre.
 
