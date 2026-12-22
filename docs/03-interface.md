@@ -298,6 +298,7 @@ Nos formulários de despesa/receita, categoria ativa compatível é obrigatória
 - A listagem geral apresenta operações de despesa/receita e faturas de cartão já fechadas. As faturas aparecem como obrigações próprias, para acompanhar o respetivo pagamento e preservar o histórico.
 - Incluir faturas nos estados **FECHADA**, **EM ATRASO** e **PAGA**. As faturas PAGA permanecem na listagem; não são removidas depois da liquidação.
 - Não apresentar nesta listagem as compras individuais feitas com cartão, nem as faturas que ainda estejam no estado **ABERTA**. As compras individuais são consultadas e geridas exclusivamente no contexto da respetiva fatura, na área Cartões/Faturas.
+- Nos filtros de situação da listagem: faturas **FECHADA** e **EM ATRASO** pertencem a **Pendentes**; faturas **PAGA** pertencem a **Realizados**. Em **Todos**, incluir todos estes estados. A classificação usa o estado financeiro atual da fatura, sem criar um estado adicional nem alterar o ciclo de vida.
 - A apresentação de uma fatura em Transações não transforma cada compra numa despesa adicional nem duplica o consumo. O pagamento da fatura continua a ser a liquidação da obrigação do cartão, não uma segunda despesa de consumo.
 - Esta regra define apenas a visibilidade na listagem geral. Não altera os estados/ciclos da fatura nem as condições de pagamento permitidas na área Cartões/Faturas.
 
