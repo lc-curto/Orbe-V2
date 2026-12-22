@@ -267,6 +267,16 @@ Nos formulários de despesa/receita, categoria ativa compatível é obrigatória
 
 
 ## Transações
+### Composição da listagem principal — aprovada
+- O cabeçalho apresenta o título **Transações**, um acesso à pesquisa e um ícone discreto para abrir o painel de filtros já especificado. A presença visual da pesquisa fica aprovada; o seu comportamento e contrato de pesquisa serão especificados separadamente, sem inferir critérios ou resultados nesta decisão.
+- Abaixo do cabeçalho, apresentar um seletor de mês com navegação para o mês anterior e seguinte.
+- **Não apresentar cartões ou indicadores de saldo/balanço no topo da listagem.** A listagem começa após o seletor de mês.
+- Cada linha apresenta, por esta ordem visual: ícone identificador; descrição e informação secundária de categoria/conta; montante e situação. Distinguir visualmente receitas e despesas através das cores semânticas do tema, sem depender apenas da cor para comunicar o tipo.
+- Manter a listagem cronológica e contínua, sem agrupamento visual por dia. A linha abre o detalhe; não apresentar menus de três pontos nem ações rápidas adicionais na linha.
+- Manter a navegação inferior aprovada: Principal, Transações, criação central (+), Cartões e Mais.
+- A composição aplica-se a mobile/tablet. Não define a experiência desktop, que será desenhada separadamente.
+- Os nomes, montantes e quantidades apresentados em protótipos são ilustrativos; não constituem dados ou valores predefinidos.
+
 - O cabeçalho apresenta um ícone de filtro discreto, sem manter os critérios expostos permanentemente na listagem.
 - Ao tocar no ícone, abrir um painel/ecrã dedicado de filtros, inspirado na organização visual da referência Mobills, com identidade própria do Orbe.
 - O painel contém:
