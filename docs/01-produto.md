@@ -32,12 +32,16 @@ Excluídos:
 Recorrências comuns de despesas e receitas permanecem incluídas. Compras parceladas no cartão também permanecem incluídas.
 
 ## Categorias
-- A V1 inclui categorias separadas para despesas e receitas, com subcategorias opcionais num único nível.
-- A primeira utilização disponibiliza uma estrutura inicial predefinida, editável pelo utilizador.
-- Todo o movimento de despesa ou receita exige uma categoria ativa; não existe registo sem categoria nem categoria de sistema «Sem categoria».
-- Cada categoria principal e cada subcategoria tem obrigatoriamente uma natureza: **Fixa** ou **Variável**. A natureza da categoria selecionada classifica o movimento e é independente do tipo do movimento (Despesa ou Receita).
-- A categoria principal e cada subcategoria podem ter naturezas diferentes. A natureza da categoria principal aplica-se aos movimentos diretamente classificados nela; a natureza da subcategoria aplica-se aos movimentos classificados nessa subcategoria.
+- A V1 inclui duas áreas independentes de categorias: **Despesas** e **Receitas**. Todas as categorias são independentes e planas; não existem categorias principais, subcategorias ou relações hierárquicas.
+- A primeira utilização disponibiliza uma estrutura inicial predefinida, criada uma única vez por utilizador e editável pelo utilizador.
+- Todo o registo de despesa ou receita exige uma categoria ativa compatível com o respetivo tipo; não existe registo sem categoria nem categoria de sistema «Sem categoria». Transferências não recebem categoria.
+- Cada categoria tem obrigatoriamente uma natureza: **Fixa** ou **Variável**. A natureza é independente do tipo da categoria (Despesa ou Receita) e classifica analiticamente os registos associados.
 - A classificação fixa/variável é analítica. Não cria recorrências, não prevê automaticamente valores e não altera datas, saldos ou efeitos financeiros.
+- A estrutura inicial inclui:
+
+  **Despesas:** Alimentação (Variável), Supermercado (Variável), Restaurantes (Variável), Cafés (Variável), Habitação (Fixa), Renda (Fixa), Eletricidade (Variável) e Água (Variável).
+
+  **Receitas:** Rendimentos (Fixa), Salário (Fixa), Comissões (Variável), Outras receitas (Variável), Presentes (Variável) e Reembolsos (Variável).
 - Tags permanecem excluídas.
 
 ## Relatórios
