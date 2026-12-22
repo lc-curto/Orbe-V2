@@ -35,9 +35,9 @@ A semântica dos comandos, os formatos dos payloads e os read models V1 estão d
 - A natureza fixa/variável do movimento deriva da categoria selecionada. Atualizar a natureza de uma categoria altera a classificação analítica dos movimentos associados, incluindo históricos, sem alterar valores, datas, contas, estados, liquidações ou efeitos financeiros.
 
 - Garantir que existe pelo menos uma categoria ativa de cada tipo (DESPESA e RECEITA); rejeitar operações de arquivamento ou exclusão que deixem um dos tipos sem categorias ativas.
-- A exclusão de uma categoria/subcategoria exige ausência de movimentos associados; a exclusão nunca pode eliminar movimentos. Suportar reclassificação sem alteração dos valores, datas, contas, estados, liquidações ou efeitos financeiros.
+- A exclusão de uma categoria exige ausência de movimentos associados; a exclusão nunca pode eliminar movimentos. Suportar reclassificação sem alteração dos valores, datas, contas, estados, liquidações ou efeitos financeiros.
 - Fornecer relatórios agrupados por tipo de movimento, natureza fixa/variável e categoria independente, sem dupla contagem.
-- Suportar os três relatórios V1: Despesas, Receitas e Receitas versus Despesas. Aceitar intervalo de datas e filtros por categoria/subcategoria e natureza, quando aplicáveis; devolver totais, séries temporais, agrupamentos e referências aos movimentos de origem para drill-down, preservando o mesmo período/filtros.
+- Suportar os três relatórios V1: Despesas, Receitas e Receitas versus Despesas. Aceitar intervalo de datas e filtros por categoria e natureza, quando aplicáveis; devolver totais, séries temporais, agrupamentos e referências aos movimentos de origem para drill-down, preservando o mesmo período/filtros.
 - Distinguir valores efetivamente realizados de compromissos ainda por liquidar e valores ainda por receber. Contabilizar compras de cartão uma única vez como despesa, sem duplicar o pagamento da fatura. A comparação de receitas e despesas deve devolver a diferença analítica do período, sem a apresentar como saldo de conta ou Rota Financeira.
 - Fornecer aos relatórios todos os movimentos de despesa/receita, obrigatoriamente associados a uma categoria, incluindo movimentos ligados a categorias arquivadas. Cada movimento contribui uma única vez para a categoria independente associada; não existe conjunto de movimentos sem categoria.
 - Validar que a conta selecionada para uma nova liquidação está ativa. Contas arquivadas não podem ser selecionadas para novas liquidações. A API deve preservar os lançamentos históricos das contas arquivadas, excluindo os seus saldos dos totais atuais, sem eliminar nem ocultar obrigações ainda pendentes da Rota Financeira.
@@ -205,7 +205,7 @@ Dados:
 - tipo: DESPESA ou RECEITA;
 - valor total;
 - data prevista/vencimento;
-- categoria/subcategoria ativa e compatível;
+- categoria ativa e compatível;
 - descrição opcional;
 - `initial_settlement` opcional: montante já pago/recebido, conta ativa e data efetiva;
 - dados de recorrência apenas quando o fluxo de série for usado.
@@ -327,7 +327,7 @@ Dados:
 - tipo DESPESA/RECEITA;
 - descrição opcional;
 - valor total a parcelar;
-- categoria/subcategoria ativa compatível, herdada por todas as prestações;
+- categoria ativa compatível, herdada por todas as prestações;
 - quantidade de prestações;
 - primeira data de vencimento;
 - periodicidade semanal, mensal ou anual;
@@ -713,7 +713,7 @@ Campos da resposta:
 - período selecionado;
 - granularidade temporal aprovada;
 - totais por período;
-- agregações por categoria/subcategoria e natureza fixa/variável;
+- agregações por categoria e natureza fixa/variável;
 - valores realizados, sem confundir compromisso pendente com movimento realizado;
 - identificadores/contagens dos movimentos de origem para drill-down.
 
@@ -756,7 +756,7 @@ A alteração de e-mail só substitui o endereço principal após confirmação 
 Cada total agregado que permite abrir movimentos deve fornecer contexto suficiente para reproduzir a seleção:
 - período inicial/final;
 - tipo de movimento;
-- categoria/subcategoria/natureza, quando aplicável;
+- categoria/natureza, quando aplicável;
 - demais filtros explicitamente aprovados para a página.
 
 A página de destino aplica os filtros no servidor. Não depender de estado local transitório para preservar o contexto.
