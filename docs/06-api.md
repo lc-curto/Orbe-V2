@@ -611,7 +611,11 @@ Responsabilidade: resumo do cartão, não saldo bancário.
 
 Campos da resposta (`data.cards[]`):
 - `id`, `name`, `brand` (opcional), `status`, `credit_limit`, `closing_day`, `due_day`, `is_default` e `preferred_payment_account`;
-- `outstanding_debt`, `credit_balance` e `available_limit` derivados;
+- `billed_outstanding_debt`: dívida faturada ainda em aberto;
+- `future_identified_commitments`: capital de prestações futuras identificadas ainda em dívida;
+- `future_unidentified_commitment`: montante agregado de compromissos futuros cuja origem ainda não foi identificada;
+- `outstanding_debt`: total comprometido ainda em dívida, incluindo dívida faturada e compromissos futuros identificados e não identificados;
+- `credit_balance` e `available_limit` derivados. O compromisso futuro não identificado integra o limite utilizado, mas permanece apresentado separadamente da dívida faturada;
 - `invoices[]` com ciclo, fecho, vencimento, estado, valor bruto, créditos aplicados, total pago e saldo em aberto. Incluir as faturas necessárias aos blocos de cartões e vencidas, sem omitir faturas EM ATRASO com saldo em aberto;
 - prestações futuras ainda não faturadas, quando necessárias ao detalhe/gestão.
 
@@ -623,7 +627,7 @@ Responsabilidade: composição da obrigação de um ciclo e respetiva regulariza
 
 Campos da resposta (`data.invoice`):
 - `id`, `card`, `cycle`, `closing_date`, `due_date`, `status`, `gross_amount`, `credits_applied`, `paid_amount` e `outstanding_amount`;
-- `data.items[]`: compras, prestações e saldos anteriores que compõem a fatura;
+- `data.items[]`: compras, prestações e saldos anteriores que compõem a fatura; o detalhe deve distinguir compras identificadas e `unidentified_opening_balance` remanescente, permitindo reconciliar o total da obrigação sem dupla contagem;
 - `data.payments[]`: `id`, `amount`, `source_account`, `effective_date` e `reversed_amount`;
 - `data.reversals[]`: ligação ao pagamento original, valor, data e conta de destino;
 - `data.credits[]`: origem (estorno, desconto de antecipação ou saldo credor transportado), valor, aplicação e fatura de destino;
