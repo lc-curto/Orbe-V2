@@ -370,7 +370,7 @@ A cobertura de contrato deve ainda validar tipos, nulabilidade, strings decimais
 - Filtros/agregações por categoria e natureza respeitam a classificação plana; categorias arquivadas continuam no histórico.
 - Drill-down devolve exatamente os movimentos que compõem o total/agrupamento e preserva período e filtros ao regressar.
 - Receitas versus Despesas agrega por mês e a diferença é identificada como analítica, nunca como saldo bancário.
-- A granularidade temporal das séries de Despesas/Receitas e o período inicial predefinido permanecem sem teste de valor fixo até existir decisão explícita; os testes devem provar apenas os contratos já definidos e não inventar defaults.
+- As séries temporais de Despesas e Receitas são agrupadas por mês, com limites e totais mensais coerentes com os movimentos realizados incluídos no período. O período inicial predefinido permanece sem valor fixo até decisão explícita; os testes não devem inventar esse default.
 
 ## 12. Matriz PWA — critérios verificáveis
 
