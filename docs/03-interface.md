@@ -231,7 +231,7 @@ Cartões permanece como área principal na navegação inferior, não sendo dupl
 Disponibilizar três relatórios predefinidos, sem construtor livre:
 
 **Despesas**
-- Apresentar total realizado no período, evolução ao longo do tempo e distribuição por categoria/subcategoria.
+- Apresentar total realizado no período, evolução ao longo do tempo e distribuição por categoria.
 - Permitir analisar e filtrar por natureza Fixa/Variável.
 - Não incluir compromissos ainda não liquidados como despesas realizadas.
 - Compras no cartão são contadas uma única vez segundo os registos da compra/prestações; o pagamento da fatura não é contado novamente como despesa.
@@ -247,25 +247,24 @@ Disponibilizar três relatórios predefinidos, sem construtor livre:
 - Identificar claramente que esta diferença é analítica e não corresponde ao saldo bancário nem à Rota Financeira.
 
 **Comportamento comum**
-- Permitir selecionar o período e filtrar/agrupar por categoria, subcategoria e natureza Fixa/Variável, quando aplicável.
+- Permitir selecionar o período e filtrar/agrupar por categoria e natureza Fixa/Variável, quando aplicável.
 - Permitir abrir os movimentos que compõem qualquer total ou agrupamento, mantendo o período e os filtros selecionados.
 - Movimentos associados a categorias arquivadas continuam incluídos nos relatórios históricos.
 - Alterações à natureza de uma categoria refletem-se na classificação dos movimentos associados, incluindo históricos, sem alterar efeitos financeiros.
 - Não criar relatórios de património líquido, investimentos, previsões estatísticas ou um construtor livre na primeira versão.
 
 ### Gestão de categorias
-- Apresentar duas áreas distintas: **Despesas** e **Receitas**.
-- Na primeira utilização, apresentar a estrutura predefinida aprovada em 02-regras-financeiras.md. O utilizador pode editar, arquivar, reativar e acrescentar categorias/subcategorias.
-- Mostrar categorias principais e respetivas subcategorias, com apenas um nível de profundidade. Permitir classificar movimentos diretamente na categoria principal ou numa subcategoria.
-- Cada categoria principal e cada subcategoria apresenta a sua natureza **Fixa** ou **Variável**. A natureza é obrigatória na criação e pode ser alterada na edição; não é herdada automaticamente da categoria principal.
-- Permitir editar o nome, o ícone e a natureza sem alterar os efeitos financeiros dos movimentos. Ao alterar a natureza, os relatórios passam a classificar os movimentos associados segundo a nova natureza.
-- Permitir arquivar uma subcategoria individualmente. Ao arquivar uma categoria principal, arquivar também as subcategorias ativas. Ao reativar a principal, restaurar apenas as subcategorias que estavam ativas antes desse arquivamento.
-- Categorias e subcategorias arquivadas ficam fora dos seletores de novos movimentos, mas permanecem consultáveis na gestão e no histórico.
-- Manter pelo menos uma categoria ativa em Despesas e uma em Receitas. Não permitir arquivar ou excluir a última categoria ativa de cada área.
-- Permitir reclassificar movimentos individualmente ou em conjunto para outra categoria/subcategoria ativa. Antes de concluir uma ação em conjunto, apresentar a quantidade de movimentos afetados e o destino; não alterar quaisquer dados ou efeitos financeiros dos movimentos.
-- Não permitir exclusão definitiva quando existirem movimentos associados. Oferecer arquivamento ou reclassificação antes da exclusão. Nunca apagar movimentos como consequência da gestão de categorias.
+- Apresentar duas áreas selecionáveis: **Despesas** e **Receitas**. Cada área contém lista contínua de categorias independentes, sem hierarquia.
+- Criar uma única vez a estrutura inicial plana aprovada em 02-regras-financeiras.md.
+- Cada linha apresenta ícone, nome e natureza Fixa/Variável. Disponibilizar menu contextual e acesso às categorias arquivadas.
+- Criar categoria na área selecionada; editar nome, ícone e natureza. Usar bottom sheet. Cor não é campo editável.
+- Arquivar/reativar categorias. Arquivadas não entram em novos seletores, mas permanecem consultáveis e no histórico.
+- Manter pelo menos uma categoria ativa em cada área.
+- Reclassificar movimentos individualmente ou em conjunto para categoria ativa compatível, sem alterar dados ou efeitos financeiros.
+- Não permitir exclusão definitiva com movimentos associados. Nunca apagar movimentos como consequência da gestão de categorias.
 
-No formulário de despesa/receita, a categoria é obrigatória. Não permitir guardar enquanto não for escolhida uma categoria ativa compatível com o tipo do movimento. O seletor deve apresentar a categoria principal e as respetivas subcategorias, identificando a natureza Fixa/Variável de cada opção. Transferências não apresentam campo de categoria. A natureza não é escolhida separadamente no movimento: decorre da categoria selecionada.
+Nos formulários de despesa/receita, categoria ativa compatível é obrigatória. Seletor plano, identificando natureza. Transferências não apresentam categoria. A natureza decorre da categoria selecionada.
+
 
 ## Movimentos
 - Seletor de mês.
