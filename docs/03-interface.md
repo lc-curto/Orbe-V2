@@ -425,6 +425,30 @@ O detalhe individual adota a composição visual compacta da referência Mobills
 
 A referência visual Mobills orienta a composição e hierarquia, não determina regras financeiras nem ações do Orbe.
 
+### Estados especiais da Rota Financeira
+
+Os estados especiais devem manter a hierarquia e a linguagem visual já aprovadas, sem introduzir novos estados financeiros ou componentes desnecessários.
+
+- **Mês sem movimentos:** manter o resumo mensal e os saldos inicial/final. Na área de evolução, apresentar uma mensagem discreta «Sem movimentos neste período». Não criar movimentos artificiais; a evolução do saldo mantém-se coerente com o saldo transportado.
+- **Dia sem movimentos:** no detalhe do dia, apresentar a data, os valores de entradas e saídas como «—», o **Saldo do dia** acumulado e a mensagem discreta «Sem movimentos neste dia». Não criar linhas fictícias.
+- **Saldo indisponível:** quando o backend não conseguir fornecer um cálculo financeiro consistente, apresentar «Saldo indisponível» e uma mensagem curta a informar que não foi possível calcular a evolução financeira. Não apresentar zero, não reutilizar um saldo anterior como se fosse atual e não apresentar uma projeção parcial como resultado válido.
+- **Dia ou período apenas com movimentos projetados:** apresentar normalmente os movimentos e os respetivos indicadores vermelhos (pin). Não criar um estado especial para o dia ou mês; os indicadores pertencem a cada movimento.
+- **Movimento parcialmente liquidado e/ou em atraso:** manter o indicador amarelo (relógio) e, quando aplicável, a etiqueta textual «Em atraso · X dias». O valor apresentado continua a ser apenas o saldo em aberto. Atraso e liquidação permanecem dimensões independentes.
+
+### Navegação e preservação do contexto
+
+A navegação de consulta segue a sequência **Rota Financeira → Movimentos do dia → Detalhe individual do movimento**.
+
+- Selecionar um dia na evolução abre o respetivo detalhe dos movimentos.
+- Alterar o filtro Todos/Entradas/Saídas atualiza apenas a lista do dia.
+- Selecionar um movimento abre o detalhe individual em modo de consulta.
+- Regressar do detalhe individual restaura o dia e o filtro anteriormente selecionados, bem como a posição de consulta na lista quando aplicável.
+- Regressar à Rota restaura o mês selecionado e a posição de consulta na evolução diária, incluindo o estado do controlo «Só dias com lançamentos».
+- A navegação entre estes níveis não altera a preferência persistente do modo Transações/Rota nem os filtros independentes de cada experiência.
+- A mudança explícita de mês apresenta o período escolhido; ao regressar dos níveis de detalhe, deve ser preservado o mês atualmente selecionado.
+- A navegação deve manter o contexto durante o percurso, sem duplicar dados financeiros no cliente nem recalcular saldos.
+
+
 ## Formulários
 Referência visual Mobills: no mobile, páginas completas em vez de modais; cabeçalho com retorno e título; valor em destaque; campos em linhas com ícones/divisores; ação principal destacada; calculadora integrada. Detalhes secundários podem ser agrupados.
 
