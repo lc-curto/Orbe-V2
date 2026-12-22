@@ -185,7 +185,7 @@ A área Mais apresenta entradas organizadas em três grupos, sem uma lista únic
 
 **Gestão financeira**
 - **Contas:** gestão das contas ativas e acesso às contas arquivadas. Também é acessível pelo bloco Contas do Dashboard.
-- **Categorias:** gestão das categorias e subcategorias de Despesas e Receitas.
+- **Categorias:** gestão das categorias independentes de Despesas e Receitas.
 
 **Análises**
 - **Relatórios:** acesso aos três relatórios predefinidos da V1 — Despesas, Receitas e Receitas versus Despesas.
