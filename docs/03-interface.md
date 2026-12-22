@@ -51,7 +51,7 @@ A mudança entre Transações e Rota Financeira é feita através de um **switch
 - A transição é de apresentação e navegação: não cria, edita, liquida, exclui nem reclassifica operações; não altera saldos, projeções ou regras de domínio.
 - Cada modo mantém filtros, pesquisa, seleção temporal e estado de consulta próprios. Ao alternar, preservar o contexto anterior de cada modo para que, ao regressar, o utilizador encontre a vista onde estava. Não transferir filtros ou seleções entre modos.
 - A preferência «Visualização padrão de Transações» determina apenas qual modo abre ao entrar na área. A alternância manual não altera essa preferência.
-- A Rota é consultiva. Ações de gestão financeira (criar, editar, excluir, registar/corrigir liquidação e gerir recorrências/prestações/faturas) continuam nos contextos operacionais próprios. Quando existir uma ligação entre um movimento da Rota e a operação de origem, a navegação para Transações deve abrir o contexto adequado sem converter a Rota numa interface de gestão.
+- A Rota é uma experiência de consulta cronológica, mas não restringe o acesso às operações financeiras. O botão central «+» mantém o mesmo comportamento e disponibiliza o mesmo menu/formulários aprovados em ambos os modos. Os efeitos da Rota abrem o detalhe operacional partilhado da origem, permitindo as ações elegíveis de liquidação, edição, exclusão e gestão de recorrências/prestações/faturas. A Rota não cria fluxos nem lógica financeira paralelos.
 
 #### Referência visual aprovada
 
@@ -440,6 +440,7 @@ A reutilização deve ocorrer onde existe o mesmo significado e comportamento, n
 - O cabeçalho de área que contém o switch animado, com o rótulo e estado ativo adequados. É um componente comum; o conteúdo abaixo dele é fornecido pelo modo ativo.
 - A estrutura de página, alinhamentos, espaçamentos, tipografia, tokens de tema, ícones e padrões responsivos do sistema visual.
 - A navegação inferior global e os mecanismos globais de acessibilidade/ocultação de valores, quando aplicáveis.
+- O botão central «+», o menu de criação e os formulários de receita, despesa, despesa de cartão e transferência, com o mesmo comportamento nos dois modos.
 - Primitivas visuais neutras (por exemplo, linha/divisor, ícone, valor monetário formatado e indicador de carregamento/erro), desde que não incorporem regras financeiras ou semântica específica de um modo.
 
 **Específicos de Transações:**
@@ -456,8 +457,7 @@ A reutilização deve ocorrer onde existe o mesmo significado e comportamento, n
 **Não reutilizar como se fossem equivalentes:**
 - Os filtros de Transações e os filtros Todos/Entradas/Saídas da Rota: os nomes, significado e critérios são diferentes.
 - O seletor temporal de Transações e a navegação mensal da Rota, salvo se existir uma primitiva visual neutra; os estados e consultas permanecem independentes.
-- A linha de transação operacional e a linha de efeito financeiro da Rota: podem partilhar primitivas visuais, mas não o mesmo componente semântico nem ações.
-- A linha de transação operacional e a linha de efeito financeiro da Rota: representam conceitos diferentes, embora conduzam ao mesmo detalhe operacional da origem.
+- A linha de transação operacional e a linha de efeito financeiro da Rota representam conceitos diferentes e podem partilhar primitivas visuais, mas conduzem ao mesmo detalhe operacional da origem.
 - Controlos de consulta cronológica da Rota com ações operacionais da origem: a partilha não deve misturar as responsabilidades visuais dos dois contextos.
 
 A reutilização de componentes não deve fazer o frontend duplicar regras financeiras. Valores, estados, classificações, saldos e projeções são fornecidos pelo backend; os componentes comuns limitam-se à apresentação e interação de interface explicitamente definida.
