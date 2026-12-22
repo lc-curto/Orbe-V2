@@ -26,7 +26,7 @@ Captura do Mobills utilizada como referência visual para a apresentação do de
 
 Referência visual própria do Orbe V2 para a alternância entre os dois modos da mesma área. Orienta o switch deslizante animado, os estados «Transações» e «Rota» e a apresentação visual da transição entre as experiências.
 
-![Transações e Rota Financeira no Orbe](Transações%20e%20Rota%20Financeira%20no%20Orbe.png)
+![Transações e Rota Financeira no Orbe](04-orbe-alternancia-transacoes-rota.png)
 
 ## Âmbito e interpretação
 
