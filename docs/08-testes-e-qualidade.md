@@ -79,6 +79,8 @@ Testar os fluxos de formulários e páginas em React/MUI:
 - toggle do formulário começa desligado para operação sem liquidações; permanece desligado com liquidação parcial e fica ligado apenas quando o saldo em aberto é zero;
 - ativar «Já foi pago/recebido» com montante inferior ao total cria liquidação inicial parcial e mantém saldo em aberto, sem representar a operação como integralmente realizada;
 - a barra de progresso representa corretamente 0%, liquidação parcial e 100%, apresenta os valores liquidado e em aberto, não é interativa e não aparece na listagem;
+- o detalhe devolve `settlement_progress_percentage` calculada pelo servidor; o cliente apresenta-a sem recalcular montantes ou estado;
+- o contrato não aceita campo de estado/toggle como valor de escrita independente; a liquidação integral é determinada pelo saldo em aberto igual a zero;
 - registar liquidações posteriores atualiza os valores, a barra e o toggle derivados sem alterar ou duplicar liquidações anteriores;
 - cada prestação herda a categoria/natureza do plano e mantém essa classificação nos relatórios; primeira prestação pode ter liquidação inicial parcial/total;
 - edição do total não pode ficar abaixo do já liquidado;
