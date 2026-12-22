@@ -367,7 +367,7 @@ O conteúdo da lista e o resumo são alimentados pelos read models do backend. A
 
 - Campos obrigatórios: nome/descrição, limite total, dia de fechamento e dia de vencimento/pagamento.
 - Bandeira/rede é opcional e serve apenas para identificação.
-- Exigir a associação de uma conta ativa para pagamento do cartão. Essa conta é pré-selecionada no formulário, mas o utilizador pode escolher qualquer outra conta ativa no momento de pagar.
+- A conta preferencial para pagamento é opcional. Se existir, é pré-selecionada no formulário de pagamento; o utilizador pode escolher outra conta ativa. Se não existir, o formulário exige a seleção de uma conta ativa. A ausência de conta preferencial não impede criar o cartão nem reconstruir o histórico.
 - Permitir marcar um único cartão como padrão para pré-seleção em novas compras; o utilizador pode sempre escolher outro cartão.
 - Não apresentar ligação obrigatória a banco, integração, importação ou sincronização de cartões.
 
@@ -464,50 +464,47 @@ A confirmação deve deixar claro que o crédito será retirado da fatura de ori
 
 ### Reconstruir histórico do cartão
 
-Disponibilizar a ação **Reconstruir histórico** no menu contextual de gestão do cartão. Após a criação do cartão, apresentar também a possibilidade de iniciar a reconstrução ou fazê-la mais tarde. A ação permanece acessível enquanto não existir uma reconstrução inicial confirmada. Não criar um ecrã intermédio de detalhe do cartão.
+Disponibilizar a ação **Reconstruir histórico** no menu contextual de gestão do cartão. Após criar o cartão, apresentar as opções **Reconstruir histórico agora** e **Fazer mais tarde**. A ação permanece acessível no menu contextual enquanto não existir uma reconstrução inicial confirmada. Abre diretamente o fluxo, sem ecrã intermédio de detalhe do cartão.
 
-Antes das quatro etapas, apresentar uma introdução breve que explique o objetivo, as etapas e que nenhum pagamento histórico será criado. O fluxo mantém as quatro etapas: configuração do cartão, distribuição da dívida faturada, reconstrução opcional por fatura e revisão final. Usar indicação discreta de progresso (etapa atual e total), sem acrescentar etapas funcionais.
+Antes das quatro etapas, apresentar uma introdução breve que explique o objetivo, as etapas e que nenhum pagamento histórico será criado. O fluxo mantém quatro etapas: configuração do cartão, distribuição da dívida faturada, reconstrução opcional por fatura e revisão final. Usar indicação discreta de progresso (etapa atual e total), sem acrescentar etapas funcionais.
 
 **Rascunho persistente**
 - Permitir interromper e retomar a reconstrução noutra sessão/dispositivo.
 - Guardar como rascunho os dados introduzidos e ainda não confirmados, preservando a etapa/contexto necessário para retomar.
+- O rascunho guarda exclusivamente os dados e o progresso da reconstrução; alterações à configuração do cartão são guardadas pelo fluxo normal de edição do cartão.
 - Identificar visualmente que existe uma reconstrução em rascunho e distinguir dados não confirmados de obrigações efetivas.
 - Enquanto for rascunho, não criar compras, prestações, saldos anteriores, compromissos financeiros efetivos ou efeitos bancários; não alterar dívida, limite utilizado ou limite disponível.
-- Ao regressar, permitir continuar e rever/alterar os dados do rascunho sem duplicação.
+- Ao regressar, permitir continuar e rever/alterar os dados do rascunho sem duplicação. A navegação para trás preserva os dados introduzidos.
 - A confirmação final valida o conjunto completo e promove os dados numa única operação atómica. Se falhar, nenhum efeito financeiro é confirmado e o rascunho permanece disponível para correção.
 - Apenas após confirmação bem-sucedida a reconstrução inicial fica concluída e deixa de ser possível iniciá-la novamente. A reconstrução inicial não é confundida com a gestão posterior normal de compras, prestações e compromissos.
 
 A confirmação final continua a ser a única fronteira que produz obrigações financeiras efetivas.
 
 **1. Configuração do cartão**
-Reutilizar os campos e comportamentos já definidos em **Criar/editar cartão**. Não criar um ecrã intermédio de detalhe do cartão.
+Reutilizar os campos e comportamentos já definidos em **Criar/editar cartão**. A conta preferencial para pagamento é opcional. Não criar um ecrã intermédio de detalhe do cartão.
 
 **2. Distribuição da dívida faturada**
 - Pedir o montante total que permanece em dívida nas faturas já emitidas.
-- Apresentar os ciclos elegíveis: faturas fechadas com saldo por liquidar e a fatura atual aberta. Não apresentar faturas totalmente liquidadas.
-- Permitir distribuir o total pelas faturas elegíveis. A soma tem de coincidir exatamente com o total declarado antes de avançar.
-- Não criar ciclos nem obrigações sem dívida real.
-- Todos os valores ficam pendentes; não disponibilizar campos para pagamentos anteriores.
+- Apresentar os ciclos elegíveis: faturas fechadas com saldo por liquidar e a fatura do ciclo atual ainda aberta. Não apresentar faturas totalmente liquidadas.
+- Apresentar o total em dívida em destaque e as faturas em linhas compactas, sem cartões individuais.
+- Permitir editar diretamente o valor atribuído a cada fatura. Apresentar o total distribuído e o valor por distribuir.
+- A soma tem de coincidir exatamente com o total declarado antes de avançar; disponibilizar uma única ação principal para continuar.
+- Não criar ciclos nem obrigações sem dívida real. Todos os valores ficam pendentes; não disponibilizar campos para pagamentos anteriores.
 
-**3. Reconstrução opcional por fatura e compromisso futuro**
-- Após a distribuição, apresentar as faturas elegíveis com o valor de dívida atribuído, o valor já identificado em compras e o saldo ainda sem origem identificada.
-- Cada fatura tem a ação **Reconstruir esta fatura**. A reconstrução é independente: o utilizador pode detalhar uma, várias ou nenhuma fatura.
-- Dentro da fatura, permitir registar compras anteriores identificadas, à vista ou parceladas. Cada compra identificada substitui parte do saldo agregado da fatura; não aumenta a dívida total.
-- Para uma compra parcelada, recolher os dados necessários para identificar a prestação correspondente à fatura selecionada e o total de prestações. As prestações anteriores são apenas informativas e não criam obrigações nem movimentos; a prestação atual entra pelo valor ainda em dívida e as futuras são distribuídas pelos ciclos correspondentes. Permitir rever/ajustar valores futuros antes de confirmar.
-- A parte cuja origem não for identificada permanece como saldo anterior não identificado na própria fatura.
-- No contexto do cartão, permitir informar um único montante agregado de **compromissos futuros não identificados**. Não o distribuir por faturas futuras nem o representar como compra. Apresentá-lo separado da dívida faturada e incluí-lo no limite utilizado.
-- Se o utilizador identificar posteriormente a origem de parte desse compromisso, a revisão deve substituir essa parte por compras/prestações identificadas, sem duplicar o valor.
+**3. Reconstrução opcional por fatura**
+- A lista de faturas é o ponto de entrada. Apresentar o valor atribuído, o valor identificado e o saldo por identificar em cada fatura; permitir reconstruir ou consultar cada fatura.
+- A reconstrução abre uma página própria, focada exclusivamente na fatura selecionada. Não apresentar informação de outras faturas nem prestações futuras nessa página.
+- Apresentar compras em linhas simples e compactas. Uma compra parcelada identifica a prestação correspondente à fatura (por exemplo, «3/4») e o valor ainda em dívida. Prestações anteriores à prestação de referência são apenas informativas e não geram obrigações ou movimentos.
+- As prestações futuras são associadas aos ciclos correspondentes. Os seus valores podem ser editados durante a reconstrução, preservando a soma total do plano. Para editar uma prestação futura, o utilizador navega para a fatura do respetivo mês: pode avançar/recuar pelas setas entre as faturas com dívida atribuída ou voltar à Etapa 2 para escolher outra fatura. Não apresentar uma distribuição de prestações futuras nem detalhes de outras faturas na página atual.
+- O formulário de compra fica integrado na própria página da fatura, sem navegação para outro ecrã.
+- Permitir saldo anterior não identificado. Todos os dados permanecem em rascunho, sem efeitos financeiros até à confirmação final.
+- O utilizador pode reconstruir uma, várias ou nenhuma fatura. Não existe confirmação individual por fatura; a confirmação financeira ocorre exclusivamente na Etapa 4.
+- O compromisso futuro não identificado é um montante agregado ao nível do cartão, separado da dívida faturada. A interface de reconstrução da fatura mantém-se focada na fatura selecionada; não distribuir nem expor artificialmente esse montante como prestações de faturas futuras.
 
 **4. Revisão final**
-Apresentar separadamente:
-- dívida faturada total distribuída pelas faturas;
-- compras identificadas dentro dessa dívida;
-- saldo faturado ainda sem origem identificada;
-- compromissos futuros identificados em prestações;
-- compromisso futuro agregado ainda sem origem identificada;
-- total comprometido no cartão e limite disponível.
+Apresentar quatro indicadores: **Limite total do cartão** (com barra de utilizado vs. disponível), **Dívida total**, **Total reconstruído** e **Pendente de reconstrução**. Apresentar uma segunda barra de reconstruído vs. pendente e os valores absolutos com clareza. Não acrescentar gráficos, cartões redundantes ou rubricas repetidas.
 
-Deixar explícito que todos os valores reconstruídos são obrigações pendentes. A reconstrução não regista pagamentos históricos, não cria movimentos bancários e não altera saldos de contas. Pagamentos reais são registados posteriormente pela ação normal **Registar pagamento**.
+Explicar brevemente que a confirmação regista obrigações pendentes, sem criar pagamentos históricos nem movimentos bancários. A ação principal é **Confirmar reconstrução**. A confirmação final é única, valida o conjunto completo e promove os dados atomicamente; não existe confirmação individual por fatura.
 
 ### Ciclo de vida e pagamentos das faturas
 Apresentar apenas quatro estados, calculados pelo Orbe: **Aberta**, **Fechada**, **Em atraso** e **Paga**. Não criar um estado «Parcialmente paga» nem uma ação manual para reabrir a fatura.
