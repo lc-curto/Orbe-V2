@@ -43,7 +43,7 @@ A associação da categoria ao movimento é obrigatória para despesas/receitas.
 
 - **RecurrenceSeries:** definição da recorrência comum de despesa ou receita (frequência semanal, mensal ou anual) e regras de edição/exclusão por âmbito.
 - **RecurrenceOccurrence:** ocorrência individual associada à série, com o compromisso correspondente e as suas próprias liquidações. Ocorrências efetivadas/liquidadas preservam os efeitos; alterações futuras afetam apenas o saldo não liquidado conforme as regras aprovadas.
-- **InstallmentPlan:** agregado que guarda tipo DESPESA/RECEITA, descrição, valor total original, categoria/subcategoria, quantidade de prestações, primeira data de vencimento e periodicidade semanal/mensal/anual. A categoria/natureza pertence ao plano e é herdada por todas as prestações.
+- **InstallmentPlan:** agregado que guarda tipo DESPESA/RECEITA, descrição, valor total original, categoria independente, quantidade de prestações, primeira data de vencimento e periodicidade semanal/mensal/anual. A categoria/natureza pertence ao plano e é herdada por todas as prestações.
 - **Installment:** prestação individual do plano, com valor, vencimento, estado/saldo próprios e associação a liquidações. Cada prestação é uma unidade operacional em Transações; a obrigação original/plano é contexto, não uma segunda linha financeira. As liquidações são registadas pelo módulo Settlements, com a prestação como origem tipada. A primeira prestação pode ter liquidação inicial parcial/total criada atomicamente com o plano.
 - Uma prestação parcialmente paga conserva as liquidações existentes; só o saldo restante pode ser reprogramado. Prestações totalmente pagas não podem ser redistribuídas nem recriadas pela edição do plano.
 
@@ -321,7 +321,7 @@ As invariantes funcionais são:
 
 ### Reports
 
-- Agregam valores realizados por período, tipo, categoria/subcategoria e natureza.
+- Agregam valores realizados por período, tipo, categoria e natureza.
 - Transferências são excluídas.
 - Pagamentos de fatura não são contabilizados como despesa de consumo.
 - Categorias arquivadas continuam disponíveis na leitura histórica.
