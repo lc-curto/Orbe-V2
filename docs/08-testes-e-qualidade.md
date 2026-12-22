@@ -99,11 +99,14 @@ Testar os fluxos de formulários e páginas em React/MUI:
 - compra parcelada compromete o limite pelo principal total em dívida, incluindo prestações futuras não faturadas;
 - o ciclo inicial é validado como pertencente ao cartão e aberto a novas compras;
 - alterar a data da compra atualiza as faturas elegíveis; o servidor rejeita fatura de outro cartão ou ciclo fechado;
-- cada cartão novo exige uma conta de pagamento associada ativa;
-- a conta associada é pré-selecionada, mas cada pagamento pode usar outra conta ativa;
+- a conta preferencial de pagamento do cartão é opcional; criação sem conta preferencial é aceite;
+- quando existe conta preferencial ativa, é pré-selecionada; sem ela, o pagamento exige seleção de uma conta ativa;
+- cada pagamento pode usar outra conta ativa, independentemente da preferência;
 - no máximo um cartão padrão por utilizador;
 - conta associada arquivada deixa de ser pré-selecionada, sem alterar pagamentos históricos e sem bloquear a edição de outros campos do cartão;
 - dias de fechamento/vencimento 29, 30 e 31 respeitam o último dia válido dos meses mais curtos;
+- alteração dos dias de fechamento/vencimento preserva datas da fatura atual já iniciada e de todas as faturas fechadas;
+- nova configuração do calendário só afeta ciclos ainda não iniciados;
 - pagamento cria saída efetiva na conta pelo valor integral efetivamente pago e reduz a obrigação até zero;
 - pagamento superior à dívida preserva o excedente como crédito de cartão, sem fatura negativa ou entrada bancária;
 - pagamento de fatura não duplica despesa nos relatórios;
@@ -114,6 +117,10 @@ Testar os fluxos de formulários e páginas em React/MUI:
 - crédito é aplicado uma única vez;
 - excesso de pagamento/crédito permanece saldo credor, nunca receita ou saldo bancário;
 - reconstrução não cria pagamentos históricos nem altera saldos bancários;
+- rascunho mantém dados e etapa ao navegar para trás, avançar/recuar entre faturas e regressar à Etapa 2 para selecionar outra fatura;
+- Etapa 3 apresenta apenas a fatura selecionada; edição de prestação futura ocorre navegando para a fatura do respetivo mês;
+- não existe confirmação individual por fatura; a confirmação financeira ocorre uma única vez na Etapa 4;
+- alterações à configuração do cartão são guardadas pelo fluxo normal de edição e não integram o rascunho da reconstrução;
 - prestações não podem estar simultaneamente nos ciclos de origem e destino após antecipação;
 - pagamentos preservados após edição/correção continuam intactos.
 
@@ -258,8 +265,8 @@ A matriz liga os comandos do catálogo de 06 aos testes mínimos. Os identificad
 | TRF-01 | Criar/corrigir/remover transferência | Contas distintas e ativas do mesmo utilizador, duas pernas opostas e mesmo valor/data, efeito neutro no consolidado, rollback integral em falha. |
 | REC-01 | Criar/editar/excluir série e ocorrências de recorrência | Semanal/mensal/anual, finita/indefinida, UNIQUE série+data, geração concorrente idempotente, sem pagamentos automáticos, preservar liquidações realizadas. |
 | INS-01 | Criar/reconfigurar/excluir plano e prestações fora do cartão | Soma exata, residual na última, categoria/natureza herdadas, prestações individuais, pagamento inicial opcional, reconfiguração apenas saldo/calendário não liquidado, pagamentos preservados. |
-| CARD-01 | Criar/editar/arquivar/desarquivar/encerrar/excluir cartão; associar conta; escolher padrão | Conta ativa BANK/CASH/WALLET no vínculo inicial/substituição, referência preservada após arquivamento, outra conta ativa permitida em cada pagamento, apenas um cartão padrão por utilizador. |
-| CARD-02 | Registar compra, compra à vista/parcelada, guardar/retomar rascunho, confirmar distribuição da dívida inicial e reconstruir compras por fatura | Distribuição apenas por faturas fechadas com saldo e fatura atual aberta; faturas pagas/ciclos sem obrigação rejeitados; soma distribuída coincide exatamente com dívida declarada; reconstrução opcional e independente por fatura; compras identificadas substituem saldo agregado sem aumentar a dívida; remanescente permanece não identificado; prestações anteriores são apenas informativas, prestação de referência entra pelo valor ainda em dívida e futuras são distribuídas sem duplicação; compromisso futuro não identificado fica agregado ao cartão, fora das faturas, separado da dívida faturada e incluído no limite utilizado; identificação posterior substitui o agregado sem duplicar; rascunho persiste entre sessões, pode ser retomado/alterado e não afeta faturas, obrigações, saldos, limite nem efeitos; confirmação final promove tudo atomicamente; falha não promove parcialmente e preserva rascunho; confirmação repetida não duplica reconstrução; tudo pendente, sem pagamentos históricos nem efeitos bancários. |
+| CARD-01 | Criar/editar/arquivar/desarquivar/encerrar/excluir cartão; associar conta; escolher padrão; alterar calendário | Conta preferencial opcional/anulável; quando associada, conta BANK/CASH/WALLET ativa do mesmo utilizador; criação sem conta preferencial; pagamento exige conta ativa quando não há preferência ativa; outra conta ativa permitida em cada pagamento; referência preservada após arquivamento; apenas um cartão padrão por utilizador; alteração de fechamento/vencimento preserva ciclo atual iniciado e faturas fechadas, aplicando a nova configuração apenas a ciclos ainda não iniciados. |
+| CARD-02 | Registar compra, compra à vista/parcelada, guardar/retomar rascunho, confirmar distribuição da dívida inicial e reconstruir compras por fatura | Distribuição apenas por faturas fechadas com saldo e fatura atual aberta; faturas pagas/ciclos sem obrigação rejeitados; soma distribuída coincide exatamente com dívida declarada; reconstrução opcional e independente por fatura; compras identificadas substituem saldo agregado sem aumentar a dívida; remanescente permanece não identificado; prestações anteriores são apenas informativas, prestação de referência entra pelo valor ainda em dívida e valores futuros editáveis preservam a soma do plano; navegação entre faturas por setas e regresso à Etapa 2 preservam o rascunho; Etapa 3 mantém contexto de uma única fatura; não há confirmação individual por fatura; compromisso futuro não identificado fica agregado ao cartão, fora das faturas, separado da dívida faturada e incluído no limite utilizado; identificação posterior substitui o agregado sem duplicar; rascunho persiste entre sessões, pode ser retomado/alterado e não afeta faturas, obrigações, saldos, limite nem efeitos; configuração do cartão é editada fora do rascunho; confirmação final promove tudo atomicamente; falha não promove parcialmente e preserva rascunho; confirmação repetida não duplica reconstrução; tudo pendente, sem pagamentos históricos nem efeitos bancários. |
 | CARD-03 | Registar pagamento de fatura, pagamento múltiplo/parcial, corrigir pagamento e reverter valor efetivamente devolvido | Alocações não excedem pagamento nem obrigação, conta/data reais, pagamento e efeito atómicos, correção sem saída não cria entrada, reversão efetiva ligada ao original, excedente cria crédito e não saldo bancário. |
 | CARD-04 | Estornar compra, editar destino de estorno, cancelar prestações futuras e corrigir compra lançada por engano | Soma de estornos não excede compra, crédito aplicado uma vez, destino mesmo cartão, apenas prestações não faturadas canceláveis, pagamentos reais preservados após correção e excedentes tratados como crédito. |
 | CARD-05 | Editar prestação faturada, antecipar prestações e editar/cancelar antecipação | Edição só afeta prestação selecionada, antecipação contígua e ainda não faturada, sem duplicação nos ciclos, desconto limitado ao bruto, recomposição/cancelamento preserva pagamentos. |
