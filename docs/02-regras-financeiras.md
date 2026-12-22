@@ -166,6 +166,8 @@ A alteração e a exclusão do plano não se aplicam a compras parceladas no car
 ## Cartões e faturas
 A compra no cartão cria obrigação na fatura, não uma saída imediata de uma conta bancária. A Rota Financeira considera o valor da fatura, não cada compra individual. O pagamento da fatura reduz a obrigação e produz saída efetiva na conta escolhida.
 
+A compra individual é a unidade de gestão na página da fatura; não é apresentada como transação individual na listagem geral de Transações. A listagem geral de Transações apresenta as faturas apenas depois do fechamento, incluindo os estados FECHADA, EM ATRASO e PAGA. Uma fatura paga permanece no histórico e não desaparece da listagem. Esta regra de apresentação não altera o ciclo de vida da fatura nem impede pagamentos permitidos pelas regras desta secção.
+
 O limite utilizado considera a totalidade do capital ainda em dívida nas compras do cartão, incluindo prestações já faturadas e prestações futuras ainda não faturadas. Uma compra parcelada compromete o limite pelo seu valor total, não apenas pelo valor da prestação do ciclo atual; pagamentos e créditos aplicados reduzem a utilização. O limite disponível é o limite total menos a utilização, nunca inferior a zero. O saldo credor do cartão permanece apresentado separadamente e não é dinheiro numa conta bancária.
 
 ### Configuração do cartão manual — decisão aprovada
@@ -363,7 +365,7 @@ A interface disponibiliza uma única ação: **Corrigir pagamento**. Não expõe
 
 
 ## Rota Financeira
-A Rota Financeira apresenta a evolução diária do saldo consolidado das contas bancárias, carteiras e dinheiro ativas, excluindo contas arquivadas e cartões de crédito. Parte do saldo efetivamente disponível nas contas ativas e projeta os efeitos das receitas e despesas pendentes, recorrências e faturas de cartão de crédito em aberto, conforme as respetivas datas previstas.
+A Rota Financeira apresenta a evolução diária do saldo consolidado das contas bancárias, carteiras e dinheiro ativas, excluindo contas arquivadas e cartões de crédito. Parte do saldo efetivamente disponível nas contas ativas e projeta os efeitos das receitas e despesas pendentes, recorrências e faturas de cartão de crédito em aberto, conforme as respetivas datas previstas. Para cartões, considera as faturas abertas e futuras, incluindo os valores das prestações que vão sendo associados aos ciclos à medida que as compras são registadas. Cada fatura é projetada pelo saldo em aberto na respetiva data de vencimento; as compras individuais nunca são projetadas na data da compra.
 
 ### Base de saldo
 - O saldo consolidado de referência é a soma dos saldos efetivamente disponíveis nas contas ativas elegíveis: BANK, CASH e WALLET. Contas arquivadas e cartões de crédito não entram no consolidado. A seleção de contas visíveis no Dashboard não altera este cálculo.
