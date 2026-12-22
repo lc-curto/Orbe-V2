@@ -53,75 +53,54 @@ O saldo de abertura não é uma receita nem um campo de saldo isolado na conta. 
 
 O saldo de cada conta resulta dos efeitos financeiros realizados, considerados pela respetiva data efetiva. O saldo consolidado é a soma dos saldos calculados das contas ativas elegíveis.
 
-## Categorias e subcategorias
+## Categorias e classificação
 
-As categorias organizam movimentos de despesa e receita, sem alterar os seus efeitos financeiros. A V1 mantém duas áreas independentes: **Despesas** e **Receitas**. Cada área tem categorias principais e subcategorias opcionais, limitadas a um único nível. Um movimento pode ser classificado diretamente na categoria principal ou numa das suas subcategorias. A subcategoria pertence sempre a uma categoria principal do mesmo tipo.
+Existem duas áreas independentes: **Despesas** e **Receitas**. Todas as categorias são independentes e planas; não existem categorias principais, subcategorias ou relações hierárquicas. Todo o movimento de despesa ou receita tem de estar associado a uma categoria ativa compatível com o seu tipo. Não existe «Sem categoria». Transferências não recebem categoria.
 
-Todo o movimento de despesa ou receita tem de estar associado a uma categoria ativa compatível com o seu tipo. Não é permitido guardar uma despesa ou receita sem categoria; não existe categoria de sistema «Sem categoria». Transferências entre contas não recebem categoria de despesa ou receita.
+Compras com cartão são classificadas como despesas; o pagamento da fatura não cria uma segunda despesa. Estornos e créditos de compras com cartão seguem as regras próprias de cartões e não são classificados como receitas. «Reembolsos» destina-se a recebimentos reais classificados como receita, não a créditos de estorno de cartão.
 
-Compras com cartão são classificadas como despesas; o pagamento da fatura não cria uma segunda despesa de consumo. Estornos e créditos de compras com cartão seguem as regras próprias de cartões e não são classificados como receitas. A categoria predefinida «Reembolsos» destina-se a recebimentos reais que o utilizador classifique como receita, não a créditos de estorno de cartão.
+### Natureza fixa ou variável
+Cada categoria tem obrigatoriamente uma natureza **FIXA** ou **VARIÁVEL**, independente do tipo DESPESA/RECEITA. A natureza pertence à própria categoria e é a natureza analítica dos movimentos associados. Alterar a natureza atualiza a classificação analítica dos movimentos associados, incluindo históricos, sem alterar valores, datas, contas, estados, liquidações ou efeitos financeiros. A natureza não determina recorrência, vencimento, frequência de pagamento ou comportamento da Rota Financeira.
 
-### Natureza fixa ou variável — decisão aprovada
-
-Cada categoria principal e cada subcategoria tem obrigatoriamente uma natureza: **FIXA** ou **VARIÁVEL**. Esta natureza é independente do tipo de movimento (**DESPESA** ou **RECEITA**).
-
-- **Fixa:** receita de valor certo ou muito estável por período; ou despesa previsível, contratual ou difícil de alterar no curto prazo.
-- **Variável:** receita dependente de desempenho, procura ou atividade; ou despesa cujo valor oscila com utilização, consumo ou escolhas.
-- A natureza pertence a cada categoria individualmente. Não é herdada da categoria principal: uma categoria principal e as suas subcategorias podem ter naturezas diferentes.
-- Quando um movimento é classificado diretamente numa categoria principal, recebe a natureza dessa categoria. Quando é classificado numa subcategoria, recebe a natureza da subcategoria.
-- Alterar a natureza de uma categoria atualiza a classificação analítica dos movimentos associados, incluindo os históricos. Não altera os seus valores, datas, contas, estados, liquidações ou efeitos financeiros.
-- A natureza fixa/variável não determina recorrência, vencimento, frequência de pagamento, valor previsto ou comportamento da Rota Financeira. Esses dados continuam a ser definidos na própria operação.
-
-Exemplos orientadores para novas categorias:
-- Receitas fixas: salário base, pensão, renda contratada.
-- Receitas variáveis: comissões, bónus, trabalho freelance, vendas sazonais.
-- Despesas fixas: renda ou crédito à habitação, seguros, telecomunicações com compromisso estável.
-- Despesas variáveis: supermercado, combustível, eletricidade, água, lazer e compras.
-
-### Categorias predefinidas — decisão aprovada
-
-Na primeira utilização, o Orbe disponibiliza uma estrutura inicial de categorias. A estrutura é criada uma única vez por utilizador e pode ser personalizada livremente:
+### Categorias predefinidas
+Na primeira utilização, o Orbe cria uma única vez por utilizador:
 
 **Despesas**
-- **Alimentação — Variável:** Supermercado (Variável), Restaurantes (Variável), Cafés (Variável).
-- **Habitação — Fixa:** Renda (Fixa), Eletricidade (Variável), Água (Variável).
+- Alimentação — Variável
+- Supermercado — Variável
+- Restaurantes — Variável
+- Cafés — Variável
+- Habitação — Fixa
+- Renda — Fixa
+- Eletricidade — Variável
+- Água — Variável
 
 **Receitas**
-- **Rendimentos — Fixa:** Salário (Fixa), Comissões (Variável).
-- **Outras receitas — Variável:** Presentes (Variável), Reembolsos (Variável).
+- Rendimentos — Fixa
+- Salário — Fixa
+- Comissões — Variável
+- Outras receitas — Variável
+- Presentes — Variável
+- Reembolsos — Variável
 
-O utilizador pode acrescentar categorias e subcategorias, editar nomes, ícones e natureza fixa/variável, arquivar e desarquivar. As categorias predefinidas não são repostas automaticamente se o utilizador as editar, arquivar ou remover. Não existe categorização automática baseada em descrições, comerciantes, histórico ou regras inferidas: a classificação é escolhida pelo utilizador.
+O utilizador pode acrescentar categorias e editar nome, ícone e natureza. A estrutura inicial não é reposta automaticamente após personalização. Não existe categorização automática baseada em descrições, comerciantes, histórico ou regras inferidas.
 
-### Arquivamento, reativação e exclusão — decisão aprovada
-
-Arquivar uma categoria impede a sua utilização em novos movimentos, mas preserva todos os movimentos existentes e a sua classificação histórica. Movimentos associados a categorias arquivadas continuam incluídos nos relatórios dos períodos correspondentes. A categoria arquivada permanece consultável e pode ser reativada.
-
-- Uma subcategoria pode ser arquivada individualmente, desde que a categoria principal esteja ativa.
-- Arquivar uma categoria principal arquiva automaticamente todas as suas subcategorias que estejam ativas. As subcategorias que já estavam arquivadas mantêm esse estado.
-- Ao reativar a categoria principal, são reativadas apenas as subcategorias que estavam ativas antes do arquivamento da principal; as subcategorias previamente arquivadas continuam arquivadas.
-- Uma subcategoria arquivada não pode ser reativada enquanto a sua categoria principal estiver arquivada.
-- Deve existir pelo menos uma categoria ativa de Despesas e uma categoria ativa de Receitas. Não permitir arquivar ou excluir a última categoria ativa de cada tipo.
-- A reclassificação de movimentos entre categorias ou subcategorias pode ser feita individualmente ou em conjunto. A operação altera apenas a classificação; não altera valor, data, conta, estado, pagamentos/recebimentos nem qualquer efeito financeiro.
-- Uma categoria ou subcategoria só pode ser excluída definitivamente quando não existirem movimentos associados. Uma categoria principal também não pode ser excluída enquanto alguma subcategoria sua tiver movimentos associados. O utilizador pode primeiro reclassificar os movimentos para outra categoria ativa ou, em alternativa, arquivar a categoria.
-- A exclusão de uma categoria nunca elimina movimentos financeiros. A existência de movimentos associados impede a exclusão, mesmo que esses movimentos já estejam realizados ou sejam históricos.
+### Arquivamento, reativação, exclusão e reclassificação
+Arquivar impede a utilização em novos movimentos, mas preserva os movimentos existentes e a classificação histórica. Categorias arquivadas continuam consultáveis e incluídas nos relatórios dos períodos correspondentes; podem ser reativadas.
+- Deve existir pelo menos uma categoria ativa de Despesas e uma de Receitas.
+- A reclassificação pode ser individual ou em conjunto para outra categoria ativa compatível. Altera apenas a classificação, nunca valor, data, conta, estado, pagamentos/recebimentos ou efeitos financeiros.
+- A exclusão definitiva só é permitida sem movimentos associados. A exclusão nunca elimina movimentos financeiros.
 
 ### Relatórios e agregação
-
-Os relatórios preservam a classificação histórica, incluindo movimentos associados a categorias arquivadas. Os valores podem ser analisados por tipo de movimento (Despesa/Receita), por natureza (Fixa/Variável) e por categoria.
-
-O total apresentado para uma categoria principal corresponde à soma dos movimentos classificados diretamente nela com os movimentos das respetivas subcategorias. Cada movimento é contado uma única vez. Na análise por natureza, cada movimento é classificado segundo a natureza da categoria ou subcategoria que lhe foi efetivamente atribuída; o total agregado da categoria principal pode, por isso, incluir movimentos fixos e variáveis. Arquivar ou renomear uma categoria não altera o valor nem o período dos movimentos já registados.
+Os relatórios permitem analisar por tipo (Despesa/Receita), natureza (Fixa/Variável) e categoria. Cada movimento é contado uma única vez na categoria associada. Categorias arquivadas continuam representadas no histórico.
 
 ### Relatórios da primeira versão — decisão aprovada
+A V1 disponibiliza **Despesas**, **Receitas** e **Receitas versus Despesas**. São leituras analíticas, sem criar movimentos nem alterar saldos.
+- **Despesas:** evolução e distribuição por categoria e natureza Fixa/Variável; apenas despesas realizadas. Pagamentos parciais contam pelas parcelas efetivamente liquidadas e respetivas datas. Compras no cartão contam uma única vez; pagamento da fatura não volta a contar como despesa.
+- **Receitas:** evolução e distribuição por categoria e natureza; apenas valores efetivamente recebidos. Recebimentos parciais contam pelas parcelas e datas efetivas.
+- **Receitas versus Despesas:** compara mensalmente totais realizados e a diferença (receitas menos despesas). Exclui transferências, saldos de abertura, compromissos não liquidados e pagamentos de faturas como segunda despesa. A diferença é analítica, não equivale ao saldo bancário nem substitui a Rota Financeira.
 
-A V1 disponibiliza três relatórios predefinidos: **Despesas**, **Receitas** e **Receitas versus Despesas**. Os relatórios são leituras analíticas da mesma realidade financeira do Orbe; não criam movimentos nem alteram saldos ou operações.
-
-- **Despesas:** apresenta a evolução das despesas realizadas no período e a sua distribuição por categoria, subcategoria e natureza Fixa/Variável. Inclui apenas despesas efetivamente ocorridas/registadas segundo as regras do respetivo tipo de operação; compromissos ainda não liquidados não são apresentados como despesas realizadas. Pagamentos parciais são considerados pelas parcelas efetivamente liquidadas e respetivas datas efetivas. Compras no cartão são consideradas uma única vez como despesa, segundo os registos da compra/prestações; o pagamento da fatura não volta a ser contado como despesa.
-- **Receitas:** apresenta a evolução dos valores efetivamente recebidos no período e a sua distribuição por categoria, subcategoria e natureza Fixa/Variável. Valores ainda por receber não são apresentados como receitas realizadas. Recebimentos parciais são considerados pelas parcelas efetivamente recebidas e respetivas datas efetivas.
-- **Receitas versus Despesas:** compara, por mês, os totais realizados de receitas e despesas e apresenta a diferença entre ambos (receitas realizadas menos despesas realizadas). Não inclui transferências, saldos de abertura, compromissos por pagar, valores por receber nem pagamentos de faturas como uma segunda despesa. A diferença é um indicador analítico do período; não equivale ao saldo bancário nem substitui a Rota Financeira.
-
-Os relatórios permitem selecionar um período e filtrar/agrupar os resultados por categoria, subcategoria e natureza Fixa/Variável, conforme aplicável. A partir de qualquer total, categoria ou período, o utilizador pode abrir os movimentos que compõem o valor apresentado. A lista de detalhe deve manter os filtros e o contexto do relatório.
-
-A classificação usada é a atual da categoria/subcategoria associada ao movimento. Alterar a natureza de uma categoria atualiza a análise dos movimentos históricos associados, sem alterar os valores ou efeitos financeiros. Categorias arquivadas continuam representadas nos períodos históricos em que têm movimentos associados.
+Permitir selecionar período, filtrar/agrupar por categoria e natureza e abrir os movimentos que compõem cada total. A classificação é a atual da categoria associada; alterar natureza atualiza a análise histórica sem alterar efeitos financeiros.
 
 ## Despesas e receitas
 ### Criação de despesa/receita comum
