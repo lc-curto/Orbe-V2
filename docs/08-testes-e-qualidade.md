@@ -136,14 +136,15 @@ Testar os fluxos de formulários e páginas em React/MUI:
 - alterações à configuração do cartão são guardadas pelo fluxo normal de edição e não integram o rascunho da reconstrução;
 - prestações não podem estar simultaneamente nos ciclos de origem e destino após antecipação;
 - pagamentos preservados após edição/correção continuam intactos;
-- após confirmação inicial, identificar parcialmente saldo anterior não identificado substitui igual montante por compras/prestações, preserva o remanescente e não aumenta a dívida da fatura;
+- após confirmação inicial, identificar parcialmente saldo anterior não identificado aceita apenas compras passadas anteriores ao registo do cartão, substitui igual montante por compra/prestações, preserva o remanescente e não aumenta a dívida da fatura; rejeita compras novas e edição direta do remanescente;
+- identificação de compra passada parcelada distribui as prestações ainda em dívida pelas faturas correspondentes, incluindo ciclos atuais e futuros, sem duplicar o compromisso total; prestações anteriores à referência são apenas informativas e não criam obrigações nem movimentos;
 - após confirmação inicial, identificar parcialmente compromisso futuro não identificado reduz `future_unidentified_commitment_amount` na mesma transação em que cria compras/prestações, preservando o capital comprometido e o limite utilizado;
 - o montante agregado do compromisso futuro não identificado persiste no próprio cartão, aceita zero por omissão e rejeita valores negativos;
 - reconciliação parcial e total reduz o agregado pelo valor exato identificado, sem alterar o capital comprometido total nem duplicar obrigações;
 - tentativa de reconciliar montante superior ao remanescente é rejeitada sem alterações;
 - falha durante a criação de compras/prestações ou atualização do agregado provoca rollback integral;
-- identificação posterior não reabre nem duplica a reconstrução inicial e é idempotente;
-- não implementar edição livre do montante ainda não identificado sem decisão funcional adicional.
+- identificação posterior não reabre nem duplica a reconstrução inicial e é idempotente; só reconhece compras anteriores ao registo do cartão, podendo refletir prestações em faturas atuais e futuras;
+- rejeitar edição livre do montante ainda não identificado e registo de compras novas no fluxo de identificação.
 
 ### Rota e relatórios
 
