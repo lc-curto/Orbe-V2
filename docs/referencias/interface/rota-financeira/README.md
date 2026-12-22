@@ -30,7 +30,7 @@ Referência visual própria do Orbe V2 para a alternância entre os dois modos d
 
 ## Âmbito e interpretação
 
-A primeira imagem é uma proposta funcional do Orbe V2, não uma captura do Mobills. As imagens 02 e 03 são referências visuais observadas no Mobills. A imagem 04 é uma referência visual própria do Orbe V2 para a alternância entre modos.
+As imagens 01, 02 e 04 são propostas/referências visuais próprias do Orbe V2. A imagem 03 é uma referência visual observada no Mobills para o detalhe de uma operação. A imagem 02 substitui a antiga captura Mobills de movimentos do dia como referência principal dessa etapa; a composição foi adaptada às decisões aprovadas para o Orbe V2.
 
 As capturas servem para estudar hierarquia visual, organização e fluxos observáveis. Não aprovam automaticamente funcionalidades do Mobills para o Orbe V2. As decisões e regras do Orbe V2 em `docs/01-produto.md`, `docs/02-regras-financeiras.md` e `docs/03-interface.md` prevalecem sempre.
 
