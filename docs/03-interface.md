@@ -33,6 +33,32 @@ Transações é uma única área com duas visualizações mutuamente exclusivas:
 
 Não apresentar as duas simultaneamente nem criar dois acessos independentes na navegação.
 
+### Alternância visual entre os modos
+
+A mudança entre Transações e Rota Financeira é feita através de um **switch deslizante animado**, inspirado no conceito de alternância global Binance Lite/Pro, mas adaptado à identidade visual própria do Orbe.
+
+- O switch apresenta os dois estados identificados: **Transações** e **Rota Financeira**.
+- O indicador deslizante assinala o modo ativo e desloca-se com uma transição animada quando o utilizador alterna.
+- A mudança substitui a experiência central completa: cabeçalho, controlos e conteúdo passam a corresponder ao modo selecionado. Não é apenas uma troca de lista ou de um bloco de conteúdo.
+- O cabeçalho identifica claramente o modo ativo.
+- A navegação inferior global permanece inalterada.
+- A alternância nunca apresenta as duas experiências simultaneamente.
+
+#### Independência dos modos
+
+- Transações e Rota Financeira mantêm estruturas de apresentação, componentes específicos, consultas e estados de interface próprios.
+- Pesquisa e filtros de Transações não alteram a Rota Financeira.
+- O mês selecionado e os controlos de cada modo mantêm o seu contexto independente; não partilhar estado quando o significado ou comportamento for diferente.
+- A alternância não altera operações, dados financeiros, cálculos ou regras de domínio.
+- A preferência «Visualização padrão de Transações» continua a determinar o modo inicial ao entrar na área. Alternar manualmente entre os modos não altera essa preferência.
+
+#### Referência visual aprovada
+
+A imagem seguinte regista a direção visual aprovada para a relação entre os dois modos. É uma referência de composição e alternância; não substitui as especificações próprias de cada experiência nem autoriza alterações às regras financeiras ou à interface aprovada da Rota Financeira.
+
+![Referência visual — Transações e Rota Financeira no Orbe](referencias/interface/rota-financeira/Transa%C3%A7%C3%B5es%20e%20Rota%20Financeira%20no%20Orbe.png)
+
+
 Em Mais → Configurações → Preferências estarão disponíveis:
 - **Aparência:** Claro, Escuro ou Automático. Automático acompanha a preferência do sistema operativo/navegador em tempo real; Claro e Escuro são escolhas manuais e prevalecem sobre o sistema. A predefinição para novos utilizadores é Automático. A escolha persiste por utilizador entre sessões e dispositivos.
 - **Moeda principal:** permite alterar a moeda global escolhida no onboarding. A alteração muda a apresentação dos montantes, sem conversão cambial nem recálculo dos valores armazenados. Não existe seleção de moeda por conta.
