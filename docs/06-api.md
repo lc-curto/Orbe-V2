@@ -73,7 +73,7 @@ Esta secção define regras transversais para futuros contratos. Não fixa ainda
 ### Contratos de leitura e read models
 
 A semântica e a propriedade arquitetural de cada read model estão em `07 — Dados e efeitos financeiros`. Este documento define a forma do contrato externo: campos, filtros aprovados, paginação, ordenação, contexto temporal, drill-down e erros.
-- Dashboard, Movimentos, Cartões/Faturas, Rota e Relatórios são contratos de leitura orientados às páginas, não espelhos das tabelas.
+- Dashboard, Transações, Cartões/Faturas, Rota e Relatórios são contratos de leitura orientados às páginas, não espelhos das tabelas.
 - Cada read model deve declarar o contexto temporal usado: situação atual, período selecionado, data efetiva, data prevista ou horizonte de projeção.
 - Listagens devem suportar paginação no servidor, ordenação estável e filtros apenas aprovados para a respetiva página. O cursor/página não pode provocar duplicação ou omissão quando vários registos partilham a mesma data; usar desempate estável por ID.
 - Detalhes devem devolver a operação de origem, obrigações, liquidações, efeitos e ações permitidas de forma contextualizada, sem expor efeitos técnicos como movimentos independentes.
@@ -578,7 +578,7 @@ Detalhe de conta (`data.account`):
 - `data.account.opening_balance`, quando existir: `amount` e `effective_date`, referentes ao lançamento original ACCOUNT_OPENING_BALANCE; não representa uma coluna de saldo editável na conta;
 - `data.account.activity_counts`: contagens de receitas, despesas e transferências efetivamente realizadas e associadas à conta. ACCOUNT_OPENING_BALANCE não conta como receita. Cada transferência conta uma vez para cada conta participante;
 - `data.available_actions[]` contém apenas ações permitidas pelo estado e histórico da conta (`EDIT`, `ADJUST_OPENING_BALANCE`, `ARCHIVE`, `UNARCHIVE`, `CLOSE`, `DELETE` quando elegíveis). O backend determina a elegibilidade; a interface não reproduz as regras;
-- os indicadores de atividade permitem drill-down para Movimentos com contexto da conta e tipo correspondente. O contexto não cria filtros visuais novos;
+- os indicadores de atividade permitem drill-down para Transações com contexto da conta e tipo correspondente. O contexto não cria filtros visuais novos;
 - atualizar `show_on_dashboard` é uma preferência de apresentação da conta, sem qualquer efeito financeiro.
 
 A consulta da página Contas combina:
@@ -589,7 +589,7 @@ A consulta da página Contas combina:
 
 O mês selecionado altera apenas o horizonte da projeção consolidada. Não altera o saldo atual, não cria snapshots históricos e não produz projeção individual por conta. Não associar compromissos pendentes a uma conta antes da liquidação; a conta utilizada é conhecida no Settlement efetivo.
 
-### 3. Transactions — Movimentos
+### 3. Transações
 
 Responsabilidade: listar operações/obrigações e transferências como movimentos lógicos, sem duplicar liquidações ou efeitos.
 
@@ -656,7 +656,7 @@ A resposta deve permitir rastrear a origem de cada crédito sem duplicar a sua a
 Os campos seguintes fecham a forma externa dos read models restantes. São campos de leitura, não autorização para criar novos filtros ou métricas.
 
 - **Resumo de contas:** `data` contém `as_of`, `currency`, `consolidated_balance` e `accounts[]`; cada conta expõe `id`, `name`, `type`, `status`, `balance`, `included_in_consolidated` e `show_on_dashboard`.
-- **Movimentos:** `items[]` usa `id`, `kind`, `description`, `amount`, `settled_amount`, `outstanding_amount`, `planned_date`, `status`, `category`, `nature`, `recurrence`/`installment_plan` quando aplicável e dados de transferência quando for transferência. Cursor opaco e ordenação estável. Filtros apenas Todos, Realizados e Pendentes. Sem agrupamento por dia, sem efeitos técnicos e sem liquidações como movimentos autónomos.
+- **Transações:** `items[]` usa `id`, `kind`, `description`, `amount`, `settled_amount`, `outstanding_amount`, `planned_date`, `status`, `category`, `nature`, `recurrence`/`installment_plan` quando aplicável e dados de transferência quando for transferência. Cursor opaco e ordenação estável. Filtros apenas Todos, Realizados e Pendentes. Sem agrupamento por dia, sem efeitos técnicos e sem liquidações como movimentos autónomos.
 - **Detalhe de operação:** `data.operation` contém o compromisso, categoria/natureza, datas e valores derivados; `data.settlements[]` contém `id`, `amount`, `account` e `effective_date`; `data.available_actions[]` contém apenas ações permitidas para aquele tipo/estado.
 - **Detalhe de plano parcelado:** `data.plan` contém configuração e saldo agregado; `data.installments[]` contém `id`, `sequence_number`, `amount`, `due_date`, `settled_amount`, `outstanding_amount`, `status` e liquidações individuais; as ações são contextuais.
 - **Cartões:** `data.cards[]` expõe identificação, estado, limite, fecho/vencimento, conta predefinida, `is_default`, dívida, saldo credor, limite disponível e faturas relevantes. Para a Principal, disponibiliza a fatura escolhida pela regra de seleção de `03`; a ordenação de desempate é por vencimento descendente e, persistindo empate, ciclo descendente. Cada fatura inclui estado, vencimento, saldo em aberto e referência de navegação para detalhe/pagamento. Incluir todas as faturas EM ATRASO com saldo em aberto no bloco de pendências. Dívida, crédito e limite disponível são campos separados.
