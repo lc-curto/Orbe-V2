@@ -208,19 +208,34 @@ O limite utilizado considera a totalidade do capital ainda em dívida nas compra
 - A compra parcelada consome limite pelo valor total ainda não reembolsado, incluindo prestações futuras não faturadas. O limite é recuperado à medida que a dívida é paga/reduzida.
 - Não existe despesa fixa/recorrente de cartão na V1. Não existem Tags, anexos, observações livres nem a opção «ignorar transação» no formulário de compra.
 
-### Saldo anterior e reconstrução do histórico do cartão — decisão aprovada
+### Dívida inicial, reconstrução por fatura e compromissos futuros — decisão aprovada
 
-A V1 permite reconstruir a dívida existente de um cartão sem exigir que o utilizador conheça todo o histórico de compras. A reconstrução pode combinar obrigações identificadas e um saldo anterior não identificado.
+A V1 permite iniciar a utilização de um cartão já existente sem exigir a reconstrução integral do histórico. O registo inicial distingue a dívida já faturada, a identificação opcional da origem das compras e os compromissos futuros ainda não faturados.
 
-- **Compras anteriores identificadas:** o utilizador pode registar compras reais anteriores, à vista ou parceladas, com os dados conhecidos. As prestações são distribuídas pelas faturas correspondentes segundo as regras do cartão.
-- **Saldo anterior não identificado:** o utilizador pode registar um montante de dívida existente cuja origem detalhada não consegue reconstruir, associado à fatura/ciclo correspondente. Esse montante é uma obrigação do cartão, não uma compra fictícia nem uma despesa categorizada.
-- **Reconstrução combinada:** é permitido combinar compras identificadas com saldo anterior não identificado. O utilizador não pode incluir o mesmo valor nos dois tipos de registo; o total reconstruído deve representar a dívida efetivamente ainda em aberto.
-- **Todos os valores reconstruídos ficam obrigatoriamente PENDENTES de pagamento.** A reconstrução não aceita pagamentos anteriores, liquidações históricas, nem valores que o utilizador indique como já pagos.
-- Se uma compra antiga tiver parcelas já pagas, apenas as parcelas/valores ainda em dívida podem ser incluídos na reconstrução. As parcelas já pagas não são recriadas nem presumidas pelo Orbe.
-- A reconstrução não cria saídas bancárias, pagamentos, receitas ou movimentos realizados. Não altera saldos históricos de contas.
-- Os pagamentos só passam a existir no Orbe quando forem registados separadamente pelo fluxo normal **Registar pagamento**, com valor, conta de origem e data efetiva.
-- O saldo em aberto, a dívida do cartão, o limite disponível e a Rota Financeira são calculados a partir das obrigações reconstruídas ainda pendentes e dos pagamentos/créditos registados posteriormente.
-- A reconstrução deve preservar a origem de cada obrigação (compra identificada ou saldo anterior não identificado), sem duplicar valores entre compras, prestações e saldo anterior.
+**Distribuição inicial da dívida faturada**
+- O utilizador declara o montante total que permanece em dívida nas faturas já emitidas e distribui esse valor pelos ciclos correspondentes.
+- São elegíveis faturas fechadas com saldo por liquidar e a fatura do ciclo atual ainda aberta. Faturas totalmente liquidadas são excluídas.
+- A soma dos valores distribuídos tem de coincidir exatamente com o total de dívida faturada declarado. Não criar dívida em ciclos sem obrigação real.
+- Os montantes distribuídos são obrigações iniciais pendentes associadas às respetivas faturas; não representam compras fictícias nem despesas categorizadas.
+
+**Reconstrução opcional da origem por fatura**
+- Depois da distribuição, o utilizador pode reconstruir a origem das compras em cada fatura de forma independente. Pode detalhar uma, várias ou nenhuma fatura; não existe obrigação de reconstruir todo o histórico.
+- As compras anteriores identificadas, à vista ou parceladas, substituem parte da obrigação agregada já atribuída à fatura. Não aumentam o total em dívida dessa fatura.
+- A diferença que não for identificada permanece como saldo anterior não identificado na própria fatura. A soma das compras identificadas e do saldo não identificado tem de reconciliar com a obrigação faturada atribuída, sem duplicação.
+- Numa compra parcelada, as prestações anteriores à prestação de referência são apenas informação histórica: não criam obrigações nem movimentos. A prestação correspondente à fatura selecionada entra pelo valor ainda em dívida; as prestações futuras são associadas aos ciclos futuros correspondentes. Valores futuros podem ser ajustados na revisão, preservando a soma do plano.
+- Se já tiverem sido pagas parcelas de uma compra antiga, não recriar as parcelas pagas nem aceitar pagamentos históricos. Incluir apenas a obrigação ainda em dívida.
+
+**Compromissos futuros sem origem identificada**
+- O utilizador pode declarar um único montante agregado, ao nível do cartão, correspondente a prestações futuras que já comprometem o limite, mas cuja origem detalhada ainda não consegue identificar.
+- Este montante não é associado artificialmente a faturas/ciclos futuros, não cria compra fictícia nem despesa categorizada e permanece separado da dívida faturada.
+- O compromisso futuro não identificado integra o capital ainda comprometido e o cálculo do limite utilizado/disponível. Deve ser apresentado separadamente da dívida faturada.
+- Quando a origem de parte desse montante for identificada, a parcela correspondente é substituída pelas compras/prestações identificadas, sem aumentar o compromisso total nem contar o mesmo valor duas vezes.
+
+**Integridade da reconstrução**
+- Todos os valores introduzidos na reconstrução representam obrigações pendentes. Não aceitar pagamentos anteriores, liquidações históricas nem valores indicados como já pagos.
+- A reconstrução não cria saídas bancárias, pagamentos, receitas ou movimentos realizados e não altera saldos históricos de contas.
+- Pagamentos efetivos só passam a existir no Orbe quando registados separadamente pelo fluxo normal **Registar pagamento**, com valor, conta de origem e data efetiva.
+- A dívida faturada, os compromissos futuros identificados e o compromisso futuro não identificado são dimensões distintas. O total comprometido do cartão e o limite disponível são calculados sem duplicação a partir dessas obrigações e dos pagamentos/créditos posteriores.
 
 ### Estorno de compra e cancelamento de prestações futuras — decisão aprovada
 Estornar uma compra e cancelar o saldo futuro do respetivo plano são operações distintas:
