@@ -237,7 +237,7 @@ Disponibilizar três relatórios predefinidos, sem construtor livre:
 - Compras no cartão são contadas uma única vez segundo os registos da compra/prestações; o pagamento da fatura não é contado novamente como despesa.
 
 **Receitas**
-- Apresentar total efetivamente recebido no período, evolução ao longo do tempo e distribuição por categoria/subcategoria.
+- Apresentar total efetivamente recebido no período, evolução ao longo do tempo e distribuição por categoria.
 - Permitir analisar e filtrar por natureza Fixa/Variável.
 - Não incluir valores ainda por receber como receitas realizadas.
 
