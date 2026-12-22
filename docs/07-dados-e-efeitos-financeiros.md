@@ -311,6 +311,8 @@ As invariantes funcionais são:
 - Liquidações tardias recompõem retroativamente os dias afetados: retiram o valor da previsão original e colocam-no na data efetiva.
 - Transferências são neutras no consolidado.
 - Compras de cartão afetam a Rota através das faturas, não no momento da compra.
+- A compra e as prestações são factos de origem consultados no contexto da respetiva fatura; não constituem linhas individuais do read model geral de Transações. O read model geral de Transações inclui faturas apenas depois do fechamento, nos estados FECHADA, EM ATRASO e PAGA, preservando as faturas pagas no histórico.
+- A Rota projeta a obrigação agregada das faturas abertas e futuras na data de vencimento de cada ciclo. O valor projetado acompanha as compras e prestações associadas à fatura até ao momento da consulta. As faturas fechadas continuam projetadas pelo saldo em aberto; pagamentos efetivos são refletidos na data real e reduzem a obrigação no vencimento. Não criar efeitos na Rota na data individual da compra.
 - Horizonte, granularidade e comportamento de datas seguem as decisões aprovadas em `02` e `03`.
 - Não guardar snapshots imutáveis de previsões como fonte de verdade.
 
