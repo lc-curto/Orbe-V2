@@ -47,7 +47,7 @@ As compras com cartão são geridas e consultadas no contexto da respetiva fatur
 - Tags permanecem excluídas.
 
 ## Relatórios
-A V1 inclui três relatórios predefinidos: **Despesas**, **Receitas** e **Receitas versus Despesas**. Permitem selecionar o período, analisar os valores por categoria independente e natureza Fixa/Variável e consultar os movimentos que compõem cada resultado. Não existe hierarquia de categorias. Não existe construtor livre de relatórios nem relatórios de património líquido, investimentos ou previsões estatísticas na primeira versão. A evolução temporal dos relatórios de Despesas e Receitas é apresentada por mês. O período inicial predefinido permanece por decidir; não deve ser inferido pela implementação.
+A V1 inclui três relatórios predefinidos: **Despesas**, **Receitas** e **Receitas versus Despesas**. Permitem selecionar o período, analisar os valores por categoria independente e natureza Fixa/Variável e consultar os movimentos que compõem cada resultado. Não existe hierarquia de categorias. Não existe construtor livre de relatórios nem relatórios de património líquido, investimentos ou previsões estatísticas na primeira versão. A evolução temporal dos relatórios de Despesas e Receitas é apresentada por mês. Ao abrir qualquer relatório, o período selecionado por predefinição é o mês civil atual. O utilizador pode alterar livremente o período de análise.
 
 ## Perfil e dados de acesso
 A V1 mantém um perfil mínimo, limitado a **nome de apresentação** e **e-mail de acesso**. Não recolhe outros dados pessoais sem necessidade funcional aprovada. A alteração do e-mail exige confirmação do novo endereço antes de este passar a ser o endereço de acesso principal.
