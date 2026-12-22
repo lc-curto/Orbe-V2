@@ -111,6 +111,30 @@ Referências oficiais:
 - [MUI System — Usage e sx](https://mui.com/system/getting-started/usage/)
 - [styled()](https://mui.com/system/styled/)
 
+### Composição e reutilização de componentes React
+
+A interface deve ser construída por composição de componentes reutilizáveis. A reutilização é uma orientação de implementação, não uma razão para uniformizar operações que têm significado, campos ou fluxos diferentes.
+
+- **Reutilizar por defeito o que é realmente comum:** partilhar campos, secções, estruturas de apresentação, ações e comportamentos quando mantêm o mesmo significado e contrato de interação. Evitar duplicar marcação, estado e tratamento de erros equivalentes em páginas ou formulários diferentes.
+- **Compor em vez de criar um formulário universal:** construir formulários específicos de cada caso de uso a partir de componentes e secções comuns. Não criar um único formulário que conheça todos os tipos de operação nem enchê-lo de condições por tipo, estado ou módulo.
+- **Partilhar estruturas de formulário quando os campos e o comportamento coincidem:** por exemplo, receita e despesa comum podem reutilizar a mesma estrutura e os mesmos campos comuns, mantendo as diferenças funcionais explicitamente configuradas. Operações com estrutura própria, como transferência ou despesa de cartão, mantêm os seus formulários específicos, reutilizando os elementos comuns aplicáveis.
+- **Criação e edição:** quando representam o mesmo caso de uso e têm a mesma estrutura, a edição deve reutilizar o formulário de criação preenchido com os dados existentes, respeitando as diferenças de estado e as restrições documentadas para a operação. Não duplicar um formulário apenas para separar criação de edição.
+- **Reutilizar campos com responsabilidade real:** seletores de conta/categoria, montantes, datas e outros elementos podem ser componentes partilhados quando encapsulam comportamento, acessibilidade, apresentação ou integração recorrente. Não criar wrappers que apenas renomeiem um componente MUI sem acrescentar valor.
+- **Manter o formulário responsável pelo estado de edição:** os componentes de campo recebem valores e callbacks; a composição superior coordena os dados do formulário e a submissão. Elevar estado apenas quando mais do que um componente precisa de o coordenar. Não duplicar o mesmo valor em estados diferentes.
+- **Separar apresentação e operação:** componentes visuais não calculam nem impõem regras financeiras. A preparação do payload/comando pertence à fronteira de submissão; validações e invariantes financeiras continuam no backend.
+- **Extrair componentes com base em repetição e coesão:** considerar repetição real, estabilidade do significado e responsabilidade identificável. Não antecipar um catálogo completo de componentes nem criar abstrações preventivas.
+- **Preservar a experiência aprovada:** reutilização técnica não autoriza alterar hierarquia, navegação, campos, rótulos, superfícies ou comportamento visual definidos em `03 — Interface`. A referência Mobills documentada orienta os padrões visuais já aprovados; não deve ser substituída por uma convenção genérica do MUI.
+
+A reutilização deve ser avaliada entre módulos e dentro de cada módulo. A semelhança visual, isoladamente, não torna dois componentes semanticamente equivalentes; inversamente, componentes com o mesmo significado e comportamento não devem ser duplicados apenas por aparecerem em páginas diferentes.
+
+Referências oficiais:
+- [React — Thinking in React](https://react.dev/learn/thinking-in-react)
+- [React — Passing Props to a Component](https://react.dev/learn/passing-props-to-a-component)
+- [React — Sharing State Between Components](https://react.dev/learn/sharing-state-between-components)
+- [React — Choosing the State Structure](https://react.dev/learn/choosing-the-state-structure)
+- [React — Reusing Logic with Custom Hooks](https://react.dev/learn/reusing-logic-with-custom-hooks)
+- [MUI — Composition](https://mui.com/material-ui/guides/composition/)
+- [MUI — How to Customize](https://mui.com/material-ui/customization/how-to-customize/)
 ### Orientações técnicas para formulários
 
 - Cada formulário representa um caso de uso concreto; não criar um formulário universal que conheça todos os tipos de operação.
@@ -138,8 +162,8 @@ Referências:
 
 O MUI disponibiliza `Dialog`, `Drawer` e `Snackbar`; não existe necessidade de introduzir uma biblioteca adicional apenas para reproduzir estes padrões. A escolha deve decorrer da função da interação, não apenas da semelhança visual.
 
-- **Dialog:** usar para tarefas focadas que exigem atenção e bloqueiam temporariamente a página, como formulários de criação/edição, confirmação de uma ação financeira ou seleção de data em formato de diálogo. Utilizar a composição `DialogTitle`, `DialogContent` e `DialogActions`; definir largura e rolagem adequadas ao conteúdo. Para conteúdo extenso, decidir explicitamente se a rolagem pertence ao painel (`scroll="paper"`) ou ao documento (`scroll="body"`).
-- **Dialog em mobile:** quando um formulário ou fluxo exigir uma área de trabalho ampla, pode ocupar o ecrã inteiro em mobile e assumir dimensão de diálogo em tablet. A decisão responsiva deve ser pontual e justificada pela tarefa; não converter automaticamente todos os diálogos em ecrã inteiro.
+- **Dialog:** usar para tarefas focadas que exigem atenção e bloqueiam temporariamente a página, como confirmações de ações financeiras ou seleções de data em formato de diálogo. Também pode alojar formulários quando esse padrão estiver previsto em `03 — Interface`; utilizar a composição `DialogTitle`, `DialogContent` e `DialogActions` e definir largura e rolagem adequadas ao conteúdo. Para conteúdo extenso, decidir explicitamente se a rolagem pertence ao painel (`scroll="paper"`) ou ao documento (`scroll="body"`).
+- **Formulários em mobile:** respeitar a decisão visual de `03 — Interface`. Quando estiverem definidos como páginas completas, não os converter em Dialog ou Bottom Sheet por conveniência técnica. O comportamento responsivo deve preservar o padrão aprovado; não generalizar uma única superfície a todos os formulários.
 - **Drawer inferior (bottom sheet):** o `Drawer` com `anchor="bottom"` pode servir de base MUI para seletores compactos e contextuais, como a escolha de conta ou categoria observada nas referências Mobills. Deve ser tratado como padrão de superfície inferior, não como navegação principal. Definir altura máxima, rolagem interna, cabeçalho identificável e ação de fecho; garantir que o conteúdo não fica tapado pelo teclado ou pelas áreas seguras do dispositivo.
 - **Drawer lateral:** reservar para navegação ou conteúdo suplementar que beneficie de uma superfície lateral. Não o escolher apenas por ser um componente disponível.
 - **SwipeableDrawer:** não adotar por defeito. A documentação MUI assinala custo adicional e possíveis limitações de desempenho em dispositivos móveis menos potentes; só considerar gesto de arrasto quando melhorar comprovadamente a interação e depois de testar em dispositivos reais.
