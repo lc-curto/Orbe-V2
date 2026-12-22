@@ -221,15 +221,16 @@ A área Mais apresenta entradas organizadas em três grupos, sem uma lista únic
 - **Preferências:** aparência (Claro, Escuro ou Automático), moeda principal, fuso horário e visualização padrão de Transações.
 - **Perfil:** nome de apresentação e e-mail de acesso. Também é acessível pelo atalho no cabeçalho do Dashboard; ambos os acessos conduzem ao mesmo perfil.
 - **Segurança:** alteração e recuperação de palavra-passe, verificação de e-mail e autenticação de dois fatores opcional através do Laravel Fortify.
-- **Notificações:** gestão dos lembretes financeiros aprovados para a V1. A configuração de canais, antecedência, frequência e preferências ainda será definida.
 
 Cartões permanece como área principal na navegação inferior, não sendo duplicada em Mais.
 
 ### Perfil
-- O perfil contém apenas nome de apresentação e e-mail de acesso.
-- O mesmo perfil é acessível pelo atalho no cabeçalho do Dashboard e pela área Configurações em Mais; os dois acessos conduzem à mesma informação.
-- A alteração do e-mail exige confirmação do novo endereço antes de este substituir o endereço de acesso atual.
-- Não apresentar campos para telefone, morada, data de nascimento ou outros dados pessoais na V1.
+- O perfil contém apenas nome de apresentação e e-mail de acesso. Não apresentar campos para telefone, morada, data de nascimento ou outros dados pessoais.
+- O mesmo perfil é acessível pelo atalho no cabeçalho do Dashboard e por Mais → Configurações → Perfil; ambos conduzem à mesma informação.
+- Apresentar o nome de apresentação e o e-mail atual, identificando o estado de verificação do e-mail.
+- O nome de apresentação pode ser editado e guardado; durante a gravação, indicar estado pendente e impedir submissões repetidas. Em caso de validação/erro do servidor, manter o valor introduzido para correção e não apresentar sucesso. Após sucesso, atualizar o valor apresentado.
+- A alteração do e-mail é um fluxo distinto: recolher o novo endereço, validar a sua forma e apresentar explicitamente que a alteração só fica concluída após confirmação desse endereço. Enquanto aguarda confirmação, manter o endereço atual como endereço de acesso principal e apresentar o estado pendente sem o substituir. Só após confirmação válida atualizar o endereço principal e o respetivo estado de verificação. Erros não podem deixar o e-mail principal parcialmente alterado.
+- Não presumir alteração do e-mail como concluída apenas por o formulário ter sido submetido; a confirmação é uma etapa obrigatória.
 
 ### Direção visual e modos de cor
 - Manter uma única identidade visual do Orbe, com modos Claro, Escuro e Automático; não oferecer temas/skins alternativos na V1.
@@ -239,19 +240,23 @@ Cartões permanece como área principal na navegação inferior, não sendo dupl
 - A escolha de modo é persistente por utilizador, sincronizada entre sessões e dispositivos. A seleção manual prevalece sobre a preferência do sistema até o utilizador selecionar Automático.
 - O modo de cor altera apenas apresentação; não modifica dados nem efeitos financeiros.
 
-### Notificações — âmbito aprovado para a V1
-- Apresentar os lembretes financeiros aprovados: despesas e receitas pendentes próximas da data prevista/vencimento ou já vencidas, e faturas de cartão próximas do vencimento ou vencidas.
-- Os lembretes só são elegíveis quando existe saldo em aberto. Apresentar como referência o montante que continua por liquidar, incluindo o saldo residual após pagamentos/recebimentos parciais.
-- Deixar de apresentar/enviar lembretes de uma obrigação após a sua liquidação integral. Não gerar lembretes para movimentos realizados nem para transferências entre contas.
-- Recorrências e prestações seguem a regra da respetiva obrigação. Compras com cartão são lembradas através da fatura, não através de uma notificação duplicada da compra.
-- Canais de entrega, janela de antecedência, frequência de repetição de avisos de atraso e controlos de ativação pelo utilizador ficam pendentes.
+### Preferências
+- Apresentar exclusivamente os quatro grupos aprovados: Aparência, Moeda principal, Fuso horário e Visualização padrão de Transações. Não incluir controlo de ocultação de valores, que existe apenas no ícone de olho do Dashboard.
+- Aparência: controlo de seleção única entre Claro, Escuro e Automático. Automático acompanha `prefers-color-scheme`; a escolha persiste por utilizador e sincroniza entre sessões/dispositivos.
+- Moeda principal: seletor de moeda global escolhida no onboarding. A alteração muda símbolo/formatação, sem conversão cambial nem recálculo de montantes. A lista final de moedas suportadas continua a ser uma definição técnica pendente; não inventar opções fora do catálogo suportado.
+- Fuso horário: apresentar o valor IANA atual, permitir pesquisa/seleção numa lista de fusos suportados e disponibilizar «Detetar novamente». A ação apresenta o valor detetado antes de o substituir; a preferência só muda após confirmação explícita do utilizador.
+- Visualização padrão de Transações: seleção única entre Transações e Rota Financeira; determina apenas o modo inicial ao entrar na área e não altera a navegação nem a seleção manual posterior.
+- Cada alteração é persistida por utilizador. Durante a gravação, indicar estado pendente; após confirmação do servidor, atualizar o valor confirmado. Em erro, manter a preferência anteriormente confirmada e permitir repetir a alteração. Não apresentar uma seleção local como persistida antes da confirmação.
 
 ### Segurança da conta
-- Disponibilizar a ativação e desativação voluntárias da autenticação de dois fatores (2FA); a utilização da aplicação não exige que o utilizador ative esta proteção.
-- Reutilizar o fluxo TOTP do Laravel Fortify, permitindo configurar uma aplicação autenticadora através do QR Code e confirmar a configuração com um código válido.
-- Apresentar os códigos de recuperação fornecidos pelo Fortify e permitir regenerá-los.
-- Exigir confirmação da palavra-passe nas operações de ativação e desativação, conforme o mecanismo do Fortify.
-- Adaptar a interface ao MUI. Não implementar lógica própria de geração, validação ou armazenamento de segredos/códigos 2FA.
+- A página apresenta os mecanismos de conta disponibilizados pelo Laravel Fortify: alteração de palavra-passe, recuperação de palavra-passe, estado de verificação de e-mail e 2FA opcional. Não criar mecanismos paralelos.
+- Alteração de palavra-passe: recolher palavra-passe atual, nova palavra-passe e confirmação; apresentar validações do servidor junto dos campos, estado de gravação e confirmação apenas após sucesso. Não revelar a palavra-passe nem reutilizá-la em mensagens.
+- Recuperação de palavra-passe: utilizar o fluxo de recuperação por e-mail do Fortify, distinguindo pedido submetido, mensagem de confirmação e estado de erro sem revelar se um endereço de terceiros possui conta.
+- Verificação de e-mail: apresentar claramente se o endereço atual está verificado ou pendente e encaminhar para o mecanismo de verificação do Fortify. A alteração do e-mail continua sujeita à confirmação do novo endereço definida em Perfil.
+- 2FA é voluntário. Quando desativado, apresentar a opção de configuração; quando em configuração, apresentar o QR Code/segredo fornecido pelo Fortify e pedir um código TOTP válido para confirmar; só depois da confirmação apresentar 2FA como ativo.
+- Quando ativo, disponibilizar consulta/regeneração dos códigos de recuperação através do Fortify e desativação com confirmação da palavra-passe. A regeneração substitui os códigos anteriores conforme o resultado confirmado pelo Fortify; apresentar os novos códigos apenas no fluxo autorizado.
+- Exigir confirmação da palavra-passe nas operações de ativação e desativação, conforme o mecanismo do Fortify. Não implementar lógica própria de geração, validação ou armazenamento de segredos/códigos 2FA.
+- Estados de carregamento, validação, sucesso e erro devem ser distintos. Não apresentar estado ativo/inativo até confirmação do servidor.
 
 ### Relatórios — primeira versão aprovada
 
@@ -274,10 +279,13 @@ Disponibilizar três relatórios predefinidos, sem construtor livre:
 - Identificar claramente que esta diferença é analítica e não corresponde ao saldo bancário nem à Rota Financeira.
 
 **Comportamento comum**
-- Permitir selecionar o período e filtrar/agrupar por categoria e natureza Fixa/Variável, quando aplicável.
-- Permitir abrir os movimentos que compõem qualquer total ou agrupamento, mantendo o período e os filtros selecionados.
+- Permitir selecionar um período e filtrar/agrupar por categoria independente e natureza Fixa/Variável, quando aplicável. Categorias não têm subcategorias nem hierarquia.
+- Despesas e Receitas apresentam totais realizados, evolução temporal e distribuição por categoria. A unidade temporal da evolução e o período inicial predefinido ainda não estão decididos; não fixar dia/semana/mês nem intervalo inicial por inferência.
+- Receitas versus Despesas compara os totais realizados agrupados por mês e apresenta receitas menos despesas como diferença analítica do período.
+- Permitir abrir os movimentos que compõem qualquer total ou agrupamento, mantendo período, relatório, categoria/natureza e filtros selecionados. O destino deve apresentar apenas os movimentos que compõem o valor selecionado; regressar ao relatório preserva o contexto.
 - Registos associados a categorias arquivadas continuam incluídos nos relatórios históricos.
 - Alterações à natureza de uma categoria refletem-se na classificação dos movimentos associados, incluindo históricos, sem alterar efeitos financeiros.
+- Estados vazios identificam ausência de dados no período selecionado, sem gráficos ou valores fictícios; carregamento e erro são estados distintos.
 - Não criar relatórios de património líquido, investimentos, previsões estatísticas ou um construtor livre na primeira versão.
 
 ### Gestão de categorias
