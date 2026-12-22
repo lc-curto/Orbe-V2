@@ -76,6 +76,10 @@ Testar os fluxos de formulários e páginas em React/MUI:
 - soma das liquidações associadas a uma obrigação nunca excede o respetivo valor total;
 - cada liquidação referencia exatamente uma obrigação: operação comum ou prestação fora do cartão;
 - criação de operação com liquidação inicial grava operação, liquidação e efeito na mesma transação; sem liquidação inicial não exige conta nem cria efeito;
+- toggle do formulário começa desligado para operação sem liquidações; permanece desligado com liquidação parcial e fica ligado apenas quando o saldo em aberto é zero;
+- ativar «Já foi pago/recebido» com montante inferior ao total cria liquidação inicial parcial e mantém saldo em aberto, sem representar a operação como integralmente realizada;
+- a barra de progresso representa corretamente 0%, liquidação parcial e 100%, apresenta os valores liquidado e em aberto, não é interativa e não aparece na listagem;
+- registar liquidações posteriores atualiza os valores, a barra e o toggle derivados sem alterar ou duplicar liquidações anteriores;
 - cada prestação herda a categoria/natureza do plano e mantém essa classificação nos relatórios; primeira prestação pode ter liquidação inicial parcial/total;
 - edição do total não pode ficar abaixo do já liquidado;
 - alteração de vencimento não muda datas efetivas;
