@@ -522,9 +522,14 @@ Campos da resposta:
 - `data.as_of`: data de referência;
 - `data.currency`: moeda global;
 - `data.consolidated_balance`: saldo das contas ativas elegíveis;
-- `data.accounts[]`: `id`, `name`, `type`, `status`, `balance`, `included_in_consolidated`.
+- `data.accounts[]`: `id`, `name`, `type`, `status`, `balance`, `included_in_consolidated` e `show_on_dashboard`.
 
-Contas arquivadas podem aparecer na gestão/histórico com saldo próprio, mas não entram no consolidado nem na Rota. Cartões de crédito não aparecem como contas elegíveis.
+Contas arquivadas podem aparecer na gestão/histórico com saldo próprio, mas não entram no consolidado nem na Rota. Cartões de crédito não aparecem como contas elegíveis. `show_on_dashboard` controla exclusivamente a apresentação no bloco Contas da Principal; não altera `included_in_consolidated`, o saldo, a Rota ou a disponibilidade para operações. O valor inicial é `true` para novas contas; contas arquivadas são sempre omitidas do bloco, mesmo que o atributo esteja ativo.
+
+Detalhe de conta (`data.account`):
+- `id`, `name`, `type`, `status`, `balance`, `included_in_consolidated` e `show_on_dashboard`;
+- `data.available_actions[]` contém apenas ações permitidas pelo estado e histórico da conta (`EDIT`, `ADJUST_OPENING_BALANCE`, `ARCHIVE`, `UNARCHIVE`, `CLOSE`, `DELETE` quando elegíveis). O backend determina a elegibilidade; a interface não reproduz as regras.
+- Atualizar `show_on_dashboard` é uma preferência de apresentação da conta, sem qualquer efeito financeiro.
 
 ### 3. Transactions — Movimentos
 
@@ -565,7 +570,7 @@ Responsabilidade: resumo do cartão, não saldo bancário.
 Campos da resposta (`data.cards[]`):
 - `id`, `name`, `brand` (opcional), `status`, `credit_limit`, `closing_day`, `due_day`, `is_default` e `preferred_payment_account`;
 - `outstanding_debt`, `credit_balance` e `available_limit` derivados;
-- `invoices[]` com ciclo, fecho, vencimento, estado, valor bruto, créditos aplicados, total pago e saldo em aberto;
+- `invoices[]` com ciclo, fecho, vencimento, estado, valor bruto, créditos aplicados, total pago e saldo em aberto. Incluir as faturas necessárias aos blocos de cartões e vencidas, sem omitir faturas EM ATRASO com saldo em aberto;
 - prestações futuras ainda não faturadas, quando necessárias ao detalhe/gestão.
 
 Dívida, crédito e disponível são valores distintos. Saldo credor nunca é apresentado como dinheiro numa conta.
@@ -588,11 +593,11 @@ A resposta deve permitir rastrear a origem de cada crédito sem duplicar a sua a
 
 Os campos seguintes fecham a forma externa dos read models restantes. São campos de leitura, não autorização para criar novos filtros ou métricas.
 
-- **Resumo de contas:** `data` contém `as_of`, `currency`, `consolidated_balance` e `accounts[]`; cada conta expõe `id`, `name`, `type`, `status`, `balance` e `included_in_consolidated`.
+- **Resumo de contas:** `data` contém `as_of`, `currency`, `consolidated_balance` e `accounts[]`; cada conta expõe `id`, `name`, `type`, `status`, `balance`, `included_in_consolidated` e `show_on_dashboard`.
 - **Movimentos:** `items[]` usa `id`, `kind`, `description`, `amount`, `settled_amount`, `outstanding_amount`, `planned_date`, `status`, `category`, `nature`, `recurrence`/`installment_plan` quando aplicável e dados de transferência quando for transferência. Cursor opaco e ordenação estável. Filtros apenas Todos, Realizados e Pendentes. Sem agrupamento por dia, sem efeitos técnicos e sem liquidações como movimentos autónomos.
 - **Detalhe de operação:** `data.operation` contém o compromisso, categoria/natureza, datas e valores derivados; `data.settlements[]` contém `id`, `amount`, `account` e `effective_date`; `data.available_actions[]` contém apenas ações permitidas para aquele tipo/estado.
 - **Detalhe de plano parcelado:** `data.plan` contém configuração e saldo agregado; `data.installments[]` contém `id`, `sequence_number`, `amount`, `due_date`, `settled_amount`, `outstanding_amount`, `status` e liquidações individuais; as ações são contextuais.
-- **Cartões:** `data.cards[]` expõe identificação, estado, limite, fecho/vencimento, conta predefinida, `is_default`, dívida, saldo credor, limite disponível e faturas relevantes. Dívida, crédito e limite disponível são campos separados.
+- **Cartões:** `data.cards[]` expõe identificação, estado, limite, fecho/vencimento, conta predefinida, `is_default`, dívida, saldo credor, limite disponível e faturas relevantes. Para a Principal, disponibiliza a fatura escolhida pela regra de seleção de `03`; cada fatura inclui estado, vencimento, saldo em aberto e referência de navegação para detalhe/pagamento. Incluir todas as faturas EM ATRASO com saldo em aberto no bloco de pendências. Dívida, crédito e limite disponível são campos separados.
 - **Fatura:** `data.invoice` inclui cartão, ciclo, fecho, vencimento, estado, bruto, créditos aplicados, total pago e saldo em aberto; `data.items[]` identifica compras/prestações/saldos anteriores; `data.payments[]` identifica pagamento/alocação; `data.reversals[]` liga cada reversão ao pagamento; `data.credits[]` identifica origem e aplicação. Não expor crédito como compra nem pagamento como despesa.
 - **Dashboard:** `data` contém apenas blocos/indicadores já definidos em 01 e 03, com contexto temporal por bloco e referências de drill-down.
 - **Relatórios:** `data.period`, `data.report_type`, `data.totals`, `data.time_series[]`, `data.category_breakdown[]` e referências/contagens de origem. Cada movimento contribui uma vez; Despesas/Receitas usam valores realizados; o comparativo é analítico.
