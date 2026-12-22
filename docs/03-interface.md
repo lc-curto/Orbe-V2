@@ -28,7 +28,7 @@ Ações aprovadas: Receita, Despesa cartão, Transferência e Despesa. Não acre
 
 ## Área Transações: dois modos exclusivos
 Transações é uma única área com duas visualizações mutuamente exclusivas:
-- **Movimentos:** experiência operacional para consultar e gerir operações.
+- **Transações:** experiência operacional para consultar e gerir operações.
 - **Rota Financeira:** experiência cronológica da evolução financeira.
 
 Não apresentar as duas simultaneamente nem criar dois acessos independentes na navegação.
@@ -38,7 +38,7 @@ Em Mais → Configurações → Preferências estarão disponíveis:
 - **Moeda principal:** permite alterar a moeda global escolhida no onboarding. A alteração muda a apresentação dos montantes, sem conversão cambial nem recálculo dos valores armazenados. Não existe seleção de moeda por conta.
 - **Fuso horário:** apresenta o fuso detetado automaticamente no primeiro acesso (por exemplo, `Europe/Lisbon`) e permite selecioná-lo manualmente através de uma lista pesquisável. Inclui a ação explícita «Detetar novamente» para substituir a escolha pelo fuso atualmente detetado no dispositivo. A escolha persiste por utilizador e sincroniza entre sessões/dispositivos.
 - **Visualização padrão de Transações:**
-  - Movimentos: abrir a experiência de Movimentos ao entrar em Transações.
+  - Transações: abrir a experiência de Transações ao entrar em Transações.
   - Rota Financeira: abrir a experiência da Rota Financeira ao entrar em Transações.
 
 As preferências desta área persistem por utilizador. Não alteram operações nem criam uma segunda opção na navegação.
@@ -107,7 +107,7 @@ Estas decisões são inferências de interface. Os efeitos financeiros e as cond
 #### Pendências
 O bloco apresenta apenas duas classes de pendência: despesas ainda não liquidadas e faturas de cartão vencidas com saldo em aberto. Não incluir receitas pendentes neste bloco.
 
-- Tocar no indicador de despesas pendentes abre Transações → Movimentos com o contexto de navegação `kind=EXPENSE` e `status=PENDING`. A listagem mantém os filtros visíveis aprovados (Todos, Realizados, Pendentes); o contexto restringe os resultados a despesas pendentes sem criar um novo filtro visual.
+- Tocar no indicador de despesas pendentes abre Transações → Transações com o contexto de navegação `kind=EXPENSE` e `status=PENDING`. A listagem mantém os filtros visíveis aprovados (Todos, Realizados, Pendentes); o contexto restringe os resultados a despesas pendentes sem criar um novo filtro visual.
 - Tocar no indicador de faturas vencidas abre a área Cartões com a coleção de faturas no estado EM ATRASO. Selecionar uma fatura abre o respetivo detalhe.
 - Quantidade e valor representam a mesma coleção de obrigações elegíveis; o valor corresponde ao saldo ainda por liquidar, não ao valor original.
 - Uma despesa parcialmente paga continua na coleção pelo saldo residual. Uma despesa integralmente paga deixa de aparecer.
@@ -149,7 +149,7 @@ Esta interpretação é uma inferência de produto baseada na opção observada 
 - Disponibilizar «Reajustar saldo» como botão visível junto ao saldo atual, fora do menu de opções.
 - A ação abre um formulário específico para corrigir o valor e/ou a data efetiva do registo original ACCOUNT_OPENING_BALANCE, ou removê-lo quando aplicável. Não permite editar diretamente o saldo calculado nem cria movimentos compensatórios.
 - A confirmação informa que os saldos afetados e a Rota Financeira serão recalculados. Os restantes movimentos e efeitos efetivos permanecem intactos.
-- Apresentar três indicadores de histórico: **Receitas**, **Despesas** e **Transferências**. Contar apenas movimentos efetivos associados à conta, sem contar o saldo de abertura como receita. Cada indicador abre Movimentos com contexto da conta e tipo correspondente, preservando os filtros aplicados.
+- Apresentar três indicadores de histórico: **Receitas**, **Despesas** e **Transferências**. Contar apenas movimentos efetivos associados à conta, sem contar o saldo de abertura como receita. Cada indicador abre Transações com contexto da conta e tipo correspondente, preservando os filtros aplicados.
 - Apresentar a preferência «Mostrar na Principal», editável no detalhe. Esta preferência altera apenas a apresentação na Principal.
 - O detalhe disponibiliza «Editar conta» e as ações de ciclo de vida permitidas pelo backend.
 
@@ -249,7 +249,7 @@ Disponibilizar três relatórios predefinidos, sem construtor livre:
 **Comportamento comum**
 - Permitir selecionar o período e filtrar/agrupar por categoria e natureza Fixa/Variável, quando aplicável.
 - Permitir abrir os movimentos que compõem qualquer total ou agrupamento, mantendo o período e os filtros selecionados.
-- Movimentos associados a categorias arquivadas continuam incluídos nos relatórios históricos.
+- Transações associados a categorias arquivadas continuam incluídos nos relatórios históricos.
 - Alterações à natureza de uma categoria refletem-se na classificação dos movimentos associados, incluindo históricos, sem alterar efeitos financeiros.
 - Não criar relatórios de património líquido, investimentos, previsões estatísticas ou um construtor livre na primeira versão.
 
@@ -266,7 +266,7 @@ Disponibilizar três relatórios predefinidos, sem construtor livre:
 Nos formulários de despesa/receita, categoria ativa compatível é obrigatória. Seletor plano, identificando natureza. Transferências não apresentam categoria. A natureza decorre da categoria selecionada.
 
 
-## Movimentos
+## Transações
 - Seletor de mês.
 - Listagem cronológica contínua, sem agrupamento visual por dia.
 - Filtros exclusivos: **Todos**, **Realizados** (`REALIZED`) e **Pendentes** (`PENDING`). Não acrescentar outros filtros.
@@ -557,4 +557,4 @@ Mobile-first. Desktop com hierarquia e navegação coerentes. Detalhes em Drawer
 - Na gestão/detalhe da conta, disponibilizar a ação de corrigir o registo `ACCOUNT_OPENING_BALANCE`.
 - Permitir corrigir valor e data efetiva ou remover o registo, quando aplicável. Não apresentar um campo para editar diretamente o saldo calculado da conta.
 - Antes de confirmar, identificar que a alteração recalcula o saldo da conta, o saldo consolidado e a Rota Financeira nos períodos afetados.
-- A ação não cria receita, despesa, transferência ou movimento compensatório. Movimentos reais posteriores ao saldo de abertura permanecem separados e inalterados.
+- A ação não cria receita, despesa, transferência ou movimento compensatório. Transações reais posteriores ao saldo de abertura permanecem separados e inalterados.
