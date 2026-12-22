@@ -267,13 +267,18 @@ Nos formulários de despesa/receita, categoria ativa compatível é obrigatória
 
 
 ## Transações
-- Seletor de mês.
-- Listagem cronológica contínua, sem agrupamento visual por dia.
-- Filtros exclusivos: **Todos**, **Realizados** (`REALIZED`) e **Pendentes** (`PENDING`). Não acrescentar outros filtros.
+- O cabeçalho apresenta um ícone de filtro discreto, sem manter os critérios expostos permanentemente na listagem.
+- Ao tocar no ícone, abrir um painel/ecrã dedicado de filtros, inspirado na organização visual da referência Mobills, com identidade própria do Orbe.
+- O painel contém:
+  - **Situação:** Todos, Realizados (`REALIZED`) e Pendentes (`PENDING`), seleção única; Todos é a opção predefinida.
+  - **Categorias:** seleção múltipla de categorias compatíveis com o tipo de transação; Todas é a opção predefinida. A seleção de Todas é exclusiva e equivale a não restringir por categoria.
+  - **Contas:** seleção múltipla de contas; Todas é a opção predefinida. A seleção de Todas é exclusiva e equivale a não restringir por conta.
+  - **Período:** filtro opcional por data inicial e final; permanece inativo por omissão. Quando ativado, exige intervalo válido, com data inicial não posterior à final.
+- O botão inferior **Aplicar filtros** confirma os critérios e atualiza a listagem. A aplicação dos filtros não altera operações nem efeitos financeiros.
+- Não incluir Tags, filtros guardados ou outros critérios.
+- A listagem permanece cronológica e contínua, sem agrupamento visual por dia.
 - Informação concisa; sem menus de três pontos por linha.
-- Não inventar abas ou ações rápidas.
-- Selecionar uma linha abre detalhes.
-- Ações ficam nos detalhes, conforme tipo e estado.
+- Selecionar uma linha abre detalhes. Ações ficam nos detalhes, conforme tipo e estado.
 - Distinguir inequivocamente receita/entrada de despesa/saída.
 
 Detalhes: Bottom Sheet no mobile e Drawer no desktop. A listagem permanece como contexto. Editar abre formulário completo. Não criar separadores sem decisão explícita.

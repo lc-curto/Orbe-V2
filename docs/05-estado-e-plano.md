@@ -35,7 +35,7 @@
 - Orbe V2 é uma aplicação de finanças pessoais.
 - Mobile-first, com Mobills como referência observável e MUI como biblioteca.
 - Navegação inferior: Principal, Transações, botão central +, Cartões, Mais.
-- Transações é uma área única com dois modos exclusivos: Transações e Rota Financeira.
+- Transações é uma área única com dois modos exclusivos: Transações e Rota Financeira. A listagem inclui filtro discreto com situação (Todos/Realizados/Pendentes), categorias múltiplas, contas múltiplas e intervalo de datas opcional; sem Tags nem filtros guardados.
 - Preferência persistente define o modo inicial.
 - Dashboard e ordem dos blocos estão definidos em 03-interface.md. O seletor de mês altera apenas receitas e despesas realizadas no período e a distribuição de despesas por categoria; saldo consolidado, pendências, contas e cartões/faturas representam sempre a situação atual.
 - Relatórios da V1 aprovados: Despesas, Receitas e Receitas versus Despesas. Permitem selecionar período, analisar por categoria e natureza Fixa/Variável e abrir os movimentos que compõem os resultados. Consideram valores realizados, sem tratar compromissos pendentes como realizados; compras de cartão são contadas uma vez e pagamentos de fatura não duplicam despesas. A diferença entre receitas e despesas é analítica, não representa saldo bancário nem substitui a Rota Financeira. Não haverá construtor livre nem relatórios de património líquido, investimentos ou previsões estatísticas na V1.
