@@ -282,7 +282,7 @@ A matriz liga os comandos do catálogo de 06 aos testes mínimos. Os identificad
 
 | Suite | Comandos/área cobertos | Invariantes e cenários obrigatórios |
 |---|---|---|
-| AUTH-01 | Registo, login/logout, reset, verificação de e-mail, alteração de e-mail e 2FA Fortify | Confirmação do endereço novo, throttling, sessão/CSRF, 2FA opcional, confirmação TOTP e password, recovery codes; segredos nunca aparecem em logs/respostas. |
+| AUTH-01 | Registo, login/logout, reset, verificação de e-mail, alteração de e-mail e 2FA Fortify | Confirmação do endereço novo antes da substituição, estado verificado/pendente, alteração e recuperação de palavra-passe, throttling, sessão/CSRF, 2FA opcional, confirmação TOTP e password, regeneração de recovery codes; segredos nunca aparecem em logs/respostas. |
 | ACC-01 | Criar/editar/arquivar/desarquivar/encerrar/excluir conta; criar/corrigir/remover saldo de abertura | Tipos permitidos, saldo zero por omissão, abertura atómica, uma abertura vigente, regras de encerramento/exclusão, efeito e consolidado corretos, histórico técnico preservado. |
 | CAT-01 | Criar/editar/arquivar/reativar/excluir/reclassificar categorias independentes | Tipo e proprietário corretos, sem hierarquia, natureza obrigatória, pelo menos uma categoria ativa de cada tipo, exclusão recusada com histórico, reclassificação sem alteração financeira. |
 | OPS-01 | Criar/editar/excluir despesa/receita, com ou sem liquidação inicial | Pendente por omissão, categoria obrigatória, descrição opcional, liquidação inicial parcial/total atómica, total não inferior ao já liquidado, vencimento não reescreve liquidações, exclusão preserva factos efetivos. |
@@ -297,7 +297,7 @@ A matriz liga os comandos do catálogo de 06 aos testes mínimos. Os identificad
 | CARD-05 | Editar prestação faturada, antecipar prestações e editar/cancelar antecipação | Edição só afeta prestação selecionada, antecipação contígua e ainda não faturada, sem duplicação nos ciclos, desconto limitado ao bruto, recomposição/cancelamento preserva pagamentos. |
 | CREDIT-01 | Aplicar/transportar/reverter crédito e sobrepagamento | Origem rastreável, aplicação nunca excede origem, saldo credor não é receita/conta, uma aplicação por origem/fatura, reversão desfaz aplicações posteriores em LIFO sem alterar pagamentos reais destino. |
 | IDEM-01 | Idempotência de todos os comandos financeiros suscetíveis de repetição | Chave obrigatória, mesma chave+hash devolve resultado original, hash diferente dá 409, concorrência não duplica, chave e factos persistem atomicamente e não expiram por TTL arbitrário. |
-| READ-01 | Account Balance, Transações, Cartões, Faturas, Dashboard, Relatórios, Categorias e Perfil/Preferências | Contratos e campos aprovados, IDs/valores string, paginação estável, pesquisa de Transações limitada à descrição, filtros de situação, categorias múltiplas, contas múltiplas e intervalo de datas; combinações AND/OR, validação de IDs, limites de datas e filtros aplicados reportados; isolamento multiutilizador, drill-down contextual, sem efeitos técnicos nem duplicação. | 
+| READ-01 | Account Balance, Transações, Cartões, Faturas, Dashboard, Relatórios, Categorias, Perfil e Preferências | Contratos e campos aprovados, IDs/valores string, paginação estável, filtros aprovados, validação de IDs e filtros aplicados reportados; perfil limitado a nome/e-mail, confirmação do novo e-mail antes da substituição; preferências globais persistidas por utilizador e sem opção de ocultação fora do Dashboard; relatórios com valores realizados, categorias/natureza, séries e drill-down contextual; isolamento multiutilizador, sem efeitos técnicos nem duplicação. | 
 | READ-02 | Separação entre compras de cartão, faturas e listagem geral de Transações; navegação operacional entre modos | Compras individuais só aparecem no contexto da fatura; Transações exclui compras e faturas ABERTA; inclui FECHADA, EM ATRASO e PAGA, preservando histórico pago; filtros classificam FECHADA/EM ATRASO como PENDING e PAGA como REALIZED; a Rota não duplica compras e projeta faturas abertas/futuras na data de vencimento; o botão «+» e os formulários são iguais nos dois modos; abrir um efeito da Rota conduz ao mesmo detalhe operacional de Transações, com ações elegíveis e preservação do contexto ao regressar. |
 | ROUTE-01 | Rota Financeira | Suite de cenários detalhada na secção 11.1: elegibilidade do consolidado, projeções, liquidações parciais/múltiplas/antecipadas/tardias, recomposição, contas arquivadas, transferências, faturas, saldo de abertura, estados vazios, indisponibilidade, horizonte, consistência mensal e contratos de leitura. Validar resultados contra dados esperados independentes e sem recalcular a regra a partir do código testado. |
 | SEC-01 | Todas as leituras e mutações | Isolamento por utilizador em relações diretas e encadeadas, recurso alheio responde como 404, rate limits, CSRF/sessão, dados sensíveis ausentes de logs e cache. |
@@ -345,7 +345,7 @@ A cobertura de contrato deve ainda validar tipos, nulabilidade, strings decimais
 | Ambiente | Verificação obrigatória |
 |---|---|
 | Android + Chrome atual | Manifest, instalação, standalone, ícones, fallback estático offline, navegação online e atualização do Service Worker. |
-| iOS/iPadOS + Safari atual | Adicionar ao ecrã principal, standalone, safe areas, retoma, sessão expirada e recuperação de rede. Push só se a plataforma suportar e após decisão funcional. |
+| iOS/iPadOS + Safari atual | Adicionar ao ecrã principal, standalone, safe areas, retoma, sessão expirada e recuperação de rede. |
 | Windows + Chrome/Edge atuais | Instalação quando suportada, standalone, atualizações e atalho; layout desktop é compatibilidade, não redefine o escopo mobile-first. |
 | macOS + Safari/Chrome atuais | Abertura, manifest, atualização e fallback; instalação apenas onde suportada. |
 
@@ -359,7 +359,6 @@ Casos automatizados/manuais obrigatórios:
 - atualização de Service Worker não interrompe formulário em curso nem deixa assets antigos incompatíveis com HTML novo;
 - restauração da rede força leitura atual do backend; evento online isolado não prova conectividade;
 - logout/sessão expirada e mudança de utilizador não expõem dados da sessão anterior;
-- permissões de notificação não são pedidas no primeiro carregamento; Push não bloqueia a aceitação base enquanto o escopo estiver pendente.
 
 Os testes PWA verificam comportamento e proteção de dados; uma pontuação isolada Lighthouse não substitui os critérios acima.
 
