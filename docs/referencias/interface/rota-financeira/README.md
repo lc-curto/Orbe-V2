@@ -14,7 +14,7 @@ A imagem apresenta a proposta original da página Rota Financeira, exclusiva do 
 
 Proposta visual do Orbe V2 para o detalhe dos movimentos associados a um dia da Rota Financeira. Mantém a estrutura de lista inspirada na referência Mobills, adaptada às decisões aprovadas para o Orbe: filtros Todos/Entradas/Saídas, indicadores de liquidação e saldo acumulado no final do dia.
 
-![Detalhe dos movimentos do dia — Orbe V2](Resumo%20financeiro%20di%C3%A1rio%20em%20modo%20escuro.png)
+![Detalhe dos movimentos do dia — Orbe V2](02-orbe-movimentos-do-dia.png)
 
 ### 03 — Referência Mobills: detalhe do movimento
 

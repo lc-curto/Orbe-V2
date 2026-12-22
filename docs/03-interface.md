@@ -391,7 +391,7 @@ A consulta dos movimentos de um dia utiliza apenas três filtros: **Todos**, **E
 
 #### Apresentação dos movimentos e estados
 
-A lista do detalhe do dia mantém a composição visual de linhas compactas: ícone identificador à esquerda; descrição e informação secundária; valor alinhado à direita; indicador circular de estado imediatamente abaixo do valor. A referência visual própria do Orbe está registada em `docs/referencias/interface/rota-financeira/Resumo financeiro diário em modo escuro.png`.
+A lista do detalhe do dia mantém a composição visual de linhas compactas: ícone identificador à esquerda; descrição e informação secundária; valor alinhado à direita; indicador circular de estado imediatamente abaixo do valor. A referência visual própria do Orbe está registada em `docs/referencias/interface/rota-financeira/02-orbe-movimentos-do-dia.png`.
 
 - Os filtros são exclusivamente **Todos**, **Entradas** e **Saídas**, conforme a direção do efeito no saldo consolidado. Não apresentar filtros por receitas/despesas, fixas/variáveis ou outras classificações.
 - O valor de cada linha corresponde apenas ao efeito financeiro atribuído àquele dia, não necessariamente ao valor total da operação ou obrigação.
