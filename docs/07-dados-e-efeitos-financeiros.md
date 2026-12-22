@@ -264,13 +264,16 @@ As invariantes funcionais são:
 
 ## 3. Semântica dos read models
 
-### Account Balance
+### Account Balance e página Contas
 
-- Devolve saldo por conta ativa e saldo consolidado das contas ativas BANK/CASH/WALLET.
-- Cartões de crédito e contas arquivadas ficam fora do consolidado, respeitando as regras aprovadas.
-- O saldo é a soma dos efeitos até à data de referência.
-- A resposta identifica a data de referência e a moeda global do utilizador.
-- A correção do saldo de abertura recompõe o saldo sem criar receita/despesa compensatória.
+- Account Balance devolve saldo atual por conta ativa e saldo atual consolidado das contas ativas BANK/CASH/WALLET. Cartões de crédito e contas arquivadas ficam fora do consolidado.
+- O saldo é a soma dos efeitos efetivos até à data de referência; a resposta identifica a data e a moeda global do utilizador.
+- A página Contas apresenta o saldo atual consolidado e os saldos atuais individuais. A ordenação das contas ativas é alfabética pelo nome; não existe reordenação manual na V1.
+- O saldo previsto é apresentado apenas no resumo consolidado e é obtido da projeção da Rota Financeira até ao final do mês selecionado. Mudar o mês altera apenas o horizonte da projeção, nunca o saldo atual.
+- Não existe projeção individual por conta na V1. Obrigações e valores a receber pendentes não têm conta atribuída antecipadamente; cada Settlement identifica a conta ativa efetivamente utilizada e a data real.
+- Contas arquivadas mantêm saldo próprio e histórico consultável, mas não integram o consolidado nem a Rota enquanto arquivadas. Contas encerradas permanecem consultáveis e indisponíveis para novas operações.
+- O detalhe da conta apresenta contagens de receitas, despesas e transferências efetivas associadas à conta. O saldo de abertura não é contado como receita. Uma transferência é contada uma vez em cada conta participante; o drill-down conduz aos movimentos efetivos correspondentes.
+- A correção do saldo de abertura altera ou remove o facto original, recompõe saldos e projeções afetados e não cria receita/despesa compensatória.
 
 ### Transactions
 
