@@ -40,7 +40,7 @@ Na adaptação:
 
 A autenticação e os recursos de conta fornecidos pelo Starter Kit devem ser aproveitados quando compatíveis com os requisitos do Orbe, evitando reimplementar boilerplate. Não adotar automaticamente funcionalidades visuais ou de produto que não façam parte do escopo aprovado.
 
-## Stack proposta
+## Stack aprovada
 Direção técnica:
 - Laravel 13;
 - PHP 8.5, mantendo a linha previamente escolhida; **PHP 8.5.14** era o patch de segurança mais recente desta linha em 20/12/2026. Laravel 13 declara suporte a PHP 8.3–8.6; a linha 8.6 não é adotada automaticamente sem validação de compatibilidade e decisão explícita.
