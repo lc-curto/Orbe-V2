@@ -60,7 +60,7 @@ Verificar que:
 
 ### Interface
 
-Testar os fluxos de formulários e páginas em React/MUI:
+Testar os fluxos de formulários e páginas em React com Tailwind CSS, shadcn/ui e Radix UI:
 - campos e ações coerentes com tipo/estado;
 - submissão envia o comando correto;
 - erros preservam os dados introduzidos;
