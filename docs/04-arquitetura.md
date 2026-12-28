@@ -29,7 +29,7 @@ Documentação oficial:
 O Starter Kit fornece a estrutura inicial Laravel + React + Inertia, TypeScript, Vite e o fluxo de autenticação (registo, login, recuperação de palavra-passe e verificação de email), além de páginas/layouts iniciais e workflows de qualidade. A estrutura gerada deve ser inspecionada e adaptada, não mantida cegamente.
 
 ### Adoção do frontend do Starter Kit
-O Orbe V2 mantém o frontend fornecido pelo Laravel React Starter Kit oficial: Tailwind CSS 4 para estilos e responsividade, shadcn/ui para componentes e Radix UI para primitivas acessíveis. Esta decisão substitui a direção anterior MUI 9/Emotion.
+O Orbe V2 mantém o frontend fornecido pelo Laravel React Starter Kit oficial: Tailwind CSS 4 para estilos e responsividade, shadcn/ui para componentes e Radix UI para primitivas acessíveis. Esta decisão substitui a direção anterior MUI 9/Emotion, anteriormente aprovada mas não adotada na implementação.
 
 Na adaptação:
 - preservar Laravel, React, Inertia, TypeScript, Vite, Tailwind CSS 4, shadcn/ui, Radix UI e os fluxos de autenticação úteis;
