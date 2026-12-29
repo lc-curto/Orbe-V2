@@ -274,4 +274,4 @@ Foram corrigidas nesta branch divergências documentais: estado da frente atual 
 
 **Estado:** auditoria aprovada formalmente pelo utilizador em 29/12/2026. A Sprint 1A.1 fica concluída no âmbito documental; não houve implementação de código nem integração na `main`. A Sprint 1A.2 permanece por iniciar e depende de autorização explícita para avançar.
 
-**Sprint 1A.2 — estado de 29/12/2026:** início autorizado pelo utilizador. A proposta visual inicial de paleta teal, temas claro/escuro, tokens semânticos, contraste, tipografia e escalas está em `docs/referencias/interface/SPRINT-1A-2-PROPOSTA-VISUAL.md`. A proposta aguarda aprovação; ainda não foram alterados CSS, componentes, layouts ou código. A implementação dos tokens só avança após aprovação visual.
+**Sprint 1A.2 — estado de 29/12/2026:** proposta visual aprovada explicitamente pelo utilizador. Tokens semânticos de temas claro/escuro, teal, estados, tipografia e raios implementados em `resources/css/app.css` na branch `docs/design-system-decisions-proposal`. Componentes e layouts não foram alterados. Validação visual no navegador, checks técnicos e aprovação final da etapa continuam pendentes.
