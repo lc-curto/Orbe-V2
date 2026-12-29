@@ -13,11 +13,18 @@ export default function ConfirmEmailChange({ token }: { token: string }) {
                         Confirm that you want to use this email address for your Orbe account.
                     </p>
                 </div>
-                <Form action={`/email-change/${encodeURIComponent(token)}/confirm`} method="post">
+                <Form
+                    action={`/email-change/${encodeURIComponent(token)}/confirm`}
+                    method="post"
+                >
                     {({ processing, errors }) => (
                         <div className="space-y-4">
                             <InputError message={errors.token} />
-                            <Button type="submit" disabled={processing} className="w-full">
+                            <Button
+                                type="submit"
+                                disabled={processing}
+                                className="w-full"
+                            >
                                 Confirm email address
                             </Button>
                         </div>
