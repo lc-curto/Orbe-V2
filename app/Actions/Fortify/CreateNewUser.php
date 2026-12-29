@@ -48,8 +48,14 @@ class CreateNewUser implements CreatesNewUsers
                 return $user;
             });
         } catch (QueryException $exception) {
-            // The unique index is the final concurrency guard. Convert a
-            // concurrent duplicate claim into a normal validation response.
+            // MySQL error 1062 is the unique-index concurrency guard. Do not
+            // disguise unrelated database failures as validation errors.
+            $driverCode = $exception->errorInfo[1] ?? null;
+
+            if ($exception->getCode() !== '23000' || (int) $driverCode !== 1062) {
+                throw $exception;
+            }
+
             throw ValidationException::withMessages([
                 'email' => __('The email address is already in use.'),
             ]);
