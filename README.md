@@ -9,9 +9,9 @@ A documentação oficial é a fonte de verdade do projeto. O código deve perman
 
 ## Estado atual do projeto
 
-**Fase atual: consolidação da fundação técnica.**
+**Fase atual: auditoria pós-fundação e preparação da identidade visual Orbe.**
 
-A documentação normativa foi revisada e consolidada. A stack foi definida e a fundação técnica baseada no Laravel React Starter Kit foi integrada à branch `feat/fundacao-tecnica`.
+A documentação normativa foi revisada e consolidada. A stack foi definida e a fundação técnica baseada no Laravel React Starter Kit foi integrada à `main` pela PR #1 em 29/12/2026.
 
 A fundação utiliza a estrutura oficial do Starter Kit, preservando suas ferramentas de frontend, autenticação e desenvolvimento. A identidade visual e os comportamentos funcionais continuam subordinados às especificações próprias do Orbe.
 
@@ -51,7 +51,7 @@ Na fundação integrada foram realizados os seguintes testes:
 - Verificação de lint e formatação frontend aprovada.
 - Build frontend concluído com sucesso.
 
-A execução da CI no GitHub ainda precisa ser confirmada.
+A CI do GitHub foi executada com sucesso na `main` após a integração da fundação. Esta validação cobre a fundação técnica, não funcionalidades financeiras.
 
 ### Limites da implementação atual
 
@@ -330,14 +330,13 @@ Não versionar:
 
 ## Próximas etapas
 
-1. Concluir a consolidação da fundação técnica.
-2. Validar a configuração da CI no GitHub.
-3. Revisar e versionar os arquivos da fundação.
-4. Estabelecer a estrutura visual e os componentes próprios do Orbe.
-5. Implementar layout e navegação conforme a documentação.
-6. Implementar preferências persistidas por utilizador.
-7. Iniciar os módulos funcionais conforme a ordem e os contratos documentados.
-8. Criar migrations, serviços, endpoints e testes de domínio somente em conformidade com as especificações oficiais.
+1. Concluir a auditoria pós-fundação: rotas, controllers, Fortify, lockfiles, migrations e CI.
+2. Revisar separadamente a branch `feat/identity-preferences`, que contém 33 commits ainda não integrados e alterações de identidade/perfil, incluindo uma migration de reservas globais de email.
+3. Atualizar e validar os documentos de estado e continuidade após a auditoria.
+4. Estabelecer a identidade visual, os tokens, o layout mobile-first e a navegação própria do Orbe.
+5. Implementar as quatro preferências persistidas por utilizador, conforme a especificação.
+6. Iniciar os módulos financeiros segundo a ordem e os contratos documentados.
+7. Criar migrations, serviços, endpoints e testes de domínio somente em conformidade com as especificações oficiais.
 
 ---
 
