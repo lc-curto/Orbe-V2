@@ -168,7 +168,13 @@ class EmailChangeFlowTest extends TestCase
         $other = User::factory()->create(['email' => 'claimed@example.com']);
         $other->emailAddresses()->create([
             'normalized_email' => 'claimed@example.com',
-            'type' => UserEmailAddress::TYPE_PRIMARY,
+            'type' => UserEmailAddress::TYPE_PENDING,
+        ]);
+        EmailChangeConfirmation::query()->create([
+            'user_id' => $other->id,
+            'normalized_new_email' => 'claimed@example.com',
+            'token_hash' => hash('sha256', 'active-claimed-token'),
+            'expires_at' => now()->addHour(),
         ]);
 
         app(EmailChangeService::class)->request($user, 'CLAIMED@example.com');
