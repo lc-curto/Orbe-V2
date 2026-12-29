@@ -11,6 +11,7 @@ export type UseTwoFactorAuthReturn = {
     clearErrors: () => void;
     clearSetupData: () => void;
     clearTwoFactorAuthData: () => void;
+    clearRecoveryCodes: () => void;
     fetchQrCode: () => Promise<void>;
     fetchSetupKey: () => Promise<void>;
     fetchSetupData: () => Promise<void>;
@@ -44,6 +45,11 @@ export const useTwoFactorAuth = (): UseTwoFactorAuthReturn => {
         setQrCodeSvg(null);
         setErrors([]);
         setRecoveryCodesList([]);
+    }, []);
+
+    const clearRecoveryCodes = useCallback((): void => {
+        setRecoveryCodesList([]);
+        setErrors([]);
     }, []);
 
     const fetchQrCode = useCallback(async (): Promise<void> => {
@@ -103,6 +109,7 @@ export const useTwoFactorAuth = (): UseTwoFactorAuthReturn => {
         clearErrors,
         clearSetupData,
         clearTwoFactorAuthData,
+        clearRecoveryCodes,
         fetchQrCode,
         fetchSetupKey,
         fetchSetupData,
