@@ -37,12 +37,19 @@ if (($argv[1] ?? null) === 'worker') {
         $user = User::query()->findOrFail($userId);
         $service = app(EmailChangeService::class);
 
-        match ($action) {
-            'request' => $service->request($user, $email),
-            'confirm' => $service->confirm((string) $token),
-            'cancel' => $service->cancel($user),
-            default => throw new RuntimeException('Unknown concurrency worker action.'),
-        };
+        switch ($action) {
+            case 'request':
+                $service->request($user, $email);
+                break;
+            case 'confirm':
+                $service->confirm((string) $token);
+                break;
+            case 'cancel':
+                $service->cancel($user);
+                break;
+            default:
+                throw new RuntimeException('Unknown concurrency worker action.');
+        }
     } catch (ValidationException $exception) {
         if ($action !== 'confirm') {
             throw $exception;
