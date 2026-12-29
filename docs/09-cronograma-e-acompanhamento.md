@@ -81,7 +81,7 @@ Estimativa inicial: **20–26 semanas**, organizada em sprints de aproximadament
 
 ### Sprint 1A — Fundação Visual
 
-**Decisões iniciais de Design System (29/12/2026):** foram confirmadas escolhas de localização, tema, direção visual, tipografia, densidade, acessibilidade, feedback, privacidade, movimento e adiamento da biblioteca de gráficos. A consolidação e os conflitos documentais estão registados em `docs/10-design-system-e-fundacao-visual.md` e resumidos em `docs/05-estado-e-plano.md`. Esta atualização documental não altera o estado das tarefas 1A.1/1A.2, não as marca como concluídas e não autoriza implementação. O gate de aprovação do utilizador mantém-se.
+**Decisões iniciais de Design System (29/12/2026):** foram confirmadas escolhas de localização, tema, direção visual, tipografia, densidade, acessibilidade, feedback, privacidade, movimento e adiamento da biblioteca de gráficos. A consolidação, incluindo a confirmação complementar de idioma automático, hora 24h, paleta teal e Lucide, está registada em `docs/10-design-system-e-fundacao-visual.md` e resumida em `docs/05-estado-e-plano.md`. Esta atualização documental não altera o estado das tarefas 1A.1/1A.2, não as marca como concluídas e não autoriza implementação. O gate de aprovação do utilizador mantém-se.
 
 
 **Estimativa:** a definir após a auditoria de referências; execução por etapas com aprovação obrigatória do utilizador.  
