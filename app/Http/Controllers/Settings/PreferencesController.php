@@ -14,6 +14,7 @@ class PreferencesController extends Controller
     {
         return Inertia::render('settings/preferences', [
             'currencies' => config('currencies.codes', []),
+            'locale' => str_replace('_', '-', app()->getLocale()),
         ]);
     }
 
