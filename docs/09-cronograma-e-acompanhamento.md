@@ -88,7 +88,7 @@ Estimativa inicial: **20–26 semanas**, organizada em sprints de aproximadament
 - [x] Concluir perfil: nome de apresentação e e-mail de acesso. Nome editável com validação obrigatória/máximo 255 caracteres; e-mail de acesso não editável no formulário normal, estado de verificação explícito e alteração através do fluxo separado já validado. Testes e CI aprovados no run 97: 63 testes/243 assertions; jobs SQLite e MySQL 8.4 aprovados.
 - [x] Validar recuperação e alteração de palavra-passe. Alteração exige palavra-passe atual e confirmação da nova; recuperação usa Fortify. Respostas de pedido são uniformes para não revelar existência de conta. Testes de pedido, token, single-use, validação e alteração aprovados; run 104 com 67 testes/267 assertions e jobs SQLite/MySQL 8.4 aprovados.
 - [x] Concluir 2FA opcional com Fortify, incluindo confirmação e códigos de recuperação. Ativação pendente até confirmação TOTP; login testado com TOTP e recovery code; consulta/regeneração protegidas por password confirmation; desativação protegida. Os códigos são carregados apenas a pedido e limpos ao ocultar. Run 112 aprovado: 78 testes/320 assertions; jobs SQLite e MySQL 8.4 aprovados.
-- [ ] Implementar preferências persistidas por utilizador.
+- [x] Implementar preferências persistidas por utilizador. Criada `user_preferences` 1:1, com backfill, defaults, criação automática e partilha autenticada via Inertia. Run 119 aprovado: 83 testes/345 assertions; jobs SQLite e MySQL 8.4 aprovados. Interfaces de moeda, timezone, aparência, visualização padrão e visibilidade global continuam nas tarefas seguintes.
 - [ ] Implementar moeda principal e catálogo ISO 4217 aprovado.
 - [ ] Implementar fuso horário e visualização inicial de Transações.
 - [ ] Implementar aparência Claro/Escuro/Automático.
@@ -271,7 +271,7 @@ Atualizar esta secção no fecho de cada sprint.
 | Sprint | Estado | Início | Fim real | Observações |
 |---|---|---|---|---|
 | 0 — Baseline | Concluída | 29/12/2026 | 29/12/2026 | Tarefas 0.1–0.6 concluídas e verificadas na `main`. MySQL local 8.4.13; jobs `ci` e `mysql-84` aprovados no commit `e952fc1`; baseline local e riscos registados em `docs/05-estado-e-plano.md`. A Sprint 0 valida a fundação, não implementa domínio financeiro nem PWA. |
-| 1 — Identidade | Em andamento | 29/12/2026 | — | Alteração de e-mail, perfil, palavra-passe e 2FA concluídos e validados na `main`. Run 112 aprovado: 78 testes/320 assertions; jobs SQLite e MySQL 8.4 aprovados. Restam preferências, moeda, fuso horário, visualização inicial de Transações e visibilidade global dos valores. |
+| 1 — Identidade | Em andamento | 29/12/2026 | — | Alteração de e-mail, perfil, palavra-passe, 2FA e infraestrutura de preferências concluídos e validados na `main`. Run 119 aprovado: 83 testes/345 assertions; jobs SQLite e MySQL 8.4 aprovados. Restam interfaces e persistência das preferências individuais: moeda, fuso horário, aparência, visualização inicial de Transações e visibilidade global dos valores. |
 | 2 — Contas/categorias | Por iniciar | Por definir | — | — |
 | 3 — Operações | Por iniciar | Por definir | — | — |
 | 4 — Liquidações | Por iniciar | Por definir | — | — |
