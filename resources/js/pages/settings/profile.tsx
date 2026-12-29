@@ -18,6 +18,7 @@ type PageProps = {
 export default function Profile({
     mustVerifyEmail,
     status,
+    pendingEmail,
 }: {
     mustVerifyEmail: boolean;
     status?: string;
