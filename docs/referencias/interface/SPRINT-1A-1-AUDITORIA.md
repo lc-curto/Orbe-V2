@@ -1,6 +1,6 @@
 # Sprint 1A.1 — Auditoria de referências e especificações visuais
 
-**Estado:** auditoria executada; entrega documental em revisão e aguardando aprovação do utilizador  
+**Estado:** auditoria documental aprovada formalmente pelo utilizador em 29/12/2026  
 **Data:** 29/12/2026  
 **Branch:** `docs/design-system-decisions-proposal`  
 **Limite:** nenhuma alteração de código, estilos, componentes, layouts, migrations ou lógica funcional. Esta entrega não autoriza iniciar a Sprint 1A.2.
@@ -183,9 +183,9 @@ Os READMEs destas pastas são marcadores de organização, não evidência de ca
 - [x] Baseline visual/técnica existente inspecionada sem alterações.
 - [x] Divergências e ações propostas registadas.
 - [x] Correções documentais A1, A3, A4 e A5 confirmadas na branch.
-- [ ] Revisão e aprovação formal do utilizador.
+- [x] Revisão e aprovação formal do utilizador — aprovada em 29/12/2026.
 
-**Gate:** esta entrega fica em revisão. A Sprint 1A.2 não começa antes da aprovação explícita da auditoria e de autorização para implementar.
+**Gate:** aprovação documental concluída em 29/12/2026. A Sprint 1A.2 não começa sem autorização explícita para implementar.
 
 ## 10. Próxima etapa após aprovação
 
