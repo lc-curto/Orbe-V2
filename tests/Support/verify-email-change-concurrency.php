@@ -48,7 +48,7 @@ if (($argv[1] ?? null) === 'worker') {
                 $service->cancel($user);
                 break;
             default:
-                throw new RuntimeException('Unknown concurrency worker action.');
+                throw new \\RuntimeException('Unknown concurrency worker action.');
         }
     } catch (ValidationException $exception) {
         if ($action !== 'confirm') {
@@ -92,7 +92,7 @@ $runConcurrent = static function (array $workers): void {
             ], $pipes);
 
             if (is_resource($process) === false) {
-                throw new RuntimeException('Could not start an email change concurrency worker.');
+                throw new \\RuntimeException('Could not start an email change concurrency worker.');
             }
 
             fclose($pipes[0]);
@@ -114,7 +114,7 @@ $runConcurrent = static function (array $workers): void {
             $exitCode = proc_close($worker['process']);
 
             if ($exitCode !== 0) {
-                throw new RuntimeException(
+                throw new \\RuntimeException(
                     "Email change concurrency worker failed ({$exitCode}).\n{$stdout}\n{$stderr}"
                 );
             }
@@ -162,7 +162,7 @@ try {
         ->count();
 
     if ($pendingClaims !== 1) {
-        throw new RuntimeException('Concurrent requests did not produce exactly one pending email claim.');
+        throw new \\RuntimeException('Concurrent requests did not produce exactly one pending email claim.');
     }
 
     $raceUser = User::factory()->create([
@@ -219,7 +219,7 @@ try {
         && $confirmation->cancelled_at !== null;
 
     if ($confirmed === false && $cancelled === false) {
-        throw new RuntimeException('Concurrent confirmation and cancellation left an inconsistent email state.');
+        throw new \\RuntimeException('Concurrent confirmation and cancellation left an inconsistent email state.');
     }
 
     echo "Email change concurrent request and confirm/cancel checks passed on MySQL.\n";
