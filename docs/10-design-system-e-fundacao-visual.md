@@ -168,3 +168,89 @@ Serviços auxiliares, como Mailpit, são infraestrutura de desenvolvimento e nã
 - Este documento: identidade visual, tokens, componentes e processo de validação visual.
 
 As especificações funcionais em 03 prevalecem sobre exemplos visuais genéricos deste documento. Em caso de conflito, suspender apenas a tarefa afetada e registar a decisão necessária.
+
+
+## 10. Decisões iniciais de Design System — proposta consolidada de 29/12/2026
+
+**Estado:** escolhas iniciais confirmadas pelo utilizador; consolidação documental sujeita a aprovação final. Não autoriza implementação de código.  
+**Âmbito:** localização, identidade visual, apresentação, acessibilidade e comportamento transversal da V1.
+
+### 10.1. Idiomas e localização
+
+| Decisão | Escolha | Regra proposta |
+|---|---|---|
+| Idiomas | Português e inglês | Disponibilizar `pt-PT` e `en-GB` desde a V1. |
+| Idioma inicial | Deteção automática | Na primeira visita, usar o idioma do dispositivo/navegador quando suportado; caso contrário, usar `pt-PT`. Permitir alteração manual nas Preferências e persistir por utilizador. |
+| Fuso horário | Automático | Detetar no primeiro acesso, persistir por utilizador e permitir alteração manual e ação explícita «Detetar novamente». Não substituir uma escolha guardada silenciosamente quando o utilizador muda de dispositivo. |
+| Moeda principal | Configurável | Escolhida no onboarding e alterável nas Preferências. A moeda de apresentação não implica conversão cambial, alteração do valor armazenado nem moeda por conta. |
+| Data | `DD/MM/YYYY` | Manter este formato numérico nos dois idiomas. Nomes de meses e outros textos de calendário seguem o idioma ativo. |
+| Hora | 24 horas | Proposta recomendada para Portugal e consistência com a interface; requer aprovação final. |
+| Início da semana | Segunda-feira | Aplicar a calendários e seletores de período. |
+| Formatação numérica | Automática | Usar separadores e convenções do idioma ativo: por exemplo, `1.234,56` em `pt-PT` e `1,234.56` em `en-GB`. |
+| Datas e instantes | Fuso horário do utilizador | Persistir instantes de forma inequívoca no backend e apresentar datas/horas no fuso guardado; datas civis sem hora não devem sofrer conversões de fuso. |
+
+**Regras de integridade:**
+- Idioma, fuso horário e moeda são preferências independentes; alterar uma não deve alterar as outras.
+- A moeda principal é uma preferência de apresentação e não um mecanismo de conversão. Os valores financeiros mantêm a moeda/unidade definida pelo contrato financeiro e não são recalculados por mudar a preferência.
+- A localização automática só atua na primeira configuração ou mediante ação explícita de deteção novamente; não deve sobrescrever escolhas persistidas.
+- A seleção de idioma deve abranger interface, validações, mensagens, acessibilidade e conteúdo do sistema. Conteúdo introduzido pelo utilizador não é traduzido.
+- A adição de idioma exige cobertura de tradução e fallback consistente; não misturar strings traduzidas com texto hardcoded em páginas novas.
+
+### 10.2. Identidade visual
+
+- **Direção:** moderna, minimalista, funcional e orientada à leitura de informação financeira, sem copiar a identidade ou elementos proprietários de referências externas.
+- **Paleta — recomendação a validar visualmente:** superfícies e texto neutros, com uma cor primária própria de azul-petróleo/teal; verde para estados positivos, vermelho para negativos/erros e âmbar para avisos. As cores semânticas devem ser acompanhadas por texto/ícone e nunca ser o único meio de transmitir significado.
+- **Tipografia:** fontes nativas do sistema (`system-ui` e equivalentes por plataforma). Definir escala semântica, pesos, alturas de linha e hierarquia consistentes; não depender de uma fonte externa para a legibilidade.
+- **Densidade:** equilibrada, com espaçamento e áreas de toque confortáveis sem desperdiçar espaço em ecrãs móveis.
+- **Ícones:** manter a solução Lucide já adotada no projeto, sujeita à confirmação técnica na auditoria; utilizar nomes e significados consistentes.
+- **Superfícies:** composição limpa, contraste suficiente, separação por hierarquia e espaçamento; evitar excesso de cartões, sombras decorativas e ornamentos.
+- **Valores financeiros:** alinhamento e hierarquia consistentes; positivos, negativos e valores neutros identificáveis sem depender apenas da cor.
+
+A paleta proposta não é ainda um token implementado nem uma aprovação de valores HEX. Os valores finais devem ser apresentados em amostras claro/escuro antes de implementação.
+
+### 10.3. Temas, privacidade e movimento
+
+- **Tema:** seguir o sistema operativo por predefinição; disponibilizar Claro, Escuro e Automático nas Preferências. Automático acompanha o sistema em tempo real. A escolha manual prevalece sobre o sistema e persiste por utilizador.
+- **Ocultação de valores:** controlo global para ocultar/mostrar montantes monetários na aplicação, com persistência por utilizador entre sessões e dispositivos. O estado inicial é visível. A ocultação afeta a apresentação, não os dados, cálculos, respostas do backend ou permissões.
+- **Proteção contra revelação indireta:** quando os valores estiverem ocultos, tooltips, legendas, acessibilidade, pré-visualizações e componentes derivados não devem revelar os montantes.
+- **Animações:** discretas e funcionais, utilizadas para comunicar transições e estado, não como decoração. Respeitar `prefers-reduced-motion` e disponibilizar alternativas sem movimento significativo.
+- **Notificações:** feedback visual dentro da aplicação (toast/alerta contextual) não reintroduz notificações push, lembretes ou o módulo de Notificações, que permanece fora da V1.
+
+### 10.4. Acessibilidade e feedback
+
+- Alvo de conformidade: **WCAG 2.2 AA**.
+- Navegação integral por teclado, foco visível, ordem de foco previsível e nomes acessíveis.
+- Alvos de toque recomendados de 44–48 px, respeitando o contexto e as exceções aplicáveis.
+- Contraste AA para texto e controlos; não transmitir estado exclusivamente por cor.
+- Mensagens de validação associadas ao campo e anunciadas adequadamente por tecnologias de apoio.
+- Diálogos e drawers devem gerir foco, permitir saída previsível e devolver foco ao elemento de origem.
+- Respeitar preferências de redução de movimento e zoom/reflow.
+- **Feedback contextual:** validação junto ao campo; toast para confirmação breve; alerta inline para erros que exigem correção no contexto; diálogo para decisões destrutivas ou confirmação de impacto relevante. Não usar toast como único meio para erros que exigem ação.
+
+### 10.5. Gráficos e dados
+
+- A biblioteca de gráficos permanece por selecionar até existir um caso real de implementação.
+- Os gráficos devem consumir agregações fornecidas pelo backend, apresentar alternativa textual acessível e adaptar-se a mobile/tablet.
+- Estados vazios devem refletir ausência real de dados; nunca gerar séries, categorias, valores ou percentagens fictícias.
+- A escolha da biblioteca não bloqueia a definição dos tokens semânticos para positivo, negativo, neutro e aviso.
+
+### 10.6. Contratos técnicos e limites
+
+- Tailwind CSS 4, shadcn/ui e Radix UI permanecem a stack visual aprovada.
+- Tokens semânticos devem ser centralizados em variáveis CSS e integrados com Tailwind; evitar valores arbitrários repetidos.
+- Componentes devem expor estados explícitos: idle, loading, processing, success, warning, error, empty e optimistic quando aplicável. Optimistic não equivale a sucesso confirmado.
+- A validação de domínio permanece no Laravel; o frontend melhora a experiência, mas não substitui Form Requests nem autorização do backend.
+- Valores monetários devem continuar a ser tratados como decimais exatos, sem `float`. O componente MoneyInput deve aceitar vírgula e ponto decimal, normalizar a apresentação ao sair do campo e enviar representação decimal canónica; o backend valida novamente.
+- A adição de idiomas e preferências deve ser avaliada contra o contrato atual de `user_preferences`. Não alterar migrations, modelos, requests ou payloads nesta fase documental.
+- Breakpoints e validações de referência existentes (375, 430, 768 e 1024 px) mantêm-se; mobile-first e tablet continuam prioritários.
+
+### 10.7. Pontos de compatibilidade e decisões pendentes
+
+1. **Conflito documental de privacidade:** o documento 05 contém uma frase histórica que descreve a ocultação como exclusiva do Dashboard. O documento 03 define explicitamente um controlo global que propaga a ocultação a todas as secções. A proposta é corrigir o documento 05 para refletir a regra global já aprovada em 03.
+2. **Idioma e persistência:** o contrato atual de preferências documenta aparência, moeda, fuso horário e visualização padrão; a seleção de idioma ainda não está formalizada no modelo. É necessário aprovar a inclusão de idioma nas preferências persistidas antes de qualquer alteração de schema.
+3. **Hora de 24 horas:** recomendada, mas não foi selecionada explicitamente no seletor inicial; permanece sujeita a aprovação.
+4. **Paleta:** a direção azul-petróleo/teal é recomendação, não decisão final. Os tokens e valores concretos devem ser aprovados através de amostras visuais.
+5. **Ícones:** confirmar a biblioteca Lucide efetivamente instalada e utilizada antes de fixar a convenção normativa.
+6. **Moedas suportadas:** o catálogo ISO 4217 e a política de moedas permitidas devem ser consolidados no onboarding/Preferências; não inferir uma lista apenas a partir da moeda inicial do utilizador.
+
+**Gate documental:** esta secção só passa a normativa após aprovação explícita dos pontos pendentes acima. Até lá, não implementar alterações de código, migrations ou componentes com base nas recomendações ainda não aprovadas.
