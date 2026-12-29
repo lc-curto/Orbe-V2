@@ -1,9 +1,9 @@
-export function formatCurrencyLabel(code: string): string {
-    const names = new Intl.DisplayNames(['en'], {
+export function formatCurrencyLabel(code: string, locale = 'en'): string {
+    const names = new Intl.DisplayNames([locale], {
         type: 'currency',
     });
     const name = names.of(code) ?? code;
-    const symbol = new Intl.NumberFormat('en', {
+    const symbol = new Intl.NumberFormat(locale, {
         style: 'currency',
         currency: code,
     })
