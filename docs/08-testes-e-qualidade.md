@@ -283,7 +283,7 @@ A matriz liga os comandos do catálogo de 06 aos testes mínimos. Os identificad
 
 | Suite | Comandos/área cobertos | Invariantes e cenários obrigatórios |
 |---|---|---|
-| AUTH-01 | Registo, login/logout, reset, verificação de e-mail, alteração de e-mail e 2FA Fortify | Confirmação do endereço novo antes da substituição, estado verificado/pendente, alteração e recuperação de palavra-passe, throttling, sessão/CSRF, 2FA opcional, confirmação TOTP e password, regeneração de recovery codes; segredos nunca aparecem em logs/respostas. |
+| AUTH-01 | Registo, login/logout, reset, verificação de e-mail, alteração de e-mail e 2FA Fortify | Alteração de e-mail exige palavra-passe atual; endereço atual permanece principal até à confirmação; link enviado ao novo endereço, válido 24 horas e de utilização única; reenvio invalida token anterior; token inválido, expirado, consumido ou cancelado não altera o perfil; disponibilidade revalidada na confirmação; conflito mantém endereço atual; confirmação atualiza principal/verificado atomicamente; cancelamento/expiração liberta reserva pendente; throttling, sessão/CSRF, 2FA opcional, confirmação TOTP e password, regeneração de recovery codes; tokens/segredos nunca aparecem em logs ou respostas não autorizadas. |
 | ACC-01 | Criar/editar/arquivar/desarquivar/encerrar/excluir conta; criar/corrigir/remover saldo de abertura | Tipos permitidos, saldo zero por omissão, abertura atómica, uma abertura vigente, regras de encerramento/exclusão, efeito e consolidado corretos, histórico técnico preservado. |
 | CAT-01 | Criar/editar/arquivar/reativar/excluir/reclassificar categorias independentes | Tipo e proprietário corretos, sem hierarquia, natureza obrigatória, pelo menos uma categoria ativa de cada tipo, exclusão recusada com histórico, reclassificação sem alteração financeira. |
 | OPS-01 | Criar/editar/excluir despesa/receita, com ou sem liquidação inicial | Pendente por omissão, categoria obrigatória, descrição opcional, liquidação inicial parcial/total atómica, total não inferior ao já liquidado, vencimento não reescreve liquidações, exclusão preserva factos efetivos. |
@@ -352,7 +352,7 @@ A cobertura de contrato deve ainda validar tipos, nulabilidade, strings decimais
 
 **Preferências**
 - Aparência aceita apenas Claro/Escuro/Automático e mantém a escolha por utilizador entre sessões/dispositivos; Automático acompanha a preferência do sistema.
-- Moeda principal altera apenas símbolo/formatação; os valores armazenados e os resultados financeiros permanecem idênticos.
+- Moeda principal aceita apenas códigos de três letras do catálogo interno versionado de moedas correntes ISO 4217; rejeita códigos de fundos, metais preciosos, unidades de conta e códigos de teste. Nomes/símbolos são localizados na apresentação; alteração não converte nem recalcula montantes.
 - Fuso horário aceita apenas identificadores IANA suportados; «Detetar novamente» só substitui a preferência após confirmação explícita.
 - Visualização padrão aceita apenas Transações/Rota Financeira e afeta apenas a entrada inicial na área.
 - Cada alteração só é considerada persistida após confirmação do servidor; falha mantém a preferência anteriormente confirmada.

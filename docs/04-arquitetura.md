@@ -71,7 +71,7 @@ A documentação oficial consultada para o Laravel React Starter Kit confirma a 
 ### Perfil de utilizador
 - O perfil de acesso da V1 contém apenas nome de apresentação e e-mail.
 - Reutilizar os mecanismos de conta do Starter Kit sempre que compatíveis; não criar um subsistema de perfil independente.
-- Uma alteração do e-mail só substitui o endereço de acesso atual depois da confirmação do novo endereço, aproveitando o fluxo de verificação de e-mail existente.
+- A alteração do e-mail usa um fluxo próprio de pedido e confirmação, distinto da verificação normal de e-mail do Fortify. Exige confirmação da palavra-passe atual, reserva o novo endereço como pendente e mantém o endereço atual como login até à confirmação. O link enviado ao novo endereço é de utilização única e expira em 24 horas; o reenvio invalida a confirmação anterior. A disponibilidade é revalidada na confirmação, que atualiza atomicamente o endereço principal e o estado verificado. O pedido pode ser cancelado ou expirar sem alterar o endereço principal. Fortify continua responsável pelos fluxos normais de autenticação e verificação de e-mail.
 - Não introduzir campos pessoais adicionais sem decisão de produto.
 
 ## Frontend

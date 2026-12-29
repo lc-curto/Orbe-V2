@@ -23,7 +23,7 @@ Esta secção traduz as regras aprovadas em conceitos de domínio e relações p
 
 - **User:** identidade e propriedade dos dados.
 - **UserPreferences:** moeda global, timezone IANA, aparência, visibilidade global dos valores e modo inicial de Transações. Preferências pertencem ao utilizador; não são propriedades de contas financeiras.
-- Nome de apresentação e e-mail de acesso pertencem ao perfil do utilizador, respeitando a confirmação do novo e-mail.
+- Nome de apresentação e e-mail de acesso pertencem ao perfil do utilizador, respeitando a confirmação do novo e-mail. A unicidade global de endereços é assegurada pelo registo de endereços reivindicados; o endereço principal e um endereço pendente são distinguidos por tipo. Os desafios de alteração guardam apenas o hash do token, validade e estado de consumo/cancelamento. O endereço pendente é libertado quando o pedido expira ou é cancelado, preservando-se o histórico do desafio. A confirmação converte a reserva pendente em principal e atualiza `users.email` e `email_verified_at` atomicamente.
 
 Não criar um perfil financeiro paralelo nem armazenar preferências globais em cada conta.
 
