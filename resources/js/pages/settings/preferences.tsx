@@ -85,7 +85,9 @@ export default function Preferences({
                                             ))}
                                         </SelectContent>
                                     </Select>
-                                    <InputError message={errors.currency_code} />
+                                    <InputError
+                                        message={errors.currency_code}
+                                    />
                                 </div>
 
                                 <Button type="submit" disabled={processing}>
