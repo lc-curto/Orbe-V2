@@ -45,9 +45,9 @@ export default function Preferences({
                     <div className="space-y-1">
                         <h2 className="text-base font-medium">Main currency</h2>
                         <p className="text-sm text-muted-foreground">
-                            This currency is used across the application. Changing
-                            it changes how amounts are displayed; it does not
-                            convert or recalculate stored values.
+                            This currency is used across the application.
+                            Changing it changes how amounts are displayed; it
+                            does not convert or recalculate stored values.
                         </p>
                     </div>
 
@@ -63,16 +63,13 @@ export default function Preferences({
                                     <Select
                                         name="currency_code"
                                         defaultValue={
-                                            preferences.currency_code ?? undefined
+                                            preferences.currency_code ??
+                                            undefined
                                         }
                                         required
                                     >
-                                        <SelectTrigger
-                                        className="w-full"
-                                    >
-                                            <SelectValue
-                                            placeholder="Choose a currency"
-                                        />
+                                        <SelectTrigger className="w-full">
+                                            <SelectValue placeholder="Choose a currency" />
                                         </SelectTrigger>
                                         <SelectContent>
                                             {currencies.map((code) => (
