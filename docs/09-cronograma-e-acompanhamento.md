@@ -14,7 +14,7 @@ O cronograma transforma as especificações funcionais e técnicas aprovadas nos
 ### Regras obrigatórias
 
 1. Manter este documento atualizado durante todo o desenvolvimento.
-2. Marcar uma tarefa como concluída apenas quando o código estiver integrado na `main`, os testes aplicáveis passarem e os critérios de aceitação forem satisfeitos.
+2. Em tarefas de implementação, marcar como concluída apenas quando o código estiver integrado na `main`, os testes aplicáveis passarem e os critérios de aceitação forem satisfeitos. Tarefas exclusivamente documentais podem ser concluídas após entrega, revisão e aprovação explícita, mantendo claro que isso não equivale a implementação.
 3. Não considerar uma página concluída apenas por existir visualmente: persistência, regras de domínio, estados, permissões e efeitos financeiros também têm de estar implementados.
 4. Não reabrir decisões já aprovadas nos documentos normativos. Se surgir uma contradição real ou uma lacuna que altere comportamento, suspender apenas a tarefa afetada e pedir decisão.
 5. Cada sprint deve produzir um incremento integrado, testável e documentado.
@@ -87,14 +87,14 @@ Estimativa inicial: **20–26 semanas**, organizada em sprints de aproximadament
 **Estimativa:** a definir após a auditoria de referências; execução por etapas com aprovação obrigatória do utilizador.  
 **Objetivo:** estabelecer a identidade visual, o Design System, o Layout Master e o laboratório visual antes de desenvolver as páginas financeiras. Esta sprint é independente da Sprint 1 funcional e não altera as suas tarefas.
 
-- [~] **1A.1 — Auditar referências e especificações visuais.** Inventariar referências do repositório/documentação, classificar o seu estado e produzir matriz de rastreabilidade. Entrega e gate: auditoria revista e aprovada pelo utilizador.
+- [x] **1A.1 — Auditar referências e especificações visuais.** Inventário recursivo e inspeção visual das 40 imagens, classificação e matriz de rastreabilidade concluídos. Relatório `docs/referencias/interface/SPRINT-1A-1-AUDITORIA.md` revisto e aprovado formalmente pelo utilizador em 29/12/2026. Conclusão exclusivamente documental; não implica código implementado nem integração na `main`.
 - [ ] **1A.2 — Especificar e implementar Design System.** Definir e implementar tokens semânticos, temas claro/escuro, tipografia, espaçamento, superfícies, estados, ícones e variantes de componentes. Entrega e gate: documentação e tokens implementados, com aprovação visual.
 - [ ] **1A.3 — Implementar Layout Master responsivo.** Construir estrutura autenticada, navegação mobile, adaptação tablet e desktop coerente, cabeçalho e área de conteúdo. Entrega e gate: layout navegável aprovado em mobile e tablet.
 - [ ] **1A.4 — Implementar biblioteca de componentes.** Construir componentes reutilizáveis de navegação, formulários, superfícies, listas, diálogos/drawers, seletores e feedback. Entrega e gate: catálogo demonstrável e aprovado.
 - [ ] **1A.5 — Criar laboratório visual permanente.** Demonstrar tokens, temas, componentes, estados e interações numa página acessível em desenvolvimento e não exposta indevidamente em produção. Entrega e gate: utilizador consegue inspecionar e aprovar no navegador.
 - [ ] **1A.6 — Validar responsividade e qualidade.** Validar 375px, 430px, 768px e 1024px, além de desktop como adaptação; rever acessibilidade, overflow, áreas de toque, testes, lint, TypeScript e build. Entrega e gate: aprovação visual e técnica final.
 
-**Estado da 1A.1 (29/12/2026):** inventário recursivo e inspeção visual de 40 imagens concluídos; matriz por imagem, confronto normativo e gaps técnicos registados em `docs/referencias/interface/SPRINT-1A-1-AUDITORIA.md`. Correções documentais de rastreabilidade e coerência foram aplicadas nesta branch. A tarefa permanece em revisão até aprovação explícita do utilizador.\n\n**Regras específicas:** mobile-first; aprovação obrigatória no fim de cada etapa antes de iniciar a seguinte; não avançar com base apenas em mockups; não marcar concluído sem implementação integrada, revisão no navegador, checks aplicáveis e evidência. Consultar `docs/10-design-system-e-fundacao-visual.md` como documento normativo da sprint.
+**Estado da 1A.1 (29/12/2026):** auditoria documental concluída e aprovada formalmente pelo utilizador. O relatório e a matriz foram atualizados para registar a aprovação. As alterações permanecem nesta branch documental; não houve implementação de código nem integração na `main`.\n\n**Regras específicas:** mobile-first; aprovação obrigatória no fim de cada etapa antes de iniciar a seguinte; não avançar com base apenas em mockups; não marcar concluído sem implementação integrada, revisão no navegador, checks aplicáveis e evidência. Consultar `docs/10-design-system-e-fundacao-visual.md` como documento normativo da sprint.
 
 **Gate de saída:** Design System implementado e aprovado; Layout Master e componentes reutilizáveis integrados; laboratório visual disponível; validação responsiva e checks técnicos aprovados.
 
@@ -330,13 +330,13 @@ No início de cada sessão de desenvolvimento:
 6. Atualizar este documento e a documentação normativa afetada.
 7. Marcar [x] apenas após validação real e integração na `main`.
 
-**Próximo trabalho previsto:** Sprint 1A — Fundação Visual, começando pela auditoria de referências e especificações (tarefa 1A.1). A Sprint 1 funcional mantém-se independente e prossegue conforme as suas dependências.
+**Próximo trabalho previsto:** Sprint 1A.2 — Especificar e implementar o Design System. A etapa permanece bloqueada até autorização explícita do utilizador para avançar; a aprovação da auditoria 1A.1 não constitui autorização de implementação. A Sprint 1 funcional mantém-se independente e prossegue conforme as suas dependências.
 
 
 ### Registo de aprovação — Design System (29/12/2026)
 
 - [x] Consolidação documental das decisões do Design System aprovada formalmente pelo utilizador.
-- [ ] Sprint 1A.1 — auditoria de referências e especificações (próxima etapa; ainda não iniciada).
-- [ ] Sprint 1A.2 — especificação e implementação do Design System (dependente da conclusão e aprovação de 1A.1 e de autorização explícita para implementar).
+- [x] Sprint 1A.1 — auditoria de referências e especificações (concluída documentalmente e aprovada em 29/12/2026).
+- [ ] Sprint 1A.2 — especificação e implementação do Design System (próxima etapa; aguarda autorização explícita para avançar).
 
 **Limite de autorização:** esta aprovação é exclusivamente documental. Não autoriza alterações de código, migrations, componentes, integração na `main` ou avanço automático para 1A.2.
