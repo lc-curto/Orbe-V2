@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Settings;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Settings\ProfileDeleteRequest;
 use App\Http\Requests\Settings\ProfileUpdateRequest;
+use App\Models\UserEmailAddress;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -23,7 +24,7 @@ class ProfileController extends Controller
             'mustVerifyEmail' => $request->user() instanceof MustVerifyEmail,
             'status' => $request->session()->get('status'),
             'pendingEmail' => $request->user()->emailAddresses()
-                ->where('type', \\App\\Models\\UserEmailAddress::TYPE_PENDING)
+                ->where('type', UserEmailAddress::TYPE_PENDING)
                 ->value('normalized_email'),
         ]);
     }
