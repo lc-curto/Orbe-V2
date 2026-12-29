@@ -222,3 +222,28 @@ A revisão complementar formalizou as áreas que ainda precisavam de maior detal
 - **Preservação:** não foram alteradas as especificações funcionais de Principal, Contas, Cartões, Categorias, Transações ou Rota Financeira. O modelo financeiro em 07 não foi alterado.
 
 A auditoria complementar é documental. Não foram criados código, migrations, endpoints ou testes executáveis, nem foi iniciada a Fase 8.
+
+## Fundação visual — planeamento aprovado (29/12/2026)
+
+Foi aprovada a criação da **Sprint 1A — Fundação Visual**, separada da Sprint 1 funcional. A decisão mantém intactas as tarefas de identidade, perfil e preferências e estabelece uma etapa própria para preparar a implementação consistente das interfaces financeiras.
+
+Decisões de processo:
+- Prioridade de desenho e validação **mobile-first**, seguida de tablet; desktop será uma adaptação coerente, não o alvo principal.
+- Aprovação obrigatória do utilizador no final de cada etapa antes de iniciar a seguinte.
+- O trabalho começa pela auditoria das referências visuais e das especificações existentes; não se definem tokens ou padrões novos antes dessa auditoria.
+- O Design System será implementado no código e documentado, não apenas apresentado em mockups.
+- Será criada uma página permanente de laboratório visual para inspecionar tokens, temas, componentes, estados e interações no navegador.
+- Cada entrega será avaliada em quatro dimensões independentes: código, visual, funcional e qualidade.
+- Nenhuma tarefa será marcada como concluída sem implementação integrada, revisão no navegador, critérios de aceitação satisfeitos e verificações técnicas aplicáveis.
+
+Sequência aprovada:
+1. Auditoria de referências e especificações.
+2. Especificação e implementação do Design System.
+3. Implementação do Layout Master responsivo.
+4. Biblioteca de componentes reutilizáveis.
+5. Laboratório visual permanente.
+6. Validação responsiva e fecho.
+
+**Estado atual:** processo e sequência aprovados; nenhuma tarefa da Sprint 1A está marcada como iniciada ou concluída. A primeira tarefa é 1A.1 — auditoria de referências e especificações. O detalhe normativo está em `docs/10-design-system-e-fundacao-visual.md`; o acompanhamento e os gates estão em `docs/09-cronograma-e-acompanhamento.md`.
+
+**Nota de separação:** a Sprint 1A não significa que as preferências funcionais estejam concluídas e não substitui as tarefas pendentes da Sprint 1. O Dashboard financeiro e os restantes módulos continuam por implementar.
