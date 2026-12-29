@@ -20,9 +20,9 @@ $run = static function (string $command, array $arguments = []): void {
     }
 };
 
-// Roll back only the latest migration, leaving legacy users in place.
+// Roll back the two latest migrations (preferences and email registry), leaving legacy users in place.
 $run('migrate:rollback', [
-    '--step' => 1,
+    '--step' => 2,
     '--force' => true,
 ]);
 
@@ -46,7 +46,7 @@ if ($normalizedEmail !== 'legacy.user@example.com') {
 }
 
 $run('migrate:rollback', [
-    '--step' => 1,
+    '--step' => 2,
     '--force' => true,
 ]);
 
@@ -57,7 +57,7 @@ if (
     throw new RuntimeException('The email registry migration rollback did not remove its tables.');
 }
 
-// Restore the migrated schema so the Feature suite starts from a clean baseline.
+// Restore both migrations so the Feature suite starts from a clean baseline.
 Artisan::call('migrate', ['--force' => true]);
 
 echo "Email registry migration upgrade, backfill and rollback checks passed.\n";
