@@ -12,8 +12,8 @@ class EmailAddressReservationService
     /**
      * Release a pending reservation whose confirmation has expired.
      *
-     * The owner row is locked before the claim and confirmation records so
-     * this operation follows the same lock order as confirmation/cancellation.
+     * The owner, confirmation and claim rows are locked in that order, matching
+     * the confirmation and cancellation flows.
      */
     public function releaseExpired(string $normalizedEmail): void
     {
@@ -27,7 +27,9 @@ class EmailAddressReservationService
                 return;
             }
 
-            User::query()->lockForUpdate()->find($candidate->user_id);
+            if (User::query()->lockForUpdate()->find($candidate->user_id) === null) {
+                return;
+            }
 
             $confirmations = EmailChangeConfirmation::query()
                 ->where('user_id', $candidate->user_id)
