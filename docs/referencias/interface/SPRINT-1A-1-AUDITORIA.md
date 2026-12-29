@@ -182,7 +182,7 @@ Os READMEs destas pastas são marcadores de organização, não evidência de ca
 - [x] Confronto com decisões normativas de Produto e Interface realizado.
 - [x] Baseline visual/técnica existente inspecionada sem alterações.
 - [x] Divergências e ações propostas registadas.
-- [ ] Correções documentais A1, A3, A4 e A5 confirmadas na branch.
+- [x] Correções documentais A1, A3, A4 e A5 confirmadas na branch.
 - [ ] Revisão e aprovação formal do utilizador.
 
 **Gate:** esta entrega fica em revisão. A Sprint 1A.2 não começa antes da aprovação explícita da auditoria e de autorização para implementar.
