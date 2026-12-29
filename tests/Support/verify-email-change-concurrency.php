@@ -91,7 +91,7 @@ $runConcurrent = static function (array $workers): void {
                 2 => ['pipe', 'w'],
             ], $pipes);
 
-            if (! is_resource($process)) {
+            if (! $process instanceof \stdClass && ! is_resource($process)) {
                 throw new RuntimeException('Could not start an email change concurrency worker.');
             }
 
