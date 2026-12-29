@@ -272,6 +272,6 @@ A inspeção recursiva e visual de `docs/referencias/interface/` identificou **4
 
 Foram corrigidas nesta branch divergências documentais: estado da frente atual no README, catálogo de imagens de Categorias, direção cromática em 03 (teal aprovado; valores concretos por validar) e confirmação de Lucide em 10. A baseline de código foi apenas inspecionada; não foram alterados código, estilos, componentes, layouts ou migrations.
 
-**Estado:** auditoria aprovada formalmente pelo utilizador em 29/12/2026. A Sprint 1A.1 fica concluída no âmbito documental; não houve implementação de código nem integração na `main`. A Sprint 1A.2 permanece por iniciar e depende de autorização explícita para avançar.
+**Estado:** auditoria aprovada formalmente pelo utilizador em 29/12/2026. A Sprint 1A.1 fica concluída no âmbito documental; não houve implementação de código nem integração na `main`. A Sprint 1A.2 foi autorizada e está em andamento; a proposta visual foi aprovada e os tokens base foram implementados, estando pendentes a validação visual e os checks técnicos.
 
 **Sprint 1A.2 — estado de 29/12/2026:** proposta visual aprovada explicitamente pelo utilizador. Tokens semânticos de temas claro/escuro, teal, estados, tipografia e raios implementados em `resources/css/app.css` na branch `docs/design-system-decisions-proposal`. Componentes e layouts não foram alterados. Validação visual no navegador, checks técnicos e aprovação final da etapa continuam pendentes.
