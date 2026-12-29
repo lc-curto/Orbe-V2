@@ -37,9 +37,7 @@ class EmailChangeService
                     ->exists();
 
                 if ($claimed) {
-                    throw ValidationException::withMessages([
-                        'email' => __('The email address is already in use.'),
-                    ]);
+                    return;
                 }
 
                 EmailChangeConfirmation::query()
@@ -75,9 +73,9 @@ class EmailChangeService
                 throw $exception;
             }
 
-            throw ValidationException::withMessages([
-                'email' => __('The email address is already in use.'),
-            ]);
+            // A concurrent claim is treated as an unavailable address without
+            // revealing whether another account owns it.
+            return;
         }
     }
 
