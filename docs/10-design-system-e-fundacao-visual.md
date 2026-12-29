@@ -1,6 +1,6 @@
 # 10 — Design System e fundação visual
 
-**Estado:** decisões iniciais aprovadas; Sprint 1A.2 autorizada a iniciar em 29/12/2026; proposta visual em revisão, implementação de tokens ainda dependente da aprovação visual  
+**Estado:** decisões iniciais e proposta visual aprovadas em 29/12/2026; tokens semânticos implementados em `resources/css/app.css`; validação visual e técnica pendente  
 **Versão:** 1.0  
 **Âmbito:** V1 web do Orbe-V2  
 **Prioridade:** mobile-first; tablet como segundo alvo; desktop como adaptação coerente  
@@ -50,7 +50,7 @@ O Starter Kit é uma base técnica. Os seus padrões visuais devem ser adaptados
 
 ### 1A.2 — Especificação e implementação do Design System
 
-**Estado atual (29/12/2026):** etapa iniciada após autorização explícita. A proposta visual inicial está em `docs/referencias/interface/SPRINT-1A-2-PROPOSTA-VISUAL.md`; aguarda aprovação dos valores cromáticos e escalas antes da alteração de CSS/componentes. A autorização de início não elimina o gate de aprovação visual definido abaixo.
+**Estado atual (29/12/2026):** proposta visual aprovada explicitamente pelo utilizador em 29/12/2026. Os tokens de tema claro/escuro, identidade teal, cores semânticas, tipografia e raios foram implementados em `resources/css/app.css`. A validação visual no navegador, os checks técnicos e a aprovação final da etapa permanecem pendentes.
 
 - [ ] Definir princípios visuais e hierarquia da interface.
 - [ ] Definir paletas e tokens semânticos para temas claro e escuro.
@@ -60,7 +60,7 @@ O Starter Kit é uma base técnica. Os seus padrões visuais devem ser adaptados
 - [ ] Definir ícones e regras de utilização.
 - [ ] Definir tokens e convenções de Tailwind CSS 4.
 - [ ] Definir variantes e composição dos componentes shadcn/ui.
-- [ ] Implementar os tokens no projeto.
+- [x] Implementar os tokens base no projeto em `resources/css/app.css` (validação visual/técnica ainda pendente).
 - [ ] Documentar exemplos e decisões.
 
 **Entrega:** tokens implementados, documentação e exemplos.  
