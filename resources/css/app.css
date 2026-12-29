@@ -10,11 +10,24 @@
 @theme {
     --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
+    --color-brand-50: #F0FDFA;
+    --color-brand-100: #CCFBF1;
+    --color-brand-500: #14B8A6;
+    --color-brand-600: #0F766E;
+    --color-brand-700: #115E59;
+    --color-brand-dark-300: #5EEAD4;
+    --color-brand-dark-400: #2DD4BF;
+    --color-brand-dark-900: #042F2E;
+
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
     --radius-sm: calc(var(--radius) - 4px);
 
     --color-background: var(--background);
+    --color-surface-elevated: var(--surface-elevated);
+    --color-surface-muted: var(--surface-muted);
+    --color-text-tertiary: var(--text-tertiary);
+    --color-border-subtle: var(--border-subtle);
     --color-foreground: var(--foreground);
     --color-card: var(--card);
     --color-card-foreground: var(--card-foreground);
@@ -67,6 +80,10 @@
     color-scheme: light;
 
     --background: #F8FAFC;
+    --surface-elevated: #FFFFFF;
+    --surface-muted: #F1F5F9;
+    --text-tertiary: #64748B;
+    --border-subtle: #E2E8F0;
     --foreground: #0F172A;
     --card: #FFFFFF;
     --card-foreground: #0F172A;
@@ -122,6 +139,10 @@
     color-scheme: dark;
 
     --background: #0B1220;
+    --surface-elevated: #172438;
+    --surface-muted: #1E293B;
+    --text-tertiary: #94A3B8;
+    --border-subtle: #26364B;
     --foreground: #F1F5F9;
     --card: #111C2E;
     --card-foreground: #F1F5F9;
