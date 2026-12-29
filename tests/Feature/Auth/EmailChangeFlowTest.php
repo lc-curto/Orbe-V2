@@ -162,6 +162,76 @@ class EmailChangeFlowTest extends TestCase
         app(EmailChangeService::class)->confirm($token);
     }
 
+    public function test_resending_confirmation_invalidates_the_previous_token_and_replaces_the_pending_email(): void
+    {
+        Notification::fake();
+        $user = $this->userWithPrimaryEmail();
+        $oldToken = 'previous-confirmation-token';
+
+        $oldPending = $user->emailAddresses()->create([
+            'normalized_email' => 'previous@example.com',
+            'type' => UserEmailAddress::TYPE_PENDING,
+        ]);
+
+        $oldConfirmation = EmailChangeConfirmation::query()->create([
+            'user_id' => $user->id,
+            'normalized_new_email' => 'previous@example.com',
+            'token_hash' => hash('sha256', $oldToken),
+            'expires_at' => now()->addHour(),
+        ]);
+
+        app(EmailChangeService::class)->request($user, 'replacement@example.com');
+
+        $this->assertNotNull($oldConfirmation->fresh()->cancelled_at);
+        $this->assertDatabaseMissing('user_email_addresses', [
+            'id' => $oldPending->id,
+        ]);
+        $this->assertDatabaseHas('user_email_addresses', [
+            'user_id' => $user->id,
+            'normalized_email' => 'replacement@example.com',
+            'type' => UserEmailAddress::TYPE_PENDING,
+        ]);
+
+        $this->expectException(ValidationException::class);
+        app(EmailChangeService::class)->confirm($oldToken);
+    }
+
+    public function test_expired_pending_reservation_is_released_before_another_user_requests_it(): void
+    {
+        $previousOwner = $this->userWithPrimaryEmail();
+        $expiredToken = 'expired-reservation-token';
+
+        $expiredPending = $previousOwner->emailAddresses()->create([
+            'normalized_email' => 'reusable@example.com',
+            'type' => UserEmailAddress::TYPE_PENDING,
+        ]);
+
+        $expiredConfirmation = EmailChangeConfirmation::query()->create([
+            'user_id' => $previousOwner->id,
+            'normalized_new_email' => 'reusable@example.com',
+            'token_hash' => hash('sha256', $expiredToken),
+            'expires_at' => now()->subMinute(),
+        ]);
+
+        $newOwner = User::factory()->create(['email' => 'second@example.com']);
+        $newOwner->emailAddresses()->create([
+            'normalized_email' => 'second@example.com',
+            'type' => UserEmailAddress::TYPE_PRIMARY,
+        ]);
+
+        app(EmailChangeService::class)->request($newOwner, 'reusable@example.com');
+
+        $this->assertDatabaseMissing('user_email_addresses', [
+            'id' => $expiredPending->id,
+        ]);
+        $this->assertNotNull($expiredConfirmation->fresh()->cancelled_at);
+        $this->assertDatabaseHas('user_email_addresses', [
+            'user_id' => $newOwner->id,
+            'normalized_email' => 'reusable@example.com',
+            'type' => UserEmailAddress::TYPE_PENDING,
+        ]);
+    }
+
     public function test_request_does_not_disclose_when_an_email_is_claimed_by_another_user(): void
     {
         $user = $this->userWithPrimaryEmail();
