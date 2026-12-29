@@ -21,6 +21,7 @@ export default function Profile({
 }: {
     mustVerifyEmail: boolean;
     status?: string;
+    pendingEmail?: string | null;
 }) {
     const { auth } = usePage<PageProps>().props;
 
@@ -79,7 +80,7 @@ export default function Profile({
                                     aria-describedby="email-change-note"
                                 />
                                 <p id="email-change-note" className="text-sm text-muted-foreground">
-                                    Email address changes are not available yet.
+                                    To change this address, request a confirmation link sent to the new email.
                                 </p>
                             </div>
 
@@ -119,6 +120,65 @@ export default function Profile({
                         </>
                     )}
                 </Form>
+
+                <section className="space-y-4 border-t pt-6">
+                    <div className="space-y-1">
+                        <h2 className="text-base font-medium">Change email address</h2>
+                        <p className="text-sm text-muted-foreground">
+                            Your current address remains active until you confirm the new one.
+                        </p>
+                    </div>
+                    <Form
+                        action="/settings/email-change"
+                        method="post"
+                        options={{ preserveScroll: true }}
+                        className="space-y-3"
+                    >
+                        {({ processing, errors }) => (
+                            <>
+                                <div className="grid gap-2">
+                                    <Label htmlFor="new-email">New email address</Label>
+                                    <Input
+                                        id="new-email"
+                                        name="email"
+                                        type="email"
+                                        required
+                                        autoComplete="email"
+                                        placeholder="name@example.com"
+                                    />
+                                    <InputError message={errors.email} />
+                                </div>
+                                <Button type="submit" disabled={processing}>
+                                    Send confirmation link
+                                </Button>
+                            </>
+                        )}
+                    </Form>
+                    {pendingEmail && (
+                        <div className="space-y-2 rounded-md border p-3">
+                            <p className="text-sm">
+                                Confirmation pending for <strong>{pendingEmail}</strong>.
+                            </p>
+                            <Form action="/settings/email-change" method="delete">
+                                {({ processing }) => (
+                                    <Button type="submit" variant="outline" size="sm" disabled={processing}>
+                                        Cancel request
+                                    </Button>
+                                )}
+                            </Form>
+                        </div>
+                    )}
+                    {status === 'email-change-requested' && (
+                        <p className="text-sm text-muted-foreground">
+                            If the address is available, a confirmation link has been sent.
+                        </p>
+                    )}
+                    {status === 'email-change-cancelled' && (
+                        <p className="text-sm text-muted-foreground">
+                            The pending email change was cancelled.
+                        </p>
+                    )}
+                </section>
             </div>
 
             <DeleteUser />
