@@ -1,50 +1,356 @@
+
 # Orbe V2
 
-Aplicação de gestão de finanças pessoais. Este repositório mantém a especificação oficial do produto e orienta agentes e colaboradores durante o desenvolvimento.
+Aplicação de gestão financeira pessoal. Este repositório contém a implementação do Orbe V2 e a documentação normativa que orienta decisões de produto, regras financeiras, arquitetura, interface, dados, API e qualidade.
 
-## Estado atual
-- **Fase 6 — Arquitetura e API: concluída documentalmente em 20/12/2026.**
-- **Fase 7 — Auditoria final da documentação: concluída documentalmente em 22/12/2026**, após auditoria complementar das interfaces secundárias, formalização de Relatórios, descontinuação de Notificações e fecho das regras de identificação de compras passadas na reconstrução de cartões.
-- Próxima etapa: aguardar autorização expressa para criar a fundação; a implementação funcional ainda não começou e permanece bloqueada.
-- A conclusão das Fases 6 e 7 é documental; não afirma que existam migrations, aplicação Laravel gerada, testes MySQL/CI ou rotas executadas.
-- A documentação é a fonte de verdade para decisões de produto, regras, interface, arquitetura, estado do projeto e API.
-## Documentos oficiais
+A documentação oficial é a fonte de verdade do projeto. O código deve permanecer alinhado às decisões aprovadas e aos contratos documentados.
 
-1. [01 — Produto](docs/01-produto.md)
-2. [02 — Regras financeiras](docs/02-regras-financeiras.md)
-3. [03 — Interface](docs/03-interface.md)
-4. [04 — Arquitetura](docs/04-arquitetura.md)
-5. [05 — Estado e plano](docs/05-estado-e-plano.md)
-6. [06 — API e contratos](docs/06-api.md)
-7. [07 — Dados e efeitos financeiros](docs/07-dados-e-efeitos-financeiros.md)
-8. [08 — Testes e qualidade](docs/08-testes-e-qualidade.md)
+---
 
-**Protocolo operacional:** [Desenvolvimento assistido por ChatGPT](docs/PROTOCOLO-OPERACIONAL-CHATGPT.md). Este documento orienta o fluxo de trabalho e não substitui as especificações oficiais do produto.\n\n**Referências complementares:** [Compatibilidade Orbe anterior e Mobills](docs/referencias/compatibilidade-orbe-mobills.md). Consultar apenas quando a tarefa exigir contexto histórico. [Referências visuais da Principal](docs/referencias/interface/principal/README.md) são material de observação visual, não substituem as regras normativas de `01` a `03`.
+## Estado atual do projeto
 
-## Regras obrigatórias para agentes
-1. Ler este README e os documentos relevantes antes de propor ou executar alterações.
-2. Tratar decisões marcadas como **Aprovado** ou registadas como decisões estruturais em 05 — Estado e plano como requisitos vigentes.
-3. Não inventar funcionalidades, filtros, estados, ações ou regras que não estejam especificados.
-4. Não transformar observações, hipóteses ou recomendações em decisões aprovadas.
-5. Se encontrar contradição, lacuna ou ambiguidade relevante, descrevê-la e pedir decisão; não escolher unilateralmente.
-6. Respeitar o escopo da primeira versão e as exclusões explícitas.
-7. Atualizar os documentos afetados quando uma decisão for alterada, mantendo-os coerentes entre si.
-8. Antes de implementar, indicar quais documentos e decisões fundamentam o trabalho.
-9. Não alterar repositórios ou aplicações anteriores como parte do trabalho no Orbe V2, salvo pedido explícito.
-10. Não considerar uma tarefa concluída sem verificar os critérios aplicáveis e os testes correspondentes.
-11. Tratar os registos explicitamente introduzidos pelo utilizador como fonte de verdade operacional. Não pressupor consulta ou confirmação automática por bancos, comerciantes ou emissores de cartões.
-12. O sistema valida consistência, limites e efeitos financeiros dos dados introduzidos; não verifica externamente se um acontecimento declarado ocorreu. Qualquer integração externa futura exige decisão explícita.
-13. Não iniciar implementação funcional, migrations, endpoints ou testes de implementação enquanto os documentos oficiais e anexos técnicos aplicáveis não estiverem suficientemente documentados, revistos em conjunto e com o escopo da primeira versão congelado.
-14. Manter cada documento, módulo, classe e ficheiro dentro de uma responsabilidade coesa. Não concentrar regras de domínios diferentes, comandos, consultas, persistência e apresentação num único serviço ou ficheiro. Consultar 04 — Arquitetura antes de criar novas fronteiras ou ampliar ficheiros existentes.
+**Fase atual: consolidação da fundação técnica.**
 
-## Classificação
-- **Aprovado:** decisão explícita do utilizador.
-- **Direção:** orientação acordada, ainda sujeita a validação técnica ou detalhe.
-- **Pendente:** assunto que exige pesquisa, decisão ou confirmação.
-- **Referência observada:** comportamento visível em capturas ou documentação Mobills; não implica copiar todas as funcionalidades.
-- **Referência Orbe anterior:** material para consulta e recuperação seletiva, não autorização para migrar código indiscriminadamente.
+A documentação normativa foi revisada e consolidada. A stack foi definida e a fundação técnica baseada no Laravel React Starter Kit foi integrada à branch `feat/fundacao-tecnica`.
 
-Quando documentos divergirem, prevalece a decisão explícita mais recente do utilizador. A divergência deve ser corrigida na documentação, não resolvida silenciosamente.
+A fundação utiliza a estrutura oficial do Starter Kit, preservando suas ferramentas de frontend, autenticação e desenvolvimento. A identidade visual e os comportamentos funcionais continuam subordinados às especificações próprias do Orbe.
 
-## Princípios de trabalho
-Consolidar produto, experiência e regras financeiras antes de programar. Trabalhar incrementalmente, sem protótipos paralelos, refatorações desnecessárias ou complexidade que não acrescente valor a uma aplicação de finanças pessoais.
+### Stack aprovada
+
+| Camada | Tecnologia |
+|---|---|
+| Backend | Laravel 13 |
+| Linguagem backend | PHP 8.5 |
+| Frontend | React 19 |
+| Linguagem frontend | TypeScript |
+| Integração | Inertia 3 |
+| Build e desenvolvimento | Vite |
+| Estilização | Tailwind CSS 4 |
+| Componentes | shadcn/ui |
+| Primitivos de interface | Radix UI |
+| Autenticação | Laravel Fortify |
+| Banco de dados | MySQL 8.4 LTS |
+| Aritmética financeira | Brick Math |
+| Testes backend | PHPUnit |
+
+A camada frontend utiliza integralmente a base do Laravel React Starter Kit. MUI e Emotion não fazem parte da stack atual.
+
+A biblioteca de gráficos permanece pendente de seleção para a implementação dos relatórios.
+
+### Validação técnica local
+
+Na fundação integrada foram realizados os seguintes testes:
+
+- Dependências PHP instaladas.
+- Dependências frontend instaladas.
+- Conexão com MySQL 8.4.13 validada.
+- 42 testes automatizados aprovados, com 139 assertions.
+- Laravel Pint: 53 arquivos verificados.
+- PHPStan: 38 arquivos analisados, sem erros, utilizando limite de memória de 512 MB.
+- Verificação TypeScript aprovada.
+- Verificação de lint e formatação frontend aprovada.
+- Build frontend concluído com sucesso.
+
+A execução da CI no GitHub ainda precisa ser confirmada.
+
+### Limites da implementação atual
+
+A fundação técnica não representa a implementação funcional do domínio financeiro.
+
+Ainda não foram implementados os módulos funcionais do Orbe, suas migrations de domínio, endpoints de negócio ou efeitos financeiros.
+
+O banco `orbe_v2` foi criado e a conexão validada. A implementação das estruturas de domínio deve respeitar integralmente os documentos normativos.
+
+---
+
+## Documentação oficial
+
+Os documentos abaixo são normativos e devem ser consultados antes de qualquer alteração relevante.
+
+| Documento | Conteúdo |
+|---|---|
+| [Protocolo Operacional](docs/PROTOCOLO-OPERACIONAL-CHATGPT.md) | Regras de trabalho, continuidade, decisões e execução |
+| [01 — Produto](docs/01-produto.md) | Escopo, funcionalidades e decisões de produto |
+| [02 — Regras Financeiras](docs/02-regras-financeiras.md) | Regras de domínio e efeitos financeiros |
+| [03 — Interface](docs/03-interface.md) | Interface, navegação, componentes e comportamentos |
+| [04 — Arquitetura](docs/04-arquitetura.md) | Arquitetura técnica e organização da aplicação |
+| [05 — Estado e Plano](docs/05-estado-e-plano.md) | Estado do projeto, fases e decisões consolidadas |
+| [06 — API](docs/06-api.md) | Contratos, operações e interfaces de comunicação |
+| [07 — Dados e Efeitos Financeiros](docs/07-dados-e-efeitos-financeiros.md) | Modelo de dados e efeitos das operações financeiras |
+| [08 — Testes e Qualidade](docs/08-testes-e-qualidade.md) | Estratégia de testes, critérios de aceitação e qualidade |
+
+### Referências complementares
+
+A pasta `docs/referencias/` contém documentação específica dos módulos, referências visuais e materiais auxiliares.
+
+Esses materiais complementam os documentos oficiais, mas não os substituem.
+
+A documentação de compatibilidade com o Mobills é uma referência auxiliar. Não autoriza a reprodução de funcionalidades ou comportamentos que não tenham sido aprovados para o Orbe V2.
+
+As capturas de tela são referências visuais. Devem ser interpretadas em conjunto com as especificações funcionais e decisões normativas.
+
+---
+
+## Hierarquia documental
+
+Em caso de dúvida ou divergência, observar a seguinte hierarquia:
+
+1. Os nove documentos oficiais definem as regras normativas do produto, domínio, arquitetura e qualidade.
+2. As referências específicas dos módulos detalham telas, estados, fluxos, componentes, validações e comportamentos.
+3. As referências externas e materiais de compatibilidade servem como apoio, sem substituir decisões aprovadas.
+
+Nenhuma referência visual ou externa autoriza, por si só, a introdução de funcionalidades.
+
+---
+
+## Princípios de desenvolvimento
+
+### 1. Fidelidade ao produto
+
+A implementação deve reproduzir o comportamento especificado nos documentos oficiais.
+
+Não criar funcionalidades, fluxos, campos, estados ou regras financeiras por conveniência técnica ou preferência pessoal.
+
+### 2. Separação entre frontend e domínio financeiro
+
+O frontend é responsável pela apresentação, interação e experiência do utilizador.
+
+As regras financeiras e seus efeitos devem permanecer centralizados no backend, conforme os contratos documentados.
+
+Não duplicar cálculos ou regras de domínio no frontend.
+
+### 3. Precisão financeira
+
+Operações monetárias devem respeitar as regras de precisão e representação definidas na documentação.
+
+Não utilizar aritmética de ponto flutuante para cálculos financeiros.
+
+Utilizar Brick Math conforme os contratos e critérios documentados.
+
+### 4. Integridade dos dados
+
+Toda operação com efeitos financeiros deve respeitar as regras de consistência, integridade e concorrência definidas nos documentos oficiais.
+
+Não criar migrations, constraints ou relacionamentos sem verificar o modelo normativo de dados.
+
+### 5. Identidade visual
+
+A interface deve seguir a identidade visual própria do Orbe.
+
+O uso do Starter Kit não significa manter sua aparência genérica.
+
+A implementação deve respeitar os documentos de interface e as referências visuais aprovadas.
+
+### 6. Responsividade
+
+A abordagem é mobile-first, com foco atual em dispositivos móveis e tablets.
+
+A experiência desktop exige desenho próprio e não deve simplesmente reproduzir a interface desktop de produtos de referência.
+
+### 7. Autenticação e segurança
+
+Preservar Laravel Fortify e os fluxos de autenticação aprovados.
+
+Não criar mecanismos paralelos de autenticação ou substituir os fluxos documentados sem decisão explícita.
+
+### 8. Escopo funcional da V1
+
+Não reintroduzir funcionalidades explicitamente retiradas do escopo.
+
+Notificações e lembretes estão descontinuados na V1.
+
+Categorias são planas. Não implementar hierarquia de categorias.
+
+### 9. Qualidade verificável
+
+Uma compilação bem-sucedida não comprova conformidade funcional.
+
+As alterações devem ser validadas pelos testes e critérios definidos em `08-testes-e-qualidade.md`.
+
+### 10. Documentação sincronizada
+
+Alterações que afetem decisões, contratos ou comportamentos devem ser refletidas nos documentos correspondentes.
+
+O código não deve se tornar uma fonte de verdade independente da documentação normativa.
+
+---
+
+## Regras operacionais para agentes e colaboradores
+
+1. Antes de iniciar uma tarefa, ler este README e os documentos oficiais relevantes.
+2. Identificar o escopo exato da tarefa.
+3. Declarar quais decisões documentadas fundamentam a implementação.
+4. Consultar as referências específicas do módulo quando aplicável.
+5. Separar comportamento observado, regra aprovada e inferência técnica.
+6. Não preencher lacunas documentais com suposições.
+7. Não introduzir funcionalidades não aprovadas.
+8. Não alterar regras financeiras por conveniência de implementação.
+9. Não duplicar regras de domínio no frontend.
+10. Não criar migrations ou endpoints que contrariem os contratos documentados.
+11. Em caso de conflito documental, interromper a implementação do ponto conflitante e solicitar decisão.
+12. Quando uma alteração modificar comportamento aprovado, apresentar impactos e alternativas antes de implementá-la.
+13. Atualizar todos os documentos afetados por uma decisão aprovada.
+14. Executar os testes aplicáveis e verificar a conformidade antes de concluir a tarefa.
+
+---
+
+## Ambiente de desenvolvimento
+
+### Requisitos
+
+- PHP 8.5.
+- Composer 2.
+- Node.js 22.
+- npm.
+- MySQL 8.4.
+
+### Instalação de dependências
+
+```bash
+composer install
+npm install
+```
+
+### Configuração do ambiente
+
+Criar o arquivo `.env` a partir do exemplo:
+
+```bash
+cp .env.example .env
+```
+
+No Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Gerar a chave da aplicação:
+
+```bash
+php artisan key:generate
+```
+
+Configurar as variáveis de conexão MySQL no `.env`, utilizando as credenciais locais do ambiente.
+
+O `.env` não deve ser versionado.
+
+### Banco de dados
+
+O ambiente de desenvolvimento utiliza MySQL 8.4.
+
+A configuração deve respeitar as variáveis definidas em `.env.example`.
+
+Não executar migrations de domínio antes de verificar os documentos normativos de dados e regras financeiras.
+
+### Executar a aplicação
+
+```bash
+composer dev
+```
+
+### Verificações
+
+Verificação frontend:
+
+```bash
+npm run check
+```
+
+Verificação TypeScript:
+
+```bash
+npm run types:check
+```
+
+Build frontend:
+
+```bash
+npm run build
+```
+
+Verificação de estilo PHP:
+
+```bash
+composer lint:check
+```
+
+Análise estática PHP:
+
+```bash
+composer types:check
+```
+
+Testes automatizados:
+
+```bash
+php artisan test
+```
+
+Verificação integrada:
+
+```bash
+composer ci:check
+```
+
+---
+
+## Git e organização do trabalho
+
+A branch `main` é a referência principal e deve receber somente alterações revisadas e validadas.
+
+A branch `feat/fundacao-tecnica` concentra a consolidação da fundação técnica.
+
+A branch `docs/stack-starter-kit` contém as atualizações documentais relativas à decisão de adoção integral do frontend do Starter Kit.
+
+Não misturar alterações documentais, fundação técnica e implementação funcional sem revisar o escopo e o estado do Git.
+
+Antes de realizar commit:
+
+```bash
+git status
+git diff --check
+git diff
+```
+
+Verificar cuidadosamente se arquivos locais, credenciais, caches ou artefatos gerados estão sendo incluídos.
+
+Não versionar:
+
+- `.env`
+- `vendor/`
+- `node_modules/`
+- `public/build/`
+- bancos SQLite locais
+- caches gerados
+- logs
+- credenciais ou segredos
+
+---
+
+## Próximas etapas
+
+1. Concluir a consolidação da fundação técnica.
+2. Validar a configuração da CI no GitHub.
+3. Revisar e versionar os arquivos da fundação.
+4. Estabelecer a estrutura visual e os componentes próprios do Orbe.
+5. Implementar layout e navegação conforme a documentação.
+6. Implementar preferências persistidas por utilizador.
+7. Iniciar os módulos funcionais conforme a ordem e os contratos documentados.
+8. Criar migrations, serviços, endpoints e testes de domínio somente em conformidade com as especificações oficiais.
+
+---
+
+## Critério de conclusão
+
+Uma tarefa só deve ser considerada concluída quando:
+
+- O comportamento implementado corresponde ao escopo aprovado.
+- As regras financeiras e os contratos de dados são respeitados.
+- Os estados de interface previstos foram tratados.
+- Os testes aplicáveis foram executados.
+- As verificações técnicas relevantes foram aprovadas.
+- A documentação afetada foi atualizada.
+- Não existem alterações colaterais ou arquivos indevidos no commit.
+
+**A documentação oficial permanece a fonte de verdade do Orbe V2.**

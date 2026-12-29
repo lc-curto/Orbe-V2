@@ -11,7 +11,8 @@ Responsabilidades:
 - Laravel: regras financeiras, validações, autorização, persistência e cálculos.
 - React/TypeScript: estado de interface e apresentação.
 - Inertia: integração entre rotas/controllers Laravel e páginas React.
-- MUI: componentes e tema da interface.
+- Tailwind CSS 4: estilos utilitários e responsividade.
+- shadcn/ui + Radix UI: componentes de interface e primitivas acessíveis do Starter Kit.
 - Read models: fornecer dados derivados e projeções de forma consistente.
 - MySQL: persistência transacional.
 
@@ -27,18 +28,16 @@ Documentação oficial:
 
 O Starter Kit fornece a estrutura inicial Laravel + React + Inertia, TypeScript, Vite e o fluxo de autenticação (registo, login, recuperação de palavra-passe e verificação de email), além de páginas/layouts iniciais e workflows de qualidade. A estrutura gerada deve ser inspecionada e adaptada, não mantida cegamente.
 
-### Adaptação obrigatória para MUI
-O Starter Kit React oficial inclui Tailwind CSS e shadcn/ui. O Orbe V2 **não adotará shadcn/ui como biblioteca de componentes**: a biblioteca visual principal será Material UI 9 com Emotion.
+### Adoção do frontend do Starter Kit
+O Orbe V2 mantém o frontend fornecido pelo Laravel React Starter Kit oficial: Tailwind CSS 4 para estilos e responsividade, shadcn/ui para componentes e Radix UI para primitivas acessíveis. Esta decisão substitui a direção anterior MUI 9/Emotion, anteriormente aprovada mas não adotada na implementação.
 
 Na adaptação:
-- preservar a fundação Laravel, React, Inertia, TypeScript, Vite e os fluxos de autenticação úteis;
-- substituir componentes e padrões visuais shadcn/ui por componentes MUI;
-- não misturar duas bibliotecas de componentes;
-- remover Tailwind e configurações/dependências associadas se não forem necessárias após a adaptação; não manter uma segunda estratégia de estilização sem motivo concreto;
-- substituir as páginas e layouts genéricos do Starter Kit pela experiência Orbe definida em 03 — Interface;
+- preservar Laravel, React, Inertia, TypeScript, Vite, Tailwind CSS 4, shadcn/ui, Radix UI e os fluxos de autenticação úteis;
+- adaptar os componentes, layouts e páginas existentes à experiência Orbe definida em 03 — Interface;
+- reutilizar componentes do Starter Kit quando o significado e comportamento forem compatíveis;
+- não introduzir MUI/Emotion nem manter bibliotecas visuais concorrentes;
+- não assumir que o aspeto padrão do Starter Kit substitui as referências e decisões visuais do Orbe;
 - rever o CI fornecido pelo Starter Kit e ajustá-lo às ferramentas e comandos efetivamente adotados no projeto.
-
-A autenticação e os recursos de conta fornecidos pelo Starter Kit devem ser aproveitados quando compatíveis com os requisitos do Orbe, evitando reimplementar boilerplate. Não adotar automaticamente funcionalidades visuais ou de produto que não façam parte do escopo aprovado.
 
 ## Stack aprovada
 Direção técnica:
@@ -47,17 +46,17 @@ Direção técnica:
 - React 19;
 - TypeScript;
 - Inertia.js 3;
-- Material UI 9;
-- Emotion;
+- Tailwind CSS 4;
+- shadcn/ui + Radix UI;
 - MySQL 8.4 LTS;
-- MUI X Charts Community;
+- A biblioteca de gráficos será selecionada durante a implementação dos relatórios, conforme as necessidades funcionais, de acessibilidade e compatibilidade;
 - Laravel Excel fica fora da stack V1 enquanto exportação de relatórios não fizer parte do escopo aprovado.
 - V1: aplicação web React/TypeScript/Inertia entregue também como PWA instalável.
 - Evolução futura: aplicação mobile nativa com React Native + Expo + TypeScript, sem substituir a PWA nem duplicar as regras financeiras.
-- A futura aplicação nativa consumirá a mesma API/backend Laravel e respeitará os mesmos contratos, regras de domínio, autorização e fonte única de verdade. A partilha de tipos, validações não sensíveis ao ambiente e lógica de apresentação independente de plataforma poderá ser avaliada; não pressupor partilha de componentes MUI/React DOM com React Native.
+- A futura aplicação nativa consumirá a mesma API/backend Laravel e respeitará os mesmos contratos, regras de domínio, autorização e fonte única de verdade. A partilha de tipos, validações não sensíveis ao ambiente e lógica de apresentação independente de plataforma poderá ser avaliada; não pressupor partilha de componentes React DOM com React Native.
 - React Native/Expo não faz parte do escopo de implementação da V1; manter a arquitetura e os contratos preparados para essa evolução, sem antecipar infraestrutura ou abstrações que não tenham necessidade atual.
 
-A documentação oficial consultada para o Laravel React Starter Kit confirma a combinação React 19, TypeScript e Inertia 3. As versões exatas de Laravel, MUI, Emotion, MySQL e bibliotecas auxiliares devem ser validadas por compatibilidade no momento de criar a fundação. Não presumir que todas as versões propostas são automaticamente compatíveis.
+A documentação oficial consultada para o Laravel React Starter Kit confirma a combinação React 19, TypeScript e Inertia 3. As versões exatas de Laravel, Tailwind CSS, shadcn/ui, Radix UI, MySQL e bibliotecas auxiliares devem ser validadas por compatibilidade no momento de criar a fundação. Não presumir que todas as versões propostas são automaticamente compatíveis.
 
 ## Autenticação
 - Web: sessões Laravel.
@@ -66,7 +65,7 @@ A documentação oficial consultada para o Laravel React Starter Kit confirma a 
 - 2FA faz parte da V1 como opção voluntária por utilizador; não é obrigatório para utilizar a aplicação.
 - Configurar o mecanismo Fortify com confirmação do código TOTP antes de considerar a ativação concluída e confirmação da palavra-passe para ativar ou desativar a proteção.
 - Reutilizar a geração e gestão de códigos de recuperação do Fortify.
-- O Fortify fornece backend, rotas e lógica, não a interface visual. Implementar apenas a experiência React/MUI necessária para configuração, confirmação, desativação e gestão dos códigos de recuperação. Na auditoria de fundação, confirmar as rotas e funcionalidades efetivamente presentes na versão do Starter Kit fixada; não assumir que cada ecrã já vem incluído.
+- O Fortify fornece backend, rotas e lógica, não a interface visual. Implementar apenas a experiência React necessária para configuração, confirmação, desativação e gestão dos códigos de recuperação. Na auditoria de fundação, confirmar as rotas e funcionalidades efetivamente presentes na versão do Starter Kit fixada; não assumir que cada ecrã já vem incluído.
 - Não desenvolver mecanismos próprios de 2FA nem adicionar outra biblioteca de autenticação para esse efeito.
 
 ### Perfil de utilizador
@@ -77,39 +76,32 @@ A documentação oficial consultada para o Laravel React Starter Kit confirma a 
 
 ## Frontend
 - React + TypeScript + Inertia.
-- MUI como biblioteca principal.
-- Emotion para estilos.
-- Implementar os modos Claro/Escuro com `colorSchemes` do MUI e CSS theme variables; manter uma única identidade visual e tokens semânticos partilhados entre os dois esquemas.
-- Usar o modo `system` do MUI para o modo Automático, acompanhado por `prefers-color-scheme`; expor ao utilizador os rótulos Claro, Escuro e Automático.
-- Guardar a escolha (`light`, `dark` ou `system`) como preferência do utilizador no backend, para persistir e sincronizar entre sessões/dispositivos. Não depender apenas do `localStorage` como fonte de verdade da preferência autenticada.
-- Persistir no backend a preferência global de visibilidade dos valores por utilizador, disponibilizando-a à interface autenticada e sincronizando-a entre sessões/dispositivos. Para novos utilizadores, o estado inicial é de valores visíveis. O ícone de olho no Dashboard é o controlo de interface para alternar a preferência; não deve existir um controlo equivalente em Preferências. O estado local pode refletir a preferência para interação imediata, mas não será a sua única fonte de verdade.
-- Ocultar valores é exclusivamente uma regra de apresentação; não alterar cálculos, dados financeiros, saldos nem respostas financeiras do backend.
-- Integrar a preferência persistida com o mecanismo de armazenamento/estado de cor do MUI. Garantir que o modo inicial e a hidratação não produzam flash de tema incorreto; quando aplicável, alinhar `InitColorSchemeScript` e `ThemeProvider` com a mesma predefinição Automático.
+- Tailwind CSS 4 como estratégia de estilos e responsividade, conforme a fundação do Starter Kit.
+- shadcn/ui como base de componentes, com Radix UI para primitivas acessíveis.
+- Preservar e adaptar os componentes, layouts e páginas do Starter Kit quando compatíveis com os requisitos do Orbe.
+- Manter uma única identidade visual Orbe nos modos Claro, Escuro e Automático. Os tokens e variantes devem utilizar as convenções do Starter Kit (CSS variables, Tailwind e componentes shadcn/ui), sem criar biblioteca visual concorrente.
+- A preferência de aparência persiste por utilizador no backend e sincroniza entre sessões/dispositivos; o estado do browser pode apoiar a aplicação imediata, mas não é a fonte de verdade da preferência autenticada.
+- A visibilidade global dos valores persiste por utilizador; os valores começam visíveis e o controlo continua exclusivo do Dashboard. Ocultar valores é regra de apresentação e não altera dados ou cálculos financeiros.
+- Garantir que o modo inicial e a hidratação não produzem flash de tema incorreto; alinhar a inicialização do tema, CSS variables e preferência do sistema.
 - A paleta escura deve ser desenhada como esquema próprio, preservando hierarquia, cor da marca e semântica de estados; verificar contraste e legibilidade, sem inverter cores mecanicamente.
 - Não introduzir React Router, Redux ou Zustand sem necessidade arquitetural demonstrável.
-- Não criar design system independente; definir tema MUI e componentes de domínio estritamente necessários.
+- Não criar um design system independente nem uma camada que replique shadcn/ui; criar componentes de domínio apenas quando houver responsabilidade identificável e repetição real.
 
-### Regras de utilização do MUI 9
+### Regras de utilização do frontend do Starter Kit
 
-Aplicar as APIs documentadas para a versão 9, sem criar uma camada própria que replique a biblioteca.
-
-- **Tema como fonte visual comum:** cores semânticas, tipografia, espaçamento, breakpoints, superfícies e estados devem partir do tema. Usar os dois color schemes já definidos para Claro/Escuro; não espalhar valores visuais arbitrários pelos componentes.
-- **Estilo local:** usar `sx` para ajustes pontuais e responsivos de uma instância. É a opção normal para composição de página e pequenos ajustes; os valores responsivos devem recorrer aos breakpoints do tema.
-- **Padrão reutilizado:** quando uma personalização MUI se repetir com significado e contexto próprios, extrair um componente React ou usar `styled()` para uma variante visual reutilizável. Não criar wrappers para cada componente MUI nem abstrações sem repetição real.
-- **Personalização global:** usar `theme.components` (`defaultProps`, `styleOverrides` e `variants`) apenas quando a regra deve valer para todas as ocorrências daquele componente. Evitar CSS global como mecanismo normal de personalização.
-- **Slots e APIs atuais:** preferir `slots`/`slotProps` e as APIs públicas da versão 9. Não depender de classes internas geradas ou APIs removidas/depreciadas.
-- **Layout responsivo:** privilegiar CSS e os valores responsivos de `sx` para mudanças de disposição. Usar `useMediaQuery` apenas quando a lógica ou a estrutura React realmente precisar de mudar; não para alternar margens, larguras ou alinhamentos.
-- **Componentes de domínio:** compor componentes MUI existentes para expressar conceitos do Orbe. Criar componentes próprios apenas quando encapsularem uma responsabilidade ou interação de domínio identificável; não reconstruir componentes básicos que o MUI já fornece.
-- **TypeScript:** manter tipagem explícita nas props dos componentes próprios e usar module augmentation apenas quando forem acrescentados tokens ou variantes reais ao tema. Evitar alargar tipos do tema para conveniência local.
-
-A versão 9 removeu antigas system props de layout em componentes como `Box`, `Stack`, `Grid` e `Typography`; usar `sx` em vez dessas props. Antes de escolher APIs de componentes, consultar a documentação MUI v9 e não exemplos antigos de versões anteriores.
+- **Tailwind como mecanismo de composição:** utilizar classes utilitárias existentes para layout, espaçamento, tipografia, cores e breakpoints. Manter consistência através das variáveis CSS e configuração já adotadas no Starter Kit.
+- **shadcn/ui como base, não como limite visual:** reutilizar componentes existentes e adaptar variantes/estrutura quando necessário para reproduzir a interface aprovada. Não preservar automaticamente estilos ou composições genéricos que conflitem com `03 — Interface`.
+- **Radix UI:** aproveitar as primitivas de acessibilidade, foco, teclado e interação incorporadas pelos componentes existentes. Não adicionar uma segunda implementação para o mesmo comportamento sem necessidade comprovada.
+- **Componentes próprios:** compor componentes existentes e criar componentes React específicos quando encapsularem responsabilidade ou interação do Orbe. Não criar wrappers que apenas renomeiem um componente sem acrescentar comportamento ou semântica.
+- **Responsividade:** começar pela disposição mobile aprovada e adaptar para tablet. Utilizar breakpoints e classes responsivas do Tailwind; não usar lógica React para diferenças de layout que CSS consegue resolver. Desktop continua dependente de desenho próprio numa etapa posterior.
+- **Tema e estilos:** manter cores, tipografia, superfícies e estados coerentes através das variáveis CSS e tokens do Starter Kit. Evitar valores arbitrários repetidos e estilos concorrentes.
+- **TypeScript:** manter tipagem explícita nas props dos componentes próprios e evitar abstrações genéricas sem necessidade funcional.
 
 Referências oficiais:
-- [Material UI v9 — Upgrade guide](https://mui.com/material-ui/migration/upgrade-to-v9/)
-- [Theming](https://mui.com/material-ui/customization/theming/)
-- [How to customize](https://mui.com/material-ui/customization/how-to-customize/)
-- [MUI System — Usage e sx](https://mui.com/system/getting-started/usage/)
-- [styled()](https://mui.com/system/styled/)
+- [Laravel React Starter Kit](https://laravel.com/starter-kits)
+- [Tailwind CSS 4](https://tailwindcss.com/docs)
+- [shadcn/ui](https://ui.shadcn.com/docs)
+- [Radix UI](https://www.radix-ui.com/primitives/docs/overview/introduction)
 
 ### Composição e reutilização de componentes React
 
@@ -117,13 +109,13 @@ A interface deve ser construída por composição de componentes reutilizáveis.
 
 - **Reutilizar por defeito o que é realmente comum:** partilhar campos, secções, estruturas de apresentação, ações e comportamentos quando mantêm o mesmo significado e contrato de interação. Evitar duplicar marcação, estado e tratamento de erros equivalentes em páginas ou formulários diferentes.
 - **Compor em vez de criar um formulário universal:** construir formulários específicos de cada caso de uso a partir de componentes e secções comuns. Não criar um único formulário que conheça todos os tipos de operação nem enchê-lo de condições por tipo, estado ou módulo.
-- **Partilhar estruturas de formulário quando os campos e o comportamento coincidem:** por exemplo, receita e despesa comum podem reutilizar a mesma estrutura e os mesmos campos comuns, mantendo as diferenças funcionais explicitamente configuradas. Operações com estrutura própria, como transferência ou despesa de cartão, mantêm os seus formulários específicos, reutilizando os elementos comuns aplicáveis.
-- **Criação e edição:** quando representam o mesmo caso de uso e têm a mesma estrutura, a edição deve reutilizar o formulário de criação preenchido com os dados existentes, respeitando as diferenças de estado e as restrições documentadas para a operação. Não duplicar um formulário apenas para separar criação de edição.
-- **Reutilizar campos com responsabilidade real:** seletores de conta/categoria, montantes, datas e outros elementos podem ser componentes partilhados quando encapsulam comportamento, acessibilidade, apresentação ou integração recorrente. Não criar wrappers que apenas renomeiem um componente MUI sem acrescentar valor.
-- **Manter o formulário responsável pelo estado de edição:** os componentes de campo recebem valores e callbacks; a composição superior coordena os dados do formulário e a submissão. Elevar estado apenas quando mais do que um componente precisa de o coordenar. Não duplicar o mesmo valor em estados diferentes.
+- **Partilhar estruturas de formulário quando os campos e o comportamento coincidem:** por exemplo, receita e despesa comum podem reutilizar a mesma estrutura e os mesmos campos comuns, mantendo as diferenças funcionais explicitamente configuradas. Operações com estrutura própria, como transferência ou despesa de cartão, mantêm os seus formulários específicos, reutilizando elementos comuns aplicáveis.
+- **Criação e edição:** quando representam o mesmo caso de uso e têm a mesma estrutura, a edição deve reutilizar o formulário de criação preenchido com os dados existentes, respeitando diferenças de estado e restrições documentadas. Não duplicar um formulário apenas para separar criação de edição.
+- **Reutilizar campos com responsabilidade real:** seletores de conta/categoria, montantes, datas e outros elementos podem ser componentes partilhados quando encapsulam comportamento, acessibilidade, apresentação ou integração recorrente. Não criar wrappers que apenas renomeiem um componente existente sem acrescentar valor.
+- **Manter o formulário responsável pelo estado de edição:** os componentes de campo recebem valores e callbacks; a composição superior coordena dados do formulário e submissão. Elevar estado apenas quando mais do que um componente precisa de o coordenar. Não duplicar o mesmo valor em estados diferentes.
 - **Separar apresentação e operação:** componentes visuais não calculam nem impõem regras financeiras. A preparação do payload/comando pertence à fronteira de submissão; validações e invariantes financeiras continuam no backend.
 - **Extrair componentes com base em repetição e coesão:** considerar repetição real, estabilidade do significado e responsabilidade identificável. Não antecipar um catálogo completo de componentes nem criar abstrações preventivas.
-- **Preservar a experiência aprovada:** reutilização técnica não autoriza alterar hierarquia, navegação, campos, rótulos, superfícies ou comportamento visual definidos em `03 — Interface`. A referência Mobills documentada orienta os padrões visuais já aprovados; não deve ser substituída por uma convenção genérica do MUI.
+- **Preservar a experiência aprovada:** reutilização técnica não autoriza alterar hierarquia, navegação, campos, rótulos, superfícies ou comportamento visual definidos em `03 — Interface`.
 
 A reutilização deve ser avaliada entre módulos e dentro de cada módulo. A semelhança visual, isoladamente, não torna dois componentes semanticamente equivalentes; inversamente, componentes com o mesmo significado e comportamento não devem ser duplicados apenas por aparecerem em páginas diferentes.
 
@@ -133,181 +125,35 @@ Referências oficiais:
 - [React — Sharing State Between Components](https://react.dev/learn/sharing-state-between-components)
 - [React — Choosing the State Structure](https://react.dev/learn/choosing-the-state-structure)
 - [React — Reusing Logic with Custom Hooks](https://react.dev/learn/reusing-logic-with-custom-hooks)
-- [MUI — Composition](https://mui.com/material-ui/guides/composition/)
-- [MUI — How to Customize](https://mui.com/material-ui/customization/how-to-customize/)
+- [shadcn/ui](https://ui.shadcn.com/docs)
+- [Radix UI — Primitives](https://www.radix-ui.com/primitives/docs/overview/introduction)
+
 ### Orientações técnicas para formulários
 
 - Cada formulário representa um caso de uso concreto; não criar um formulário universal que conheça todos os tipos de operação.
-- Usar os elementos semânticos HTML de formulário (`form`, `label`, `input`, `button`) e associar cada campo ao respetivo rótulo, ajuda e mensagem de erro. Os erros devem ser apresentados junto ao campo e também comunicados de forma acessível.
-- Usar `TextField` como campo de texto padrão quando adequado. Aproveitar `FormControl`, `InputLabel`, `FormHelperText` e os slots públicos quando for necessária composição mais específica.
-- Escolher `Select` para listas curtas e estáveis. Usar `Autocomplete` quando a lista for longa, pesquisável ou carregada de forma assíncrona. Não substituir todos os seletores por Autocomplete sem necessidade.
-- Em `Autocomplete`, tratar separadamente o valor selecionado (`value`) e o texto de pesquisa (`inputValue`). Manter estável a referência das opções selecionadas e controlar carregamento, erro e ausência de resultados em pesquisas remotas.
+- Usar elementos semânticos HTML (`form`, `label`, `input`, `button`) e associar cada campo ao rótulo, ajuda e mensagem de erro. Os erros devem ser apresentados junto ao campo e comunicados de forma acessível.
+- Reutilizar os campos e componentes de formulário disponíveis no Starter Kit quando forem adequados; adaptar composição e variantes sem duplicar controlos equivalentes.
+- Escolher componentes de seleção de acordo com volume e comportamento da lista. Listas longas devem permitir pesquisa e tratar carregamento, erro e ausência de resultados.
 - Manter no formulário apenas o estado necessário à edição. Não duplicar o mesmo valor em estado local e no gestor do formulário. Ao receber dados iniciais ou mudar de registo, definir explicitamente quando reinicializar o formulário para não apagar alterações do utilizador.
-- A validação no cliente serve para feedback imediato e prevenção de submissões inválidas; o backend continua a validar obrigatoriamente todos os dados e a aplicar as regras financeiras. Mensagens do backend devem ser associadas aos campos quando possível, sem depender de validação exclusivamente no browser.
-- Separar os valores editáveis do formulário do payload/comando de transporte. Normalizar datas, montantes, identificadores e valores opcionais na fronteira de submissão; não colocar regras financeiras no componente visual.
-- Durante a submissão, impedir duplicações acidentais, indicar estado de processamento e preservar os dados introduzidos quando ocorrer um erro recuperável. Só fechar o diálogo/navegar após confirmação de sucesso.
-- Em formulários dentro de diálogos, manter a submissão ligada ao evento submit do formulário, permitir teclado e leitores de ecrã, e tratar explicitamente o fecho com alterações não guardadas quando aplicável.
-- Para formulários longos ou com vários campos controlados, avaliar React Hook Form. A documentação demonstra integração com componentes controlados através de `Controller`/`useController` e validação por schema através de resolvers. A escolha de biblioteca e validador deve ser confirmada na preparação da fundação, após verificar compatibilidade de versões e evitar dependências redundantes; não introduzir Formik ou outra biblioteca em paralelo.
-- Não adotar automaticamente MUI X Date Pickers, máscaras ou bibliotecas de campos especializados. Confirmar primeiro os requisitos reais de datas, acessibilidade, localização e interação e verificar se a dependência adicional é necessária.
-
-Referências:
-- [MUI — Text Field](https://mui.com/material-ui/react-text-field/)
-- [MUI — Select](https://mui.com/material-ui/react-select/)
-- [MUI — Autocomplete](https://mui.com/material-ui/react-autocomplete/)
-- [MUI — Dialog e formulários](https://mui.com/material-ui/react-dialog/)
-- [React Hook Form — integração com componentes controlados](https://react-hook-form.com/get-started)
-- [React Hook Form — resolvers e validação por schema](https://react-hook-form.com/docs/useform)
+- A validação no cliente serve para feedback imediato; o backend continua a validar obrigatoriamente todos os dados e a aplicar regras financeiras. Mensagens do backend devem ser associadas aos campos quando possível.
+- Separar valores editáveis do payload/comando de transporte. Normalizar datas, montantes, identificadores e valores opcionais na fronteira de submissão; não colocar regras financeiras no componente visual.
+- Durante a submissão, impedir duplicações acidentais, indicar processamento e preservar os dados introduzidos quando ocorrer erro recuperável. Só fechar o diálogo/navegar após confirmação de sucesso.
+- Em formulários dentro de diálogos, ligar a submissão ao evento submit do formulário, permitir teclado e leitores de ecrã, e tratar explicitamente o fecho com alterações não guardadas quando aplicável.
+- Para formulários longos ou com vários campos controlados, avaliar React Hook Form. A escolha de biblioteca e validador deve ser confirmada na preparação da fundação, após verificar compatibilidade e evitar dependências redundantes; não introduzir bibliotecas em paralelo sem necessidade.
 
 ### Orientações técnicas para diálogos, drawers e folhas inferiores
 
-O MUI disponibiliza `Dialog`, `Drawer` e `Snackbar`; não existe necessidade de introduzir uma biblioteca adicional apenas para reproduzir estes padrões. A escolha deve decorrer da função da interação, não apenas da semelhança visual.
+Utilizar os componentes e primitivas de diálogo/superfície já fornecidos pelo Starter Kit e Radix UI quando cobrirem o comportamento necessário. Não introduzir outra biblioteca apenas para reproduzir padrões já disponíveis.
 
-- **Dialog:** usar para tarefas focadas que exigem atenção e bloqueiam temporariamente a página, como confirmações de ações financeiras ou seleções de data em formato de diálogo. Também pode alojar formulários quando esse padrão estiver previsto em `03 — Interface`; utilizar a composição `DialogTitle`, `DialogContent` e `DialogActions` e definir largura e rolagem adequadas ao conteúdo. Para conteúdo extenso, decidir explicitamente se a rolagem pertence ao painel (`scroll="paper"`) ou ao documento (`scroll="body"`).
-- **Formulários em mobile:** respeitar a decisão visual de `03 — Interface`. Quando estiverem definidos como páginas completas, não os converter em Dialog ou Bottom Sheet por conveniência técnica. O comportamento responsivo deve preservar o padrão aprovado; não generalizar uma única superfície a todos os formulários.
-- **Drawer inferior (bottom sheet):** o `Drawer` com `anchor="bottom"` pode servir de base MUI para seletores compactos e contextuais, como a escolha de conta ou categoria observada nas referências Mobills. Deve ser tratado como padrão de superfície inferior, não como navegação principal. Definir altura máxima, rolagem interna, cabeçalho identificável e ação de fecho; garantir que o conteúdo não fica tapado pelo teclado ou pelas áreas seguras do dispositivo.
-- **Drawer lateral:** reservar para navegação ou conteúdo suplementar que beneficie de uma superfície lateral. Não o escolher apenas por ser um componente disponível.
-- **SwipeableDrawer:** não adotar por defeito. A documentação MUI assinala custo adicional e possíveis limitações de desempenho em dispositivos móveis menos potentes; só considerar gesto de arrasto quando melhorar comprovadamente a interação e depois de testar em dispositivos reais.
-- **Snackbar:** usar para feedback breve e não crítico, por exemplo uma confirmação de sucesso após uma operação concluída. Não substituir por Snackbar uma confirmação que exige decisão, nem usar a mensagem transitória como único meio de comunicar um erro importante. O feedback de sucesso não substitui a atualização dos dados apresentados.
-- **Confirmações financeiras:** antes de executar uma ação com impacto financeiro relevante ou difícil de reverter, apresentar contexto suficiente e uma ação explícita de confirmação. A confirmação deve descrever o que será efetivado; cancelar não pode produzir efeitos. Não usar uma notificação de sucesso como confirmação prévia.
-- **Fecho e estado:** controlar a abertura a partir do contexto responsável pelo fluxo. Tratar explicitamente fecho por botão, Escape e interação com o backdrop, de acordo com o risco da ação e com a consistência dos dados. Se existirem alterações não guardadas, não as descartar silenciosamente.
-- **Acessibilidade:** cada superfície modal deve ter título acessível, foco inicial adequado, foco contido enquanto aberta e devolução do foco ao elemento que a abriu (ou a um destino lógico após a conclusão). Disponibilizar uma ação visível para fechar/cancelar. Não marcar como modal uma superfície que permita interação real com o conteúdo de fundo.
-- **Empilhamento:** evitar diálogos sobre diálogos e múltiplas superfícies modais simultâneas. Quando um seletor for aberto a partir de um formulário, definir um único fluxo de foco e retorno; não criar uma pilha de modais sem necessidade.
-- **Rolagem e viewport:** impedir a rolagem acidental da página de fundo enquanto a superfície modal está aberta. Testar conteúdo longo, teclado virtual, orientação do dispositivo e alturas reduzidas; a rolagem deve ocorrer na região prevista, sem esconder os botões principais.
-- **Responsividade:** preferir CSS e breakpoints do tema. Usar `useMediaQuery` apenas quando for necessário alterar o tipo de superfície ou o comportamento React, não apenas a dimensão/estilo.
-
-Aplicação inicial aos padrões observados da Principal:
-- seleção de conta e seleção de categoria: drawer inferior compacto, com pesquisa quando a lista o justificar;
-- edição de despesa: Dialog, com apresentação de ecrã inteiro em mobile apenas se a densidade do formulário o exigir;
-- seletor de data: Dialog adequado ao calendário, com ações explícitas de cancelar e confirmar;
-- confirmação de pagamento: Dialog de confirmação antes da operação; após sucesso, feedback breve (por exemplo Snackbar) e atualização do estado da página;
-- menu central de criação aprovado: manter o padrão visual e comportamento definidos em 03; não o substituir por um Drawer convencional.
-
-Referências oficiais:
-- [MUI — Dialog](https://mui.com/material-ui/react-dialog/)
-- [MUI — Drawer](https://mui.com/material-ui/react-drawer/)
-- [MUI — Modal e gestão de foco](https://mui.com/material-ui/react-modal/)
-- [MUI — Snackbar](https://mui.com/material-ui/react-snackbar/)
-- [MUI — Responsive useMediaQuery](https://mui.com/material-ui/react-use-media-query/)
-- [W3C — WAI-ARIA Dialog (Modal) Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
-
-## Reaproveitamento aprovado da auditoria do Orbe anterior
-
-O utilizador aprovou o reaproveitamento dos seguintes padrões técnicos do repositório `lc-curto/Orbe`, sem copiar automaticamente entidades, endpoints ou comportamentos funcionais:
-
-- MySQL 8.4 LTS com InnoDB como base transacional.
-- Montantes finais em `DECIMAL(19,2)`, aritmética decimal exata, Brick Math e arredondamento HALF UP / HALF AWAY FROM ZERO uma única vez antes da persistência. Até quatro casas decimais são exclusivamente intermédias; `float`/`double` são proibidos.
-- Transações atómicas para operações financeiras multi-registo e bloqueios coerentes para validar limites sob concorrência.
-- Idempotência para comandos financeiros suscetíveis de repetição.
-- Isolamento por utilizador validado no backend em todas as consultas e mutações.
-- Separação entre compromissos/operações, liquidações efetivas e efeitos de conta derivados.
-- Saldos e projeções derivados dos factos de origem; read models reconstruíveis e reconciliáveis.
-
-A auditoria histórica e a matriz de compatibilidade estão preservadas em [Referência de compatibilidade Orbe anterior e Mobills](referencias/compatibilidade-orbe-mobills.md). Essa referência não prevalece sobre as decisões V2 registadas em 01–08.
-
-A política de timezone da V2 está aprovada e especificada na secção seguinte. A antiga ausência dessa preferência no Orbe anterior é apenas contexto histórico, não uma pendência V2.
-
-Versões consultadas:
-- [Laravel 13 — requisitos e versões de PHP](https://laravel.com/php/docs/13.x/releases)
-- [PHP — atualização de segurança 8.5.14, publicada em 17/12/2026](https://www.php.net/news/2026-12-17-1/php-8-2-37-php-8-3-38-php-8-4-29-php-8-5-14-and-php-8-6-1-released)
-
-## Timezone e datas civis
-- No primeiro acesso, detetar o timezone IANA do dispositivo/navegador e persistir o resultado no perfil do utilizador. Se a deteção não estiver disponível ou devolver um identificador inválido, usar um fallback técnico explícito e solicitar/permitir a escolha em Preferências; não inferir a localização geográfica.
-- Expor em Mais → Configurações → Preferências o timezone atual e uma seleção manual pesquisável baseada na lista IANA suportada pelo runtime. Disponibilizar a ação explícita para detetar novamente o timezone do dispositivo.
-- O timezone é uma preferência por utilizador, sincronizada entre sessões e dispositivos. Uma mudança de dispositivo, rede ou localização não altera a preferência persistida automaticamente.
-- A seleção manual substitui o valor anterior e passa a ser a referência para datas civis, limites de 'hoje', vencimentos e agrupamentos diários da Rota Financeira.
-- Guardar timestamps técnicos em UTC. Datas financeiras que representam dias civis (`YYYY-MM-DD`) permanecem datas sem conversão de instante; ao apresentar timestamps, converter usando o timezone persistido do utilizador.
-- Alterar o timezone não reescreve timestamps, datas civis, pagamentos, vencimentos ou histórico já persistidos. Afeta apenas a interpretação/apresentação futura dos instantes e os cálculos de calendário que dependem do timezone, com regras explícitas para evitar deslocar obrigações históricas.
-- Validar o timezone no backend contra identificadores IANA suportados; não aceitar offsets arbitrários nem valores enviados pelo cliente sem validação.
-
-
-## Dados financeiros
-
-- Todos os montantes financeiros definitivos são persistidos como `DECIMAL(19,2)`. O backend usa aritmética decimal exata; `float`/`double` e conversões para números binários JavaScript são proibidos no cálculo financeiro.
-- Cálculos intermediários podem usar até quatro casas decimais quando necessário. Essas casas adicionais nunca são persistidas como montante definitivo nem expostas na interface ou na API.
-- Política canónica de conversão para cêntimos: **HALF UP / HALF AWAY FROM ZERO**. Em caso de empate exato na metade do cêntimo, arredondar afastando o valor de zero, tanto para montantes positivos como negativos.
-- O arredondamento ocorre uma única vez, na fronteira em que o cálculo se transforma num montante financeiro definitivo. Não arredondar em cada etapa de uma fórmula. Para evitar duplo arredondamento, não reduzir prematuramente uma expressão intermédia a quatro casas quando isso puder alterar o cêntimo final.
-- Para divisões periódicas e distribuição de valores por prestações, usar cálculo em cêntimos inteiros ou quociente e resto, em vez de arredondar cada quociente isoladamente. A soma das prestações deve ser exatamente igual ao saldo distribuído; a diferença residual fica na última prestação, conforme a regra funcional aprovada.
-- O backend deve normalizar explicitamente o valor para duas casas antes de persistir. O arredondamento automático do MySQL é uma salvaguarda do tipo de coluna, não substitui a regra de domínio.
-- **Biblioteca decimal escolhida: Brick Math (`brick/math`)**, usando `BigDecimal` e `RoundingMode::HalfUp` para os cálculos financeiros. A biblioteca requer PHP 8.2 ou superior, portanto é compatível com Laravel 13 (PHP 8.3 ou superior). Opera com aritmética de precisão arbitrária e tem fallback em PHP puro; GMP ou BCMath podem acelerar os cálculos quando instalados, mas não são requisitos obrigatórios. Isto evita depender de `bcround()`, disponível apenas a partir do PHP 8.4, e mantém o mesmo comportamento em todos os ambientes suportados. Fixar a versão resolvida no `composer.lock` e atualizar dentro das versões estáveis suportadas. Não usar `round()` sobre `float` para valores financeiros. <https://github.com/brick/math> <https://laravel.com/php/docs/13.x/releases> <https://www.php.net/bcround>
-- Critérios mínimos de teste: fronteira imediatamente abaixo, exatamente no empate e imediatamente acima do meio cêntimo, para valores positivos e negativos; percentagens e descontos; distribuição de `100,00` por três prestações (`33,33`, `33,33`, `33,34`); soma exata de parcelas; pagamentos parciais, créditos e estornos; e confirmação de que nenhum valor com quatro casas chega à API ou à interface.
-
-
-## Organização modular e responsabilidades
-
-## Princípio central: módulos coesos, não ficheiros centrais
-
-Cada módulo deve representar uma área de domínio com regras e dados relacionados. Dentro dele, separar comandos, consultas, políticas, persistência e apresentação conforme a necessidade real.
-
-Não criar:
-- um `FinancialService`, `TransactionService`, `OrbeService` ou controller que concentre operações de vários domínios;
-- um repositório genérico que esconda consultas e regras diferentes;
-- um ficheiro de rotas, DTOs, enums, helpers ou hooks que se torne depósito de conceitos sem relação;
-- uma camada de abstração apenas para antecipar uma aplicação mobile futura;
-- dependências circulares entre módulos.
-
-A granularidade deve ser suficiente para localizar uma regra e testar a sua responsabilidade, sem transformar cada método ou entidade num módulo isolado.
-
-## Módulos de domínio propostos
-
-| Módulo | Responsabilidade exclusiva | Não deve assumir |
-|---|---|---|
-| Identity & Preferences | Identidade, autenticação, perfil e preferências do utilizador | Regras de movimentos ou cálculos financeiros |
-| Accounts | Contas financeiras, ciclo de vida e saldo de abertura | Criar receitas/despesas para ajustar saldo |
-| Categories | Categorias independentes, natureza e ciclo de vida | Alterar montantes ou efeitos financeiros |
-| Operations | Compromissos de despesas/receitas e respetivo saldo por liquidar | Registar efeitos de conta sem uma liquidação |
-| Settlements | Liquidações parciais/múltiplas de operações comuns e prestações fora do cartão, com correções próprias | Gerir pagamentos de faturas de cartão |
-| Transfers | Transferências efetivas, atómicas, entre contas | Ser tratadas como receita/despesa ou planeamento futuro |
-| Recurrences | Séries e geração idempotente de ocorrências | Executar pagamentos ou gerir saldos de conta |
-| Installments | Planos parcelados fora do cartão e reprogramação de prestações | Gerir prestações de compras de cartão |
-| Cards & Invoices | Cartões, compras, prestações de cartão, faturas, pagamentos, reversões, estornos e créditos | Registar compras de cartão como saída bancária direta |
-| Account Effects | Representação derivada dos efeitos efetivos nas contas | Ser fonte de verdade editável ou receber escrita do frontend |
-| Read Models | Consultas e projeções de leitura por área/página | Introduzir regras de negócio ou aceitar mutações |
-
-### Limites entre módulos
-
-1. **Operações, prestações e liquidações:** Operations é responsável pelos compromissos comuns; Installments é responsável pelo plano e pelas prestações; Settlements regista e corrige liquidações tanto de operações comuns como de prestações fora do cartão. Cada liquidação pertence a exatamente uma obrigação. A alteração do compromisso/plano não reescreve liquidações já realizadas.
-2. **Transferências:** Transfers é dono do comando e da integridade das duas pernas. Account Effects recebe a representação derivada das duas pernas na mesma transação.
-3. **Saldo de abertura:** Accounts é dono do registo de abertura e da sua correção. Account Effects reflete a alteração; não cria uma operação de receita/despesa.
-4. **Cartões:** Cards & Invoices é dono da dívida do cartão, pagamentos, alocações, reversões e créditos. Account Effects representa apenas a saída/entrada efetiva na conta bancária quando aplicável.
-5. **Recorrências e prestações:** Recurrences gera ocorrências; Operations ou Installments gerem os compromissos resultantes conforme a natureza. Recurrences não liquida nem movimenta contas.
-6. **Read Models:** consultam dados de origem e Account Effects; não são donos dos dados operacionais. Uma página pode compor dados de mais de um módulo através de uma consulta explícita, sem transferir a propriedade das regras.
-
-## Organização interna de cada módulo
-
-Adotar uma estrutura por responsabilidade, ajustada ao tamanho real do módulo:
-
-- **Domain:** conceitos, invariantes e políticas puras do domínio, sem dependência de HTTP, Inertia ou MUI.
-- **Application/Commands:** casos de uso que coordenam uma intenção explícita, transações e chamadas aos módulos necessários.
-- **Queries:** consultas de leitura específicas do módulo.
-- **Infrastructure/Persistence:** Eloquent, mapeamentos e detalhes MySQL.
-- **Http:** controllers, requests e recursos/serialização do contrato, sem lógica financeira.
-- **Tests:** testes da responsabilidade do módulo, próximos da implementação quando a estrutura permitir.
-
-Não é obrigatório criar todas estas pastas em todos os módulos. Criar uma pasta ou classe apenas quando existir uma responsabilidade concreta. Evitar classes de uma única linha sem valor de isolamento.
-
-## Controllers, serviços e ficheiros
-
-- Controllers Inertia/API devem ser finos: autorização de entrada, validação de transporte, invocação do caso de uso/consulta e resposta.
-- Um caso de uso representa uma intenção de negócio identificável, não um agrupamento arbitrário de métodos CRUD.
-- Uma classe de domínio deve ter uma razão clara para mudar.
-- Uma classe não deve coordenar simultaneamente vários agregados não relacionados, formatar respostas HTTP e calcular projeções.
-- Requests validam formato e regras de entrada; invariantes financeiras e de propriedade são novamente garantidos no backend no contexto adequado.
-- Resources/DTOs definem a fronteira de transporte; não devem tornar-se modelos de domínio.
-- Evitar ficheiros com múltiplas classes não relacionadas, enums globais para todos os módulos e helpers globais com regras de domínio.
-
-## Dependências permitidas
-
-- Os módulos podem depender de contratos públicos de outros módulos, nunca de detalhes internos de persistência.
-- A direção de dependência deve ser explícita e acíclica.
-- Account Effects pode consumir factos confirmados de Settlements, Transfers, Accounts e Cards & Invoices; esses módulos não podem depender de uma tabela de efeitos como fonte de verdade.
-- Read Models podem consultar projeções e fontes de origem através de queries/contratos de leitura; não podem chamar comandos para construir uma página.
-- O módulo de domínio não depende de Laravel HTTP, Inertia, React, MUI ou APIs do browser.
-- A camada React organiza páginas e componentes de interface; não replica invariantes nem aritmética financeira.
+- **Diálogo:** usar para tarefas focadas que exigem atenção e bloqueiam temporariamente a interação com o fundo. Garantir título, descrição, foco inicial, ciclo de foco, fecho por teclado quando permitido e retorno do foco ao acionador.
+- **Drawer/folha inferior:** usar apenas para seletores contextuais compactos quando a referência aprovada assim o exigir. Definir altura máxima, rolagem interna, cabeçalho identificável e ação de fecho; garantir que o conteúdo não fica tapado pelo teclado ou áreas seguras do dispositivo.
+- **Confirmação destrutiva:** identificar a operação e consequência com clareza; não substituir confirmações contextuais aprovadas por alertas genéricos.
+- **Estado de submissão:** impedir duplo envio, comunicar progresso e preservar valores em caso de erro.
 
 ## Frontend: responsabilidades sem monólitos de interface
 
 - Uma página corresponde à composição da experiência descrita em `03 — Interface`; não deve conter toda a lógica de dados, formulários, validações e componentes de todas as suas ações.
-- Separar componentes reutilizáveis de interface dos componentes específicos de domínio. Não criar um design system paralelo ao MUI.
+- Separar componentes reutilizáveis de interface dos componentes específicos de domínio. Não criar um design system paralelo ao Starter Kit.
 - Formulários devem separar estado/experiência de edição da serialização do comando enviado ao backend.
 - Hooks de consulta e mutação devem ser específicos do caso de uso ou do contexto; evitar um hook global que conheça todas as páginas.
 - Tipos de transporte não substituem regras de domínio no backend.
@@ -335,7 +181,7 @@ Se um ficheiro começar a concentrar responsabilidades distintas, dividir antes 
 - Não existem dependências circulares entre módulos.
 - A camada de efeitos não é editável nem fonte de verdade.
 - Os testes podem verificar regras de domínio sem iniciar a interface.
-- A futura aplicação nativa poderá consumir os contratos do backend sem obrigar a partilhar componentes React DOM/MUI.
+- A futura aplicação nativa poderá consumir os contratos do backend sem obrigar a partilhar componentes React DOM.
 
 ## Auditoria da fundação — baseline e verificação pós-scaffold
 
@@ -343,23 +189,23 @@ A direção arquitetural e o inventário de auditoria estão fechados. A verific
 
 ### Baseline oficial do Laravel React Starter Kit
 
-A documentação oficial Laravel 13 descreve o Starter Kit React com React 19, TypeScript, Inertia 3, Tailwind 4 e shadcn/ui. O Orbe preserva Laravel/React/Inertia/TypeScript/Vite, mas substitui shadcn/ui e Tailwind não necessários por MUI 9/Emotion.
+A documentação oficial Laravel 13 descreve o Starter Kit React com React 19, TypeScript, Inertia 3, Tailwind 4 e shadcn/ui. O Orbe preserva Laravel/React/Inertia/TypeScript/Vite e adota o frontend incluído no Starter Kit: Tailwind CSS 4, shadcn/ui e Radix UI.
 
 Os Starter Kits usam Fortify como backend headless de autenticação. Os fluxos base documentados incluem registo, login/logout, recuperação de palavra-passe e verificação de e-mail. A autenticação de dois fatores TOTP é suportada e configurada em config/fortify.php. No Orbe, a configuração pretendida exige confirmação TOTP antes da ativação (`confirm=true`) e confirmação da palavra-passe para ativar/desativar (`confirmPassword=true`), conforme as opções suportadas pelo Fortify. A V1 mantém 2FA voluntário. A configuração e as rotas reais ainda terão de ser verificadas após o scaffold.
 
-Fortify fornece backend, rotas e lógica; não entrega a experiência MUI do Orbe. A interface tem de cobrir configuração/QR, confirmação TOTP, desafio no login, apresentação/regeneração dos recovery codes e desativação. Não presumir que todos os ecrãs já existem.
+Fortify fornece backend, rotas e lógica; a experiência visual é construída com React e os componentes do Starter Kit. A interface tem de cobrir configuração/QR, confirmação TOTP, desafio no login, apresentação/regeneração dos recovery codes e desativação. Não presumir que todos os ecrãs já existem.
 
 Referências oficiais: [Laravel 13 — Starter Kits](https://laravel.com/php/docs/13.x/starter-kits) e [Laravel 13 — Fortify](https://laravel.com/php/docs/13.x/fortify). Fortify fornece backend e rotas; o Starter Kit inclui a interface inicial de autenticação, mas a presença/configuração de cada fluxo deve ser comprovada no código gerado. Estas fontes descrevem a capacidade do framework; não provam qual versão ou conjunto de rotas será gerado no repositório.
 
 ### Checklist obrigatório quando a fundação for criada
 
-1. **Fixar versões:** registar versões de PHP, Laravel, React, TypeScript, Inertia, MUI, Emotion, Vite, MySQL e bibliotecas auxiliares nos lockfiles/ambiente. Não instalar versões flutuantes em produção.
+1. **Fixar versões:** registar versões de PHP, Laravel, React, TypeScript, Inertia, Tailwind CSS, shadcn/ui, Radix UI, Vite, MySQL e bibliotecas auxiliares nos lockfiles/ambiente. Não instalar versões flutuantes em produção.
 2. **Inventariar rotas:** executar php artisan route:list --except-vendor e php artisan route:list -v; separar rotas web/Inertia, autenticação Fortify e API. Registar método, URI, nome, middleware e controller/action.
 3. **Auditar Fortify:** inspecionar config/fortify.php, providers, modelos/migrations de autenticação e middleware; verificar registo, login/logout, reset, verificação/reenvio de e-mail, password confirmation, 2FA enable/confirm/challenge/QR/recovery/disable, rate limiting, CSRF e sessão. Confirmar confirm=true e confirmPassword=true.
 4. **Auditar perfil/e-mail:** confirmar que a alteração do e-mail só substitui o endereço de acesso após verificação do novo endereço. Não aceitar automaticamente o fluxo genérico se não cumprir 02.
-5. **Adaptar frontend:** remover shadcn/ui e Tailwind não utilizados; substituir páginas/layouts por MUI; garantir que não permanecem bibliotecas concorrentes nem dois sistemas de tokens.
+5. **Adaptar frontend:** adaptar páginas/layouts com Tailwind, shadcn/ui e Radix UI; garantir que não são introduzidas bibliotecas visuais concorrentes.
 6. **Auditar CI:** executar os workflows gerados, registar comandos reais e adaptar lint, typecheck, testes e build à stack final.
-7. **Registar diferenças:** classificar cada função/rota ausente como configuração, reutilização ou interface MUI necessária. Não duplicar lógica Fortify nem inventar fluxos financeiros.
+7. **Registar diferenças:** classificar cada função/rota ausente como configuração, reutilização ou interface React necessária. Não duplicar lógica Fortify nem inventar fluxos financeiros.
 
 A ausência atual do código-fonte gerado é uma dependência de execução pós-scaffold, não uma decisão arquitetural em aberto e não impede o fecho documental da Fase 6.
 
@@ -453,7 +299,7 @@ O backend devolve a sequência diária calculada; o frontend não recompõe sald
 Notificações e lembretes estão descontinuados e excluídos do âmbito da V1. Não existe módulo de domínio, serviço de elegibilidade, agendamento, fila, canal, entrega ou integração Push nesta versão. A descontinuação não altera operações, vencimentos, estados, saldos ou regras de liquidação.
 
 ## Qualidade
-Testes devem cobrir saldos, pagamentos parciais/múltiplos, recebimentos parciais/múltiplos, edição de valores e vencimentos após liquidações, exclusão de compromissos com preservação dos movimentos efetivos, reconfiguração e exclusão de planos parcelados com prestações pagas/parcialmente pagas, liquidações antecipadas e em atraso, recomposição retroativa de dias e meses anteriores, faturas, parcelamentos, estornos, recorrências, alterações e contratos de dados. Aproveitar os workflows de CI do Starter Kit como ponto de partida, validando-os após a adaptação para MUI.
+Testes devem cobrir saldos, pagamentos parciais/múltiplos, recebimentos parciais/múltiplos, edição de valores e vencimentos após liquidações, exclusão de compromissos com preservação dos movimentos efetivos, reconfiguração e exclusão de planos parcelados com prestações pagas/parcialmente pagas, liquidações antecipadas e em atraso, recomposição retroativa de dias e meses anteriores, faturas, parcelamentos, estornos, recorrências, alterações e contratos de dados. Aproveitar os workflows de CI do Starter Kit como ponto de partida, validando-os após a adaptação da interface Orbe sobre o Starter Kit.
 
 ## Sequência técnica
 
@@ -461,7 +307,7 @@ Testes devem cobrir saldos, pagamentos parciais/múltiplos, recebimentos parciai
 2. **Gate de autorização:** não iniciar criação da fundação sem autorização expressa do utilizador. A conclusão da Fase 7 não constitui essa autorização.
 3. **Fundação:** após autorização, criar o projeto a partir do Laravel React Starter Kit oficial; fixar versões e lockfiles.
 4. **Auditoria pós-scaffold:** validar rotas reais, Fortify, autenticação, perfil/e-mail e workflows de CI conforme o checklist deste documento.
-5. **Adaptação visual:** substituir shadcn/ui/Tailwind por MUI 9/Emotion, preservando a fundação Laravel/React/Inertia.
+5. **Adaptação visual:** adaptar o frontend Tailwind/shadcn/ui/Radix do Starter Kit à interface Orbe, preservando a fundação Laravel/React/Inertia.
 6. **Prova técnica:** validar migrations/constraints em MySQL 8.4, contratos, testes e CI.
 7. **Implementação por áreas:** avançar incrementalmente com testes, sem protótipos paralelos e sem duplicar regras financeiras.
 
