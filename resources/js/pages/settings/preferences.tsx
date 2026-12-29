@@ -67,8 +67,12 @@ export default function Preferences({
                                         }
                                         required
                                     >
-                                        <SelectTrigger className="w-full">
-                                            <SelectValue placeholder="Choose a currency" />
+                                        <SelectTrigger
+                                        className="w-full"
+                                    >
+                                            <SelectValue
+                                            placeholder="Choose a currency"
+                                        />
                                         </SelectTrigger>
                                         <SelectContent>
                                             {currencies.map((code) => (
