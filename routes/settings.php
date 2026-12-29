@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Settings\EmailChangeController;
 use App\Http\Controllers\Settings\ProfileController;
 use App\Http\Controllers\Settings\SecurityController;
 use Illuminate\Auth\Middleware\RequirePassword;
@@ -10,7 +11,20 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('settings/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('settings/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::post('settings/email-change', [EmailChangeController::class, 'store'])
+        ->middleware([RequirePassword::class, 'throttle:3,60'])
+        ->name('email-change.store');
+    Route::delete('settings/email-change', [EmailChangeController::class, 'destroy'])
+        ->middleware('throttle:3,60')
+        ->name('email-change.destroy');
 });
+
+Route::get('email-change/{token}', [EmailChangeController::class, 'show'])
+    ->middleware('throttle:20,1')
+    ->name('email-change.confirm.show');
+Route::post('email-change/{token}/confirm', [EmailChangeController::class, 'confirm'])
+    ->middleware('throttle:5,60')
+    ->name('email-change.confirm');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('settings/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');

@@ -1,5 +1,4 @@
-import { Form, Head, usePage } from '@inertiajs/react';
-import { Link } from '@inertiajs/react';
+import { Form, Head, Link, usePage } from '@inertiajs/react';
 import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController';
 import DeleteUser from '@/components/delete-user';
 import Heading from '@/components/heading';
@@ -18,9 +17,11 @@ type PageProps = {
 export default function Profile({
     mustVerifyEmail,
     status,
+    pendingEmail,
 }: {
     mustVerifyEmail: boolean;
     status?: string;
+    pendingEmail?: string | null;
 }) {
     const { auth } = usePage<PageProps>().props;
 
@@ -34,7 +35,7 @@ export default function Profile({
                 <Heading
                     variant="small"
                     title="Profile"
-                    description="Update your name and email address"
+                    description="Update your name. Email changes require a separate confirmation process."
                 />
 
                 <Form
@@ -72,17 +73,19 @@ export default function Profile({
                                     id="email"
                                     type="email"
                                     className="mt-1 block w-full"
-                                    defaultValue={auth.user.email}
-                                    name="email"
-                                    required
+                                    value={auth.user.email}
+                                    readOnly
+                                    disabled
                                     autoComplete="username"
-                                    placeholder="Email address"
+                                    aria-describedby="email-change-note"
                                 />
-
-                                <InputError
-                                    className="mt-2"
-                                    message={errors.email}
-                                />
+                                <p
+                                    id="email-change-note"
+                                    className="text-sm text-muted-foreground"
+                                >
+                                    To change this address, request a
+                                    confirmation link sent to the new email.
+                                </p>
                             </div>
 
                             {mustVerifyEmail &&
@@ -121,6 +124,80 @@ export default function Profile({
                         </>
                     )}
                 </Form>
+
+                <section className="space-y-4 border-t pt-6">
+                    <div className="space-y-1">
+                        <h2 className="text-base font-medium">
+                            Change email address
+                        </h2>
+                        <p className="text-sm text-muted-foreground">
+                            Your current address remains active until you
+                            confirm the new one.
+                        </p>
+                    </div>
+                    <Form
+                        action="/settings/email-change"
+                        method="post"
+                        options={{ preserveScroll: true }}
+                        className="space-y-3"
+                    >
+                        {({ processing, errors }) => (
+                            <>
+                                <div className="grid gap-2">
+                                    <Label htmlFor="new-email">
+                                        New email address
+                                    </Label>
+                                    <Input
+                                        id="new-email"
+                                        name="email"
+                                        type="email"
+                                        required
+                                        autoComplete="email"
+                                        placeholder="name@example.com"
+                                    />
+                                    <InputError message={errors.email} />
+                                </div>
+                                <Button type="submit" disabled={processing}>
+                                    Send confirmation link
+                                </Button>
+                            </>
+                        )}
+                    </Form>
+                    {pendingEmail && (
+                        <div className="space-y-2 rounded-md border p-3">
+                            <p className="text-sm">
+                                Confirmation pending for{' '}
+                                <strong>{pendingEmail}</strong>.
+                            </p>
+                            <Form
+                                action="/settings/email-change"
+                                method="delete"
+                            >
+                                {({ processing }) => (
+                                    <Button
+                                        type="submit"
+                                        variant="outline"
+                                        size="sm"
+                                        disabled={processing}
+                                    >
+                                        Cancel request
+                                    </Button>
+                                )}
+                            </Form>
+                        </div>
+                    )}
+                    {status === 'email-change-requested' && (
+                        <p className="text-sm text-muted-foreground">
+                            If the address is available, a confirmation link has
+                            been sent.
+                        </p>
+                    )}
+                    {status === 'email-change-cancelled' && (
+                        <p className="text-sm text-muted-foreground">
+                            The pending email change was cancelled.
+                        </p>
+                    )}
+                </section>
             </div>
 
             <DeleteUser />
