@@ -27,7 +27,7 @@
 | `brand-500` | `#14B8A6` | Elementos gráficos e estados intermédios |
 | `brand-600` | `#0F766E` | Primária no tema claro |
 | `brand-700` | `#115E59` | Hover/pressed no tema claro |
-| `brand-300-dark` | `#5EEAD4` | Primária no tema escuro |
+| `brand-300-dark` | `#5EEAD4` | Primária no tema escuro |\n| `brand-400-dark` | `#2DD4BF` | Variante/estado hover no tema escuro |
 | `brand-900-dark` | `#042F2E` | Texto/ícone sobre primária no tema escuro |
 
 A proposta evita usar o mesmo teal como fundo e texto nos dois temas. No tema claro, o botão primário usa `#0F766E` com texto branco. No tema escuro, usa `#5EEAD4` com texto `#042F2E`.
