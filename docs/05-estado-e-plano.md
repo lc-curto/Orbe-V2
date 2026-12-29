@@ -70,18 +70,18 @@ A fundação Laravel/React foi auditada diretamente na `main`, incluindo rotas, 
 | Qualidade e build local | Checks e build aprovados |
 | Interface e domínio financeiro V1 | Não implementados |
 | Modelo/migrations/testes financeiros | Permanecem documentais; não identificados na árvore atual |
-| Validação MySQL 8.4 e CI remoto atual | Permanecem nas tarefas 0.4 e 0.5 |
+| Validação MySQL 8.4 e CI remoto atual | MySQL local 8.4.13 e jobs `ci`/`mysql-84` aprovados no commit `e952fc1`; validação registada na Sprint 0 |
 
 ### Riscos, limitações e ações posteriores
 
 1. **Rollback da migration de endereços:** o rollback técnico remove as tabelas novas, mas não restaura os dados ao formato anterior. A limitação deve ser considerada antes de qualquer rollback em ambiente com dados reais. Não executar rollback destrutivo nem alterar a migration nesta etapa.
 2. **Instalação frontend no CI:** avaliar a substituição de `npm install` por `npm ci`, preservando a compatibilidade com o setup atual e os lockfiles.
-3. **MySQL 8.4:** a execução local e a execução remota atual do job MySQL ainda precisam de confirmação específica na Sprint 0.
+3. **MySQL 8.4 e CI:** MySQL local 8.4.13 confirmado; no GitHub Actions, os jobs `ci` (SQLite) e `mysql-84` passaram no commit `e952fc124b0cccf8c494147e670eac3d8c9c9b2c`. O job MySQL também aprovou a verificação de backfill/rollback e `composer ci:check`.
 4. **Configuração de produção:** manter `APP_ENV=production`, `APP_DEBUG=false` e DevTools desativadas (`INERTIA_DEVTOOLS_ENABLED=false` ou variável omitida). Não configurar uma Gate se as DevTools permanecerem desativadas.
 5. **Pacote `fontaine`:** o build funciona sem ele; o aviso é não bloqueante. Não instalar sem avaliar a necessidade.
 6. **Âmbito:** esta auditoria não valida nem implementa o domínio financeiro V1, constraints financeiras, isolamento de dados financeiros, concorrência de operações financeiras ou PWA.
 
-A auditoria da fundação existente e das dependências fica concluída para a Tarefa 0.3. As verificações de MySQL 8.4, CI remoto e baseline integrada permanecem separadas nas tarefas 0.4 e 0.5.
+A auditoria da fundação existente e das dependências, a validação de MySQL 8.4 e a confirmação do CI/baseline ficam registadas como concluídas na Sprint 0. As limitações listadas permanecem como riscos técnicos a considerar nas fases de implementação, não como bloqueios para iniciar a Sprint 1.
 ## Decisões estruturais aprovadas
 - **Categorias — decisão mais recente (22/12/2026):** modelo plano, sem categorias principais e subcategorias. Duas áreas (Despesas e Receitas); cada categoria é independente e tem nome, ícone, tipo, natureza obrigatória (Fixa/Variável) e estado (Ativa/Arquivada). Classificação obrigatória em movimentos de despesa/receita; transferências sem categoria. Natureza deriva da categoria e a sua alteração atualiza a análise histórica sem alterar efeitos financeiros. Arquivadas não entram em novos movimentos e preservam histórico; pelo menos uma categoria ativa por área; exclusão apenas sem movimentos associados; reclassificação individual/em lote sem alteração financeira. Estrutura inicial: Alimentação (Variável), Supermercado (Variável), Restaurantes (Variável), Cafés (Variável), Habitação (Fixa), Renda (Fixa), Eletricidade (Variável), Água (Variável); Rendimentos (Fixa), Salário (Fixa), Comissões (Variável), Outras receitas (Variável), Presentes (Variável), Reembolsos (Variável). Esta decisão substitui integralmente o modelo hierárquico anterior.
 - Orbe V2 é uma aplicação de finanças pessoais.
