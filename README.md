@@ -8,7 +8,7 @@ A documentação oficial é a fonte de verdade do projeto. O código deve perman
 
 ## Estado atual do projeto
 
-**Fase atual: Sprint 0 — Regularização e baseline.**
+**Frente visual atual: Sprint 1A — Fundação Visual, tarefa 1A.1 (auditoria em revisão).** A Sprint 1 funcional continua em paralelo conforme as suas dependências.
 
 A fundação técnica Laravel + React + Inertia já está integrada na branch `main`. O trabalho atual consiste em auditar essa fundação, alinhar a documentação ao estado real do repositório e estabelecer uma baseline reproduzível antes de avançar para os módulos financeiros.
 
