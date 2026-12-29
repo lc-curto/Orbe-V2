@@ -249,7 +249,7 @@ A direção teal está aprovada, mas não constitui ainda um token implementado 
 1. **Privacidade de apresentação — alinhada:** o controlo é acionado no Dashboard e a ocultação aplica-se globalmente, conforme 01/03. A formulação histórica divergente no documento 05 foi corrigida na consolidação documental.
 2. **Idioma e persistência:** o contrato atual de preferências documenta aparência, moeda, fuso horário e visualização padrão; a seleção de idioma ainda não está formalizada no modelo. É necessário aprovar a inclusão de idioma nas preferências persistidas antes de qualquer alteração de schema.
 3. **Paleta:** a direção teal está aprovada; os tokens, valores concretos e contraste em temas claro/escuro devem ser apresentados através de amostras visuais antes da implementação.
-4. **Moedas suportadas:** o catálogo ISO 4217 e a política de moedas permitidas devem ser consolidados no onboarding/Preferências; não inferir uma lista apenas a partir da moeda inicial do utilizador.
+4. **Moedas suportadas:** `docs/03-interface.md` já define a política: moedas correntes ISO 4217, códigos alfabéticos de três letras, exclusões e catálogo interno versionado. A implementação ainda deve materializar e testar esse catálogo; não inferir uma lista apenas a partir da moeda inicial do utilizador.
 
 **Gate documental:** aprovado formalmente em 29/12/2026. As lacunas de detalhe identificadas permanecem como trabalho da etapa 1A.1/1A.2, conforme a sequência e os gates definidos; não reabrem as escolhas já aprovadas. A aprovação documental não autoriza alterações de código, migrations ou componentes.
 
