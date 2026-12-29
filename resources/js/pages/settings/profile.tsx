@@ -34,7 +34,7 @@ export default function Profile({
                 <Heading
                     variant="small"
                     title="Profile"
-                    description="Update your name and email address"
+                    description="Update your name. Email changes require a separate confirmation process."
                 />
 
                 <Form
@@ -72,17 +72,15 @@ export default function Profile({
                                     id="email"
                                     type="email"
                                     className="mt-1 block w-full"
-                                    defaultValue={auth.user.email}
-                                    name="email"
-                                    required
+                                    value={auth.user.email}
+                                    readOnly
+                                    disabled
                                     autoComplete="username"
-                                    placeholder="Email address"
+                                    aria-describedby="email-change-note"
                                 />
-
-                                <InputError
-                                    className="mt-2"
-                                    message={errors.email}
-                                />
+                                <p id="email-change-note" className="text-sm text-muted-foreground">
+                                    Email address changes are not available yet.
+                                </p>
                             </div>
 
                             {mustVerifyEmail &&
