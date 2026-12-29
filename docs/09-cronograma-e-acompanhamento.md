@@ -330,7 +330,7 @@ No início de cada sessão de desenvolvimento:
 6. Atualizar este documento e a documentação normativa afetada.
 7. Marcar [x] apenas após validação real e integração na `main`.
 
-**Trabalho atual:** Sprint 1A.3 — Implementar Layout Master responsivo. A Sprint 1A.2 recebeu aprovação visual e técnica do utilizador em 29/12/2026; permanece `[~]` apenas até integração na `main`, conforme a regra de fecho. A Sprint 1A.3 pode avançar na branch de trabalho, sem alterar a `main`. A Sprint 1 funcional mantém-se independente e prossegue conforme as suas dependências.
+**Trabalho atual:** Sprint 1A.4 — Biblioteca e catálogo de componentes. A Sprint 1A.2 recebeu aprovação visual e técnica; a Sprint 1A.3 recebeu aprovação visual do utilizador em 29/12/2026. Ambas permanecem `[~]` até integração na `main`, conforme a regra de fecho. A Sprint 1A.4 está autorizada e em implementação na branch de trabalho, sem alterar a `main`. A Sprint 1 funcional mantém-se independente e prossegue conforme as suas dependências.
 
 
 ### Registo de aprovação — Design System (29/12/2026)
@@ -340,3 +340,12 @@ No início de cada sessão de desenvolvimento:
 - [~] Sprint 1A.2 — especificação e implementação do Design System (proposta, validação visual e checks técnicos aprovados; integração na `main` pendente).
 
 **Limite de autorização:** a aprovação da proposta autoriza a implementação dos tokens aprovados. Não autoriza alterações de migrations, componentes, layouts ou integração na `main`.
+
+
+### Registo de aprovação — Sprint 1A.3 e 1A.4 (29/12/2026)
+
+- [x] Sprint 1A.3 — Layout Master responsivo: aprovação visual do utilizador após revisão das capturas mobile, tablet e desktop; integração na `main` pendente.
+- [x] Sprint 1A.4 — auditoria inicial e decisões de catálogo: aprovação formal do utilizador.
+- [~] Sprint 1A.4 — implementação da biblioteca: em curso na branch `docs/design-system-decisions-proposal`; checks locais e revisão visual ainda pendentes.
+
+Decisões aprovadas para 1A.4: Sheet/Drawer como padrão para formulários e ações contextuais mobile; Dialog para confirmações e diálogos compactos; Tabs incluído no catálogo base; FormField como composição comum de label, controlo, ajuda e erro.
