@@ -51,13 +51,21 @@ export default function CurrencyOnboarding({
                                     </SelectTrigger>
                                     <SelectContent>
                                         {currencies.map((code) => (
-                                            <SelectItem key={code} value={code}>
-                                                {formatCurrencyLabel(code, locale)}
+                                            <SelectItem
+                                                key={code}
+                                                value={code}
+                                            >
+                                                {formatCurrencyLabel(
+                                                    code,
+                                                    locale,
+                                                )}
                                             </SelectItem>
                                         ))}
                                     </SelectContent>
                                 </Select>
-                                <InputError message={errors.currency_code} />
+                                <InputError
+                                    message={errors.currency_code}
+                                />
                             </div>
 
                             <Button
