@@ -26,6 +26,15 @@ Seguir a referência de menu flutuante do Mobills, não um Bottom Sheet tradicio
 
 Ações aprovadas: Receita, Despesa cartão, Transferência e Despesa. Não acrescentar outras sem aprovação.
 
+Ao selecionar **Receita** ou **Despesa**, abrir o respetivo formulário comum. Nesse próprio formulário, disponibilizar a escolha entre lançamento único, recorrência ou parcelamento fora do cartão. Recorrência e parcelamento não são ações independentes do menu radial nem exigem um ponto de entrada separado na navegação.
+
+- **Receita:** formulário comum com configuração opcional de lançamento único, recorrência ou parcelamento.
+- **Despesa:** formulário comum com configuração opcional de lançamento único, recorrência ou parcelamento.
+- **Despesa cartão:** mantém o fluxo próprio de compra com cartão, incluindo compra à vista ou parcelada; não usar o parcelamento comum fora do cartão.
+- **Transferência:** mantém o formulário próprio, sem recorrência ou parcelamento.
+
+Esta integração é exclusivamente de experiência de utilização. Os módulos e regras de domínio de `Recurrences`, `Installments`, `Cards & Invoices` e `Transfers` permanecem separados.
+
 ## Área Transações: dois modos exclusivos
 Transações é uma única área com duas visualizações mutuamente exclusivas:
 - **Transações:** experiência operacional para consultar e gerir operações.
