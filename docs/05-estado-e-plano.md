@@ -272,4 +272,4 @@ A inspeção recursiva e visual de `docs/referencias/interface/` identificou **4
 
 Foram corrigidas nesta branch divergências documentais: estado da frente atual no README, catálogo de imagens de Categorias, direção cromática em 03 (teal aprovado; valores concretos por validar) e confirmação de Lucide em 10. A baseline de código foi apenas inspecionada; não foram alterados código, estilos, componentes, layouts ou migrations.
 
-**Estado:** auditoria executada e entrega em revisão. A Sprint 1A.1 só será concluída após aprovação explícita do utilizador. A Sprint 1A.2 permanece por iniciar.
+**Estado:** auditoria aprovada formalmente pelo utilizador em 29/12/2026. A Sprint 1A.1 fica concluída no âmbito documental; não houve implementação de código nem integração na `main`. A Sprint 1A.2 permanece por iniciar e depende de autorização explícita para avançar.
