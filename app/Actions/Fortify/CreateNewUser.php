@@ -21,7 +21,7 @@ class CreateNewUser implements CreatesNewUsers
     /** @param array<string, string> $input */
     public function create(array $input): User
     {
-        $input['email'] = EmailAddressNormalizer::normalize($input['email']);
+        $input['email'] = EmailAddressNormalizer::normalize($input['email'] ?? '');
 
         Validator::make($input, [
             ...$this->profileRules(),
