@@ -13,12 +13,19 @@ import { formatCurrencyLabel } from '@/lib/currencies';
 
 type PageProps = {
     currencies: string[];
+    locale: string;
     preferences: {
         currency_code: string | null;
     };
 };
 
-export default function Preferences({ currencies }: { currencies: string[] }) {
+export default function Preferences({
+    currencies,
+    locale,
+}: {
+    currencies: string[];
+    locale: string;
+}) {
     const { preferences } = usePage<PageProps>().props;
 
     return (
@@ -69,7 +76,7 @@ export default function Preferences({ currencies }: { currencies: string[] }) {
                                                     key={code}
                                                     value={code}
                                                 >
-                                                    {formatCurrencyLabel(code)}
+                                                    {formatCurrencyLabel(code, locale)}
                                                 </SelectItem>
                                             ))}
                                         </SelectContent>
