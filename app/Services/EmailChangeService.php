@@ -8,7 +8,6 @@ use App\Models\UserEmailAddress;
 use App\Notifications\ConfirmEmailChange;
 use App\Support\EmailAddressNormalizer;
 use Illuminate\Database\QueryException;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\ValidationException;
