@@ -1,5 +1,13 @@
 # 05 — Estado e plano
 
+## Decisões iniciais de Design System — 29/12/2026
+
+Foi recebida confirmação das escolhas iniciais de idioma (português/inglês), deteção automática de fuso horário, moeda configurável, formato de data DD/MM/YYYY, semana iniciada à segunda-feira, formatação numérica automática, tema do sistema, direção visual moderna, tipografia nativa do sistema, densidade equilibrada, WCAG 2.2 AA, feedback contextual, ocultação global de valores, animações discretas e adiamento da escolha da biblioteca de gráficos.
+
+**Estado:** consolidação documental proposta, ainda sujeita à aprovação final dos pontos em aberto identificados em `docs/10-design-system-e-fundacao-visual.md`. Não há autorização para implementação de código ou alterações ao schema.
+
+**Conflito identificado:** uma frase histórica neste documento descreve a ocultação de valores como exclusiva do Dashboard; `docs/03-interface.md` define controlo global para toda a aplicação. A regra global de 03 é a referência aprovada e a frase histórica deve ser corrigida para evitar interpretação divergente.
+
 ## Estado atual
 - **Fase 5 — Dashboard, Relatórios e Configurações: concluída no âmbito funcional da V1.** Dashboard/Principal, relatórios, navegação Mais, Preferências, Perfil, Segurança, aparência e visibilidade de valores estão especificados. Notificações foram posteriormente descontinuadas e excluídas da V1 por decisão explícita de 22/12/2026.
 - **Relatórios — especificação funcional concluída:** os três relatórios, métricas realizadas, categorias/natureza, drill-down e estados estão especificados. A evolução temporal de Despesas e Receitas é mensal. O período inicial predefinido é o mês civil atual; o utilizador pode alterar livremente o período de análise. Não permanece pendência funcional nesta área.
@@ -215,7 +223,7 @@ Estas exceções não impedem o fecho documental da Fase 7: são dependências d
 A revisão complementar formalizou as áreas que ainda precisavam de maior detalhe e aplicou a decisão posterior de descontinuação de Notificações.
 
 - **Perfil:** especificados os dados permitidos, acessos, edição do nome, estados de gravação/erro e confirmação obrigatória do novo e-mail antes de substituir o endereço principal.
-- **Preferências:** formalizados os quatro grupos aprovados — aparência, moeda principal, fuso horário e visualização padrão de Transações —, persistência por utilizador, confirmação do servidor e comportamento de erro. A ocultação de valores continua exclusiva do Dashboard.
+- **Preferências:** formalizados os quatro grupos aprovados — aparência, moeda principal, fuso horário e visualização padrão de Transações —, persistência por utilizador, confirmação do servidor e comportamento de erro. A ocultação de valores é global na aplicação, conforme a especificação aprovada em `docs/03-interface.md`; a referência histórica a exclusividade do Dashboard está superada.
 - **Segurança:** formalizados os fluxos de alteração/recuperação de palavra-passe, verificação de e-mail e 2FA opcional com Fortify, incluindo confirmação TOTP, códigos de recuperação e confirmação da palavra-passe. Não foram definidos endpoints próprios.
 - **Relatórios:** reforçados os três relatórios existentes, valores realizados, categorias planas, natureza Fixa/Variável, drill-down, preservação de contexto e estados vazios. A granularidade temporal das séries de Despesas/Receitas está definida como mensal. O período inicial predefinido está definido como o mês civil atual, por decisão de 22/12/2026.
 - **Notificações:** descontinuadas e removidas do escopo funcional, navegação, contratos, arquitetura de entrega e testes específicos da V1. Não há parâmetros de entrega pendentes.
