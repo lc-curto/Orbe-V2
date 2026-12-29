@@ -12,7 +12,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('settings/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('settings/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::post('settings/email-change', [EmailChangeController::class, 'store'])
-        ->middleware('throttle:3,60')
+        ->middleware([RequirePassword::class, 'throttle:3,60'])
         ->name('email-change.store');
     Route::delete('settings/email-change', [EmailChangeController::class, 'destroy'])
         ->middleware('throttle:3,60')
