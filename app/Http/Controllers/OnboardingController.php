@@ -18,6 +18,7 @@ class OnboardingController extends Controller
 
         return Inertia::render('onboarding/currency', [
             'currencies' => config('currencies.codes', []),
+            'locale' => str_replace('_', '-', app()->getLocale()),
         ]);
     }
 
