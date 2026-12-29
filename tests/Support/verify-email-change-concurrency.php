@@ -64,9 +64,6 @@ if (DB::getDriverName() !== 'mysql') {
     exit(0);
 }
 
-/**
- * @param array<int, array{action: string, user_id: int, email: string, token?: string}> $workers
- */
 $runConcurrent = static function (array $workers): void {
     $barrier = sys_get_temp_dir().'/orbe-email-change-'.bin2hex(random_bytes(8));
     $processes = [];
