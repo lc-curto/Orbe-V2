@@ -29,7 +29,7 @@ class EmailChangeService
         $token = Str::random(64);
 
         try {
-            DB::transaction(function () use ($user, $email, $token): void {
+            $shouldSend = DB::transaction(function () use ($user, $email, $token): bool {
                 $lockedUser = User::query()->lockForUpdate()->findOrFail($user->id);
 
                 $claimed = UserEmailAddress::query()
@@ -38,7 +38,7 @@ class EmailChangeService
                     ->exists();
 
                 if ($claimed) {
-                    return;
+                    return false;
                 }
 
                 EmailChangeConfirmation::query()
@@ -63,10 +63,12 @@ class EmailChangeService
                     'expires_at' => now()->addHours(24),
                 ]);
 
-                DB::afterCommit(function () use ($email, $token): void {
-                    Notification::route('mail', $email)->notify(new ConfirmEmailChange($token));
-                });
+                return true;
             });
+
+            if ($shouldSend) {
+                Notification::route('mail', $email)->notify(new ConfirmEmailChange($token));
+            }
         } catch (QueryException $exception) {
             $driverCode = $exception->errorInfo[1] ?? null;
 
@@ -74,7 +76,7 @@ class EmailChangeService
                 throw $exception;
             }
 
-            // A concurrent claim is treated as an unavailable address without
+            // A concurrent claim is treated as unavailable without
             // revealing whether another account owns it.
             return;
         }
