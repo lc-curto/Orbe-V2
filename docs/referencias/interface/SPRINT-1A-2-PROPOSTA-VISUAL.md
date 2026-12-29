@@ -1,10 +1,10 @@
 # Sprint 1A.2 — Proposta visual inicial do Design System
 
-**Estado:** proposta para revisão; não aprovada para implementação  
+**Estado:** aprovada pelo utilizador em 29/12/2026; tokens implementados em `resources/css/app.css`  
 **Data:** 29/12/2026  
 **Branch:** `docs/design-system-decisions-proposal`  
 **Âmbito desta entrega:** proposta de identidade cromática, tokens semânticos e fundação tipográfica/espacial.  
-**Limite:** os valores abaixo são candidatos fundamentados, não decisões finais. Não foram alterados CSS, componentes, layouts ou código da aplicação.
+**Aprovação:** os valores e a direção visual desta proposta foram aprovados pelo utilizador em 29/12/2026. A implementação inicial dos tokens foi realizada em `resources/css/app.css`, sem alterações a componentes ou layouts.
 
 ## 1. Princípios de desenho
 
@@ -157,6 +157,6 @@ Os nomes finais devem ser alinhados com os tokens shadcn/ui já existentes para 
 - [x] Contraste preliminar calculado para combinações-chave.
 - [x] Tipografia, espaçamento e raios propostos.
 - [x] Convenções de tokens e integração Tailwind/shadcn descritas.
-- [ ] Aprovação explícita do utilizador.
+- [x] Aprovação explícita do utilizador em 29/12/2026.
 
-**Gate:** esta proposta não autoriza por si só alterar `app.css`, componentes ou layouts. Após aprovação, implementar os tokens numa alteração isolada e validar no laboratório visual antes de avançar para 1A.3.
+**Gate:** proposta aprovada. Tokens semânticos implementados numa alteração isolada em `resources/css/app.css`. A validação visual no navegador e os checks técnicos permanecem pendentes; não avançar para 1A.3 até concluir e aprovar a etapa.
