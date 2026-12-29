@@ -1,6 +1,6 @@
 # 10 — Design System e fundação visual
 
-**Estado:** especificação de processo aprovada; decisões visuais detalhadas por validar  
+**Estado:** consolidação documental aprovada pelo utilizador em 29/12/2026; implementação ainda não autorizada  
 **Versão:** 1.0  
 **Âmbito:** V1 web do Orbe-V2  
 **Prioridade:** mobile-first; tablet como segundo alvo; desktop como adaptação coerente  
@@ -172,7 +172,7 @@ As especificações funcionais em 03 prevalecem sobre exemplos visuais genérico
 
 ## 10. Decisões iniciais de Design System — proposta consolidada de 29/12/2026
 
-**Estado:** escolhas iniciais e complementares confirmadas pelo utilizador; consolidação documental apresentada para aprovação final. Não autoriza implementação de código.  
+**Estado:** consolidação documental aprovada formalmente pelo utilizador em 29/12/2026. A aprovação fecha as decisões documentais registadas, mas não autoriza implementação de código.  
 **Âmbito:** localização, identidade visual, apresentação, acessibilidade e comportamento transversal da V1.
 
 ### 10.1. Idiomas e localização
@@ -251,7 +251,7 @@ A direção teal está aprovada, mas não constitui ainda um token implementado 
 3. **Paleta:** a direção teal está aprovada; os tokens, valores concretos e contraste em temas claro/escuro devem ser apresentados através de amostras visuais antes da implementação.
 4. **Moedas suportadas:** o catálogo ISO 4217 e a política de moedas permitidas devem ser consolidados no onboarding/Preferências; não inferir uma lista apenas a partir da moeda inicial do utilizador.
 
-**Gate documental:** as escolhas registadas estão confirmadas. A aprovação final desta consolidação deve validar o conjunto e os pontos de detalhe ainda pendentes acima. Até essa aprovação, não implementar alterações de código, migrations ou componentes.
+**Gate documental:** aprovado formalmente em 29/12/2026. As lacunas de detalhe identificadas permanecem como trabalho da etapa 1A.1/1A.2, conforme a sequência e os gates definidos; não reabrem as escolhas já aprovadas. A aprovação documental não autoriza alterações de código, migrations ou componentes.
 
 
 ### 10.8. Confirmação complementar — 29/12/2026
@@ -263,3 +263,10 @@ O utilizador confirmou os seguintes pontos complementares:
 - Ícones: Lucide.
 
 A dependência `lucide-react` está declarada em `package.json` na branch `main` (versão `^0.475.0`), pelo que a escolha está tecnicamente alinhada com a dependência atual. A direção teal está aprovada, mas os valores concretos dos tokens cromáticos continuam sujeitos à apresentação visual e aprovação.
+
+
+### 10.9. Registo de aprovação formal — 29/12/2026
+
+O utilizador aprovou formalmente a consolidação documental do Design System. Ficam aprovadas as escolhas e regras registadas nas secções 10.1–10.6, incluindo idioma e localização, direção visual teal, tipografia de sistema, densidade equilibrada, Lucide, temas, ocultação global de montantes, animações discretas, WCAG 2.2 AA, feedback contextual, tratamento monetário decimal exato e adiamento da escolha de biblioteca de gráficos.
+
+A aprovação não significa que os tokens cromáticos concretos, o catálogo de moedas ou a persistência de idioma estejam implementados. Esses detalhes devem ser tratados na auditoria/especificação técnica da Sprint 1A, respeitando os contratos existentes e sem alterar schema antes de decisão técnica fundamentada. Não foi autorizada implementação de código, migrations, componentes ou integração na `main`.
