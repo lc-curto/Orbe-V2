@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\EmailChangeConfirmation;
 use App\Models\User;
 use App\Models\UserEmailAddress;
+use App\Services\EmailAddressReservationService;
 use App\Notifications\ConfirmEmailChange;
 use App\Notifications\EmailAddressChanged;
 use App\Support\EmailAddressNormalizer;
@@ -25,6 +26,8 @@ class EmailChangeService
                 'email' => __('The new email address must be different from your current address.'),
             ]);
         }
+
+        app(EmailAddressReservationService::class)->releaseExpired($email);
 
         $token = Str::random(64);
 
