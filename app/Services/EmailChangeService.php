@@ -83,8 +83,23 @@ class EmailChangeService
     public function confirm(string $token): User
     {
         return DB::transaction(function () use ($token): User {
+            $tokenHash = hash('sha256', $token);
+            $candidate = EmailChangeConfirmation::query()
+                ->where('token_hash', $tokenHash)
+                ->first();
+
+            if ($candidate === null) {
+                throw ValidationException::withMessages([
+                    'token' => __('This email confirmation link is invalid or has expired.'),
+                ]);
+            }
+
+            // Always lock the user before the confirmation row. Request,
+            // cancellation and confirmation therefore share one lock order.
+            $user = User::query()->lockForUpdate()->findOrFail($candidate->user_id);
             $confirmation = EmailChangeConfirmation::query()
-                ->where('token_hash', hash('sha256', $token))
+                ->whereKey($candidate->id)
+                ->where('token_hash', $tokenHash)
                 ->lockForUpdate()
                 ->first();
 
@@ -98,8 +113,6 @@ class EmailChangeService
                     'token' => __('This email confirmation link is invalid or has expired.'),
                 ]);
             }
-
-            $user = User::query()->lockForUpdate()->findOrFail($confirmation->user_id);
 
             $pending = $user->emailAddresses()
                 ->where('type', UserEmailAddress::TYPE_PENDING)
