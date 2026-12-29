@@ -83,49 +83,39 @@ export default function Profile({
                                     id="email-change-note"
                                     className="text-sm text-muted-foreground"
                                 >
-                                    To change this address, request a
-                                    confirmation link sent to the new email.
+                                    This address is{' '}
+                                    {auth.user.email_verified_at
+                                        ? 'verified'
+                                        : 'not verified'}
+                                    . To change it, request a confirmation link
+                                    sent to the new email.
                                 </p>
                             </div>
 
-                            {mustVerifyEmail && (
-                                <div
-                                    className="space-y-2"
-                                    aria-live="polite"
-                                >
-                                    {auth.user.email_verified_at ? (
-                                        <p className="text-sm text-muted-foreground">
-                                            Email status:{' '}
-                                            <span className="font-medium text-foreground">
-                                                Verified
-                                            </span>
-                                        </p>
-                                    ) : (
-                                        <>
-                                            <p className="text-sm text-muted-foreground">
-                                                Email status:{' '}
-                                                <span className="font-medium text-foreground">
-                                                    Not verified
-                                                </span>
-                                            </p>
+                            {mustVerifyEmail &&
+                                auth.user.email_verified_at === null && (
+                                    <div>
+                                        <p className="-mt-4 text-sm text-muted-foreground">
+                                            Your email address is unverified.{' '}
                                             <Link
                                                 href={send()}
                                                 as="button"
-                                                className="text-sm text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500"
+                                                className="text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500"
                                             >
-                                                Resend verification email
+                                                Click here to re-send the
+                                                verification email.
                                             </Link>
-                                            {status ===
-                                                'verification-link-sent' && (
-                                                <p className="text-sm text-green-600">
-                                                    A new verification link has
-                                                    been sent.
-                                                </p>
-                                            )}
-                                        </>
-                                    )}
-                                </div>
-                            )}
+                                        </p>
+
+                                        {status ===
+                                            'verification-link-sent' && (
+                                            <div className="mt-2 text-sm font-medium text-green-600">
+                                                A new verification link has been
+                                                sent to your email address.
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
 
                             <div className="flex items-center gap-4">
                                 <Button
