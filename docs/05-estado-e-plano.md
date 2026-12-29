@@ -4,13 +4,13 @@
 
 Foi recebida confirmação das escolhas iniciais de idioma (português/inglês), deteção automática de fuso horário, moeda configurável, formato de data DD/MM/YYYY, semana iniciada à segunda-feira, formatação numérica automática, tema do sistema, direção visual moderna, tipografia nativa do sistema, densidade equilibrada, WCAG 2.2 AA, feedback contextual, ocultação global de valores, animações discretas e adiamento da escolha da biblioteca de gráficos.
 
-**Estado:** escolhas iniciais e complementares confirmadas; consolidação documental apresentada para aprovação final dos pontos de detalhe identificados em `docs/10-design-system-e-fundacao-visual.md`. Não há autorização para implementação de código ou alterações ao schema.
+**Estado:** consolidação documental do Design System aprovada formalmente pelo utilizador em 29/12/2026. A aprovação não autoriza implementação de código, migrations ou alterações ao schema.
 
-**Atualização de 29/12/2026:** foram também confirmados idioma inicial automático (fallback `pt-PT`), hora em formato 24 horas, direção de paleta teal e ícones Lucide. A dependência `lucide-react` já consta do `package.json`. Os valores concretos da paleta e o catálogo de moedas permanecem por fechar. A consolidação final continua sujeita a aprovação; não houve implementação nem integração na `main`.
+**Atualização de 29/12/2026:** foram também confirmados idioma inicial automático (fallback `pt-PT`), hora em formato 24 horas, direção de paleta teal e ícones Lucide. A dependência `lucide-react` já consta do `package.json`. Os valores concretos da paleta e o catálogo de moedas permanecem por fechar. A consolidação foi formalmente aprovada em 29/12/2026; não houve implementação nem integração na `main`.
 
 
 
-**Conflito identificado:** uma frase histórica neste documento descreve a ocultação de valores como exclusiva do Dashboard; `docs/03-interface.md` define controlo global para toda a aplicação. A regra global de 03 é a referência aprovada e a frase histórica deve ser corrigida para evitar interpretação divergente.
+**Compatibilidade documental:** a ocultação de valores é global na aplicação, conforme a regra aprovada em `docs/03-interface.md` e consolidada em `docs/10-design-system-e-fundacao-visual.md`.
 
 ## Estado atual
 - **Fase 5 — Dashboard, Relatórios e Configurações: concluída no âmbito funcional da V1.** Dashboard/Principal, relatórios, navegação Mais, Preferências, Perfil, Segurança, aparência e visibilidade de valores estão especificados. Notificações foram posteriormente descontinuadas e excluídas da V1 por decisão explícita de 22/12/2026.
@@ -259,3 +259,8 @@ Sequência aprovada:
 **Estado atual:** processo e sequência aprovados; nenhuma tarefa da Sprint 1A está marcada como iniciada ou concluída. A primeira tarefa é 1A.1 — auditoria de referências e especificações. O detalhe normativo está em `docs/10-design-system-e-fundacao-visual.md`; o acompanhamento e os gates estão em `docs/09-cronograma-e-acompanhamento.md`.
 
 **Nota de separação:** a Sprint 1A não significa que as preferências funcionais estejam concluídas e não substitui as tarefas pendentes da Sprint 1. O Dashboard financeiro e os restantes módulos continuam por implementar.
+
+
+## Aprovação documental do Design System — 29/12/2026
+
+A consolidação de `docs/10-design-system-e-fundacao-visual.md` foi formalmente aprovada pelo utilizador. As decisões documentais estão fechadas como referência para a Sprint 1A. Permanecem por especificar/validar os valores concretos da paleta teal, o catálogo de moedas suportadas e a forma de persistir o idioma no contrato de preferências; estes pontos não autorizam alterações ao schema por antecipação. Nenhum código, componente ou migration foi implementado nesta aprovação, e a branch de proposta não foi integrada na `main`.
