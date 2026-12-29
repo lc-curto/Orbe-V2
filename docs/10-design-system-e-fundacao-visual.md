@@ -253,7 +253,7 @@ A direção teal está aprovada, mas não constitui ainda um token implementado 
 3. **Paleta:** a direção teal está aprovada; os tokens, valores concretos e contraste em temas claro/escuro devem ser apresentados através de amostras visuais antes da implementação.
 4. **Moedas suportadas:** `docs/03-interface.md` já define a política: moedas correntes ISO 4217, códigos alfabéticos de três letras, exclusões e catálogo interno versionado. A implementação ainda deve materializar e testar esse catálogo; não inferir uma lista apenas a partir da moeda inicial do utilizador.
 
-**Gate documental:** aprovado formalmente em 29/12/2026. As lacunas de detalhe identificadas permanecem como trabalho da etapa 1A.1/1A.2, conforme a sequência e os gates definidos; não reabrem as escolhas já aprovadas. A aprovação documental não autoriza alterações de código, migrations ou componentes.
+**Gate documental:** aprovado formalmente em 29/12/2026. As lacunas de detalhe identificadas permanecem como trabalho técnico das etapas seguintes, sem reabrir as escolhas já aprovadas. A aprovação da proposta visual autorizou a implementação dos tokens; não autorizou migrations, componentes, layouts ou integração na `main`.
 
 
 ### 10.8. Confirmação complementar — 29/12/2026
