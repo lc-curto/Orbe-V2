@@ -278,3 +278,46 @@ A dependência `lucide-react` está declarada em `package.json` na branch `main`
 O utilizador aprovou formalmente a consolidação documental do Design System. Ficam aprovadas as escolhas e regras registadas nas secções 10.1–10.6, incluindo idioma e localização, direção visual teal, tipografia de sistema, densidade equilibrada, Lucide, temas, ocultação global de montantes, animações discretas, WCAG 2.2 AA, feedback contextual, tratamento monetário decimal exato e adiamento da escolha de biblioteca de gráficos.
 
 A aprovação documental não significa que o catálogo de moedas ou a persistência de idioma estejam implementados. Esses detalhes permanecem sujeitos à especificação técnica própria, respeitando os contratos existentes e sem alterar schema antes de decisão fundamentada. A aprovação visual autorizou a implementação dos tokens; não autorizou alterações de migrations, componentes, layouts ou integração na `main`.
+
+
+### 10.10. Biblioteca de componentes — decisões e implementação inicial (29/12/2026)
+
+**Estado:** auditoria inicial e decisões de catálogo aprovadas formalmente pelo utilizador. Implementação inicial em curso na branch `docs/design-system-decisions-proposal`; não integrada na `main`.
+
+#### Decisões aprovadas
+
+- **Sheet/Drawer:** padrão para formulários e ações contextuais em mobile. Dialog mantém-se para confirmações e diálogos compactos.
+- **Tabs:** incluído no catálogo base, com implementação baseada em Radix UI.
+- **FormField:** composição comum para label, controlo, descrição auxiliar e mensagem de erro, com associação semântica e acessível.
+
+#### Primitivos existentes a reutilizar
+
+A auditoria identificou Button, Input, Label, Checkbox, Select, Dialog, Dropdown Menu, Separator, Alert, Badge, Skeleton, Spinner, Tooltip, Avatar, Toggle, Toggle Group, Sidebar, Sheet e Sonner. Estes componentes devem ser normalizados e compostos antes de se considerar uma reimplementação.
+
+Componentes existentes fora de `ui`: PasswordInput, InputError, Heading e MobileBottomBar. Não criar equivalentes sem primeiro avaliar e normalizar os existentes.
+
+#### Implementação inicial registada
+
+- `resources/js/components/form-field.tsx`: composição FormField com label, descrição, erro e atributos de acessibilidade no controlo filho.
+- `resources/js/components/ui/button.tsx`: tamanhos atualizados para 44 px (default), 40 px (sm), 48 px (lg) e 44 px (icon).
+- `resources/js/components/ui/input.tsx`: altura padrão atualizada para 44 px.
+- `resources/js/components/ui/select.tsx`: trigger default atualizado para 44 px e sm para 40 px.
+- `resources/js/components/ui/sheet.tsx`: Sheet inferior preparado para bottom sheet mobile, com altura máxima, scroll e safe area.
+- `resources/js/components/ui/skeleton.tsx`: animação desativada quando `prefers-reduced-motion` está ativo.
+- `resources/js/components/ui/spinner.tsx`: rótulo acessível configurável.
+
+#### Dependências e limitações
+
+Tabs requer `@radix-ui/react-tabs`, que não está declarado no `package.json` atual. A implementação foi adiada até a dependência e o lockfile poderem ser atualizados em conjunto através do gestor de pacotes. Não introduzir dependências sem atualizar e validar o lockfile.
+
+A auditoria e os commits iniciais não substituem validação TypeScript, lint, build, testes funcionais ou revisão visual. FormField deve ser validado com Input, Select e outros controlos reais, incluindo verificação de `id`, `aria-describedby` e `aria-invalid`. A altura dos controlos deve ser revista também em composições com ícones, mensagens e botões adjacentes.
+
+#### Critérios ainda por concluir
+
+- Implementar Tabs com Radix e atualizar package/lockfile.
+- Rever e demonstrar Button, Input, Select, Checkbox, Badge, Alert, Dialog e Sheet em claro/escuro.
+- Definir e implementar Surface/Card, EmptyState, ErrorState e SectionHeader.
+- Normalizar PasswordInput e InputError.
+- Validar foco, teclado, nomes acessíveis, estados disabled/loading/invalid e reduced motion.
+- Criar demonstrações no laboratório visual da Sprint 1A.5.
+- Executar checks técnicos e revisão no navegador antes de solicitar aprovação final da Sprint 1A.4.
