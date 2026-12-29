@@ -55,8 +55,8 @@ O cronograma transforma as especificações funcionais e técnicas aprovadas nos
 
 ### Ainda não considerado concluído
 
-- [ ] Baseline CI e execução real de testes MySQL 8.4 confirmadas.
-- [ ] Auditoria final da fundação, rotas, Fortify e migrations concluída.
+- [x] Baseline CI e execução real de testes MySQL 8.4 confirmadas. Concluído na Sprint 0; jobs SQLite e MySQL aprovados no run 89 de 29/12/2026.
+- [x] Auditoria final da fundação, rotas, Fortify e migrations concluída. Concluída e registada em `docs/05-estado-e-plano.md`.
 - [ ] Funcionalidades financeiras V1 implementadas.
 - [ ] Interface funcional V1 implementada.
 - [ ] PWA validada em dispositivos e navegadores alvo.
@@ -84,7 +84,7 @@ Estimativa inicial: **20–26 semanas**, organizada em sprints de aproximadament
 **Estimativa:** 2 semanas  
 **Objetivo:** concluir a experiência de conta e preferências aprovada.
 
-- [ ] Concluir e validar alteração de e-mail, incluindo expiração, reenvio, cancelamento e concorrência.
+- [x] Concluir e validar alteração de e-mail, incluindo expiração, reenvio, cancelamento e concorrência. Testes HTTP/serviço: 60 testes e 220 assertions aprovados; concorrência entre pedidos e corrida confirmação/cancelamento aprovadas em MySQL 8.4 no run 89 (commit `25994c78`).
 - [ ] Concluir perfil: nome de apresentação e e-mail de acesso.
 - [ ] Validar recuperação e alteração de palavra-passe.
 - [ ] Concluir 2FA opcional com Fortify, incluindo confirmação e códigos de recuperação.
@@ -254,7 +254,7 @@ Estimativa inicial: **20–26 semanas**, organizada em sprints de aproximadament
 
 ## 4. Marcos de entrega
 
-- [ ] **M0 — Baseline:** fundação auditada e documentação alinhada.
+- [x] **M0 — Baseline:** fundação auditada e documentação alinhada.
 - [ ] **M1 — Conta:** identidade, segurança e preferências concluídas.
 - [ ] **M2 — Base financeira:** contas e categorias concluídas.
 - [ ] **M3 — Operações:** despesas, receitas, liquidações e transferências concluídas.
@@ -271,7 +271,7 @@ Atualizar esta secção no fecho de cada sprint.
 | Sprint | Estado | Início | Fim real | Observações |
 |---|---|---|---|---|
 | 0 — Baseline | Concluída | 29/12/2026 | 29/12/2026 | Tarefas 0.1–0.6 concluídas e verificadas na `main`. MySQL local 8.4.13; jobs `ci` e `mysql-84` aprovados no commit `e952fc1`; baseline local e riscos registados em `docs/05-estado-e-plano.md`. A Sprint 0 valida a fundação, não implementa domínio financeiro nem PWA. |
-| 1 — Identidade | Por iniciar | Por definir | — | — |
+| 1 — Identidade | Em andamento | 29/12/2026 | — | Primeira tarefa — alteração de e-mail — concluída e validada no CI (60 testes/220 assertions; concorrência MySQL 8.4 aprovada). Restam perfil, palavra-passe, 2FA e preferências. |
 | 2 — Contas/categorias | Por iniciar | Por definir | — | — |
 | 3 — Operações | Por iniciar | Por definir | — | — |
 | 4 — Liquidações | Por iniciar | Por definir | — | — |
@@ -311,4 +311,4 @@ No início de cada sessão de desenvolvimento:
 6. Atualizar este documento e a documentação normativa afetada.
 7. Marcar [x] apenas após validação real e integração na `main`.
 
-**Próximo trabalho previsto:** Sprint 0 — Regularização e baseline.
+**Próximo trabalho previsto:** Sprint 1 — Identidade, perfil e preferências (continuação: perfil, palavra-passe, 2FA e preferências).
