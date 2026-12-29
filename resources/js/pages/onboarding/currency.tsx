@@ -45,9 +45,14 @@ export default function CurrencyOnboarding({
                     {({ processing, errors }) => (
                         <>
                             <div className="grid gap-2">
-                                <Select name="currency_code" required>
+                                <Select
+                                    name="currency_code"
+                                    required
+                                >
                                     <SelectTrigger className="w-full">
-                                        <SelectValue placeholder="Select a currency" />
+                                        <SelectValue
+                                            placeholder="Select a currency"
+                                        />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {currencies.map((code) => (
