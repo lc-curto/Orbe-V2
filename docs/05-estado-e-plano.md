@@ -256,7 +256,7 @@ Sequência aprovada:
 5. Laboratório visual permanente.
 6. Validação responsiva e fecho.
 
-**Estado atual (29/12/2026):** a tarefa 1A.1 — auditoria de referências e especificações — está concluída documentalmente e aprovada. A tarefa 1A.2 está em andamento: proposta visual aprovada e tokens base implementados; validação visual no navegador e checks técnicos pendentes. O detalhe normativo está em `docs/10-design-system-e-fundacao-visual.md`.
+**Estado atual (29/12/2026):** a tarefa 1A.1 — auditoria de referências e especificações — está concluída documentalmente e aprovada. A tarefa 1A.2 recebeu aprovação visual e técnica em 29/12/2026; a integração na `main` permanece pendente conforme a regra de fecho do cronograma. O detalhe normativo está em `docs/10-design-system-e-fundacao-visual.md`.
 
 **Nota de separação:** a Sprint 1A não significa que as preferências funcionais estejam concluídas e não substitui as tarefas pendentes da Sprint 1. O Dashboard financeiro e os restantes módulos continuam por implementar.
 
@@ -274,4 +274,4 @@ Foram corrigidas nesta branch divergências documentais: estado da frente atual 
 
 **Estado:** auditoria aprovada formalmente pelo utilizador em 29/12/2026. A Sprint 1A.1 fica concluída no âmbito documental; não houve implementação de código nem integração na `main`. A Sprint 1A.2 foi autorizada e está em andamento; a proposta visual foi aprovada e os tokens base foram implementados, estando pendentes a validação visual e os checks técnicos.
 
-**Sprint 1A.2 — estado de 29/12/2026:** proposta visual aprovada explicitamente pelo utilizador. Tokens semânticos de temas claro/escuro, teal, estados, tipografia e raios implementados em `resources/css/app.css` na branch `docs/design-system-decisions-proposal`. Componentes e layouts não foram alterados. Validação visual no navegador, checks técnicos e aprovação final da etapa continuam pendentes.
+**Sprint 1A.2 — estado de 29/12/2026:** proposta visual aprovada explicitamente pelo utilizador. Tokens semânticos de temas claro/escuro, teal, estados, tipografia e raios implementados em `resources/css/app.css` na branch `docs/design-system-decisions-proposal`. Componentes e layouts não foram alterados. Validação visual no navegador e checks técnicos aprovados pelo utilizador em 29/12/2026; a integração na `main` permanece pendente.
