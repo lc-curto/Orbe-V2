@@ -43,7 +43,7 @@ A fundação Laravel/React foi auditada diretamente na `main`, incluindo rotas, 
 - **Stack observada:** Laravel 13, PHP 8.5, React 19, TypeScript, Inertia 3, Tailwind CSS 4, shadcn/ui, Radix UI, MySQL 8.4 como alvo e Vite Plus.
 - **Autenticação/Fortify:** registo, login, recuperação e redefinição de palavra-passe, verificação de e-mail e 2FA estão configurados. Existem Actions próprias para criação de utilizador e reset de palavra-passe.
 - **Perfil:** `ProfileUpdateRequest` valida apenas o nome; o controller atualiza o nome. O endpoint normal de perfil não altera o e-mail. A tentativa de alteração de e-mail pelo perfil é coberta por teste e ignorada.
-- **Alteração de e-mail:** fluxo separado com reserva do endereço, confirmação por token, expiração de 24 horas, hash do token, utilização única, reenvio/cancelamento e confirmação transacional. Os testes cobrem concorrência/reserva, confirmação, expiração, single-use, cancelamento e não divulgação da existência de endereço reclamado.
+- **Alteração de e-mail:** fluxo separado com reserva do endereço, confirmação por token, expiração de 24 horas, hash do token, utilização única, reenvio/cancelamento e confirmação transacional. A suite Feature cobre regras de serviço e HTTP: pedido autenticado, confirmação recente da password, redirecionamento ao perfil, cancelamento, reenvio/invalidação do token, expiração, single-use, não divulgação da existência de endereço reclamado e rate limiting. O job MySQL 8.4 executa também `tests/Support/verify-email-change-concurrency.php`, com processos/conexões independentes para pedidos concorrentes do mesmo endereço e corrida entre confirmação/cancelamento; o estado final é verificado.
 - **Unicidade de endereços:** `user_email_addresses` centraliza endereços principais e reservas pendentes, com índice único e tratamento de conflitos concorrentes para MySQL e SQLite.
 - **Autorização:** as rotas de dashboard exigem autenticação e verificação de e-mail; rotas de conta aplicam middleware `auth`, `verified`, `RequirePassword` e throttling conforme a operação. Não existe diretório `app/Policies`; não foram identificadas entidades financeiras implementadas que exijam Policies nesta fase.
 - **Armazenamento local:** o disco `local` usa `storage/app/private` e `serve=true`. A leitura exige assinatura relativa válida, salvo disco com visibilidade pública. A escrita exige simultaneamente `upload=true` e assinatura relativa válida. Ambas as rotas tratam path traversal e devolvem 404 em produção quando a assinatura não é válida.
@@ -51,9 +51,10 @@ A fundação Laravel/React foi auditada diretamente na `main`, incluindo rotas, 
 - **Migrations:** existem migrations base de utilizadores, cache/jobs, colunas 2FA e endereços/reservas/confirmações de alteração de e-mail. Não foi identificada migration de domínio financeiro.
 - **Migration de endereços:** o método `down()` remove as duas tabelas novas, sem restaurar explicitamente os dados de endereço para um modelo anterior. O script de CI verifica upgrade/backfill/rollback estrutural e reaplicação; isso não demonstra reversão funcional dos dados para um esquema anterior. Não alterar a migration sem decisão específica.
 - **Rotas de armazenamento:** GET/PUT são registadas pelo `FilesystemServiceProvider` do Laravel para o disco local; a proteção efetiva foi confirmada nos controllers `ServeFile` e `ReceiveFile`.
-- **Testes locais:** `php artisan test` — 50 testes aprovados, 165 assertions. `composer ci:check` passou: check frontend, TypeScript, Pint, PHPStan (48/48) e testes. `npm run build` passou; foi emitido apenas aviso não bloqueante de ausência do pacote opcional `fontaine`.
+- **Baseline local da Sprint 0:** `php artisan test` — 50 testes aprovados, 165 assertions. `composer ci:check` e `npm run build` passaram; foi emitido apenas aviso não bloqueante de ausência do pacote opcional `fontaine`.
+- **CI após cobertura de alteração de e-mail (29/12/2026):** no commit de código `25994c78`, o job `ci` passou com 60 testes e 220 assertions; check frontend, TypeScript, Pint e PHPStan também passaram. O job `mysql-84` passou na verificação de migration/backfill/rollback, nos testes concorrentes de alteração de e-mail e em `composer ci:check`.
 - **Auditoria de dependências:** `composer audit` não encontrou avisos de vulnerabilidade; `npm audit` reportou 0 vulnerabilidades. `composer.lock` e `package-lock.json` estão versionados.
-- **Workflow:** `.github/workflows/tests.yml` define jobs SQLite e MySQL 8.4. O setup usa `composer setup`, e os checks executam `composer ci:check`. O script de migração de endereços é executado no job MySQL. O workflow usa `npm install` através de `composer setup`, em vez de `npm ci`; recomenda-se avaliar essa alteração para reforçar a instalação reproduzível, sem a tratar como bloqueio da auditoria.
+- **Workflow:** `.github/workflows/tests.yml` define jobs SQLite e MySQL 8.4. O setup usa `composer setup`, e os checks executam `composer ci:check`. O job MySQL executa os scripts `verify-email-claims-migration.php` e `verify-email-change-concurrency.php`. O workflow usa `npm install` através de `composer setup`, em vez de `npm ci`; recomenda-se avaliar essa alteração para reforçar a instalação reproduzível, sem a tratar como bloqueio da auditoria.
 - **Estado Git local:** no fecho da auditoria, `git status --short --branch` devolveu `## main...origin/main`, sem alterações locais e com a branch sincronizada.
 
 ### Classificação do estado
@@ -62,7 +63,7 @@ A fundação Laravel/React foi auditada diretamente na `main`, incluindo rotas, 
 |---|---|
 | Fundação Laravel + React + Inertia | Integrada e auditada na `main` |
 | Autenticação, perfil e segurança | Implementação existente; fluxos analisados e testes locais aprovados |
-| Alteração de e-mail | Fluxo dedicado analisado; testes específicos aprovados |
+| Alteração de e-mail | Fluxo dedicado, testes HTTP/serviço e concorrência MySQL aprovados no CI |
 | Armazenamento local | GET/PUT protegidos por assinatura conforme configuração |
 | Inertia DevTools | Desativadas fora de `local` por predefinição; acesso protegido por Gate se ativadas |
 | Migrations de conta | Analisadas; limitação de rollback funcional registada |
@@ -70,13 +71,13 @@ A fundação Laravel/React foi auditada diretamente na `main`, incluindo rotas, 
 | Qualidade e build local | Checks e build aprovados |
 | Interface e domínio financeiro V1 | Não implementados |
 | Modelo/migrations/testes financeiros | Permanecem documentais; não identificados na árvore atual |
-| Validação MySQL 8.4 e CI remoto atual | MySQL local 8.4.13 e jobs `ci`/`mysql-84` aprovados no commit `e952fc1`; validação registada na Sprint 0 |
+| Validação MySQL 8.4 e CI remoto atual | MySQL local 8.4.13; jobs `ci` e `mysql-84` aprovados no run 89, commit de código `25994c78`, incluindo concorrência de alteração de e-mail |
 
 ### Riscos, limitações e ações posteriores
 
 1. **Rollback da migration de endereços:** o rollback técnico remove as tabelas novas, mas não restaura os dados ao formato anterior. A limitação deve ser considerada antes de qualquer rollback em ambiente com dados reais. Não executar rollback destrutivo nem alterar a migration nesta etapa.
 2. **Instalação frontend no CI:** avaliar a substituição de `npm install` por `npm ci`, preservando a compatibilidade com o setup atual e os lockfiles.
-3. **MySQL 8.4 e CI:** MySQL local 8.4.13 confirmado; no GitHub Actions, os jobs `ci` (SQLite) e `mysql-84` passaram no commit `e952fc124b0cccf8c494147e670eac3d8c9c9b2c`. O job MySQL também aprovou a verificação de backfill/rollback e `composer ci:check`.
+3. **MySQL 8.4 e CI:** MySQL local 8.4.13 confirmado. No GitHub Actions, os jobs `ci` e `mysql-84` passaram no run 89 (commit `25994c78`). Além do backfill/rollback e `composer ci:check`, o job MySQL executou com sucesso testes concorrentes reais do fluxo de alteração de e-mail.
 4. **Configuração de produção:** manter `APP_ENV=production`, `APP_DEBUG=false` e DevTools desativadas (`INERTIA_DEVTOOLS_ENABLED=false` ou variável omitida). Não configurar uma Gate se as DevTools permanecerem desativadas.
 5. **Pacote `fontaine`:** o build funciona sem ele; o aviso é não bloqueante. Não instalar sem avaliar a necessidade.
 6. **Âmbito:** esta auditoria não valida nem implementa o domínio financeiro V1, constraints financeiras, isolamento de dados financeiros, concorrência de operações financeiras ou PWA.
