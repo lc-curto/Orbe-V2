@@ -45,6 +45,11 @@ jobs:
       - name: Setup Application
         run: composer setup
 
+      - name: Diagnose frontend formatting
+        run: |
+          npm run check:fix
+          git diff -- resources/js/pages/auth/confirm-email-change.tsx resources/js/pages/settings/profile.tsx
+
       - name: Run CI Checks
         run: composer ci:check
 
