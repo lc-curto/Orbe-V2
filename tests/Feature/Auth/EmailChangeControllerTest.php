@@ -1,15 +1,15 @@
 <?php
 
-namespace Tests\\Feature\\Auth;
+namespace Tests\Feature\Auth;
 
-use App\\Models\\EmailChangeConfirmation;
-use App\\Models\\User;
-use App\\Models\\UserEmailAddress;
-use App\\Notifications\\ConfirmEmailChange;
-use Illuminate\\Foundation\\Testing\\RefreshDatabase;
-use Illuminate\\Routing\\Middleware\\ThrottleRequests;
-use Illuminate\\Support\\Facades\\Notification;
-use Tests\\TestCase;
+use App\Models\EmailChangeConfirmation;
+use App\Models\User;
+use App\Models\UserEmailAddress;
+use App\Notifications\ConfirmEmailChange;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Routing\Middleware\ThrottleRequests;
+use Illuminate\Support\Facades\Notification;
+use Tests\TestCase;
 
 class EmailChangeControllerTest extends TestCase
 {
