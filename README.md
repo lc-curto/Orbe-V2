@@ -297,7 +297,7 @@ Após publicação, confirmar o commit remoto e o resultado dos workflows aplic�
 
 ## Próximas etapas
 
-A sequência oficial é a definida em `docs/09-cronograma-e-acompanhamento.md`. A Sprint 0 deve ser concluída antes de iniciar os módulos funcionais:
+A sequência oficial é a definida em `docs/09-cronograma-e-acompanhamento.md`. A Sprint 0 está concluída. A frente visual atual é a Sprint 1A.1 — auditoria de referências e especificações; a Sprint 1 funcional continua em paralelo, seguindo as suas dependências documentadas:
 
 1. Atualizar e alinhar a documentação operacional.
 2. Atualizar `docs/05-estado-e-plano.md` com o estado real da implementação.
