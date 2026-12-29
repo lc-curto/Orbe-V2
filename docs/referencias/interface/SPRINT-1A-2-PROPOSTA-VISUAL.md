@@ -142,13 +142,12 @@ Os nomes finais devem ser alinhados com os tokens shadcn/ui já existentes para 
 - Tema: claro/escuro/automático, com preferência persistida por utilizador conforme decisão já aprovada.
 - Movimento: transições discretas e respeito por `prefers-reduced-motion`.
 
-## 8. Decisões ainda pendentes
+## 8. Validações pendentes
 
-1. Aprovação da paleta e dos valores HEX, incluindo os pares de tema claro/escuro.
-2. Aprovação da escala tipográfica, espaçamento e raios.
-3. Revisão dos tokens existentes no `resources/css/app.css` e mapeamento final para shadcn/Tailwind.
-4. Validação visual em componentes reais, incluindo foco, disabled, hover, loading e estados semânticos.
-5. Confirmação de contraste para todas as combinações efetivamente usadas, não apenas os pares exemplificados.
+1. Rever os tokens no navegador em componentes reais, incluindo foco, disabled, hover, loading e estados semânticos.
+2. Confirmar contraste de todas as combinações efetivamente usadas, não apenas os pares exemplificados.
+3. Executar format/lint, TypeScript e build aplicáveis.
+4. Confirmar comportamento dos temas claro/escuro com o mecanismo de preferência já existente.
 
 ## 9. Critérios de aceitação desta proposta
 
