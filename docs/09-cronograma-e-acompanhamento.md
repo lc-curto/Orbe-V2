@@ -84,7 +84,7 @@ Estimativa inicial: **20–26 semanas**, organizada em sprints de aproximadament
 **Estimativa:** 2 semanas  
 **Objetivo:** concluir a experiência de conta e preferências aprovada.
 
-- [x] Concluir e validar alteração de e-mail, incluindo expiração, reenvio, cancelamento e concorrência. Testes HTTP/serviço: 60 testes e 220 assertions aprovados; concorrência entre pedidos e corrida confirmação/cancelamento aprovadas em MySQL 8.4 no run 89 (commit `25994c78`).
+- [x] Concluir e validar alteração de e-mail, incluindo expiração, reenvio, cancelamento e concorrência. Suite geral: 60 testes e 220 assertions aprovados, incluindo 10 testes adicionais para este fluxo; concorrência entre pedidos e corrida confirmação/cancelamento aprovadas em MySQL 8.4 no run 89 (commit `25994c78`).
 - [ ] Concluir perfil: nome de apresentação e e-mail de acesso.
 - [ ] Validar recuperação e alteração de palavra-passe.
 - [ ] Concluir 2FA opcional com Fortify, incluindo confirmação e códigos de recuperação.
