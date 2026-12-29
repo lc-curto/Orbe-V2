@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
@@ -37,6 +38,19 @@ class User extends Authenticatable implements MustVerifyEmail
     public function emailAddresses(): HasMany
     {
         return $this->hasMany(UserEmailAddress::class);
+    }
+
+    /** @return HasOne<UserPreference, $this> */
+    public function preferences(): HasOne
+    {
+        return $this->hasOne(UserPreference::class);
+    }
+
+    protected static function booted(): void
+    {
+        static::created(function (User $user): void {
+            $user->preferences()->create();
+        });
     }
 
     /** @return array<string, string> */
