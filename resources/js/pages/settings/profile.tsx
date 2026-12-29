@@ -115,9 +115,11 @@ export default function Profile({
                                             >
                                                 Resend verification email
                                             </Link>
-                                            {status === 'verification-link-sent' && (
+                                            {status ===
+                                                'verification-link-sent' && (
                                                 <p className="text-sm text-green-600">
-                                                    A new verification link has been sent.
+                                                    A new verification link has
+                                                    been sent.
                                                 </p>
                                             )}
                                         </>
