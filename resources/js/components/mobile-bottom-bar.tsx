@@ -13,7 +13,7 @@ export function MobileBottomBar() {
     return (
         <nav
             aria-label="Navegação principal"
-            className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur min-[1025px]:hidden"
+            className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden"
         >
             <div className="mx-auto flex w-full max-w-xl items-end justify-between gap-1">
                 <Link
