@@ -24,6 +24,7 @@ export default function ManageTwoFactor(props: Props) {
         manualSetupKey,
         clearSetupData,
         clearTwoFactorAuthData,
+        clearRecoveryCodes,
         fetchSetupData,
         recoveryCodesList,
         fetchRecoveryCodes,
@@ -76,6 +77,7 @@ export default function ManageTwoFactor(props: Props) {
                     <TwoFactorRecoveryCodes
                         recoveryCodesList={recoveryCodesList}
                         fetchRecoveryCodes={fetchRecoveryCodes}
+                        clearRecoveryCodes={clearRecoveryCodes}
                         errors={errors}
                     />
                 </div>
