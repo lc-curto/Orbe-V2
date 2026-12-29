@@ -1,6 +1,6 @@
 # 10 — Design System e fundação visual
 
-**Estado:** decisões iniciais e proposta visual aprovadas em 29/12/2026; tokens semânticos implementados em `resources/css/app.css`; validação visual e técnica pendente  
+**Estado:** decisões, proposta visual, validação visual e checks técnicos aprovados em 29/12/2026; tokens semânticos implementados em `resources/css/app.css`; integração na `main` pendente  
 **Versão:** 1.0  
 **Âmbito:** V1 web do Orbe-V2  
 **Prioridade:** mobile-first; tablet como segundo alvo; desktop como adaptação coerente  
@@ -50,7 +50,7 @@ O Starter Kit é uma base técnica. Os seus padrões visuais devem ser adaptados
 
 ### 1A.2 — Especificação e implementação do Design System
 
-**Estado atual (29/12/2026):** proposta visual aprovada explicitamente pelo utilizador em 29/12/2026. Os tokens de tema claro/escuro, identidade teal, cores semânticas, tipografia e raios foram implementados em `resources/css/app.css`. A validação visual no navegador, os checks técnicos e a aprovação final da etapa permanecem pendentes.
+**Estado atual (29/12/2026):** proposta visual, validação visual no navegador e checks técnicos aprovados pelo utilizador. Os tokens de tema claro/escuro, identidade teal, cores semânticas, tipografia e raios foram implementados em `resources/css/app.css`. A integração na `main` permanece pendente; por isso, o cronograma mantém a tarefa em `[~]` até essa integração.
 
 **Implementação técnica complementar:** a escala tipográfica (12/14/16/18/20/24/30 px), espaçamento-base de 4 px e raios de 8/12/16 px estão expostos como tokens Tailwind 4 em `resources/css/app.css`. A configuração Vite deixou de carregar a fonte externa Instrument Sans, alinhando-se à escolha aprovada de fontes nativas do sistema. O mecanismo existente de tema (`.dark` em `document.documentElement`) foi inspecionado e é compatível com os seletores CSS implementados.
 
@@ -64,7 +64,7 @@ O Starter Kit é uma base técnica. Os seus padrões visuais devem ser adaptados
 - [ ] Definir ícones e regras de utilização.
 - [ ] Definir tokens e convenções de Tailwind CSS 4.
 - [ ] Definir variantes e composição dos componentes shadcn/ui.
-- [x] Implementar os tokens base no projeto em `resources/css/app.css` (validação visual/técnica ainda pendente).
+- [x] Implementar os tokens base no projeto em `resources/css/app.css`; validação visual e checks técnicos aprovados em 29/12/2026.
 - [ ] Documentar exemplos e decisões.
 
 **Entrega:** tokens implementados, documentação e exemplos.  
@@ -270,7 +270,7 @@ O utilizador confirmou os seguintes pontos complementares:
 - Direção da paleta: azul-petróleo/teal.
 - Ícones: Lucide.
 
-A dependência `lucide-react` está declarada em `package.json` na branch `main` (versão `^0.475.0`), pelo que a escolha está tecnicamente alinhada com a dependência atual. A direção teal e os valores concretos da paleta foram aprovados pelo utilizador em 29/12/2026 e implementados como tokens base em `resources/css/app.css`. A validação visual em componentes reais permanece pendente.
+A dependência `lucide-react` está declarada em `package.json` na branch `main` (versão `^0.475.0`), pelo que a escolha está tecnicamente alinhada com a dependência atual. A direção teal e os valores concretos da paleta foram aprovados pelo utilizador em 29/12/2026 e implementados como tokens base em `resources/css/app.css`. A validação visual em componentes reais foi aprovada pelo utilizador em 29/12/2026; a integração na `main` permanece pendente.
 
 
 ### 10.9. Registo de aprovação formal — 29/12/2026
