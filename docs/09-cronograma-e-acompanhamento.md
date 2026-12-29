@@ -81,14 +81,14 @@ Estimativa inicial: **20–26 semanas**, organizada em sprints de aproximadament
 
 ### Sprint 1A — Fundação Visual
 
-**Decisões iniciais de Design System (29/12/2026):** foram confirmadas escolhas de localização, tema, direção visual, tipografia, densidade, acessibilidade, feedback, privacidade, movimento e adiamento da biblioteca de gráficos. A consolidação, incluindo a confirmação complementar de idioma automático, hora 24h, paleta teal e Lucide, foi formalmente aprovada pelo utilizador em 29/12/2026 e está registada em `docs/10-design-system-e-fundacao-visual.md`, com resumo em `docs/05-estado-e-plano.md`. A aprovação fecha o gate documental das decisões. A 1A.1 está concluída documentalmente; a 1A.2 foi autorizada e permanece em andamento até validação visual e técnica.
+**Decisões iniciais de Design System (29/12/2026):** foram confirmadas escolhas de localização, tema, direção visual, tipografia, densidade, acessibilidade, feedback, privacidade, movimento e adiamento da biblioteca de gráficos. A consolidação, incluindo a confirmação complementar de idioma automático, hora 24h, paleta teal e Lucide, foi formalmente aprovada pelo utilizador em 29/12/2026 e está registada em `docs/10-design-system-e-fundacao-visual.md`, com resumo em `docs/05-estado-e-plano.md`. A aprovação fecha o gate documental das decisões. A 1A.1 está concluída documentalmente; a 1A.2 foi aprovada visual e tecnicamente pelo utilizador em 29/12/2026, permanecendo pendente apenas a integração na `main` para cumprir a regra de fecho.
 
 
 **Estimativa:** a definir após a auditoria de referências; execução por etapas com aprovação obrigatória do utilizador.  
 **Objetivo:** estabelecer a identidade visual, o Design System, o Layout Master e o laboratório visual antes de desenvolver as páginas financeiras. Esta sprint é independente da Sprint 1 funcional e não altera as suas tarefas.
 
 - [x] **1A.1 — Auditar referências e especificações visuais.** Inventário recursivo e inspeção visual das 40 imagens, classificação e matriz de rastreabilidade concluídos. Relatório `docs/referencias/interface/SPRINT-1A-1-AUDITORIA.md` revisto e aprovado formalmente pelo utilizador em 29/12/2026. Conclusão exclusivamente documental; não implica código implementado nem integração na `main`.
-- [~] **1A.2 — Especificar e implementar Design System.** Iniciada com autorização explícita em 29/12/2026. A proposta visual em `docs/referencias/interface/SPRINT-1A-2-PROPOSTA-VISUAL.md` foi aprovada explicitamente em 29/12/2026. Tokens semânticos base implementados em `resources/css/app.css`; componentes e layouts permanecem inalterados. Validação visual no navegador e checks técnicos pendentes. Entrega e gate: tokens aprovados e validados visualmente, com checks técnicos aplicáveis aprovados.
+- [~] **1A.2 — Especificar e implementar Design System.** Proposta visual e tokens implementados em `resources/css/app.css`. Checks técnicos reportados pelo utilizador como aprovados: `npm run check` (64 ficheiros), `npm run types:check`, `npm run build`, `composer run lint:check` (79 ficheiros), `composer run types:check` (56 ficheiros), `composer run ci:check` e 93/93 testes (406 assertions). Validação visual no navegador aprovada pelo utilizador em 29/12/2026, com capturas dos temas claro/escuro, sidebar desktop e página de definições. A regra responsiva foi formalizada: bottom bar até 1024 px inclusive; sidebar a partir de 1025 px. Gate visual/técnico aprovado; permanece pendente integração na `main`, exigida pela regra de fecho do cronograma.
 - [ ] **1A.3 — Implementar Layout Master responsivo.** Construir estrutura autenticada, navegação mobile, adaptação tablet e desktop coerente, cabeçalho e área de conteúdo. Entrega e gate: layout navegável aprovado em mobile e tablet.
 - [ ] **1A.4 — Implementar biblioteca de componentes.** Construir componentes reutilizáveis de navegação, formulários, superfícies, listas, diálogos/drawers, seletores e feedback. Entrega e gate: catálogo demonstrável e aprovado.
 - [ ] **1A.5 — Criar laboratório visual permanente.** Demonstrar tokens, temas, componentes, estados e interações numa página acessível em desenvolvimento e não exposta indevidamente em produção. Entrega e gate: utilizador consegue inspecionar e aprovar no navegador.
@@ -330,13 +330,13 @@ No início de cada sessão de desenvolvimento:
 6. Atualizar este documento e a documentação normativa afetada.
 7. Marcar [x] apenas após validação real e integração na `main`.
 
-**Trabalho atual:** Sprint 1A.2 — Especificar e implementar o Design System. A etapa foi autorizada e a proposta visual foi aprovada em 29/12/2026. Os tokens base já foram implementados em `resources/css/app.css`; faltam validação visual no navegador, checks técnicos e aprovação final. A Sprint 1 funcional mantém-se independente e prossegue conforme as suas dependências.
+**Trabalho atual:** Sprint 1A.3 — Implementar Layout Master responsivo. A Sprint 1A.2 recebeu aprovação visual e técnica do utilizador em 29/12/2026; permanece `[~]` apenas até integração na `main`, conforme a regra de fecho. A Sprint 1A.3 pode avançar na branch de trabalho, sem alterar a `main`. A Sprint 1 funcional mantém-se independente e prossegue conforme as suas dependências.
 
 
 ### Registo de aprovação — Design System (29/12/2026)
 
 - [x] Consolidação documental das decisões do Design System aprovada formalmente pelo utilizador.
 - [x] Sprint 1A.1 — auditoria de referências e especificações (concluída documentalmente e aprovada em 29/12/2026).
-- [~] Sprint 1A.2 — especificação e implementação do Design System (proposta visual aprovada; tokens base implementados; validação visual/técnica pendente).
+- [~] Sprint 1A.2 — especificação e implementação do Design System (proposta, validação visual e checks técnicos aprovados; integração na `main` pendente).
 
 **Limite de autorização:** a aprovação da proposta autoriza a implementação dos tokens aprovados. Não autoriza alterações de migrations, componentes, layouts ou integração na `main`.
