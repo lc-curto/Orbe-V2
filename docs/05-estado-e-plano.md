@@ -4,7 +4,11 @@
 
 Foi recebida confirmação das escolhas iniciais de idioma (português/inglês), deteção automática de fuso horário, moeda configurável, formato de data DD/MM/YYYY, semana iniciada à segunda-feira, formatação numérica automática, tema do sistema, direção visual moderna, tipografia nativa do sistema, densidade equilibrada, WCAG 2.2 AA, feedback contextual, ocultação global de valores, animações discretas e adiamento da escolha da biblioteca de gráficos.
 
-**Estado:** consolidação documental proposta, ainda sujeita à aprovação final dos pontos em aberto identificados em `docs/10-design-system-e-fundacao-visual.md`. Não há autorização para implementação de código ou alterações ao schema.
+**Estado:** escolhas iniciais e complementares confirmadas; consolidação documental apresentada para aprovação final dos pontos de detalhe identificados em `docs/10-design-system-e-fundacao-visual.md`. Não há autorização para implementação de código ou alterações ao schema.
+
+**Atualização de 29/12/2026:** foram também confirmados idioma inicial automático (fallback `pt-PT`), hora em formato 24 horas, direção de paleta teal e ícones Lucide. A dependência `lucide-react` já consta do `package.json`. Os valores concretos da paleta e o catálogo de moedas permanecem por fechar. A consolidação final continua sujeita a aprovação; não houve implementação nem integração na `main`.
+
+
 
 **Conflito identificado:** uma frase histórica neste documento descreve a ocultação de valores como exclusiva do Dashboard; `docs/03-interface.md` define controlo global para toda a aplicação. A regra global de 03 é a referência aprovada e a frase histórica deve ser corrigida para evitar interpretação divergente.
 
