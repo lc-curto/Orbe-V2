@@ -256,7 +256,7 @@ Sequência aprovada:
 5. Laboratório visual permanente.
 6. Validação responsiva e fecho.
 
-**Estado atual (29/12/2026):** a tarefa 1A.1 — auditoria de referências e especificações — está em andamento e aguarda revisão/aprovação do utilizador. A tarefa 1A.2 não foi iniciada. O detalhe normativo está em `docs/10-design-system-e-fundacao-visual.md`; o acompanhamento e os gates estão em `docs/09-cronograma-e-acompanhamento.md`.
+**Estado atual (29/12/2026):** a tarefa 1A.1 — auditoria de referências e especificações — está concluída documentalmente e aprovada. A tarefa 1A.2 está em andamento: proposta visual aprovada e tokens base implementados; validação visual no navegador e checks técnicos pendentes. O detalhe normativo está em `docs/10-design-system-e-fundacao-visual.md`.
 
 **Nota de separação:** a Sprint 1A não significa que as preferências funcionais estejam concluídas e não substitui as tarefas pendentes da Sprint 1. O Dashboard financeiro e os restantes módulos continuam por implementar.
 
