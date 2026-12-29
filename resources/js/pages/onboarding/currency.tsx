@@ -32,8 +32,8 @@ export default function CurrencyOnboarding({
                     <p className="text-sm leading-6 text-muted-foreground">
                         This currency will be used throughout your account. You
                         can change it later in Preferences. Changing the
-                        currency only changes how amounts are displayed; it
-                        does not convert or recalculate values.
+                        currency only changes how amounts are displayed; it does
+                        not convert or recalculate values.
                     </p>
                 </div>
 
@@ -51,10 +51,7 @@ export default function CurrencyOnboarding({
                                     </SelectTrigger>
                                     <SelectContent>
                                         {currencies.map((code) => (
-                                            <SelectItem
-                                                key={code}
-                                                value={code}
-                                            >
+                                            <SelectItem key={code} value={code}>
                                                 {formatCurrencyLabel(
                                                     code,
                                                     locale,
@@ -63,9 +60,7 @@ export default function CurrencyOnboarding({
                                         ))}
                                     </SelectContent>
                                 </Select>
-                                <InputError
-                                    message={errors.currency_code}
-                                />
+                                <InputError message={errors.currency_code} />
                             </div>
 
                             <Button
