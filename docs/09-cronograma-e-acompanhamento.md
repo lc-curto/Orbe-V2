@@ -71,7 +71,7 @@ Estimativa inicial: **20–26 semanas**, organizada em sprints de aproximadament
 **Objetivo:** alinhar documentação e estado técnico real antes do desenvolvimento funcional.
 
 - [x] Atualizar README e protocolo operacional para refletir que a fundação já existe. Concluído e confirmado na `main` em 29/12/2026 (commits `405bd1f` e `dc6b68e`).
-- [ ] Atualizar o documento 05 com o estado real da implementação.
+- [x] Atualizar o documento 05 com o estado real da implementação. Concluído e confirmado na `main` em 29/12/2026 (commit `2ab754e`).
 - [ ] Auditar rotas, controllers, Fortify, migrations e dependências existentes.
 - [ ] Confirmar ambiente de testes MySQL 8.4.
 - [ ] Confirmar CI, comandos de qualidade e baseline de testes.
@@ -270,7 +270,7 @@ Atualizar esta secção no fecho de cada sprint.
 
 | Sprint | Estado | Início | Fim real | Observações |
 |---|---|---|---|---|
-| 0 — Baseline | Em andamento | 29/12/2026 | — | Tarefa 0.1 concluída e verificada na `main`; restantes tarefas da Sprint 0 por executar. |
+| 0 — Baseline | Em andamento | 29/12/2026 | — | Tarefas 0.1 e 0.2 concluídas e verificadas na `main` (0.2: commit `2ab754e`); auditoria técnica, MySQL 8.4, CI/baseline e riscos continuam pendentes. |
 | 1 — Identidade | Por iniciar | Por definir | — | — |
 | 2 — Contas/categorias | Por iniciar | Por definir | — | — |
 | 3 — Operações | Por iniciar | Por definir | — | — |
