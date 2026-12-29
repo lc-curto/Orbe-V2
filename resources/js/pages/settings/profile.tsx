@@ -88,30 +88,42 @@ export default function Profile({
                                 </p>
                             </div>
 
-                            {mustVerifyEmail &&
-                                auth.user.email_verified_at === null && (
-                                    <div>
-                                        <p className="-mt-4 text-sm text-muted-foreground">
-                                            Your email address is unverified.{' '}
+                            {mustVerifyEmail && (
+                                <div
+                                    className="space-y-2"
+                                    aria-live="polite"
+                                >
+                                    {auth.user.email_verified_at ? (
+                                        <p className="text-sm text-muted-foreground">
+                                            Email status:{' '}
+                                            <span className="font-medium text-foreground">
+                                                Verified
+                                            </span>
+                                        </p>
+                                    ) : (
+                                        <>
+                                            <p className="text-sm text-muted-foreground">
+                                                Email status:{' '}
+                                                <span className="font-medium text-foreground">
+                                                    Not verified
+                                                </span>
+                                            </p>
                                             <Link
                                                 href={send()}
                                                 as="button"
-                                                className="text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500"
+                                                className="text-sm text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500"
                                             >
-                                                Click here to re-send the
-                                                verification email.
+                                                Resend verification email
                                             </Link>
-                                        </p>
-
-                                        {status ===
-                                            'verification-link-sent' && (
-                                            <div className="mt-2 text-sm font-medium text-green-600">
-                                                A new verification link has been
-                                                sent to your email address.
-                                            </div>
-                                        )}
-                                    </div>
-                                )}
+                                            {status === 'verification-link-sent' && (
+                                                <p className="text-sm text-green-600">
+                                                    A new verification link has been sent.
+                                                </p>
+                                            )}
+                                        </>
+                                    )}
+                                </div>
+                            )}
 
                             <div className="flex items-center gap-4">
                                 <Button
