@@ -41,6 +41,13 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            'preferences' => fn () => $request->user()?->preferences?->only([
+                'currency_code',
+                'timezone',
+                'appearance',
+                'values_visible',
+                'transactions_default_view',
+            ]),
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
     }
