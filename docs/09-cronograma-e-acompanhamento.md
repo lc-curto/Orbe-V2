@@ -73,9 +73,9 @@ Estimativa inicial: **20–26 semanas**, organizada em sprints de aproximadament
 - [x] Atualizar README e protocolo operacional para refletir que a fundação já existe. Concluído e confirmado na `main` em 29/12/2026 (commits `405bd1f` e `dc6b68e`).
 - [x] Atualizar o documento 05 com o estado real da implementação. Concluído e confirmado na `main` em 29/12/2026 (commit `2ab754e`).
 - [x] Auditar rotas, controllers, Fortify, migrations e dependências existentes. Concluído em 29/12/2026; resultados, limitações e riscos registados em `docs/05-estado-e-plano.md`.
-- [x] Confirmar ambiente de testes MySQL 8.4. Concluído e validado em 29/12/2026: MySQL local 8.4.13 identificado; job `mysql-84` do GitHub Actions passou no commit `d7c337f` (incluindo migration backfill/rollback e `composer ci:check`).
-- [ ] Confirmar CI, comandos de qualidade e baseline de testes.
-- [ ] Registar limitações, dívida técnica e riscos que afetem os sprints seguintes.
+- [x] Confirmar ambiente de testes MySQL 8.4. Concluído e validado em 29/12/2026: MySQL local 8.4.13 identificado; job `mysql-84` do GitHub Actions passou no commit `e952fc1` (incluindo migration backfill/rollback e `composer ci:check`).
+- [x] Confirmar CI, comandos de qualidade e baseline de testes. Concluído em 29/12/2026: `composer ci:check` local aprovado (frontend check, TypeScript, Pint, PHPStan 48/48 e 50 testes/165 assertions); `npm run build`, `composer audit` e `npm audit` aprovados. No commit `e952fc1`, os jobs GitHub Actions `ci` (SQLite) e `mysql-84` passaram, incluindo a verificação de backfill/rollback.
+- [x] Registar limitações, dívida técnica e riscos que afetem os sprints seguintes. Concluído em 29/12/2026; riscos e ações posteriores atualizados em `docs/05-estado-e-plano.md`: rollback funcional da migration de endereços, avaliar `npm ci` no CI, configuração segura de produção, aviso opcional `fontaine` e exclusões de âmbito da auditoria (domínio financeiro/PWA).
 
 **Gate de saída:** documentação sem contradições relevantes; ambiente e testes reproduzíveis; baseline técnico registado.
 
@@ -270,7 +270,7 @@ Atualizar esta secção no fecho de cada sprint.
 
 | Sprint | Estado | Início | Fim real | Observações |
 |---|---|---|---|---|
-| 0 — Baseline | Em andamento | 29/12/2026 | — | Tarefas 0.1–0.4 concluídas e verificadas; MySQL local 8.4.13 e jobs `ci`/`mysql-84` aprovados no commit `d7c337f`. Falta consolidar o registo final de CI/baseline e limitações da Sprint 0. |
+| 0 — Baseline | Concluída | 29/12/2026 | 29/12/2026 | Tarefas 0.1–0.6 concluídas e verificadas na `main`. MySQL local 8.4.13; jobs `ci` e `mysql-84` aprovados no commit `e952fc1`; baseline local e riscos registados em `docs/05-estado-e-plano.md`. A Sprint 0 valida a fundação, não implementa domínio financeiro nem PWA. |
 | 1 — Identidade | Por iniciar | Por definir | — | — |
 | 2 — Contas/categorias | Por iniciar | Por definir | — | — |
 | 3 — Operações | Por iniciar | Por definir | — | — |
