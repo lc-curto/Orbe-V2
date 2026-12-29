@@ -1,6 +1,6 @@
 import { Form } from '@inertiajs/react';
 import { Eye, EyeOff, LockKeyhole, RefreshCw } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import AlertError from '@/components/alert-error';
 import { Button } from '@/components/ui/button';
 import {
@@ -15,12 +15,14 @@ import { regenerateRecoveryCodes } from '@/routes/two-factor';
 type Props = {
     recoveryCodesList: string[];
     fetchRecoveryCodes: () => Promise<void>;
+    clearRecoveryCodes: () => void;
     errors: string[];
 };
 
 export default function TwoFactorRecoveryCodes({
     recoveryCodesList,
     fetchRecoveryCodes,
+    clearRecoveryCodes,
     errors,
 }: Props) {
     const [codesAreVisible, setCodesAreVisible] = useState<boolean>(false);
@@ -28,27 +30,30 @@ export default function TwoFactorRecoveryCodes({
     const canRegenerateCodes = recoveryCodesList.length > 0 && codesAreVisible;
 
     const toggleCodesVisibility = useCallback(async () => {
-        if (!codesAreVisible && !recoveryCodesList.length) {
+        if (codesAreVisible) {
+            setCodesAreVisible(false);
+            clearRecoveryCodes();
+
+            return;
+        }
+
+        if (!recoveryCodesList.length) {
             await fetchRecoveryCodes();
         }
 
-        setCodesAreVisible(!codesAreVisible);
-
-        if (!codesAreVisible) {
-            setTimeout(() => {
-                codesSectionRef.current?.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'nearest',
-                });
+        setCodesAreVisible(true);
+        setTimeout(() => {
+            codesSectionRef.current?.scrollIntoView({
+                behavior: 'smooth',
+                block: 'nearest',
             });
-        }
-    }, [codesAreVisible, recoveryCodesList.length, fetchRecoveryCodes]);
-
-    useEffect(() => {
-        if (!recoveryCodesList.length) {
-            void fetchRecoveryCodes();
-        }
-    }, [recoveryCodesList.length, fetchRecoveryCodes]);
+        });
+    }, [
+        codesAreVisible,
+        recoveryCodesList.length,
+        fetchRecoveryCodes,
+        clearRecoveryCodes,
+    ]);
 
     const RecoveryCodeIconComponent = codesAreVisible ? EyeOff : Eye;
 
