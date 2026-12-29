@@ -248,9 +248,9 @@ A direção teal está aprovada, mas não constitui ainda um token implementado 
 - A validação de domínio permanece no Laravel; o frontend melhora a experiência, mas não substitui Form Requests nem autorização do backend.
 - Valores monetários devem continuar a ser tratados como decimais exatos, sem `float`. O componente MoneyInput deve aceitar vírgula e ponto decimal, normalizar a apresentação ao sair do campo e enviar representação decimal canónica; o backend valida novamente.
 - A adição de idiomas e preferências deve ser avaliada contra o contrato atual de `user_preferences`. Não alterar migrations, modelos, requests ou payloads nesta fase documental.
-- **Navegação responsiva:** até 1024 px inclusive (mobile e tablet), utilizar exclusivamente a bottom bar global já especificada em `docs/03-interface.md`. A sidebar é apresentada apenas acima de 1024 px (`min-width: 1025px`). Não apresentar sidebar como navegação principal em mobile/tablet.
-- **Sidebar desktop:** a referência visual aprovada em 29/12/2026 define a direção de apresentação em tema claro/escuro para viewports acima de 1024 px. A sidebar deve usar os tokens semânticos do Design System; as capturas não alteram a navegação mobile/tablet.
-- Breakpoints e validações de referência existentes (375, 430, 768 e 1024 px) mantêm-se; mobile-first e tablet continuam prioritários. Validar também a transição de navegação entre 1024 px e 1025 px.
+- **Navegação responsiva:** utilizar exclusivamente a bottom bar global em mobile/tablet. A sidebar é apresentada a partir do breakpoint padrão `lg` do Tailwind CSS (`min-width: 1024px`). Não apresentar sidebar como navegação principal abaixo desse breakpoint.
+- **Sidebar desktop:** a referência visual aprovada em 29/12/2026 define a direção de apresentação em tema claro/escuro para viewports no breakpoint `lg` e acima. A sidebar deve usar os tokens semânticos do Design System; as capturas não alteram a navegação mobile/tablet.
+- Breakpoints e validações de referência existentes (375, 430, 768 e 1024 px) mantêm-se; mobile-first e tablet continuam prioritários. Validar a transição de navegação no breakpoint `lg` (1024 px).
 
 ### 10.7. Pontos de compatibilidade e decisões pendentes
 
