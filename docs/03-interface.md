@@ -243,7 +243,7 @@ Cartões permanece como área principal na navegação inferior, não sendo dupl
 
 ### Direção visual e modos de cor
 - Manter uma única identidade visual do Orbe, com modos Claro, Escuro e Automático; não oferecer temas/skins alternativos na V1.
-- Modo Claro: cor primária azul `#315C99`, fundo `#F5F7FA`, superfícies `#FFFFFF`, verde semântico para receitas/positivo `#16835D` e vermelho semântico para despesas, exclusões e cancelamentos `#D14343`.
+- Modo Claro: utilizar a direção de cor primária azul-petróleo/teal aprovada em `docs/10-design-system-e-fundacao-visual.md`. Os valores concretos da paleta, incluindo fundo, superfícies e escalas semânticas, serão definidos e validados em amostras claro/escuro na Sprint 1A.2; não reutilizar o azul `#315C99` como requisito da identidade final. Verde semântico identifica receitas/positivo e vermelho identifica despesas, exclusões e cancelamentos, com valores finais sujeitos à validação de contraste.
 - Modo Escuro mantém a mesma identidade, hierarquia e funções semânticas, com superfícies e fundos escuros e cores ajustadas para legibilidade/contraste. Não é uma simples inversão automática de cores.
 - Automático segue a preferência `prefers-color-scheme` do sistema operativo/navegador e acompanha alterações enquanto a aplicação está aberta.
 - A escolha de modo é persistente por utilizador, sincronizada entre sessões e dispositivos. A seleção manual prevalece sobre a preferência do sistema até o utilizador selecionar Automático.
