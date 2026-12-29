@@ -6,6 +6,7 @@ use App\Models\EmailChangeConfirmation;
 use App\Models\User;
 use App\Models\UserEmailAddress;
 use App\Notifications\ConfirmEmailChange;
+use App\Notifications\EmailAddressChanged;
 use App\Support\EmailAddressNormalizer;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
@@ -117,6 +118,8 @@ class EmailChangeService
                 ->lockForUpdate()
                 ->firstOrFail();
 
+            $previousEmail = $user->email;
+
             $user->forceFill([
                 'email' => $confirmation->normalized_new_email,
                 'email_verified_at' => now(),
@@ -133,6 +136,11 @@ class EmailChangeService
                 ->whereNull('consumed_at')
                 ->whereNull('cancelled_at')
                 ->update(['cancelled_at' => now()]);
+
+            DB::afterCommit(function () use ($previousEmail, $confirmation): void {
+                Notification::route('mail', $previousEmail)
+                    ->notify(new EmailAddressChanged($confirmation->normalized_new_email));
+            });
 
             return $user;
         });
