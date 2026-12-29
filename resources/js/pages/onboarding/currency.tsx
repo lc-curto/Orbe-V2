@@ -49,7 +49,9 @@ export default function CurrencyOnboarding({
                                     name="currency_code"
                                     required
                                 >
-                                    <SelectTrigger className="w-full">
+                                    <SelectTrigger
+                                        className="w-full"
+                                    >
                                         <SelectValue
                                             placeholder="Select a currency"
                                         />
