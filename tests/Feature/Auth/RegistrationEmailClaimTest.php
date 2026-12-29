@@ -76,6 +76,13 @@ class RegistrationEmailClaimTest extends TestCase
             'updated_at' => now(),
         ]);
 
+        EmailChangeConfirmation::query()->create([
+            'user_id' => $owner->id,
+            'normalized_new_email' => 'reserved@example.com',
+            'token_hash' => hash('sha256', 'active-registration-token'),
+            'expires_at' => now()->addHour(),
+        ]);
+
         $this->from(route('register'))
             ->post(route('register.store'), [
                 'name' => 'Another User',
