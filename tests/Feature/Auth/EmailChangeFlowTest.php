@@ -85,6 +85,34 @@ class EmailChangeFlowTest extends TestCase
         }
     }
 
+    public function test_opening_confirmation_link_does_not_consume_the_token(): void
+    {
+        $user = $this->userWithPrimaryEmail();
+        $token = 'get-safe-confirmation-token';
+
+        $user->emailAddresses()->create([
+            'normalized_email' => 'new.address@example.com',
+            'type' => UserEmailAddress::TYPE_PENDING,
+        ]);
+
+        $confirmation = EmailChangeConfirmation::query()->create([
+            'user_id' => $user->id,
+            'normalized_new_email' => 'new.address@example.com',
+            'token_hash' => hash('sha256', $token),
+            'expires_at' => now()->addHour(),
+        ]);
+
+        $this->get(route('email-change.confirm.show', ['token' => $token]))
+            ->assertOk();
+
+        $this->assertNull($confirmation->fresh()->consumed_at);
+
+        $this->post(route('email-change.confirm', ['token' => $token]))
+            ->assertRedirect('/login');
+
+        $this->assertNotNull($confirmation->fresh()->consumed_at);
+    }
+
     public function test_expired_confirmation_token_is_rejected(): void
     {
         $user = $this->userWithPrimaryEmail();
