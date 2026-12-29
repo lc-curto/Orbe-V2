@@ -76,12 +76,17 @@ export default function Preferences({
                                                     key={code}
                                                     value={code}
                                                 >
-                                                    {formatCurrencyLabel(code, locale)}
+                                                    {formatCurrencyLabel(
+                                                        code,
+                                                        locale,
+                                                    )}
                                                 </SelectItem>
                                             ))}
                                         </SelectContent>
                                     </Select>
-                                    <InputError message={errors.currency_code} />
+                                    <InputError
+                                        message={errors.currency_code}
+                                    />
                                 </div>
 
                                 <Button type="submit" disabled={processing}>
