@@ -81,7 +81,7 @@ Estimativa inicial: **20–26 semanas**, organizada em sprints de aproximadament
 
 ### Sprint 1A — Fundação Visual
 
-**Decisões iniciais de Design System (29/12/2026):** foram confirmadas escolhas de localização, tema, direção visual, tipografia, densidade, acessibilidade, feedback, privacidade, movimento e adiamento da biblioteca de gráficos. A consolidação, incluindo a confirmação complementar de idioma automático, hora 24h, paleta teal e Lucide, está registada em `docs/10-design-system-e-fundacao-visual.md` e resumida em `docs/05-estado-e-plano.md`. Esta atualização documental não altera o estado das tarefas 1A.1/1A.2, não as marca como concluídas e não autoriza implementação. O gate de aprovação do utilizador mantém-se.
+**Decisões iniciais de Design System (29/12/2026):** foram confirmadas escolhas de localização, tema, direção visual, tipografia, densidade, acessibilidade, feedback, privacidade, movimento e adiamento da biblioteca de gráficos. A consolidação, incluindo a confirmação complementar de idioma automático, hora 24h, paleta teal e Lucide, foi formalmente aprovada pelo utilizador em 29/12/2026 e está registada em `docs/10-design-system-e-fundacao-visual.md`, com resumo em `docs/05-estado-e-plano.md`. A aprovação fecha o gate documental das decisões, mas não altera o estado das tarefas 1A.1/1A.2, não as marca como concluídas e não autoriza implementação.
 
 
 **Estimativa:** a definir após a auditoria de referências; execução por etapas com aprovação obrigatória do utilizador.  
@@ -331,3 +331,12 @@ No início de cada sessão de desenvolvimento:
 7. Marcar [x] apenas após validação real e integração na `main`.
 
 **Próximo trabalho previsto:** Sprint 1A — Fundação Visual, começando pela auditoria de referências e especificações (tarefa 1A.1). A Sprint 1 funcional mantém-se independente e prossegue conforme as suas dependências.
+
+
+### Registo de aprovação — Design System (29/12/2026)
+
+- [x] Consolidação documental das decisões do Design System aprovada formalmente pelo utilizador.
+- [ ] Sprint 1A.1 — auditoria de referências e especificações (próxima etapa; ainda não iniciada).
+- [ ] Sprint 1A.2 — especificação e implementação do Design System (dependente da conclusão e aprovação de 1A.1 e de autorização explícita para implementar).
+
+**Limite de autorização:** esta aprovação é exclusivamente documental. Não autoriza alterações de código, migrations, componentes, integração na `main` ou avanço automático para 1A.2.
