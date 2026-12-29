@@ -97,5 +97,8 @@ jobs:
       - name: Verify MySQL migration backfill and rollback
         run: php tests/Support/verify-email-claims-migration.php
 
+      - name: Verify email change concurrency on MySQL
+        run: php tests/Support/verify-email-change-concurrency.php
+
       - name: Run CI Checks
         run: composer ci:check
