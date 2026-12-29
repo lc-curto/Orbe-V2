@@ -4,6 +4,7 @@ namespace Tests\Feature\Settings;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 class ProfileUpdateTest extends TestCase
@@ -16,7 +17,43 @@ class ProfileUpdateTest extends TestCase
 
         $this->actingAs($user)
             ->get(route('profile.edit'))
-            ->assertOk();
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('settings/profile')
+                ->where('mustVerifyEmail', true)
+                ->where('pendingEmail', null));
+    }
+
+    public function test_profile_page_requires_authentication(): void
+    {
+        $this->get(route('profile.edit'))
+            ->assertRedirect(route('login'));
+    }
+
+    public function test_profile_name_is_required(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->from(route('profile.edit'))
+            ->patch(route('profile.update'), ['name' => ''])
+            ->assertSessionHasErrors('name')
+            ->assertRedirect(route('profile.edit'));
+
+        $this->assertSame($user->name, $user->fresh()->name);
+    }
+
+    public function test_profile_name_cannot_exceed_255_characters(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->from(route('profile.edit'))
+            ->patch(route('profile.update'), ['name' => str_repeat('a', 256)])
+            ->assertSessionHasErrors('name')
+            ->assertRedirect(route('profile.edit'));
+
+        $this->assertSame($user->name, $user->fresh()->name);
     }
 
     public function test_profile_name_can_be_updated_without_changing_the_email_address(): void
