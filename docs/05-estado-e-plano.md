@@ -256,7 +256,7 @@ Sequência aprovada:
 5. Laboratório visual permanente.
 6. Validação responsiva e fecho.
 
-**Estado atual:** processo e sequência aprovados; nenhuma tarefa da Sprint 1A está marcada como iniciada ou concluída. A primeira tarefa é 1A.1 — auditoria de referências e especificações. O detalhe normativo está em `docs/10-design-system-e-fundacao-visual.md`; o acompanhamento e os gates estão em `docs/09-cronograma-e-acompanhamento.md`.
+**Estado atual (29/12/2026):** a tarefa 1A.1 — auditoria de referências e especificações — está em andamento e aguarda revisão/aprovação do utilizador. A tarefa 1A.2 não foi iniciada. O detalhe normativo está em `docs/10-design-system-e-fundacao-visual.md`; o acompanhamento e os gates estão em `docs/09-cronograma-e-acompanhamento.md`.
 
 **Nota de separação:** a Sprint 1A não significa que as preferências funcionais estejam concluídas e não substitui as tarefas pendentes da Sprint 1. O Dashboard financeiro e os restantes módulos continuam por implementar.
 
@@ -264,3 +264,12 @@ Sequência aprovada:
 ## Aprovação documental do Design System — 29/12/2026
 
 A consolidação de `docs/10-design-system-e-fundacao-visual.md` foi formalmente aprovada pelo utilizador. As decisões documentais estão fechadas como referência para a Sprint 1A. Permanecem por especificar/validar os valores concretos da paleta teal, o catálogo de moedas suportadas e a forma de persistir o idioma no contrato de preferências; estes pontos não autorizam alterações ao schema por antecipação. Nenhum código, componente ou migration foi implementado nesta aprovação, e a branch de proposta não foi integrada na `main`.
+
+
+## Auditoria de referências — Sprint 1A.1 (29/12/2026)
+
+A inspeção recursiva e visual de `docs/referencias/interface/` identificou **40 imagens em seis áreas** (Principal 14, Contas 7, Cartões 5, Categorias 5, Transações 5 e Rota Financeira 4). Cinco áreas têm README sem capturas: Relatórios, Perfil, Preferências, Segurança e Notificações. A matriz individual, a classificação das referências, o confronto com as regras aprovadas e os gaps técnicos estão em `docs/referencias/interface/SPRINT-1A-1-AUDITORIA.md`.
+
+Foram corrigidas nesta branch divergências documentais: estado da frente atual no README, catálogo de imagens de Categorias, direção cromática em 03 (teal aprovado; valores concretos por validar) e confirmação de Lucide em 10. A baseline de código foi apenas inspecionada; não foram alterados código, estilos, componentes, layouts ou migrations.
+
+**Estado:** auditoria executada e entrega em revisão. A Sprint 1A.1 só será concluída após aprovação explícita do utilizador. A Sprint 1A.2 permanece por iniciar.
