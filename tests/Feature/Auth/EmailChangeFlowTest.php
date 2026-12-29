@@ -134,7 +134,7 @@ class EmailChangeFlowTest extends TestCase
         app(EmailChangeService::class)->confirm($token);
     }
 
-    public function test_request_rejects_an_email_claimed_by_another_user(): void
+    public function test_request_does_not_disclose_when_an_email_is_claimed_by_another_user(): void
     {
         $user = $this->userWithPrimaryEmail();
         $other = User::factory()->create(['email' => 'claimed@example.com']);
@@ -143,7 +143,15 @@ class EmailChangeFlowTest extends TestCase
             'type' => UserEmailAddress::TYPE_PRIMARY,
         ]);
 
-        $this->expectException(ValidationException::class);
         app(EmailChangeService::class)->request($user, 'CLAIMED@example.com');
+
+        $this->assertDatabaseMissing('user_email_addresses', [
+            'user_id' => $user->id,
+            'normalized_email' => 'claimed@example.com',
+        ]);
+        $this->assertDatabaseMissing('email_change_confirmations', [
+            'user_id' => $user->id,
+            'normalized_new_email' => 'claimed@example.com',
+        ]);
     }
 }
