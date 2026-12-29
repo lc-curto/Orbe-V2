@@ -63,6 +63,7 @@ class UserPreferencesTest extends TestCase
     public function test_authenticated_inertia_pages_receive_the_users_preferences(): void
     {
         $user = User::factory()->create();
+        $user->preferences()->update(['currency_code' => 'EUR']);
 
         $this->actingAs($user)
             ->get(route('dashboard'))
@@ -71,7 +72,7 @@ class UserPreferencesTest extends TestCase
                 ->where('preferences.appearance', 'system')
                 ->where('preferences.values_visible', true)
                 ->where('preferences.transactions_default_view', 'transactions')
-                ->where('preferences.currency_code', null)
+                ->where('preferences.currency_code', 'EUR')
                 ->where('preferences.timezone', null));
     }
 
