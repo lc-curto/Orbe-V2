@@ -91,6 +91,33 @@ class SecurityTest extends TestCase
         $this->assertTrue(Hash::check('new-password', $user->refresh()->password));
     }
 
+    public function test_password_update_requires_authentication(): void
+    {
+        $this->put(route('user-password.update'), [
+            'current_password' => 'password',
+            'password' => 'new-password',
+            'password_confirmation' => 'new-password',
+        ])->assertRedirect(route('login'));
+    }
+
+    public function test_new_password_confirmation_must_match(): void
+    {
+        $user = User::factory()->create();
+        $originalHash = $user->password;
+
+        $this->actingAs($user)
+            ->from(route('security.edit'))
+            ->put(route('user-password.update'), [
+                'current_password' => 'password',
+                'password' => 'new-password',
+                'password_confirmation' => 'different-password',
+            ])
+            ->assertSessionHasErrors('password')
+            ->assertRedirect(route('security.edit'));
+
+        $this->assertSame($originalHash, $user->fresh()->password);
+    }
+
     public function test_correct_password_must_be_provided_to_update_password()
     {
         $user = User::factory()->create();
