@@ -264,11 +264,11 @@ O utilizador confirmou os seguintes pontos complementares:
 - Direção da paleta: azul-petróleo/teal.
 - Ícones: Lucide.
 
-A dependência `lucide-react` está declarada em `package.json` na branch `main` (versão `^0.475.0`), pelo que a escolha está tecnicamente alinhada com a dependência atual. A direção teal está aprovada, mas os valores concretos dos tokens cromáticos continuam sujeitos à apresentação visual e aprovação.
+A dependência `lucide-react` está declarada em `package.json` na branch `main` (versão `^0.475.0`), pelo que a escolha está tecnicamente alinhada com a dependência atual. A direção teal e os valores concretos da paleta foram aprovados pelo utilizador em 29/12/2026 e implementados como tokens base em `resources/css/app.css`. A validação visual em componentes reais permanece pendente.
 
 
 ### 10.9. Registo de aprovação formal — 29/12/2026
 
 O utilizador aprovou formalmente a consolidação documental do Design System. Ficam aprovadas as escolhas e regras registadas nas secções 10.1–10.6, incluindo idioma e localização, direção visual teal, tipografia de sistema, densidade equilibrada, Lucide, temas, ocultação global de montantes, animações discretas, WCAG 2.2 AA, feedback contextual, tratamento monetário decimal exato e adiamento da escolha de biblioteca de gráficos.
 
-A aprovação não significa que os tokens cromáticos concretos, o catálogo de moedas ou a persistência de idioma estejam implementados. Esses detalhes devem ser tratados na auditoria/especificação técnica da Sprint 1A, respeitando os contratos existentes e sem alterar schema antes de decisão técnica fundamentada. Não foi autorizada implementação de código, migrations, componentes ou integração na `main`.
+A aprovação documental não significa que o catálogo de moedas ou a persistência de idioma estejam implementados. Esses detalhes permanecem sujeitos à especificação técnica própria, respeitando os contratos existentes e sem alterar schema antes de decisão fundamentada. A aprovação visual autorizou a implementação dos tokens; não autorizou alterações de migrations, componentes, layouts ou integração na `main`.
