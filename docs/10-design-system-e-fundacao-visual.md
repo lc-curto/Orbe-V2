@@ -29,7 +29,7 @@ A implementação deve permitir acompanhar o resultado no navegador durante todo
 - Inertia 3.
 - Tailwind CSS 4.
 - shadcn/ui e Radix UI.
-- Ícones através da solução já adotada no projeto, a confirmar na auditoria.
+- Ícones Lucide, através da dependência `lucide-react` já declarada no projeto.
 - Componentes acessíveis, com semântica e interação de teclado adequadas.
 
 O Starter Kit é uma base técnica. Os seus padrões visuais devem ser adaptados ou substituídos conforme as decisões aprovadas para o Orbe.
