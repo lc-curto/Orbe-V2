@@ -29,6 +29,18 @@ class EmailAddressReservationService
 
             User::query()->lockForUpdate()->find($candidate->user_id);
 
+            $confirmations = EmailChangeConfirmation::query()
+                ->where('user_id', $candidate->user_id)
+                ->where('normalized_new_email', $normalizedEmail)
+                ->whereNull('consumed_at')
+                ->whereNull('cancelled_at')
+                ->lockForUpdate()
+                ->get();
+
+            if ($confirmations->contains(fn (EmailChangeConfirmation $confirmation): bool => $confirmation->expires_at->isFuture())) {
+                return;
+            }
+
             $claim = UserEmailAddress::query()
                 ->whereKey($candidate->id)
                 ->where('type', UserEmailAddress::TYPE_PENDING)
@@ -39,24 +51,8 @@ class EmailAddressReservationService
                 return;
             }
 
-            $activeConfirmationExists = EmailChangeConfirmation::query()
-                ->where('user_id', $claim->user_id)
-                ->where('normalized_new_email', $normalizedEmail)
-                ->whereNull('consumed_at')
-                ->whereNull('cancelled_at')
-                ->where('expires_at', '>', now())
-                ->exists();
-
-            if ($activeConfirmationExists) {
-                return;
-            }
-
             EmailChangeConfirmation::query()
-                ->where('user_id', $claim->user_id)
-                ->where('normalized_new_email', $normalizedEmail)
-                ->whereNull('consumed_at')
-                ->whereNull('cancelled_at')
-                ->where('expires_at', '<=', now())
+                ->whereKey($confirmations->modelKeys())
                 ->update(['cancelled_at' => now()]);
 
             $claim->delete();
