@@ -24,7 +24,7 @@ if (($argv[1] ?? null) === 'worker') {
     $token = $argv[6] ?? null;
     $deadline = microtime(true) + 15;
 
-    while (! is_file($barrier)) {
+    while (!is_file($barrier)) {
         if (microtime(true) >= $deadline) {
             fwrite(STDERR, "Concurrency barrier timed out.\n");
             exit(2);
@@ -91,7 +91,7 @@ $runConcurrent = static function (array $workers): void {
                 2 => ['pipe', 'w'],
             ], $pipes);
 
-            if (! is_resource($process)) {
+            if (!is_resource($process)) {
                 throw new RuntimeException('Could not start an email change concurrency worker.');
             }
 
