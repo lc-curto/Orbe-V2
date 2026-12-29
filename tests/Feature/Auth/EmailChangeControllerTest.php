@@ -119,12 +119,14 @@ class EmailChangeControllerTest extends TestCase
         ]);
 
         foreach (['one@example.com', 'two@example.com', 'three@example.com'] as $email) {
-            $this->post(route('email-change.store'), ['email' => $email])
+            $this->from(route('profile.edit'))
+                ->post(route('email-change.store'), ['email' => $email])
                 ->assertRedirect(route('profile.edit'))
                 ->assertSessionHasNoErrors();
         }
 
-        $this->post(route('email-change.store'), ['email' => 'four@example.com'])
+        $this->from(route('profile.edit'))
+            ->post(route('email-change.store'), ['email' => 'four@example.com'])
             ->assertRedirect(route('profile.edit'))
             ->assertSessionHasErrors('email');
     }
@@ -156,6 +158,6 @@ class EmailChangeControllerTest extends TestCase
 
         $this->from(route('email-change.confirm.show', ['token' => $token]))
             ->post(route('email-change.confirm', ['token' => $token]))
-            ->assertTooManyRequests();
+            ->assertStatus(429);
     }
 }
