@@ -330,7 +330,7 @@ No início de cada sessão de desenvolvimento:
 6. Atualizar este documento e a documentação normativa afetada.
 7. Marcar [x] apenas após validação real e integração na `main`.
 
-**Próximo trabalho previsto:** Sprint 1A.2 — Especificar e implementar o Design System. A etapa permanece bloqueada até autorização explícita do utilizador para avançar; a aprovação da auditoria 1A.1 não constitui autorização de implementação. A Sprint 1 funcional mantém-se independente e prossegue conforme as suas dependências.
+**Trabalho atual:** Sprint 1A.2 — Especificar e implementar o Design System. A etapa foi autorizada e a proposta visual foi aprovada em 29/12/2026. Os tokens base já foram implementados em `resources/css/app.css`; faltam validação visual no navegador, checks técnicos e aprovação final. A Sprint 1 funcional mantém-se independente e prossegue conforme as suas dependências.
 
 
 ### Registo de aprovação — Design System (29/12/2026)
