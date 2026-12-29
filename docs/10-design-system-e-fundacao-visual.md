@@ -305,6 +305,9 @@ Componentes existentes fora de `ui`: PasswordInput, InputError, Heading e Mobile
 - `resources/js/components/ui/sheet.tsx`: Sheet inferior preparado para bottom sheet mobile, com altura máxima, scroll e safe area.
 - `resources/js/components/ui/skeleton.tsx`: animação desativada quando `prefers-reduced-motion` está ativo.
 - `resources/js/components/ui/spinner.tsx`: rótulo acessível configurável.
+- `resources/js/components/ui/surface.tsx`: superfície genérica com variantes default, muted e elevated e opções de padding.
+- `resources/js/components/empty-state.tsx`: estado vazio genérico com título, descrição, ícone e ação opcional.
+- `resources/js/components/section-header.tsx`: cabeçalho de secção com título, descrição e ação opcional.
 
 #### Dependências e limitações
 
