@@ -31,12 +31,14 @@ class RegistrationEmailClaimTest extends TestCase
 
     public function test_registration_rejects_an_email_reserved_as_pending(): void
     {
-        $owner = User::factory()->create(['email' => 'reserved@example.com']);
+        $owner = User::factory()->create(['email' => 'owner@example.com']);
 
-        // The primary claim already owns this address. Change its type to
-        // pending to model an address reserved by an unconfirmed request.
-        DB::table('user_email_addresses')->where('user_id', $owner->id)->update([
+        DB::table('user_email_addresses')->insert([
+            'user_id' => $owner->id,
+            'normalized_email' => 'reserved@example.com',
             'type' => 'pending',
+            'created_at' => now(),
+            'updated_at' => now(),
         ]);
 
         $this->from(route('register'))
