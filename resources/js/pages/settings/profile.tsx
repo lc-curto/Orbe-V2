@@ -79,8 +79,12 @@ export default function Profile({
                                     autoComplete="username"
                                     aria-describedby="email-change-note"
                                 />
-                                <p id="email-change-note" className="text-sm text-muted-foreground">
-                                    To change this address, request a confirmation link sent to the new email.
+                                <p
+                                    id="email-change-note"
+                                    className="text-sm text-muted-foreground"
+                                >
+                                    To change this address, request a confirmation link sent to the
+                                    new email.
                                 </p>
                             </div>
 
@@ -123,9 +127,12 @@ export default function Profile({
 
                 <section className="space-y-4 border-t pt-6">
                     <div className="space-y-1">
-                        <h2 className="text-base font-medium">Change email address</h2>
+                        <h2 className="text-base font-medium">
+                            Change email address
+                        </h2>
                         <p className="text-sm text-muted-foreground">
-                            Your current address remains active until you confirm the new one.
+                            Your current address remains active until you confirm the new
+                            one.
                         </p>
                     </div>
                     <Form
@@ -148,7 +155,10 @@ export default function Profile({
                                     />
                                     <InputError message={errors.email} />
                                 </div>
-                                <Button type="submit" disabled={processing}>
+                                <Button
+                                    type="submit"
+                                    disabled={processing}
+                                >
                                     Send confirmation link
                                 </Button>
                             </>
@@ -159,9 +169,17 @@ export default function Profile({
                             <p className="text-sm">
                                 Confirmation pending for <strong>{pendingEmail}</strong>.
                             </p>
-                            <Form action="/settings/email-change" method="delete">
+                            <Form
+                                action="/settings/email-change"
+                                method="delete"
+                            >
                                 {({ processing }) => (
-                                    <Button type="submit" variant="outline" size="sm" disabled={processing}>
+                                    <Button
+                                        type="submit"
+                                        variant="outline"
+                                        size="sm"
+                                        disabled={processing}
+                                    >
                                         Cancel request
                                     </Button>
                                 )}
