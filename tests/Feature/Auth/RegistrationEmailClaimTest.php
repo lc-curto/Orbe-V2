@@ -2,7 +2,9 @@
 
 namespace Tests\Feature\Auth;
 
+use App\Models\EmailChangeConfirmation;
 use App\Models\User;
+use App\Models\UserEmailAddress;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
@@ -26,6 +28,39 @@ class RegistrationEmailClaimTest extends TestCase
             'user_id' => $user->id,
             'normalized_email' => 'new.user@example.com',
             'type' => 'primary',
+        ]);
+    }
+
+    public function test_registration_releases_an_expired_pending_email_reservation(): void
+    {
+        $owner = User::factory()->create(['email' => 'owner@example.com']);
+        $pending = $owner->emailAddresses()->create([
+            'normalized_email' => 'expired@example.com',
+            'type' => UserEmailAddress::TYPE_PENDING,
+        ]);
+
+        EmailChangeConfirmation::query()->create([
+            'user_id' => $owner->id,
+            'normalized_new_email' => 'expired@example.com',
+            'token_hash' => hash('sha256', 'expired-registration-token'),
+            'expires_at' => now()->subMinute(),
+        ]);
+
+        $this->post(route('register.store'), [
+            'name' => 'New Claim Owner',
+            'email' => 'expired@example.com',
+            'password' => 'password',
+            'password_confirmation' => 'password',
+        ])->assertRedirect();
+
+        $this->assertDatabaseMissing('user_email_addresses', [
+            'id' => $pending->id,
+        ]);
+        $newUser = User::query()->where('email', 'expired@example.com')->firstOrFail();
+        $this->assertDatabaseHas('user_email_addresses', [
+            'user_id' => $newUser->id,
+            'normalized_email' => 'expired@example.com',
+            'type' => UserEmailAddress::TYPE_PRIMARY,
         ]);
     }
 
