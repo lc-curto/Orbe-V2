@@ -41,7 +41,7 @@ class EmailChangeController extends Controller
         ]);
     }
 
-    public function confirm(Request $request, string $token, EmailChangeService $service): RedirectResponse
+    public function confirm(string $token, EmailChangeService $service): RedirectResponse
     {
         $key = 'email-change:confirm:'.hash('sha256', $token);
 
