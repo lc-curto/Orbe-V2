@@ -34,7 +34,10 @@ return new class extends Migration
         Schema::create('user_email_addresses', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->string('normalized_email', 255)->charset('utf8mb4')->collation('utf8mb4_bin');
+            $normalizedEmail = $table->string('normalized_email', 255);
+            if (DB::getDriverName() === 'mysql') {
+                $normalizedEmail->charset('utf8mb4')->collation('utf8mb4_bin');
+            }
             $table->enum('type', ['primary', 'pending']);
             $table->timestamps();
             $table->unique('normalized_email', 'user_email_addresses_normalized_email_unique');
@@ -44,7 +47,10 @@ return new class extends Migration
         Schema::create('email_change_confirmations', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->string('normalized_new_email', 255)->charset('utf8mb4')->collation('utf8mb4_bin');
+            $normalizedNewEmail = $table->string('normalized_new_email', 255);
+            if (DB::getDriverName() === 'mysql') {
+                $normalizedNewEmail->charset('utf8mb4')->collation('utf8mb4_bin');
+            }
             $table->char('token_hash', 64)->unique();
             $table->timestamp('expires_at');
             $table->timestamp('consumed_at')->nullable();
