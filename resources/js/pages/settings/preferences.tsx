@@ -73,10 +73,7 @@ export default function Preferences({
                                         </SelectTrigger>
                                         <SelectContent>
                                             {currencies.map((code) => (
-                                                <SelectItem
-                                                    key={code}
-                                                    value={code}
-                                                >
+                                                <SelectItem key={code} value={code}>
                                                     {formatCurrencyLabel(
                                                         code,
                                                         locale,
@@ -85,9 +82,7 @@ export default function Preferences({
                                             ))}
                                         </SelectContent>
                                     </Select>
-                                    <InputError
-                                        message={errors.currency_code}
-                                    />
+                                    <InputError message={errors.currency_code} />
                                 </div>
 
                                 <Button type="submit" disabled={processing}>
