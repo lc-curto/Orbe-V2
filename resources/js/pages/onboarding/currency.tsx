@@ -30,8 +30,8 @@ export default function CurrencyOnboarding({
                         Choose your main currency
                     </h1>
                     <p className="text-sm leading-6 text-muted-foreground">
-                        This currency will be used throughout your account.
-                        You can change it later in Preferences. Changing the
+                        This currency will be used throughout your account. You
+                        can change it later in Preferences. Changing the
                         currency only changes how amounts are displayed; it
                         does not convert or recalculate values.
                     </p>
@@ -45,16 +45,9 @@ export default function CurrencyOnboarding({
                     {({ processing, errors }) => (
                         <>
                             <div className="grid gap-2">
-                                <Select
-                                    name="currency_code"
-                                    required
-                                >
-                                    <SelectTrigger
-                                        className="w-full"
-                                    >
-                                        <SelectValue
-                                            placeholder="Select a currency"
-                                        />
+                                <Select name="currency_code" required>
+                                    <SelectTrigger className="w-full">
+                                        <SelectValue placeholder="Select a currency" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {currencies.map((code) => (
