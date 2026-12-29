@@ -23,12 +23,12 @@ Responsável por:
 - Analisar arquitetura e impactos.
 - Preparar planos e propostas técnicas.
 - Escrever e rever código.
-- Fornecer comandos para execução local.
-- Analisar resultados apresentados pelo utilizador.
+- Fornecer comandos para execução local e analisar os resultados apresentados pelo utilizador.
 - Preparar testes e avaliar resultados.
 - Identificar regressões e inconsistências.
+- Quando o utilizador o solicitar expressamente, aplicar alterações documentais diretamente no GitHub, respeitando a branch, o escopo e a revisão do conteúdo.
 
-Não deve afirmar que executou comandos ou modificou ficheiros locais quando isso não aconteceu.
+Não deve afirmar que executou comandos no computador do utilizador ou modificou ficheiros locais quando isso não aconteceu. Uma alteração remota deve ser identificada como commit no GitHub, nunca como alteração local.
 
 ### Utilizador
 
@@ -243,24 +243,33 @@ Em alterações financeiras críticas, realizar revisão independente da impleme
 
 O GitHub mantém o histórico oficial do projeto.
 
-O fluxo será:
+O fluxo normal para alterações de código será:
 1. Consultar o código e a documentação atuais.
-2. Desenvolver localmente.
+2. Desenvolver localmente, no computador do utilizador.
 3. Validar as alterações.
 4. Rever o diff.
 5. Preparar o commit.
 6. Fazer push para o GitHub.
 7. Verificar o estado publicado.
 
+Quando o utilizador pedir explicitamente uma alteração documental diretamente no GitHub, o ChatGPT pode atualizar os ficheiros remotos através da integração GitHub. Nesse caso:
+1. Confirmar a branch e o conteúdo atual do ficheiro.
+2. Restringir a alteração ao escopo autorizado.
+3. Atualizar um ficheiro de cada vez, preservando o conteúdo não relacionado.
+4. Registar o commit SHA devolvido pelo GitHub.
+5. Voltar a consultar o ficheiro/branch para confirmar o conteúdo publicado.
+6. Informar o utilizador de que deve sincronizar o clone local com `git pull --ff-only origin main`, depois de confirmar que não existem alterações locais por preservar.
+
+A edição remota documental não autoriza alterações remotas de código, migrations, dados, configurações ou workflows fora do escopo solicitado.
+
 O ChatGPT deve distinguir sempre:
-- Código proposto.
-- Código aplicado localmente.
-- Código validado.
-- Código publicado no GitHub.
+- Alteração proposta.
+- Alteração aplicada localmente.
+- Alteração aplicada diretamente no GitHub.
+- Alteração validada por execução.
+- Alteração publicada e confirmada no GitHub.
 
-Não declarar uma destas etapas concluída por inferência.
-
-Atualizar documentação quando uma decisão aprovada ou um procedimento operacional mudar.
+Não declarar uma destas etapas concluída por inferência. Atualizar documentação quando uma decisão aprovada ou um procedimento operacional mudar.
 
 ## 10. Critérios de conclusão
 
@@ -273,17 +282,18 @@ Uma tarefa só está concluída quando:
 - Não existem falhas conhecidas sem explicação.
 - As evidências foram apresentadas.
 
-## 11. Estado inicial do protocolo
+## 11. Estado operacional do projeto
 
-- Fase 5: concluída.
-- Fase 6: concluída documentalmente.
-- Fase 7: concluída documentalmente.
-- Implementação funcional: ainda não iniciada.
-- Próxima etapa: Fase 8 — Fundação técnica.
+- Fases documentais de produto, regras financeiras, interface, arquitetura, API, dados e qualidade: concluídas conforme os documentos 01–08.
+- Fundação técnica Laravel + React + Inertia: integrada na branch `main`.
+- Stack frontend aprovada: React 19, TypeScript, Inertia 3, Tailwind CSS 4, shadcn/ui e Radix UI.
+- Sprint ativa: **Sprint 0 — Regularização e baseline**, conforme `docs/09-cronograma-e-acompanhamento.md`.
+- Implementação funcional dos módulos financeiros: ainda por executar, salvo componentes/fluxos de conta já presentes na fundação e que devem ser classificados após auditoria.
+- Auditoria técnica completa da fundação, validação reproduzível local e registo de riscos: trabalho da Sprint 0.
 
 A Rota Financeira permanece funcionalmente aprovada. Os trabalhos técnicos de formalização do payload e aprofundamento de ROUTE-01 não autorizam alteração das suas regras.
 
-A implementação da Fase 8 continua dependente de autorização expressa.
+A fundação já integrada não deve ser recriada nem tratada como uma fase por iniciar. A Sprint 0 audita o que existe, valida a sua conformidade e documenta lacunas. A implementação dos módulos financeiros avança apenas pela sequência e critérios do cronograma.
 
 ## PRINCÍPIO OPERACIONAL FINAL
 
