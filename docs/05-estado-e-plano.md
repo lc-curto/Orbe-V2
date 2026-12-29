@@ -34,43 +34,54 @@
 - **Investigação de compatibilidade concluída e preservada em `docs/referencias/compatibilidade-orbe-mobills.md`.** A comparação incluiu contratos, schema, migrations, models, serviços, rotas e testes do Orbe anterior, além da documentação oficial do Mobills. A matriz classifica os elementos como reaproveitar, adaptar, substituir ou investigar. Conclusões principais: o fluxo antigo de despesas/receitas comuns não suporta liquidações múltiplas; a escala persistida DECIMAL(19,4) não é compatível; o modelo antigo de categorias não contém a hierarquia V2; recorrências, prestações, estornos e ciclo de faturas exigem alterações substanciais; o princípio de read models derivados e os padrões de atomicidade, idempotência, isolamento e alocação são referências úteis. A regra do Mobills para pagamento parcial de fatura (transferir o residual para o ciclo seguinte e agrupar o pagamento) contraria expressamente a V2 e não será copiada. A investigação não aprova endpoints, payloads, migrations ou schema físico.
 
 
-## Estado da fundação técnica — baseline de 29/12/2026
+## Estado da fundação técnica — auditoria da Sprint 0 (29/12/2026)
 
-A leitura da árvore e dos ficheiros da branch `main` confirma que a fundação Laravel/React já foi criada e integrada. Esta secção regista apenas o que é observável no repositório; a conformidade, segurança, execução e cobertura continuam sujeitas à auditoria da Sprint 0.
+A fundação Laravel/React foi auditada diretamente na `main`, incluindo rotas, controllers, Form Requests, Actions, Services, Models, Fortify, migrations, middleware, configuração de armazenamento, Inertia DevTools, dependências, testes e workflow de CI. Esta secção distingue evidência observada de validações ainda pendentes.
 
-### Componentes existentes identificados
+### Componentes e fluxos existentes
 
-- **Backend e aplicação:** estrutura Laravel com providers, middleware, controllers, Form Requests, Actions, Services, Models e rotas web.
-- **Frontend:** aplicação React/TypeScript com Inertia, páginas de autenticação, dashboard e definições, componentes partilhados e layouts do Starter Kit.
-- **Autenticação:** Laravel Fortify configurado para registo, login, recuperação de palavra-passe, verificação de e-mail e 2FA com confirmação. Existem Actions próprias para criação de utilizador e reset de palavra-passe.
-- **Conta e perfil:** controllers para perfil, segurança e alteração de e-mail; serviços de reserva e confirmação de endereço; modelos para utilizador, endereços de e-mail e confirmações.
-- **Persistência:** migrations base de utilizadores, cache e jobs, migration de colunas 2FA e migration de endereços/reservas/confirmações de alteração de e-mail. Não foi identificada nesta árvore uma migration de domínio financeiro.
-- **Qualidade:** testes Feature de autenticação, registo, recuperação de palavra-passe, verificação de e-mail, 2FA, perfil e alteração de e-mail; testes unitários de exemplo e script específico para validar backfill/rollback da migration de endereços de e-mail.
-- **CI:** workflow `.github/workflows/tests.yml` com job SQLite e job MySQL 8.4. O conteúdo do workflow e os resultados das execuções devem ser verificados na Tarefa 0.5; a existência do ficheiro não prova, por si só, a baseline local.
-- **Dependências:** `composer.json` declara Laravel 13, PHP ^8.5, Fortify, Inertia e Brick Math; `package.json` declara React 19, TypeScript, Inertia, Tailwind CSS 4, Radix UI e Vite Plus. Versões resolvidas e integridade dos lockfiles serão confirmadas na auditoria.
+- **Stack observada:** Laravel 13, PHP 8.5, React 19, TypeScript, Inertia 3, Tailwind CSS 4, shadcn/ui, Radix UI, MySQL 8.4 como alvo e Vite Plus.
+- **Autenticação/Fortify:** registo, login, recuperação e redefinição de palavra-passe, verificação de e-mail e 2FA estão configurados. Existem Actions próprias para criação de utilizador e reset de palavra-passe.
+- **Perfil:** `ProfileUpdateRequest` valida apenas o nome; o controller atualiza o nome. O endpoint normal de perfil não altera o e-mail. A tentativa de alteração de e-mail pelo perfil é coberta por teste e ignorada.
+- **Alteração de e-mail:** fluxo separado com reserva do endereço, confirmação por token, expiração de 24 horas, hash do token, utilização única, reenvio/cancelamento e confirmação transacional. Os testes cobrem concorrência/reserva, confirmação, expiração, single-use, cancelamento e não divulgação da existência de endereço reclamado.
+- **Unicidade de endereços:** `user_email_addresses` centraliza endereços principais e reservas pendentes, com índice único e tratamento de conflitos concorrentes para MySQL e SQLite.
+- **Autorização:** as rotas de dashboard exigem autenticação e verificação de e-mail; rotas de conta aplicam middleware `auth`, `verified`, `RequirePassword` e throttling conforme a operação. Não existe diretório `app/Policies`; não foram identificadas entidades financeiras implementadas que exijam Policies nesta fase.
+- **Armazenamento local:** o disco `local` usa `storage/app/private` e `serve=true`. A leitura exige assinatura relativa válida, salvo disco com visibilidade pública. A escrita exige simultaneamente `upload=true` e assinatura relativa válida. Ambas as rotas tratam path traversal e devolvem 404 em produção quando a assinatura não é válida.
+- **Inertia DevTools:** o valor predefinido de `devtools.enabled` é nulo; nesse caso, o pacote ativa DevTools apenas no ambiente `local`. Fora dele ficam desativadas por predefinição. Se ativadas explicitamente fora de local, os endpoints exigem uma Gate configurada; sem Gate válida, a autorização devolve 403. A configuração inclui redação de chaves e cabeçalhos sensíveis. O `.env.example` contém `APP_ENV=local` e `APP_DEBUG=true`, sem variáveis DevTools; não foi consultado o `.env` local nem se infere a configuração de produção a partir dele.
+- **Migrations:** existem migrations base de utilizadores, cache/jobs, colunas 2FA e endereços/reservas/confirmações de alteração de e-mail. Não foi identificada migration de domínio financeiro.
+- **Migration de endereços:** o método `down()` remove as duas tabelas novas, sem restaurar explicitamente os dados de endereço para um modelo anterior. O script de CI verifica upgrade/backfill/rollback estrutural e reaplicação; isso não demonstra reversão funcional dos dados para um esquema anterior. Não alterar a migration sem decisão específica.
+- **Rotas de armazenamento:** GET/PUT são registadas pelo `FilesystemServiceProvider` do Laravel para o disco local; a proteção efetiva foi confirmada nos controllers `ServeFile` e `ReceiveFile`.
+- **Testes locais:** `php artisan test` — 50 testes aprovados, 165 assertions. `composer ci:check` passou: check frontend, TypeScript, Pint, PHPStan (48/48) e testes. `npm run build` passou; foi emitido apenas aviso não bloqueante de ausência do pacote opcional `fontaine`.
+- **Auditoria de dependências:** `composer audit` não encontrou avisos de vulnerabilidade; `npm audit` reportou 0 vulnerabilidades. `composer.lock` e `package-lock.json` estão versionados.
+- **Workflow:** `.github/workflows/tests.yml` define jobs SQLite e MySQL 8.4. O setup usa `composer setup`, e os checks executam `composer ci:check`. O script de migração de endereços é executado no job MySQL. O workflow usa `npm install` através de `composer setup`, em vez de `npm ci`; recomenda-se avaliar essa alteração para reforçar a instalação reproduzível, sem a tratar como bloqueio da auditoria.
+- **Estado Git local:** no fecho da auditoria, `git status --short --branch` devolveu `## main...origin/main`, sem alterações locais e com a branch sincronizada.
 
 ### Classificação do estado
 
 | Área | Estado em 29/12/2026 |
 |---|---|
-| Fundação Laravel + React + Inertia | Integrada na `main`; auditoria técnica pendente |
-| Autenticação e gestão de conta | Implementação inicial existente; conformidade funcional e de segurança por auditar |
-| Alteração de e-mail | Fluxo dedicado existente; integração e conformidade por auditar |
-| Interface financeira V1 | Não implementada |
-| Modelo de dados financeiro V1 | Não implementado; contratos permanecem documentais |
-| Migrations/constraints financeiras | Não identificadas na árvore atual |
-| Testes de domínio financeiro | Não identificados na árvore atual |
-| MySQL 8.4 local | Validação reproduzível ainda pendente |
-| CI e baseline de qualidade | Workflow existente; auditoria e reexecução da baseline pendentes |
+| Fundação Laravel + React + Inertia | Integrada e auditada na `main` |
+| Autenticação, perfil e segurança | Implementação existente; fluxos analisados e testes locais aprovados |
+| Alteração de e-mail | Fluxo dedicado analisado; testes específicos aprovados |
+| Armazenamento local | GET/PUT protegidos por assinatura conforme configuração |
+| Inertia DevTools | Desativadas fora de `local` por predefinição; acesso protegido por Gate se ativadas |
+| Migrations de conta | Analisadas; limitação de rollback funcional registada |
+| Dependências Composer/npm | Auditorias sem vulnerabilidades reportadas; lockfiles versionados |
+| Qualidade e build local | Checks e build aprovados |
+| Interface e domínio financeiro V1 | Não implementados |
+| Modelo/migrations/testes financeiros | Permanecem documentais; não identificados na árvore atual |
+| Validação MySQL 8.4 e CI remoto atual | Permanecem nas tarefas 0.4 e 0.5 |
 
-### Limite de evidência e pontos de atenção
+### Riscos, limitações e ações posteriores
 
-- A existência de rotas, controllers, serviços e testes de conta não prova que todos os fluxos correspondem integralmente às regras aprovadas em 02, 03, 04, 06, 07 e 08.
-- A auditoria preliminar identificou que `ProfileController` atualiza apenas o nome através de `ProfileUpdateRequest`, enquanto a alteração de e-mail dispõe de endpoint e serviço próprios. A revisão deve confirmar que não existe outro caminho que contorne o fluxo de confirmação; não foi identificada, nesta leitura, uma alteração direta do e-mail pelo endpoint de perfil.
-- A migration de endereços de e-mail cria tabelas e faz backfill dos endereços principais. O seu método `down()` remove as duas tabelas novas; não restaura explicitamente os dados de endereço para um modelo anterior. O script de CI deve ser analisado para distinguir o teste de rollback técnico da reversão funcional dos dados. Não alterar esta migration durante a atualização documental.
-- Nenhuma destas observações constitui autorização para alterar código, migrations ou regras de produto. Os resultados da auditoria detalhada, as diferenças SQLite/MySQL e os riscos serão registados nas tarefas 0.3–0.6.
+1. **Rollback da migration de endereços:** o rollback técnico remove as tabelas novas, mas não restaura os dados ao formato anterior. A limitação deve ser considerada antes de qualquer rollback em ambiente com dados reais. Não executar rollback destrutivo nem alterar a migration nesta etapa.
+2. **Instalação frontend no CI:** avaliar a substituição de `npm install` por `npm ci`, preservando a compatibilidade com o setup atual e os lockfiles.
+3. **MySQL 8.4:** a execução local e a execução remota atual do job MySQL ainda precisam de confirmação específica na Sprint 0.
+4. **Configuração de produção:** manter `APP_ENV=production`, `APP_DEBUG=false` e DevTools desativadas (`INERTIA_DEVTOOLS_ENABLED=false` ou variável omitida). Não configurar uma Gate se as DevTools permanecerem desativadas.
+5. **Pacote `fontaine`:** o build funciona sem ele; o aviso é não bloqueante. Não instalar sem avaliar a necessidade.
+6. **Âmbito:** esta auditoria não valida nem implementa o domínio financeiro V1, constraints financeiras, isolamento de dados financeiros, concorrência de operações financeiras ou PWA.
 
-
+A auditoria da fundação existente e das dependências fica concluída para a Tarefa 0.3. As verificações de MySQL 8.4, CI remoto e baseline integrada permanecem separadas nas tarefas 0.4 e 0.5.
 ## Decisões estruturais aprovadas
 - **Categorias — decisão mais recente (22/12/2026):** modelo plano, sem categorias principais e subcategorias. Duas áreas (Despesas e Receitas); cada categoria é independente e tem nome, ícone, tipo, natureza obrigatória (Fixa/Variável) e estado (Ativa/Arquivada). Classificação obrigatória em movimentos de despesa/receita; transferências sem categoria. Natureza deriva da categoria e a sua alteração atualiza a análise histórica sem alterar efeitos financeiros. Arquivadas não entram em novos movimentos e preservam histórico; pelo menos uma categoria ativa por área; exclusão apenas sem movimentos associados; reclassificação individual/em lote sem alteração financeira. Estrutura inicial: Alimentação (Variável), Supermercado (Variável), Restaurantes (Variável), Cafés (Variável), Habitação (Fixa), Renda (Fixa), Eletricidade (Variável), Água (Variável); Rendimentos (Fixa), Salário (Fixa), Comissões (Variável), Outras receitas (Variável), Presentes (Variável), Reembolsos (Variável). Esta decisão substitui integralmente o modelo hierárquico anterior.
 - Orbe V2 é uma aplicação de finanças pessoais.
