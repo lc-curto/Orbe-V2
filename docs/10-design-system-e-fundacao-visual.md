@@ -172,7 +172,7 @@ As especificações funcionais em 03 prevalecem sobre exemplos visuais genérico
 
 ## 10. Decisões iniciais de Design System — proposta consolidada de 29/12/2026
 
-**Estado:** escolhas iniciais confirmadas pelo utilizador; consolidação documental sujeita a aprovação final. Não autoriza implementação de código.  
+**Estado:** escolhas iniciais e complementares confirmadas pelo utilizador; consolidação documental apresentada para aprovação final. Não autoriza implementação de código.  
 **Âmbito:** localização, identidade visual, apresentação, acessibilidade e comportamento transversal da V1.
 
 ### 10.1. Idiomas e localização
@@ -184,7 +184,7 @@ As especificações funcionais em 03 prevalecem sobre exemplos visuais genérico
 | Fuso horário | Automático | Detetar no primeiro acesso, persistir por utilizador e permitir alteração manual e ação explícita «Detetar novamente». Não substituir uma escolha guardada silenciosamente quando o utilizador muda de dispositivo. |
 | Moeda principal | Configurável | Escolhida no onboarding e alterável nas Preferências. A moeda de apresentação não implica conversão cambial, alteração do valor armazenado nem moeda por conta. |
 | Data | `DD/MM/YYYY` | Manter este formato numérico nos dois idiomas. Nomes de meses e outros textos de calendário seguem o idioma ativo. |
-| Hora | 24 horas | Proposta recomendada para Portugal e consistência com a interface; requer aprovação final. |
+| Hora | 24 horas | Usar relógio de 24 horas em toda a interface, incluindo seletores e apresentação de instantes. |
 | Início da semana | Segunda-feira | Aplicar a calendários e seletores de período. |
 | Formatação numérica | Automática | Usar separadores e convenções do idioma ativo: por exemplo, `1.234,56` em `pt-PT` e `1,234.56` em `en-GB`. |
 | Datas e instantes | Fuso horário do utilizador | Persistir instantes de forma inequívoca no backend e apresentar datas/horas no fuso guardado; datas civis sem hora não devem sofrer conversões de fuso. |
@@ -199,14 +199,14 @@ As especificações funcionais em 03 prevalecem sobre exemplos visuais genérico
 ### 10.2. Identidade visual
 
 - **Direção:** moderna, minimalista, funcional e orientada à leitura de informação financeira, sem copiar a identidade ou elementos proprietários de referências externas.
-- **Paleta — recomendação a validar visualmente:** superfícies e texto neutros, com uma cor primária própria de azul-petróleo/teal; verde para estados positivos, vermelho para negativos/erros e âmbar para avisos. As cores semânticas devem ser acompanhadas por texto/ícone e nunca ser o único meio de transmitir significado.
+- **Paleta aprovada como direção:** superfícies e texto neutros, com uma cor primária própria azul-petróleo/teal; verde para estados positivos, vermelho para negativos/erros e âmbar para avisos. As cores semânticas devem ser acompanhadas por texto/ícone e nunca ser o único meio de transmitir significado. Os valores HEX e as escalas de tonalidade continuam por definir e validar em amostras claro/escuro.
 - **Tipografia:** fontes nativas do sistema (`system-ui` e equivalentes por plataforma). Definir escala semântica, pesos, alturas de linha e hierarquia consistentes; não depender de uma fonte externa para a legibilidade.
 - **Densidade:** equilibrada, com espaçamento e áreas de toque confortáveis sem desperdiçar espaço em ecrãs móveis.
-- **Ícones:** manter a solução Lucide já adotada no projeto, sujeita à confirmação técnica na auditoria; utilizar nomes e significados consistentes.
+- **Ícones:** Lucide, através da dependência `lucide-react` já declarada em `package.json`; utilizar nomes e significados consistentes.
 - **Superfícies:** composição limpa, contraste suficiente, separação por hierarquia e espaçamento; evitar excesso de cartões, sombras decorativas e ornamentos.
 - **Valores financeiros:** alinhamento e hierarquia consistentes; positivos, negativos e valores neutros identificáveis sem depender apenas da cor.
 
-A paleta proposta não é ainda um token implementado nem uma aprovação de valores HEX. Os valores finais devem ser apresentados em amostras claro/escuro antes de implementação.
+A direção teal está aprovada, mas não constitui ainda um token implementado nem uma aprovação de valores HEX. Os valores finais devem ser apresentados em amostras claro/escuro antes de implementação.
 
 ### 10.3. Temas, privacidade e movimento
 
@@ -248,9 +248,18 @@ A paleta proposta não é ainda um token implementado nem uma aprovação de val
 
 1. **Conflito documental de privacidade:** o documento 05 contém uma frase histórica que descreve a ocultação como exclusiva do Dashboard. O documento 03 define explicitamente um controlo global que propaga a ocultação a todas as secções. A proposta é corrigir o documento 05 para refletir a regra global já aprovada em 03.
 2. **Idioma e persistência:** o contrato atual de preferências documenta aparência, moeda, fuso horário e visualização padrão; a seleção de idioma ainda não está formalizada no modelo. É necessário aprovar a inclusão de idioma nas preferências persistidas antes de qualquer alteração de schema.
-3. **Hora de 24 horas:** recomendada, mas não foi selecionada explicitamente no seletor inicial; permanece sujeita a aprovação.
-4. **Paleta:** a direção azul-petróleo/teal é recomendação, não decisão final. Os tokens e valores concretos devem ser aprovados através de amostras visuais.
-5. **Ícones:** confirmar a biblioteca Lucide efetivamente instalada e utilizada antes de fixar a convenção normativa.
-6. **Moedas suportadas:** o catálogo ISO 4217 e a política de moedas permitidas devem ser consolidados no onboarding/Preferências; não inferir uma lista apenas a partir da moeda inicial do utilizador.
+3. **Paleta:** a direção teal está aprovada; os tokens, valores concretos e contraste em temas claro/escuro devem ser apresentados através de amostras visuais antes da implementação.
+4. **Moedas suportadas:** o catálogo ISO 4217 e a política de moedas permitidas devem ser consolidados no onboarding/Preferências; não inferir uma lista apenas a partir da moeda inicial do utilizador.
 
-**Gate documental:** esta secção só passa a normativa após aprovação explícita dos pontos pendentes acima. Até lá, não implementar alterações de código, migrations ou componentes com base nas recomendações ainda não aprovadas.
+**Gate documental:** as escolhas registadas estão confirmadas. A aprovação final desta consolidação deve validar o conjunto e os pontos de detalhe ainda pendentes acima. Até essa aprovação, não implementar alterações de código, migrations ou componentes.
+
+
+### 10.8. Confirmação complementar — 29/12/2026
+
+O utilizador confirmou os seguintes pontos complementares:
+- Idioma inicial: deteção automática, com fallback para português de Portugal (`pt-PT`).
+- Formato da hora: 24 horas.
+- Direção da paleta: azul-petróleo/teal.
+- Ícones: Lucide.
+
+A dependência `lucide-react` está declarada em `package.json` na branch `main` (versão `^0.475.0`), pelo que a escolha está tecnicamente alinhada com a dependência atual. A direção teal está aprovada, mas os valores concretos dos tokens cromáticos continuam sujeitos à apresentação visual e aprovação.
