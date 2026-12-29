@@ -73,7 +73,10 @@ export default function Preferences({
                                         </SelectTrigger>
                                         <SelectContent>
                                             {currencies.map((code) => (
-                                                <SelectItem key={code} value={code}>
+                                                <SelectItem
+                                                    key={code}
+                                                    value={code}
+                                                >
                                                     {formatCurrencyLabel(
                                                         code,
                                                         locale,
