@@ -1,6 +1,6 @@
 # 10 — Design System e fundação visual
 
-**Estado:** consolidação documental aprovada pelo utilizador em 29/12/2026; implementação ainda não autorizada  
+**Estado:** decisões iniciais aprovadas; Sprint 1A.2 autorizada a iniciar em 29/12/2026; proposta visual em revisão, implementação de tokens ainda dependente da aprovação visual  
 **Versão:** 1.0  
 **Âmbito:** V1 web do Orbe-V2  
 **Prioridade:** mobile-first; tablet como segundo alvo; desktop como adaptação coerente  
@@ -49,6 +49,8 @@ O Starter Kit é uma base técnica. Os seus padrões visuais devem ser adaptados
 **Aprovação do utilizador:** obrigatória antes da especificação dos tokens.
 
 ### 1A.2 — Especificação e implementação do Design System
+
+**Estado atual (29/12/2026):** etapa iniciada após autorização explícita. A proposta visual inicial está em `docs/referencias/interface/SPRINT-1A-2-PROPOSTA-VISUAL.md`; aguarda aprovação dos valores cromáticos e escalas antes da alteração de CSS/componentes. A autorização de início não elimina o gate de aprovação visual definido abaixo.
 
 - [ ] Definir princípios visuais e hierarquia da interface.
 - [ ] Definir paletas e tokens semânticos para temas claro e escuro.
