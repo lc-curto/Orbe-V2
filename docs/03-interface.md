@@ -2,8 +2,8 @@
 
 ## Direção visual
 - O escopo prioritário de definição e referência visual é **mobile/tablet**; Mobills é a referência observável principal nestes formatos.
-- **Regra de navegação responsiva:** mobile e tablet, até 1024 px inclusive, utilizam a bottom bar global aprovada. A sidebar é exclusiva de desktop, apresentada apenas acima de 1024 px (a partir de 1025 px). Não substituir a bottom bar por sidebar em mobile/tablet.
-- Desktop não é o alvo principal desta etapa e será adaptado de forma própria; não reproduzir a interface desktop do Mobills nem ampliar mecanicamente os ecrãs mobile. A referência de sidebar aprovada em 29/12/2026 orienta apenas a sua apresentação visual acima de 1024 px.
+- **Regra de navegação responsiva:** mobile e tablet utilizam a bottom bar global aprovada. A sidebar é exclusiva de desktop e segue o breakpoint padrão `lg` do Tailwind CSS (a partir de 1024 px). Não substituir a bottom bar por sidebar em mobile/tablet.
+- Desktop não é o alvo principal desta etapa e será adaptado de forma própria; não reproduzir a interface desktop do Mobills nem ampliar mecanicamente os ecrãs mobile. A referência de sidebar aprovada em 29/12/2026 orienta apenas a sua apresentação visual no breakpoint `lg` e acima.
 - Tailwind CSS 4, shadcn/ui e Radix UI, conforme o frontend do Laravel React Starter Kit.
 - Identidade visual própria; não copiar marca, código ou elementos proprietários.
 - Não criar protótipos paralelos que se afastem da aplicação real.
