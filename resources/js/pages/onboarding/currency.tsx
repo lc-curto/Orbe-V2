@@ -12,8 +12,10 @@ import { formatCurrencyLabel } from '@/lib/currencies';
 
 export default function CurrencyOnboarding({
     currencies,
+    locale,
 }: {
     currencies: string[];
+    locale: string;
 }) {
     return (
         <>
@@ -50,7 +52,7 @@ export default function CurrencyOnboarding({
                                     <SelectContent>
                                         {currencies.map((code) => (
                                             <SelectItem key={code} value={code}>
-                                                {formatCurrencyLabel(code)}
+                                                {formatCurrencyLabel(code, locale)}
                                             </SelectItem>
                                         ))}
                                     </SelectContent>
