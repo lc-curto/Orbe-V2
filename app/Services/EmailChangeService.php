@@ -58,7 +58,7 @@ class EmailChangeService
                     'type' => UserEmailAddress::TYPE_PENDING,
                 ]);
 
-                $confirmation = EmailChangeConfirmation::query()->create([
+                EmailChangeConfirmation::query()->create([
                     'user_id' => $lockedUser->id,
                     'normalized_new_email' => $email,
                     'token_hash' => hash('sha256', $token),
