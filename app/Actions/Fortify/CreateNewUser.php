@@ -6,6 +6,7 @@ use App\Concerns\PasswordValidationRules;
 use App\Concerns\ProfileValidationRules;
 use App\Models\User;
 use App\Models\UserEmailAddress;
+use App\Services\EmailAddressReservationService;
 use App\Support\EmailAddressNormalizer;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
@@ -22,6 +23,7 @@ class CreateNewUser implements CreatesNewUsers
     public function create(array $input): User
     {
         $input['email'] = EmailAddressNormalizer::normalize($input['email'] ?? '');
+        app(EmailAddressReservationService::class)->releaseExpired($input['email']);
 
         Validator::make($input, [
             ...$this->profileRules(),
