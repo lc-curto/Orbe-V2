@@ -337,6 +337,6 @@ No início de cada sessão de desenvolvimento:
 
 - [x] Consolidação documental das decisões do Design System aprovada formalmente pelo utilizador.
 - [x] Sprint 1A.1 — auditoria de referências e especificações (concluída documentalmente e aprovada em 29/12/2026).
-- [ ] Sprint 1A.2 — especificação e implementação do Design System (próxima etapa; aguarda autorização explícita para avançar).
+- [~] Sprint 1A.2 — especificação e implementação do Design System (proposta visual aprovada; tokens base implementados; validação visual/técnica pendente).
 
-**Limite de autorização:** esta aprovação é exclusivamente documental. Não autoriza alterações de código, migrations, componentes, integração na `main` ou avanço automático para 1A.2.
+**Limite de autorização:** a aprovação da proposta autoriza a implementação dos tokens aprovados. Não autoriza alterações de migrations, componentes, layouts ou integração na `main`.
