@@ -840,11 +840,10 @@ A semântica dos comandos V1, os formatos, a idempotência, o envelope REST futu
 
 Restam verificações de execução que dependem de a fundação existir. Só podem ser iniciadas depois da Fase 7 e de autorização expressa do utilizador:
 1. Gerar o Laravel React Starter Kit na versão fixada e guardar `composer.lock` e `package-lock.json`; executar `php artisan route:list` e comparar rotas/controllers/middleware reais com o inventário de autenticação aprovado em 04. Não presumir nomes de rotas Fortify antes desse inventário.
-2. Inspecionar `config/fortify.php`, providers e middleware gerados; confirmar registo, recuperação, verificação de email e 2FA opcional com `confirm=true` e `confirmPassword=true`. Confirmar também os componentes MUI necessários para QR, confirmação TOTP, desafio e recovery codes.
+2. Inspecionar `config/fortify.php`, providers e middleware gerados; confirmar registo, recuperação, verificação de email e 2FA opcional com `confirm=true` e `confirmPassword=true`. Confirmar também os componentes React do Starter Kit necessários para QR, confirmação TOTP, desafio e recovery codes.
 3. Provar os contratos Inertia com testes HTTP de página, redirect, flash e validação. Problem Details aplica-se a JSON/API futura, não substitui o protocolo Inertia.
 4. Na futura API REST, provar envelopes, status e códigos definidos nesta secção através de testes de contrato. A REST mobile só será exposta quando o cliente nativo for aprovado.
 
 Notificações e lembretes estão descontinuados e excluídos dos contratos da V1. Não definir endpoints, comandos, payloads, preferências ou infraestrutura de entrega.
 
 A Web V1 usa rotas/controladores Laravel com Inertia; os mesmos casos de uso podem ser expostos no futuro pela API REST mobile, sem duplicar regras de domínio.
-

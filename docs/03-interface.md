@@ -3,7 +3,7 @@
 ## Direção visual
 - O escopo atual de definição e referência visual é **mobile/tablet**; Mobills é a referência observável principal nestes formatos.
 - Desktop fica fora desta etapa e será desenhado de forma independente numa fase própria; não reproduzir a interface desktop do Mobills nem ampliar mecanicamente os ecrãs mobile.
-- Material UI como biblioteca de interface.
+- Tailwind CSS 4, shadcn/ui e Radix UI, conforme o frontend do Laravel React Starter Kit.
 - Identidade visual própria; não copiar marca, código ou elementos proprietários.
 - Não criar protótipos paralelos que se afastem da aplicação real.
 
@@ -101,21 +101,21 @@ Não acrescentar atalhos no cabeçalho.
 
 Estados vazios são próprios de cada bloco, sem valores fictícios. Sem contas: orientar criação. Sem receitas/despesas: apresentar zero. Sem cartões: permitir adicionar. Sem dados por categoria: informar ausência de dados, sem gráfico artificial.
 
-### Orientações técnicas MUI — Principal
+### Orientações técnicas — Principal
 
-Estas orientações traduzem a experiência aprovada para React + TypeScript + MUI 9. Não alteram a ordem, os dados ou as regras definidos acima.
+Estas orientações traduzem a experiência aprovada para React + TypeScript e o frontend do Laravel React Starter Kit. Não alteram a ordem, os dados ou as regras definidos acima.
 
 - **Composição da página:** tratar a Principal como composição de secções independentes: saldo consolidado, resumo mensal, pendências/faturas vencidas, contas, cartões/faturas e despesas por categoria. A página coordena a composição; cada secção mantém a responsabilidade pela sua apresentação e interação. Não concentrar todos os cartões, estados, formatação e lógica de cada secção num único componente.
 - **Fonte dos dados:** receber do backend os valores e agregações apresentados, através do read model da Principal. O React não recalcula saldos, totais financeiros, vencimentos, elegibilidade de pendências ou distribuição por categoria. A seleção do mês e a preferência de ocultação apenas controlam a apresentação e solicitam/selecionam os dados correspondentes; não recriam regras financeiras no cliente.
 - **Estado partilhado:** manter o mês selecionado e a preferência de visibilidade num único ponto de controlo adequado à página/estado autenticado. Os componentes recebem os valores e callbacks de que precisam; não manter cópias independentes do mesmo estado em várias secções.
-- **Responsividade:** começar pela disposição mobile observada. Usar valores responsivos do tema e CSS/MUI (Grid, Box, Stack e CSS Grid quando a composição exigir áreas ou alinhamentos bidimensionais). Reservar useMediaQuery para situações em que seja realmente necessário alterar a estrutura ou comportamento React; não o usar para resolver espaçamentos e larguras que podem ser tratados por CSS. A disposição tablet deve aproveitar o espaço sem reduzir a legibilidade. Não expandir o trabalho desta etapa para desenhar o desktop; preservar a estrutura semântica/responsiva necessária para uma experiência desktop própria numa fase posterior.
+- **Responsividade:** começar pela disposição mobile aprovada e adaptar para tablet com breakpoints e classes responsivas do Tailwind CSS. Usar lógica React para diferenças de estrutura apenas quando CSS não for suficiente. Não expandir esta etapa para desenhar o desktop, que terá uma solução própria numa fase posterior.
 - **Superfícies e cartões:** usar Card/CardContent quando a secção representar uma unidade de informação. Não transformar cada linha ou pequeno valor num cartão. Se uma superfície tiver vários controlos (por exemplo, alternar faturas e abrir gestão), manter as ações explícitas e evitar tornar toda a superfície clicável de forma ambígua.
-- **Gráfico por categoria:** a stack já prevê MUI X Charts Community. Avaliar PieChart com innerRadius para a rosca, mantendo legenda/nomes e valores em texto fora do gráfico para leitura e acessibilidade. O gráfico deve consumir a agregação do backend, adaptar-se à largura disponível e ter estado vazio real quando não existirem despesas no período. Não criar categorias ou fatias artificiais. Confirmar que a área envolvente tem dimensões próprias para o gráfico responsivo.
+- **Gráfico por categoria:** representar a distribuição em gráfico de rosca, com nomes e valores também disponíveis em texto para leitura e acessibilidade. A biblioteca de gráficos será selecionada durante a implementação dos relatórios, após avaliar compatibilidade, responsividade e acessibilidade. O gráfico consome a agregação do backend e apresenta estado vazio real quando não existirem despesas no período; não criar categorias ou fatias artificiais.
 - **Estados de interface:** cada secção deve representar de forma explícita carregamento, erro e estado vazio, sem valores fictícios. Não substituir falhas de carregamento por zeros, nem apresentar dados antigos como atuais. Respeitar a regra PWA de não tratar respostas financeiras autenticadas em cache como dados atuais.
-- **Tema e estilos:** usar tokens semânticos do tema MUI para cores, tipografia, espaçamento, superfícies e estados; garantir equivalência funcional em Claro e Escuro. Aplicar sx para ajustes locais, extrair um componente React reutilizável quando o mesmo padrão se repetir com significado próprio e reservar theme.components para padrões realmente globais. Evitar CSS global e valores visuais arbitrários espalhados pelas secções.
+- **Tema e estilos:** utilizar variáveis CSS, tokens do Starter Kit, Tailwind CSS e variantes dos componentes shadcn/ui para manter cores, tipografia, espaçamento, superfícies e estados coerentes. Adaptar o modo escuro à identidade Orbe, verificando contraste e legibilidade. Evitar valores visuais arbitrários repetidos e estilos concorrentes.
 - **Privacidade dos valores:** o controlo de olho no cabeçalho deve refletir a preferência persistida do utilizador e propagar a apresentação ocultada a todas as secções. Ocultar valores não pode alterar os dados recebidos nem os cálculos; evitar que tooltips, legendas ou acessibilidade revelem inadvertidamente os montantes quando a preferência estiver ativa.
 
-A divisão final em componentes e ficheiros deve seguir a responsabilidade real e o tamanho efetivo da implementação. Esta secção não fixa nomes de ficheiros, uma árvore de diretórios ou uma abstração própria sobre MUI.
+A divisão final em componentes e ficheiros deve seguir a responsabilidade real e o tamanho efetivo da implementação. Esta secção não fixa nomes de ficheiros, uma árvore de diretórios ou uma abstração própria sobre o frontend do Starter Kit.
 
 ### Acessos da Principal — inferências de interação
 
