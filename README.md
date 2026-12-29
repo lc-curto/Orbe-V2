@@ -79,7 +79,7 @@ Os documentos abaixo são normativos e devem ser consultados antes de qualquer a
 | [06 — API](docs/06-api.md) | Contratos, operações e interfaces de comunicação |
 | [07 — Dados e Efeitos Financeiros](docs/07-dados-e-efeitos-financeiros.md) | Modelo de dados e efeitos das operações financeiras |
 | [08 — Testes e Qualidade](docs/08-testes-e-qualidade.md) | Estratégia de testes, critérios de aceitação e qualidade |
-| [09 — Cronograma e Acompanhamento](docs/09-cronograma-e-acompanhamento.md) | Sprints, tarefas, marcos, evidências e bloqueios |
+| [09 — Cronograma e Acompanhamento](docs/09-cronograma-e-acompanhamento.md) | Sprints, tarefas, marcos, evidências e bloqueios |\n| [10 — Design System e Fundação Visual](docs/10-design-system-e-fundacao-visual.md) | Identidade visual, tokens, componentes e validação visual |
 
 ### Referências complementares
 
