@@ -132,7 +132,7 @@ class EmailChangeService
 
             EmailChangeConfirmation::query()
                 ->where('user_id', $user->id)
-                ->whereKeyNot($confirmation->id)
+                ->where('id', '!=', $confirmation->id)
                 ->whereNull('consumed_at')
                 ->whereNull('cancelled_at')
                 ->update(['cancelled_at' => now()]);
