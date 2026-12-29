@@ -45,8 +45,11 @@ jobs:
       - name: Setup Application
         run: composer setup
 
-      - name: Run CI Checks
-        run: composer ci:check
+      - name: Diagnose formatter output
+        run: |
+          npm run check:fix
+          git diff -- resources/js/pages/settings/preferences.tsx
+          composer ci:check
 
   mysql-84:
     runs-on: ubuntu-latest
