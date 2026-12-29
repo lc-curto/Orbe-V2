@@ -85,7 +85,7 @@ Estimativa inicial: **20–26 semanas**, organizada em sprints de aproximadament
 **Objetivo:** concluir a experiência de conta e preferências aprovada.
 
 - [x] Concluir e validar alteração de e-mail, incluindo expiração, reenvio, cancelamento e concorrência. Suite geral: 60 testes e 220 assertions aprovados, incluindo 10 testes adicionais para este fluxo; concorrência entre pedidos e corrida confirmação/cancelamento aprovadas em MySQL 8.4 no run 89 (commit `25994c78`).
-- [ ] Concluir perfil: nome de apresentação e e-mail de acesso.
+- [x] Concluir perfil: nome de apresentação e e-mail de acesso. Nome editável com validação obrigatória/máximo 255 caracteres; e-mail de acesso não editável no formulário normal, estado de verificação explícito e alteração através do fluxo separado já validado. Testes e CI aprovados no run 97: 63 testes/243 assertions; jobs SQLite e MySQL 8.4 aprovados.
 - [ ] Validar recuperação e alteração de palavra-passe.
 - [ ] Concluir 2FA opcional com Fortify, incluindo confirmação e códigos de recuperação.
 - [ ] Implementar preferências persistidas por utilizador.
@@ -271,7 +271,7 @@ Atualizar esta secção no fecho de cada sprint.
 | Sprint | Estado | Início | Fim real | Observações |
 |---|---|---|---|---|
 | 0 — Baseline | Concluída | 29/12/2026 | 29/12/2026 | Tarefas 0.1–0.6 concluídas e verificadas na `main`. MySQL local 8.4.13; jobs `ci` e `mysql-84` aprovados no commit `e952fc1`; baseline local e riscos registados em `docs/05-estado-e-plano.md`. A Sprint 0 valida a fundação, não implementa domínio financeiro nem PWA. |
-| 1 — Identidade | Em andamento | 29/12/2026 | — | Primeira tarefa — alteração de e-mail — concluída e validada no CI (60 testes/220 assertions; concorrência MySQL 8.4 aprovada). Restam perfil, palavra-passe, 2FA e preferências. |
+| 1 — Identidade | Em andamento | 29/12/2026 | — | Alteração de e-mail e perfil concluídos e validados na `main`. Run 97 aprovado: 63 testes/243 assertions; jobs SQLite e MySQL 8.4 aprovados. Restam palavra-passe, 2FA, preferências, moeda, fuso horário, visualização inicial de Transações e visibilidade global dos valores. |
 | 2 — Contas/categorias | Por iniciar | Por definir | — | — |
 | 3 — Operações | Por iniciar | Por definir | — | — |
 | 4 — Liquidações | Por iniciar | Por definir | — | — |
