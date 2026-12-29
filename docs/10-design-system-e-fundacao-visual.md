@@ -52,6 +52,10 @@ O Starter Kit é uma base técnica. Os seus padrões visuais devem ser adaptados
 
 **Estado atual (29/12/2026):** proposta visual aprovada explicitamente pelo utilizador em 29/12/2026. Os tokens de tema claro/escuro, identidade teal, cores semânticas, tipografia e raios foram implementados em `resources/css/app.css`. A validação visual no navegador, os checks técnicos e a aprovação final da etapa permanecem pendentes.
 
+**Implementação técnica complementar:** a escala tipográfica (12/14/16/18/20/24/30 px), espaçamento-base de 4 px e raios de 8/12/16 px estão expostos como tokens Tailwind 4 em `resources/css/app.css`. A configuração Vite deixou de carregar a fonte externa Instrument Sans, alinhando-se à escolha aprovada de fontes nativas do sistema. O mecanismo existente de tema (`.dark` em `document.documentElement`) foi inspecionado e é compatível com os seletores CSS implementados.
+
+**Verificação estática de contraste:** os pares de texto/fundo definidos para primária, estados semânticos e texto secundário/terciário foram recalculados. Todos os pares avaliados cumprem WCAG AA para texto normal (mínimo 4,5:1); alguns cumprem AAA. Esta verificação não substitui testes de contraste de componentes reais, foco, bordas e estados interativos.
+
 - [ ] Definir princípios visuais e hierarquia da interface.
 - [ ] Definir paletas e tokens semânticos para temas claro e escuro.
 - [ ] Definir tipografia, escala, pesos e alturas de linha.
