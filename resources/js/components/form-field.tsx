@@ -1,11 +1,23 @@
-import { useId, type ReactNode } from 'react';
+import {
+    cloneElement,
+    isValidElement,
+    useId,
+    type ReactElement,
+    type ReactNode,
+} from 'react';
 
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 
+type FormControlProps = {
+    id?: string;
+    'aria-describedby'?: string;
+    'aria-invalid'?: boolean;
+};
+
 type FormFieldProps = {
     label: string;
-    children: ReactNode;
+    children: ReactElement<FormControlProps> | ReactNode;
     id?: string;
     description?: string;
     error?: string;
@@ -30,6 +42,14 @@ export function FormField({
     const errorId = error ? `${fieldId}-error` : undefined;
     const describedBy = [descriptionId, errorId].filter(Boolean).join(' ') || undefined;
 
+    const control = isValidElement<FormControlProps>(children)
+        ? cloneElement(children, {
+              id: fieldId,
+              'aria-describedby': describedBy,
+              'aria-invalid': error ? true : undefined,
+          })
+        : children;
+
     return (
         <div className={cn('grid gap-2', className)}>
             <Label htmlFor={fieldId} className={labelClassName}>
@@ -41,12 +61,8 @@ export function FormField({
                 )}
             </Label>
 
-            <div
-                data-slot="form-control"
-                data-invalid={error ? 'true' : undefined}
-                className="min-w-0"
-            >
-                {children}
+            <div data-slot="form-control" data-invalid={error ? 'true' : undefined} className="min-w-0">
+                {control}
             </div>
 
             {description && (
@@ -60,12 +76,6 @@ export function FormField({
                     {error}
                 </p>
             )}
-            {/*
-              The consumer should set the same fieldId on the control and connect
-              describedBy/aria-invalid to it. This wrapper deliberately does not
-              clone arbitrary children or override their controlled props.
-            */}
-            <span className="sr-only" data-form-field-id={fieldId} data-describedby={describedBy} />
         </div>
     );
 }
