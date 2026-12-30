@@ -1,5 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
-import { ArrowDownUp, CircleHelp, LockKeyhole, Palette, Settings2, UserRound } from 'lucide-react';
+import { ChevronRight, CircleHelp, LockKeyhole, Palette, Settings2, UserRound } from 'lucide-react';
 import { useState } from 'react';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { edit as editAppearance } from '@/routes/appearance';
@@ -77,7 +77,7 @@ export default function More() {
                                             <span className="block text-sm font-medium text-foreground">{item.title}</span>
                                             <span className="mt-0.5 block text-sm text-muted-foreground">{item.description}</span>
                                         </span>
-                                        <ArrowDownUp className="size-4 -rotate-45 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                                        <ChevronRight className="size-5 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                                     </Link>
                                 );
                             })}
