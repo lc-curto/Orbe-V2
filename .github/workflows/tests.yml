@@ -48,7 +48,7 @@ jobs:
 
       - name: Capture canonical formatting
         run: |
-          vp check --fix resources/js/pages/dev/design-system.tsx
+          npm run check:fix -- --resources/js/pages/dev/design-system.tsx
           git diff -- resources/js/pages/dev/design-system.tsx
 
       - name: Run CI Checks
