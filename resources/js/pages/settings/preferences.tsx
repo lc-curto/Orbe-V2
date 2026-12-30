@@ -16,6 +16,7 @@ type PageProps = {
     locale: string;
     preferences: {
         currency_code: string | null;
+        locale: string | null;
     };
 };
 
@@ -40,6 +41,47 @@ export default function Preferences({
                     title="Preferences"
                     description="Manage the preferences that apply across your Orbe account."
                 />
+
+
+                <section className="space-y-4">
+                    <div className="space-y-1">
+                        <h2 className="text-base font-medium">Language</h2>
+                        <p className="text-sm text-muted-foreground">
+                            Choose the language used across your Orbe account.
+                        </p>
+                    </div>
+
+                    <Form
+                        action="/settings/preferences/locale"
+                        method="patch"
+                        options={{ preserveScroll: true }}
+                        className="space-y-4"
+                    >
+                        {({ processing, errors }) => (
+                            <>
+                                <div className="grid gap-2">
+                                    <Select
+                                        name="locale"
+                                        defaultValue={preferences.locale ?? locale}
+                                        required
+                                    >
+                                        <SelectTrigger className="w-full">
+                                            <SelectValue placeholder="Choose a language" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            <SelectItem value="pt-PT">Português (Portugal)</SelectItem>
+                                            <SelectItem value="en-GB">English (UK)</SelectItem>
+                                        </SelectContent>
+                                    </Select>
+                                    <InputError message={errors.locale} />
+                                </div>
+                                <Button type="submit" disabled={processing}>
+                                    Save language
+                                </Button>
+                            </>
+                        )}
+                    </Form>
+                </section>
 
                 <section className="space-y-4">
                     <div className="space-y-1">
