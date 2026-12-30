@@ -336,7 +336,7 @@ No início de cada sessão de desenvolvimento:
 6. Atualizar este documento e a documentação normativa afetada.
 7. Marcar [x] apenas após validação real e integração na `main`.
 
-**Trabalho atual:** Sprint 1A.5 — laboratório visual implementado inicialmente na branch `docs/design-system-decisions-proposal`, pendente de validação local e aprovação visual. A Sprint 1A.4 permanece em andamento até à demonstração e aprovação do catálogo de componentes. A 1A.2 e a 1A.3 receberam aprovação visual/técnica conforme os registos, mas a integração na `main` permanece pendente. A 1A.5 e 1A.6 ainda não começaram. A página Mais está planeada para depois da estabilização da biblioteca/laboratório; não está concluída nem deve ser confundida com a revisão futura das páginas internas de Definições. A Sprint 1 funcional mantém-se independente e prossegue conforme as suas dependências.
+**Trabalho atual:** Sprint 1A.5 — laboratório visual implementado e aprovado visualmente pelo utilizador em 30/12/2026. A verificação de formatação do ficheiro `resources/js/pages/dev/design-system.tsx` ainda precisa de ficar verde; TypeScript e build passaram na execução reportada. A Sprint 1A.4 teve a biblioteca demonstrada no laboratório e recebeu aprovação visual; o fecho técnico/documental e a integração na `main` permanecem sujeitos aos gates registados. A 1A.2 e a 1A.3 receberam aprovação visual/técnica conforme os registos, mas a integração na `main` permanece pendente. A 1A.6 — validação responsiva e acessibilidade — é a próxima etapa, ainda não iniciada. A página Mais está implementada; a validação do novo acesso desktop e dos destinos internos continua pendente. A Sprint 1 funcional mantém-se independente e prossegue conforme as suas dependências.
 
 ### Registo de aprovação — Design System (29/12/2026)
 
@@ -350,7 +350,7 @@ No início de cada sessão de desenvolvimento:
 
 - [x] Sprint 1A.3 — Layout Master responsivo: aprovação visual do utilizador após revisão das capturas mobile, tablet e desktop; integração na `main` pendente.
 - [x] Sprint 1A.4 — auditoria inicial e decisões de catálogo: aprovação formal do utilizador.
-- [~] Sprint 1A.4 — implementação da biblioteca: em curso na branch `docs/design-system-decisions-proposal`; checks locais e revisão visual ainda pendentes.
+- [~] Sprint 1A.4 — implementação da biblioteca: demonstrada no laboratório visual e aprovada visualmente pelo utilizador em 30/12/2026; permanece pendente fechar os checks aplicáveis e a integração na `main`.
 
 Decisões aprovadas para 1A.4: Sheet/Drawer como padrão para formulários e ações contextuais mobile; Dialog para confirmações e diálogos compactos; Tabs incluído no catálogo base; FormField como composição comum de label, controlo, ajuda e erro.
 
@@ -389,7 +389,7 @@ A aprovação fecha a direção visual e a organização em três separadores, m
 - [~] Separador Geral ligado às páginas existentes de Preferências, Perfil, Segurança e Aparência.
 - [~] Ligação Mais adicionada à navegação inferior mobile/tablet; a entrada direta na sidebar desktop foi removida e o acesso ao hub passa pela ação «Settings/Definições» do menu do utilizador.
 - [ ] Gerir aguarda as páginas reais de Contas e Categorias; Sobre aguarda conteúdo institucional aprovado.
-- [ ] Executar checks, TypeScript, build e validação visual em mobile/tablet/desktop. A implementação não está concluída até estes gates passarem.
+- [ ] Executar checks finais e validar visualmente a navegação e os destinos em mobile/tablet/desktop. A implementação não está concluída até estes gates passarem.
 
 
 ### Ajuste de navegação desktop — página Mais (30/12/2026)
@@ -398,3 +398,14 @@ A aprovação fecha a direção visual e a organização em três separadores, m
 - [x] A ação «Settings/Definições» existente no menu do utilizador passa a abrir `/more`, preservando o acesso às opções de Perfil, Segurança, Preferências e Aparência através do hub.
 - [x] Navegação inferior mobile/tablet mantida sem alterações.
 - [ ] Validar visualmente o acesso no desktop e confirmar que os destinos internos continuam funcionais.
+
+
+### Registo de aprovação — Laboratório visual (30/12/2026)
+
+- [x] Laboratório visual da Sprint 1A.5 revisto no navegador e aprovado visualmente pelo utilizador.
+- [x] Demonstração dos componentes, tokens e estados aceite como referência de inspeção da fundação visual.
+- [x] `npm run types:check` passou e `npm run build` passou na execução local reportada pelo utilizador.
+- [ ] Corrigir a formatação reportada por `npm run check` em `resources/js/pages/dev/design-system.tsx` e repetir o comando até passar.
+- [ ] Prosseguir para Sprint 1A.6 — validação responsiva, temas, teclado/foco, acessibilidade e estados nos breakpoints definidos.
+
+A aprovação visual não equivale à conclusão técnica da 1A.5 nem autoriza integração na `main`. A branch de trabalho mantém-se `docs/design-system-decisions-proposal`.
