@@ -291,3 +291,11 @@ A validação manual de responsividade, temas, teclado, foco e posicionamento do
 **Estado de integração:** as alterações continuam na branch `docs/design-system-decisions-proposal`. A comparação com `main` indica 190 commits à frente e nenhum commit atrás. A validação local reportada pelo utilizador não equivale a uma execução de CI no commit mais recente; não foram encontrados status checks associados ao HEAD consultado. A integração na `main` continua pendente de revisão final e autorização explícita do utilizador.
 
 **Próximo passo:** auditoria do diff completo da branch, resolução de divergências documentais remanescentes e preparação de uma proposta de integração sem efetuar merge.
+
+## Atualização de estado — auditoria pré-integração (30/12/2026)
+
+A auditoria pré-integração corrigiu a duplicação da resolução de locale entre os middlewares, a acessibilidade da navegação inferior recolhida e a restauração do separador Sobre por query string. Foi adicionado teste feature cobrindo resolução, precedência, fallback, persistência e rejeição de idiomas inválidos.
+
+A documentação README foi alinhada ao estado validado da Sprint 1A. A atualização de `vite-plus` permanece como bloqueio técnico até ser feita em conjunto com o lockfile e validada com instalação reproduzível; não foi aplicada uma atualização parcial que pudesse quebrar `npm ci`.
+
+As alterações permanecem na branch de trabalho, sem merge na `main`. Os testes e a CI no HEAD atualizado ainda precisam de confirmação.
