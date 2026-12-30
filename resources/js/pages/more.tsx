@@ -42,7 +42,11 @@ export default function More() {
         'section',
     );
     const [section, setSection] = useState<Section>(
-        initialSection === 'general' ? 'general' : 'manage',
+        initialSection === 'general'
+            ? 'general'
+            : initialSection === 'about'
+              ? 'about'
+              : 'manage',
     );
     const copy =
         locale === 'en-GB'
