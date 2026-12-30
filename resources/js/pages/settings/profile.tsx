@@ -1,4 +1,5 @@
 import { Form, Head, Link, usePage } from '@inertiajs/react';
+import type { PageProps as InertiaPageProps } from '@inertiajs/core';
 import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController';
 import DeleteUser from '@/components/delete-user';
 import Heading from '@/components/heading';
@@ -6,11 +7,10 @@ import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { edit } from '@/routes/profile';
 import type { Auth } from '@/types';
 import { send } from '@/routes/verification';
 
-type PageProps = {
+type PageProps = InertiaPageProps & {
     auth: Auth;
 };
 
@@ -24,18 +24,23 @@ export default function Profile({
     pendingEmail?: string | null;
 }) {
     const { auth } = usePage<PageProps>().props;
+    const user = auth.user;
+
+    if (!user) {
+        return null;
+    }
 
     return (
         <>
-            <Head title="Profile settings" />
+            <Head title="Definições do perfil" />
 
-            <h1 className="sr-only">Profile settings</h1>
+            <h1 className="sr-only">Definições do perfil</h1>
 
             <div className="space-y-6">
                 <Heading
                     variant="small"
-                    title="Profile"
-                    description="Update your name. Email changes require a separate confirmation process."
+                    title="Perfil"
+                    description="Atualiza o teu nome. A alteração do e-mail requer uma confirmação separada."
                 />
 
                 <Form
@@ -48,16 +53,16 @@ export default function Profile({
                     {({ processing, errors }) => (
                         <>
                             <div className="grid gap-2">
-                                <Label htmlFor="name">Name</Label>
+                                <Label htmlFor="name">Nome</Label>
 
                                 <Input
                                     id="name"
                                     className="mt-1 block w-full"
-                                    defaultValue={auth.user.name}
+                                    defaultValue={user.name}
                                     name="name"
                                     required
                                     autoComplete="name"
-                                    placeholder="Full name"
+                                    placeholder="Nome completo"
                                 />
 
                                 <InputError
@@ -67,13 +72,15 @@ export default function Profile({
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="email">Email address</Label>
+                                <Label htmlFor="email">
+                                    Endereço de e-mail
+                                </Label>
 
                                 <Input
                                     id="email"
                                     type="email"
                                     className="mt-1 block w-full"
-                                    value={auth.user.email}
+                                    value={user.email}
                                     readOnly
                                     disabled
                                     autoComplete="username"
@@ -84,16 +91,16 @@ export default function Profile({
                                     className="text-sm text-muted-foreground"
                                 >
                                     This address is{' '}
-                                    {auth.user.email_verified_at
-                                        ? 'verified'
-                                        : 'not verified'}
+                                    {user.email_verified_at
+                                        ? 'verificado'
+                                        : 'por verificar'}
                                     . To change it, request a confirmation link
                                     sent to the new email.
                                 </p>
                             </div>
 
                             {mustVerifyEmail &&
-                                auth.user.email_verified_at === null && (
+                                user.email_verified_at === null && (
                                     <div>
                                         <p className="-mt-4 text-sm text-muted-foreground">
                                             Your email address is unverified.{' '}
@@ -132,7 +139,7 @@ export default function Profile({
                 <section className="space-y-4 border-t pt-6">
                     <div className="space-y-1">
                         <h2 className="text-base font-medium">
-                            Change email address
+                            Alterar endereço de e-mail
                         </h2>
                         <p className="text-sm text-muted-foreground">
                             Your current address remains active until you
@@ -149,7 +156,7 @@ export default function Profile({
                             <>
                                 <div className="grid gap-2">
                                     <Label htmlFor="new-email">
-                                        New email address
+                                        Novo endereço de e-mail
                                     </Label>
                                     <Input
                                         id="new-email"
@@ -157,12 +164,12 @@ export default function Profile({
                                         type="email"
                                         required
                                         autoComplete="email"
-                                        placeholder="name@example.com"
+                                        placeholder="nome@exemplo.com"
                                     />
                                     <InputError message={errors.email} />
                                 </div>
                                 <Button type="submit" disabled={processing}>
-                                    Send confirmation link
+                                    Enviar link de confirmação
                                 </Button>
                             </>
                         )}
@@ -184,7 +191,7 @@ export default function Profile({
                                         size="sm"
                                         disabled={processing}
                                     >
-                                        Cancel request
+                                        Cancelar pedido
                                     </Button>
                                 )}
                             </Form>
@@ -198,7 +205,7 @@ export default function Profile({
                     )}
                     {status === 'email-change-cancelled' && (
                         <p className="text-sm text-muted-foreground">
-                            The pending email change was cancelled.
+                            A alteração pendente do e-mail foi cancelada.
                         </p>
                     )}
                 </section>
@@ -208,12 +215,3 @@ export default function Profile({
         </>
     );
 }
-
-Profile.layout = {
-    breadcrumbs: [
-        {
-            title: 'Profile settings',
-            href: edit(),
-        },
-    ],
-};

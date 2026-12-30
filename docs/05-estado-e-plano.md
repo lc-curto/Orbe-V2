@@ -1,6 +1,17 @@
 # 05 — Estado e plano
 
+## Decisões iniciais de Design System — 29/12/2026
+
+Foi recebida confirmação das escolhas iniciais de idioma (português/inglês), deteção automática de fuso horário, moeda configurável, formato de data DD/MM/YYYY, semana iniciada à segunda-feira, formatação numérica automática, tema do sistema, direção visual moderna, tipografia nativa do sistema, densidade equilibrada, WCAG 2.2 AA, feedback contextual, ocultação global de valores, animações discretas e adiamento da escolha da biblioteca de gráficos.
+
+**Estado na data da aprovação:** consolidação documental do Design System aprovada formalmente pelo utilizador em 29/12/2026. Essa aprovação, isoladamente, não autorizou implementação de código, migrations ou alterações ao schema; as implementações visuais posteriores foram autorizadas separadamente e estão registadas na Sprint 1A.
+
+**Atualização de 29/12/2026:** foram também confirmados idioma inicial automático (fallback `pt-PT`), hora em formato 24 horas, direção de paleta teal e ícones Lucide. A dependência `lucide-react` já consta do `package.json`. Os valores concretos da paleta foram aprovados e implementados como tokens na branch de trabalho. A persistência da preferência de idioma e a resolução automática estão implementadas para `pt-PT`; `en-GB` permanece indisponível até existir tradução integral e verificável, conforme `docs/11-internacionalizacao-e-localizacao.md`. A consolidação foi formalmente aprovada em 29/12/2026; as implementações visuais posteriores permanecem na branch de trabalho, sem integração na `main`.
+
+**Compatibilidade documental:** a ocultação de valores é global na aplicação, conforme a regra aprovada em `docs/03-interface.md` e consolidada em `docs/10-design-system-e-fundacao-visual.md`.
+
 ## Estado atual
+
 - **Fase 5 — Dashboard, Relatórios e Configurações: concluída no âmbito funcional da V1.** Dashboard/Principal, relatórios, navegação Mais, Preferências, Perfil, Segurança, aparência e visibilidade de valores estão especificados. Notificações foram posteriormente descontinuadas e excluídas da V1 por decisão explícita de 22/12/2026.
 - **Relatórios — especificação funcional concluída:** os três relatórios, métricas realizadas, categorias/natureza, drill-down e estados estão especificados. A evolução temporal de Despesas e Receitas é mensal. O período inicial predefinido é o mês civil atual; o utilizador pode alterar livremente o período de análise. Não permanece pendência funcional nesta área.
 - **Fase 6 — Arquitetura e API: concluída documentalmente em 20/12/2026.** Modelo físico/constraints para MySQL 8.4, contratos de transporte e erros, read models, inventário de auditoria Starter Kit/Fortify, matriz comando→testes e critérios PWA estão especificados em 04, 06, 07 e 08. A conclusão é de arquitetura e especificação; não afirma que migrations, rotas geradas, testes DDL ou testes CI tenham sido executados.
@@ -33,7 +44,6 @@
 - Orbe anterior consultado seletivamente; não é base para migração direta.
 - **Investigação de compatibilidade concluída e preservada em `docs/referencias/compatibilidade-orbe-mobills.md`.** A comparação incluiu contratos, schema, migrations, models, serviços, rotas e testes do Orbe anterior, além da documentação oficial do Mobills. A matriz classifica os elementos como reaproveitar, adaptar, substituir ou investigar. Conclusões principais: o fluxo antigo de despesas/receitas comuns não suporta liquidações múltiplas; a escala persistida DECIMAL(19,4) não é compatível; o modelo antigo de categorias não contém a hierarquia V2; recorrências, prestações, estornos e ciclo de faturas exigem alterações substanciais; o princípio de read models derivados e os padrões de atomicidade, idempotência, isolamento e alocação são referências úteis. A regra do Mobills para pagamento parcial de fatura (transferir o residual para o ciclo seguinte e agrupar o pagamento) contraria expressamente a V2 e não será copiada. A investigação não aprova endpoints, payloads, migrations ou schema físico.
 
-
 ## Estado da fundação técnica — auditoria da Sprint 0 (29/12/2026)
 
 A fundação Laravel/React foi auditada diretamente na `main`, incluindo rotas, controllers, Form Requests, Actions, Services, Models, Fortify, migrations, middleware, configuração de armazenamento, Inertia DevTools, dependências, testes e workflow de CI. Esta secção distingue evidência observada de validações ainda pendentes.
@@ -62,18 +72,18 @@ A fundação Laravel/React foi auditada diretamente na `main`, incluindo rotas, 
 
 ### Classificação do estado
 
-| Área | Estado em 29/12/2026 |
-|---|---|
-| Fundação Laravel + React + Inertia | Integrada e auditada na `main` |
-| Autenticação, perfil e segurança | Perfil, palavra-passe, 2FA e infraestrutura de preferências concluídos e validados no CI; interfaces individuais de preferências continuam na Sprint 1 |
-| Alteração de e-mail | Fluxo dedicado, testes HTTP/serviço e concorrência MySQL aprovados no CI |
-| Armazenamento local | GET/PUT protegidos por assinatura conforme configuração |
-| Inertia DevTools | Desativadas fora de `local` por predefinição; acesso protegido por Gate se ativadas |
-| Migrations de conta | Analisadas; limitação de rollback funcional registada |
-| Dependências Composer/npm | Auditorias sem vulnerabilidades reportadas; lockfiles versionados |
-| Qualidade e build local | Checks e build aprovados |
-| Interface e domínio financeiro V1 | Não implementados |
-| Modelo/migrations/testes financeiros | Permanecem documentais; não identificados na árvore atual |
+| Área                                  | Estado em 29/12/2026                                                                                                                                                                                                          |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Fundação Laravel + React + Inertia    | Integrada e auditada na `main`                                                                                                                                                                                                |
+| Autenticação, perfil e segurança      | Perfil, palavra-passe, 2FA e infraestrutura de preferências concluídos e validados no CI; interfaces individuais de preferências continuam na Sprint 1                                                                        |
+| Alteração de e-mail                   | Fluxo dedicado, testes HTTP/serviço e concorrência MySQL aprovados no CI                                                                                                                                                      |
+| Armazenamento local                   | GET/PUT protegidos por assinatura conforme configuração                                                                                                                                                                       |
+| Inertia DevTools                      | Desativadas fora de `local` por predefinição; acesso protegido por Gate se ativadas                                                                                                                                           |
+| Migrations de conta                   | Analisadas; limitação de rollback funcional registada                                                                                                                                                                         |
+| Dependências Composer/npm             | Auditorias sem vulnerabilidades reportadas; lockfiles versionados                                                                                                                                                             |
+| Qualidade e build local               | Checks e build aprovados                                                                                                                                                                                                      |
+| Interface e domínio financeiro V1     | Não implementados                                                                                                                                                                                                             |
+| Modelo/migrations/testes financeiros  | Permanecem documentais; não identificados na árvore atual                                                                                                                                                                     |
 | Validação MySQL 8.4 e CI remoto atual | MySQL local 8.4.13; jobs `ci` e `mysql-84` aprovados no run 119, commit `90682904`; 83 testes/345 assertions no job `ci`, incluindo persistência de preferências, e concorrência de alteração de e-mail aprovada no MySQL 8.4 |
 
 ### Riscos, limitações e ações posteriores
@@ -86,7 +96,9 @@ A fundação Laravel/React foi auditada diretamente na `main`, incluindo rotas, 
 6. **Âmbito:** esta auditoria não valida nem implementa o domínio financeiro V1, constraints financeiras, isolamento de dados financeiros, concorrência de operações financeiras ou PWA.
 
 A auditoria da fundação existente e das dependências, a validação de MySQL 8.4 e a confirmação do CI/baseline ficam registadas como concluídas na Sprint 0. As limitações listadas permanecem como riscos técnicos a considerar nas fases de implementação, não como bloqueios para iniciar a Sprint 1.
+
 ## Decisões estruturais aprovadas
+
 - **Categorias — decisão mais recente (22/12/2026):** modelo plano, sem categorias principais e subcategorias. Duas áreas (Despesas e Receitas); cada categoria é independente e tem nome, ícone, tipo, natureza obrigatória (Fixa/Variável) e estado (Ativa/Arquivada). Classificação obrigatória em movimentos de despesa/receita; transferências sem categoria. Natureza deriva da categoria e a sua alteração atualiza a análise histórica sem alterar efeitos financeiros. Arquivadas não entram em novos movimentos e preservam histórico; pelo menos uma categoria ativa por área; exclusão apenas sem movimentos associados; reclassificação individual/em lote sem alteração financeira. Estrutura inicial: Alimentação (Variável), Supermercado (Variável), Restaurantes (Variável), Cafés (Variável), Habitação (Fixa), Renda (Fixa), Eletricidade (Variável), Água (Variável); Rendimentos (Fixa), Salário (Fixa), Comissões (Variável), Outras receitas (Variável), Presentes (Variável), Reembolsos (Variável). Esta decisão substitui integralmente o modelo hierárquico anterior.
 - Orbe V2 é uma aplicação de finanças pessoais.
 - Mobile-first, com Mobills como referência observável e o frontend do Laravel React Starter Kit (Tailwind CSS 4, shadcn/ui e Radix UI).
@@ -122,6 +134,7 @@ A auditoria da fundação existente e das dependências, a validação de MySQL 
 - **Decisão anterior sobre categorias (substituída em 22/12/2026):** o modelo hierárquico com categorias principais e subcategorias foi revogado pela decisão de modelo plano registada acima. Não constitui requisito vigente nem deve orientar implementação, contratos ou testes.
 - Flexibilidade de edição deve coexistir com preservação dos pagamentos e saldos efetivos.
 - Arquitetura proposta: monólito modular Laravel + React/TypeScript/Inertia + Tailwind CSS 4 + shadcn/ui + Radix UI.
+
 ## Decisão de stack frontend — 28/12/2026
 
 Foi aprovada a utilização integral das tecnologias frontend fornecidas pelo Laravel React Starter Kit: Tailwind CSS 4, shadcn/ui e Radix UI. A decisão substitui a orientação documental anterior de MUI 9 + Emotion.
@@ -149,6 +162,7 @@ A decisão altera a stack frontend, não altera regras financeiras, contratos de
 Material de investigação histórica fica em referências complementares e não integra a leitura obrigatória de cada tarefa.
 
 ## Referência observada
+
 - Referência observada (Mobills, artigo atualizado em 22/10/2026): permite escolher a fatura de destino, a quantidade de prestações a antecipar e informar um desconto, que gera crédito na fatura; o artigo informa que a operação confirmada não pode ser desfeita. Não especifica claramente os estados de fatura elegíveis nem seleção de parcelas dispersas. O Orbe permite editar/cancelar antecipações e adota os critérios próprios descritos em 02-regras-financeiras.md. Fonte: [Como antecipar parcelas no cartão de crédito?](https://ajuda.mobills.com.br/artigo/4405267061787-como-antecipar-parcelas-no-cartao-de-credito.html).
 - Referências históricas de categorias: materiais do Mobills consultados anteriormente incluíam hierarquia de categorias. Essa referência visual/funcional foi superada pela decisão aprovada de categorias planas do Orbe V2. Fontes: [Categorias e subcategorias predefinidas](https://www.mobills.com.br/blog/mobills/como-utilizar-o-mobills/), [Criar subcategoria](https://ajuda.mobills.com.br/artigo/360051312013-como-criar-uma-subcategoria), [Mover lançamentos](https://ajuda.mobills.com.br/artigo/360051410573-como-mover-lancamentos-entre-categorias-e-subcategorias.html), [Arquivar subcategoria](https://ajuda.mobills.com.br/artigo/19450459978651-como-arquivar-desarquivar-ou-excluir-uma-subcategoria).
 - Referências sobre natureza fixa/variável: Chase define despesas fixas como compromissos que tendem a manter-se estáveis e variáveis como despesas que oscilam, e indica que a mesma distinção pode ser aplicada a receitas (salário estável versus trabalho/ganhos variáveis). YNAB usa definições semelhantes para despesas fixas e variáveis. Monarch adota uma convenção diferente em alguns casos — por exemplo, utilities podem ser tratadas como despesas fixas no seu modelo de Flex Budget, mesmo quando o valor mensal varia ligeiramente. O Orbe usa a definição aprovada pelo utilizador: eletricidade e água são variáveis. Fontes: [Chase — Budget spreadsheet](https://www.chase.com/personal/banking/education/budgeting-saving/budget-spreadsheet), [YNAB — What is a Variable Expense?](https://www.ynab.com/blog/what-is-a-variable-expense), [Monarch — Using Flex Budgeting](https://help.monarch.com/hc/en-us/articles/32125337244052-Using-Flex-Budgeting).
@@ -165,6 +179,7 @@ As especificações técnicas da Fase 6 estão concluídas. Permanecem assuntos 
 ## Processo de decisão
 
 Para qualquer nova decisão de produto:
+
 1. consultar fontes/referências relevantes;
 2. separar comportamento observado, regra aprovada e inferência técnica;
 3. apresentar impactos e alternativas quando a decisão alterar comportamento;
@@ -215,7 +230,7 @@ Estas exceções não impedem o fecho documental da Fase 7: são dependências d
 A revisão complementar formalizou as áreas que ainda precisavam de maior detalhe e aplicou a decisão posterior de descontinuação de Notificações.
 
 - **Perfil:** especificados os dados permitidos, acessos, edição do nome, estados de gravação/erro e confirmação obrigatória do novo e-mail antes de substituir o endereço principal.
-- **Preferências:** formalizados os quatro grupos aprovados — aparência, moeda principal, fuso horário e visualização padrão de Transações —, persistência por utilizador, confirmação do servidor e comportamento de erro. A ocultação de valores continua exclusiva do Dashboard.
+- **Preferências:** formalizados os quatro grupos aprovados — aparência, moeda principal, fuso horário e visualização padrão de Transações —, persistência por utilizador, confirmação do servidor e comportamento de erro. A ocultação de valores é global na aplicação, conforme a especificação aprovada em `docs/03-interface.md`; a referência histórica a exclusividade do Dashboard está superada.
 - **Segurança:** formalizados os fluxos de alteração/recuperação de palavra-passe, verificação de e-mail e 2FA opcional com Fortify, incluindo confirmação TOTP, códigos de recuperação e confirmação da palavra-passe. Não foram definidos endpoints próprios.
 - **Relatórios:** reforçados os três relatórios existentes, valores realizados, categorias planas, natureza Fixa/Variável, drill-down, preservação de contexto e estados vazios. A granularidade temporal das séries de Despesas/Receitas está definida como mensal. O período inicial predefinido está definido como o mês civil atual, por decisão de 22/12/2026.
 - **Notificações:** descontinuadas e removidas do escopo funcional, navegação, contratos, arquitetura de entrega e testes específicos da V1. Não há parâmetros de entrega pendentes.
@@ -228,6 +243,7 @@ A auditoria complementar é documental. Não foram criados código, migrations, 
 Foi aprovada a criação da **Sprint 1A — Fundação Visual**, separada da Sprint 1 funcional. A decisão mantém intactas as tarefas de identidade, perfil e preferências e estabelece uma etapa própria para preparar a implementação consistente das interfaces financeiras.
 
 Decisões de processo:
+
 - Prioridade de desenho e validação **mobile-first**, seguida de tablet; desktop será uma adaptação coerente, não o alvo principal.
 - Aprovação obrigatória do utilizador no final de cada etapa antes de iniciar a seguinte.
 - O trabalho começa pela auditoria das referências visuais e das especificações existentes; não se definem tokens ou padrões novos antes dessa auditoria.
@@ -237,6 +253,7 @@ Decisões de processo:
 - Nenhuma tarefa será marcada como concluída sem implementação integrada, revisão no navegador, critérios de aceitação satisfeitos e verificações técnicas aplicáveis.
 
 Sequência aprovada:
+
 1. Auditoria de referências e especificações.
 2. Especificação e implementação do Design System.
 3. Implementação do Layout Master responsivo.
@@ -244,6 +261,40 @@ Sequência aprovada:
 5. Laboratório visual permanente.
 6. Validação responsiva e fecho.
 
-**Estado atual:** processo e sequência aprovados; nenhuma tarefa da Sprint 1A está marcada como iniciada ou concluída. A primeira tarefa é 1A.1 — auditoria de referências e especificações. O detalhe normativo está em `docs/10-design-system-e-fundacao-visual.md`; o acompanhamento e os gates estão em `docs/09-cronograma-e-acompanhamento.md`.
+**Estado atual (29/12/2026):** a tarefa 1A.1 — auditoria de referências e especificações — está concluída documentalmente e aprovada. A tarefa 1A.2 recebeu aprovação visual e técnica em 29/12/2026; a integração na `main` permanece pendente conforme a regra de fecho do cronograma. O detalhe normativo está em `docs/10-design-system-e-fundacao-visual.md`.
 
 **Nota de separação:** a Sprint 1A não significa que as preferências funcionais estejam concluídas e não substitui as tarefas pendentes da Sprint 1. O Dashboard financeiro e os restantes módulos continuam por implementar.
+
+## Aprovação documental do Design System — 29/12/2026
+
+A consolidação de `docs/10-design-system-e-fundacao-visual.md` foi formalmente aprovada pelo utilizador. As decisões documentais estão fechadas como referência para a Sprint 1A. A paleta teal e os valores concretos dos tokens foram aprovados e implementados na branch de trabalho; permanecem por especificar/validar o catálogo de moedas suportadas e a forma de persistir o idioma no contrato de preferências. Estes pontos não autorizam alterações ao schema por antecipação. A implementação visual e os componentes registados continuam na branch `docs/design-system-decisions-proposal`, sem integração na `main`.
+
+## Auditoria de referências — Sprint 1A.1 (29/12/2026)
+
+A inspeção recursiva e visual de `docs/referencias/interface/` identificou **40 imagens em seis áreas** (Principal 14, Contas 7, Cartões 5, Categorias 5, Transações 5 e Rota Financeira 4). Cinco áreas têm README sem capturas: Relatórios, Perfil, Preferências, Segurança e Notificações. A matriz individual, a classificação das referências, o confronto com as regras aprovadas e os gaps técnicos estão em `docs/referencias/interface/SPRINT-1A-1-AUDITORIA.md`.
+
+Foram corrigidas nesta branch divergências documentais: estado da frente atual no README, catálogo de imagens de Categorias, direção cromática em 03 e confirmação de Lucide em 10. A baseline de código foi inicialmente inspecionada; as etapas posteriores 1A.2–1A.4 introduziram alterações de tokens, layout e componentes, descritas nos registos próprios.
+
+**Estado:** auditoria aprovada formalmente pelo utilizador em 29/12/2026. A Sprint 1A.1 fica concluída no âmbito documental; não houve implementação de código nem integração na `main`. A Sprint 1A.2 foi aprovada visual e tecnicamente pelo utilizador; os tokens base foram implementados na branch de trabalho e aguardam integração na `main`.
+
+**Sprint 1A.2 — estado de 29/12/2026:** proposta visual aprovada explicitamente pelo utilizador. Tokens semânticos de temas claro/escuro, teal, estados, tipografia e raios implementados em `resources/css/app.css` na branch `docs/design-system-decisions-proposal`. Componentes e layouts não foram alterados. Validação visual no navegador e checks técnicos aprovados pelo utilizador em 29/12/2026; a integração na `main` permanece pendente.
+
+## Atualização — Sprint 1A.5 (30/12/2026)
+
+O Laboratório Visual foi revisto no navegador e aprovado visualmente pelo utilizador. A página permite inspecionar componentes, tokens e estados. Na validação local reportada, TypeScript e build passaram; permanece uma correção de formatação em `resources/js/pages/dev/design-system.tsx` antes de considerar o check estático verde. A próxima etapa da fundação visual é a Sprint 1A.6, dedicada à validação responsiva e de acessibilidade. A implementação continua na branch `docs/design-system-decisions-proposal`, sem integração na `main`.
+
+## Atualização — Sprint 1A validada na branch de trabalho (30/12/2026)
+
+A validação manual de responsividade, temas, teclado, foco e posicionamento dos componentes interativos foi confirmada pelo utilizador. Os checks locais `npm run check`, `npm run types:check` e `npm run build` também foram confirmados como aprovados. O detalhe dos testes e os limites de conclusão estão registados em `docs/09-cronograma-e-acompanhamento.md` e `docs/10-design-system-e-fundacao-visual.md`.
+
+**Estado de integração:** as alterações continuam na branch `docs/design-system-decisions-proposal`. A comparação com `main` indica 190 commits à frente e nenhum commit atrás. A validação local reportada pelo utilizador não equivale a uma execução de CI no commit mais recente; não foram encontrados status checks associados ao HEAD consultado. A integração na `main` continua pendente de revisão final e autorização explícita do utilizador.
+
+**Próximo passo:** auditoria do diff completo da branch, resolução de divergências documentais remanescentes e preparação de uma proposta de integração sem efetuar merge.
+
+## Atualização de estado — auditoria pré-integração (30/12/2026)
+
+A auditoria pré-integração corrigiu a duplicação da resolução de locale entre os middlewares, a acessibilidade da navegação inferior recolhida e a restauração do separador Sobre por query string. Foi adicionado teste feature cobrindo resolução, precedência, fallback, persistência e rejeição de idiomas inválidos.
+
+A documentação README foi alinhada ao estado validado da Sprint 1A. **Atualização posterior de 30/12/2026:** a migração foi concluída na branch `docs/design-system-decisions-proposal`: `vite-plus@1.12.0`, Vite 8.4.5, pnpm 12.6.0, `pnpm-lock.yaml` e instalação reproduzível com `pnpm install --frozen-lockfile`. O CI #198 passou nos jobs SQLite e MySQL 8.4. A validação local posterior do utilizador confirmou instalação congelada, `pnpm audit` sem vulnerabilidades conhecidas, `pnpm run check`, `pnpm run types:check` e `pnpm run build` aprovados. A migração substitui o fluxo npm; o README e o workflow devem usar PNPM. O aviso de chunk frontend acima de 500 kB permanece não bloqueante e deve ser avaliado numa tarefa de otimização própria.
+
+As alterações permanecem na branch de trabalho, sem merge na `main`. A integração continua dependente de revisão e autorização explícita.

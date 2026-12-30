@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - feat/fundacao-tecnica
+      - docs/design-system-decisions-proposal
   pull_request:
 
 permissions:
@@ -36,6 +37,11 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
+
+      - name: Setup pnpm
+        run: |
+          corepack enable
+          corepack prepare pnpm@12.6.0 --activate
 
       - name: Prepare SQLite database
         run: |
@@ -90,6 +96,11 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
+
+      - name: Setup pnpm
+        run: |
+          corepack enable
+          corepack prepare pnpm@12.6.0 --activate
 
       - name: Setup Application
         run: composer setup

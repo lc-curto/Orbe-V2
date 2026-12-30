@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Settings;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Settings\UpdateCurrencyPreferenceRequest;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -15,7 +17,19 @@ class PreferencesController extends Controller
         return Inertia::render('settings/preferences', [
             'currencies' => config('currencies.codes', []),
             'locale' => str_replace('_', '-', app()->getLocale()),
+            'supportedLocales' => config('locales.supported', []),
         ]);
+    }
+
+    public function updateLocale(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'locale' => ['required', 'string', Rule::in(array_keys(config('locales.supported', [])))],
+        ]);
+
+        $request->user()->preferences()->update(['locale' => $validated['locale']]);
+
+        return back()->with('status', 'locale-updated');
     }
 
     public function updateCurrency(UpdateCurrencyPreferenceRequest $request): RedirectResponse

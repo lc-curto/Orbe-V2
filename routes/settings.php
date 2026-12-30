@@ -33,6 +33,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('settings/preferences', [PreferencesController::class, 'edit'])
         ->name('preferences.edit');
 
+    Route::patch('settings/preferences/locale', [PreferencesController::class, 'updateLocale'])
+        ->middleware('throttle:6,1')
+        ->name('preferences.locale.update');
+
     Route::patch('settings/preferences/currency', [PreferencesController::class, 'updateCurrency'])
         ->middleware('throttle:6,1')
         ->name('preferences.currency.update');

@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $id
  * @property int $user_id
  * @property string|null $currency_code
+ * @property string|null $locale
  * @property string|null $timezone
  * @property string $appearance
  * @property bool $values_visible
@@ -18,6 +19,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Fillable([
     'user_id',
     'currency_code',
+    'locale',
     'timezone',
     'appearance',
     'values_visible',

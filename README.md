@@ -8,7 +8,7 @@ A documentação oficial é a fonte de verdade do projeto. O código deve perman
 
 ## Estado atual do projeto
 
-**Fase atual: Sprint 0 — Regularização e baseline.**
+**Frente visual atual: Sprint 1A — Fundação Visual.** As tarefas 1A.1 a 1A.5 foram implementadas e validadas visualmente na branch `docs/design-system-decisions-proposal`. A tarefa 1A.6 está parcialmente concluída: a auditoria estática dos wrappers Radix e a correção de colisões do Select foram feitas, mas a validação interativa de teclado, foco, tecnologia assistiva e limites do viewport continua pendente. A integração na `main` permanece sujeita à revisão e autorização explícita. A Sprint 1 funcional continua em paralelo conforme as suas dependências.
 
 A fundação técnica Laravel + React + Inertia já está integrada na branch `main`. O trabalho atual consiste em auditar essa fundação, alinhar a documentação ao estado real do repositório e estabelecer uma baseline reproduzível antes de avançar para os módulos financeiros.
 
@@ -16,27 +16,28 @@ A existência da fundação técnica não significa que os módulos funcionais d
 
 ### Stack aprovada
 
-| Camada | Tecnologia |
-|---|---|
-| Backend | Laravel 13 |
-| Linguagem backend | PHP 8.5 |
-| Frontend | React 19 |
-| Linguagem frontend | TypeScript |
-| Integração | Inertia 3 |
-| Build e desenvolvimento | Vite Plus |
-| Estilização | Tailwind CSS 4 |
-| Componentes | shadcn/ui |
-| Primitivos de interface | Radix UI |
-| Autenticação | Laravel Fortify |
-| Banco de dados de referência | MySQL 8.4 LTS |
-| Aritmética financeira | Brick Math |
-| Testes backend | PHPUnit |
+| Camada                       | Tecnologia      |
+| ---------------------------- | --------------- |
+| Backend                      | Laravel 13      |
+| Linguagem backend            | PHP 8.5         |
+| Frontend                     | React 19        |
+| Linguagem frontend           | TypeScript      |
+| Integração                   | Inertia 3       |
+| Build e desenvolvimento      | Vite Plus       |
+| Estilização                  | Tailwind CSS 4  |
+| Componentes                  | shadcn/ui       |
+| Primitivos de interface      | Radix UI        |
+| Autenticação                 | Laravel Fortify |
+| Banco de dados de referência | MySQL 8.4 LTS   |
+| Aritmética financeira        | Brick Math      |
+| Testes backend               | PHPUnit         |
 
 A camada frontend utiliza a base do Laravel React Starter Kit, adaptada às especificações do Orbe. MUI e Emotion não fazem parte da stack atual. A biblioteca de gráficos permanece por selecionar durante a implementação dos relatórios.
 
 ### Estado da implementação
 
 **Já integrado na `main`:**
+
 - Fundação Laravel 13 + React 19 + TypeScript + Inertia 3.
 - Estrutura inicial de autenticação baseada em Laravel Fortify.
 - Estrutura de frontend, componentes e ferramentas de build do Starter Kit.
@@ -44,6 +45,7 @@ A camada frontend utiliza a base do Laravel React Starter Kit, adaptada às espe
 - Implementação inicial do fluxo próprio de alteração de e-mail e respetivas estruturas de persistência, sujeita à auditoria da Sprint 0.
 
 **Ainda não equivale a funcionalidade financeira concluída:**
+
 - Módulos e operações financeiras da V1.
 - Modelo completo de domínio, efeitos financeiros e respetivos read models.
 - Interfaces funcionais de contas, categorias, transações, cartões, faturas, Rota Financeira, Dashboard e relatórios.
@@ -64,22 +66,36 @@ A aprovação da CI no commit referido não comprova, por si só, que todas as r
 
 ---
 
+## Começar aqui — onboarding de colaboradores
+
+Antes de alterar código, seguir esta ordem:
+
+1. **Este README:** compreender o projeto, a stack, as regras operacionais e o ambiente.
+2. **`docs/PROTOCOLO-OPERACIONAL-CHATGPT.md`:** perceber o processo de trabalho, aprovações, continuidade e limites de execução.
+3. **`docs/05-estado-e-plano.md`:** confirmar o que está implementado, parcial, pendente e validado.
+4. **`docs/09-cronograma-e-acompanhamento.md`:** identificar a tarefa atual, dependências, bloqueios e critérios de conclusão.
+5. **Documento normativo da área:** consultar apenas o que corresponde à tarefa — por exemplo, `03-interface.md` para UI, `02-regras-financeiras.md` para domínio financeiro ou `04-arquitetura.md` para arquitetura.
+6. **Código existente e testes:** confirmar como a regra está implementada antes de propor alterações.
+
+**Regra de documentação:** os documentos oficiais listados abaixo são a fonte de verdade. Atualizar a secção existente que corresponde à decisão; não criar um novo Markdown para cada tarefa, captura, decisão ou etapa. Criar ficheiros documentais novos apenas quando surgir uma área normativa realmente distinta, sem local adequado nos documentos atuais, e após justificar essa necessidade.
+
 ## Documentação oficial
 
 Os documentos abaixo são normativos e devem ser consultados antes de qualquer alteração relevante.
 
-| Documento | Conteúdo |
-|---|---|
-| [Protocolo Operacional](docs/PROTOCOLO-OPERACIONAL-CHATGPT.md) | Regras de trabalho, continuidade, decisões e execução |
-| [01 — Produto](docs/01-produto.md) | Escopo, funcionalidades e decisões de produto |
-| [02 — Regras Financeiras](docs/02-regras-financeiras.md) | Regras de domínio e efeitos financeiros |
-| [03 — Interface](docs/03-interface.md) | Interface, navegação, componentes e comportamentos |
-| [04 — Arquitetura](docs/04-arquitetura.md) | Arquitetura técnica e organização da aplicação |
-| [05 — Estado e Plano](docs/05-estado-e-plano.md) | Estado do projeto, fases e decisões consolidadas |
-| [06 — API](docs/06-api.md) | Contratos, operações e interfaces de comunicação |
-| [07 — Dados e Efeitos Financeiros](docs/07-dados-e-efeitos-financeiros.md) | Modelo de dados e efeitos das operações financeiras |
-| [08 — Testes e Qualidade](docs/08-testes-e-qualidade.md) | Estratégia de testes, critérios de aceitação e qualidade |
-| [09 — Cronograma e Acompanhamento](docs/09-cronograma-e-acompanhamento.md) | Sprints, tarefas, marcos, evidências e bloqueios |
+| Documento                                                                          | Conteúdo                                                  |
+| ---------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| [Protocolo Operacional](docs/PROTOCOLO-OPERACIONAL-CHATGPT.md)                     | Regras de trabalho, continuidade, decisões e execução     |
+| [01 — Produto](docs/01-produto.md)                                                 | Escopo, funcionalidades e decisões de produto             |
+| [02 — Regras Financeiras](docs/02-regras-financeiras.md)                           | Regras de domínio e efeitos financeiros                   |
+| [03 — Interface](docs/03-interface.md)                                             | Interface, navegação, componentes e comportamentos        |
+| [04 — Arquitetura](docs/04-arquitetura.md)                                         | Arquitetura técnica e organização da aplicação            |
+| [05 — Estado e Plano](docs/05-estado-e-plano.md)                                   | Estado do projeto, fases e decisões consolidadas          |
+| [06 — API](docs/06-api.md)                                                         | Contratos, operações e interfaces de comunicação          |
+| [07 — Dados e Efeitos Financeiros](docs/07-dados-e-efeitos-financeiros.md)         | Modelo de dados e efeitos das operações financeiras       |
+| [08 — Testes e Qualidade](docs/08-testes-e-qualidade.md)                           | Estratégia de testes, critérios de aceitação e qualidade  |
+| [09 — Cronograma e Acompanhamento](docs/09-cronograma-e-acompanhamento.md)         | Sprints, tarefas, marcos, evidências e bloqueios          |
+| [10 — Design System e Fundação Visual](docs/10-design-system-e-fundacao-visual.md) | Identidade visual, tokens, componentes e validação visual |
 
 ### Referências complementares
 
@@ -172,7 +188,7 @@ Alterações que afetem decisões, contratos ou comportamentos devem ser refleti
 - PHP 8.5.
 - Composer 2.
 - Node.js 22.
-- npm.
+- pnpm 12.6.0 (via Corepack).
 - MySQL 8.4 para validação de integração e comportamento específico do motor de base de dados.
 
 ### Instalação de dependências
@@ -181,16 +197,19 @@ Na raiz do repositório:
 
 ```bash
 composer install
-npm install
+corepack enable
+corepack prepare pnpm@12.6.0 --activate
+pnpm install --frozen-lockfile
 ```
 
-O projeto utiliza `package-lock.json`; quando a instalação reproduzível for necessária, utilizar `npm ci` em vez de `npm install`.
+O projeto utiliza `pnpm-lock.yaml` e o catálogo definido em `pnpm-workspace.yaml`. Não utilizar `npm install` nem gerar `package-lock.json`; a instalação reproduzível é feita com `pnpm install --frozen-lockfile`.
 
 ### Configuração do ambiente
 
 Criar o ficheiro `.env` a partir do exemplo, apenas se ainda não existir:
 
 PowerShell:
+
 ```powershell
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
@@ -218,41 +237,48 @@ composer dev
 ### Verificações disponíveis
 
 Verificação frontend (lint e formatação):
+
 ```bash
-npm run check
+pnpm run check
 ```
 
 Verificação TypeScript:
+
 ```bash
-npm run types:check
+pnpm run types:check
 ```
 
 Build frontend:
+
 ```bash
-npm run build
+pnpm run build
 ```
 
 Verificação de estilo PHP:
+
 ```bash
 composer lint:check
 ```
 
 Análise estática PHP:
+
 ```bash
 composer types:check
 ```
 
 Testes automatizados:
+
 ```bash
 php artisan test
 ```
 
 Verificação integrada definida pelo projeto:
+
 ```bash
 composer ci:check
 ```
 
-Nota: `composer ci:check` executa as verificações frontend, TypeScript, Pint, PHPStan e testes PHP. O build frontend deve ser executado separadamente com `npm run build`. O script `composer setup` também executa instalação, configuração e migrations; não o utilizar cegamente num ambiente já configurado.
+Nota: `composer ci:check` executa as verificações frontend, TypeScript, Pint, PHPStan e testes PHP. O build frontend deve ser executado separadamente com `pnpm run build`. O script `composer setup` também executa instalação, configuração e migrations; não o utilizar cegamente num ambiente já configurado.
 
 ---
 
@@ -261,6 +287,7 @@ Nota: `composer ci:check` executa as verificações frontend, TypeScript, Pint, 
 A branch `main` é a referência principal do projeto. O cronograma em `docs/09-cronograma-e-acompanhamento.md` determina a sequência e o estado das tarefas.
 
 Antes de começar:
+
 ```bash
 git status --short --branch
 git fetch origin
@@ -268,11 +295,13 @@ git rev-list --left-right --count HEAD...origin/main
 ```
 
 Sincronizar apenas quando a árvore de trabalho estiver limpa e a relação entre as branches permitir avanço rápido:
+
 ```bash
 git pull --ff-only origin main
 ```
 
 Antes de commit:
+
 ```bash
 git status
 git diff --check
@@ -282,6 +311,7 @@ git diff
 Verificar cuidadosamente se ficheiros locais, credenciais, caches ou artefactos gerados estão a ser incluídos.
 
 Não versionar:
+
 - `.env`
 - `vendor/`
 - `node_modules/`
@@ -297,16 +327,9 @@ Após publicação, confirmar o commit remoto e o resultado dos workflows aplic�
 
 ## Próximas etapas
 
-A sequência oficial é a definida em `docs/09-cronograma-e-acompanhamento.md`. A Sprint 0 deve ser concluída antes de iniciar os módulos funcionais:
+A sequência oficial é a definida em `docs/09-cronograma-e-acompanhamento.md`. A Sprint 0 está concluída. A frente visual atual é a Sprint 1A — Fundação Visual, validada na branch `docs/design-system-decisions-proposal`. A integração na `main` permanece pendente de auditoria final e autorização explícita. A validação local reportada pelo utilizador não deve ser confundida com CI no HEAD remoto. A Sprint 1 funcional continua em paralelo, seguindo as suas dependências documentadas.
 
-1. Atualizar e alinhar a documentação operacional.
-2. Atualizar `docs/05-estado-e-plano.md` com o estado real da implementação.
-3. Auditar rotas, controllers, models/relations, Fortify, autenticação, migrations, constraints, policies, middleware, dependências e testes.
-4. Validar ambiente MySQL 8.4 e identificar diferenças relevantes face ao SQLite.
-5. Rever workflows e executar lint, análise estática, TypeScript, build e testes.
-6. Registar riscos, limitações e dívida técnica com evidências.
-
-Não antecipar tarefas de sprints posteriores.
+O próximo trabalho é concluir a revisão pré-integração, resolver os bloqueios identificados, confirmar a execução de CI no HEAD da branch e preparar a proposta de PR. Não efetuar merge na `main` sem autorização explícita.
 
 ---
 

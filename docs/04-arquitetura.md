@@ -1,6 +1,7 @@
 # 04 — Arquitetura
 
 ## Direção
+
 Monólito modular Laravel com frontend React integrado via Inertia. Não separar serviços sem necessidade comprovada.
 
 Este documento define a direção tecnológica e a organização modular do Orbe V2. O modelo relacional e os efeitos financeiros estão em `07 — Dados e efeitos financeiros`; os contratos de transporte estão em `06 — API e contratos`. As regras funcionais permanecem em `01` a `03`.
@@ -8,6 +9,7 @@ Este documento define a direção tecnológica e a organização modular do Orbe
 A fundação do projeto será criada a partir do **Laravel React Starter Kit oficial**, e não de uma instalação Laravel vazia com React/Inertia adicionados manualmente.
 
 Responsabilidades:
+
 - Laravel: regras financeiras, validações, autorização, persistência e cálculos.
 - React/TypeScript: estado de interface e apresentação.
 - Inertia: integração entre rotas/controllers Laravel e páginas React.
@@ -19,9 +21,11 @@ Responsabilidades:
 Uma única fonte de verdade para efeitos financeiros.
 
 ## Fundação do projeto — decisão aprovada
+
 Usar o **Laravel React Starter Kit oficial com Inertia** como ponto de partida.
 
 Documentação oficial:
+
 - [Laravel 13 — Starter Kits](https://laravel.com/php/docs/starter-kits)
 - [Laravel — React Starter Kit](https://laravel.com/starter-kits)
 - [Laravel — Inertia](https://laravel.com/inertia)
@@ -29,9 +33,11 @@ Documentação oficial:
 O Starter Kit fornece a estrutura inicial Laravel + React + Inertia, TypeScript, Vite e o fluxo de autenticação (registo, login, recuperação de palavra-passe e verificação de email), além de páginas/layouts iniciais e workflows de qualidade. A estrutura gerada deve ser inspecionada e adaptada, não mantida cegamente.
 
 ### Adoção do frontend do Starter Kit
+
 O Orbe V2 mantém o frontend fornecido pelo Laravel React Starter Kit oficial: Tailwind CSS 4 para estilos e responsividade, shadcn/ui para componentes e Radix UI para primitivas acessíveis. Esta decisão substitui a direção anterior MUI 9/Emotion, anteriormente aprovada mas não adotada na implementação.
 
 Na adaptação:
+
 - preservar Laravel, React, Inertia, TypeScript, Vite, Tailwind CSS 4, shadcn/ui, Radix UI e os fluxos de autenticação úteis;
 - adaptar os componentes, layouts e páginas existentes à experiência Orbe definida em 03 — Interface;
 - reutilizar componentes do Starter Kit quando o significado e comportamento forem compatíveis;
@@ -40,7 +46,9 @@ Na adaptação:
 - rever o CI fornecido pelo Starter Kit e ajustá-lo às ferramentas e comandos efetivamente adotados no projeto.
 
 ## Stack aprovada
+
 Direção técnica:
+
 - Laravel 13;
 - PHP 8.5, mantendo a linha previamente escolhida; **PHP 8.5.14** era o patch de segurança mais recente desta linha em 20/12/2026. Laravel 13 declara suporte a PHP 8.3–8.6; a linha 8.6 não é adotada automaticamente sem validação de compatibilidade e decisão explícita.
 - React 19;
@@ -59,6 +67,7 @@ Direção técnica:
 A documentação oficial consultada para o Laravel React Starter Kit confirma a combinação React 19, TypeScript e Inertia 3. As versões exatas de Laravel, Tailwind CSS, shadcn/ui, Radix UI, MySQL e bibliotecas auxiliares devem ser validadas por compatibilidade no momento de criar a fundação. Não presumir que todas as versões propostas são automaticamente compatíveis.
 
 ## Autenticação
+
 - Web: sessões Laravel.
 - Futura API mobile: tokens Sanctum.
 - Reutilizar Laravel Fortify, já integrado no Laravel React Starter Kit, para autenticação, recuperação de palavra-passe, verificação de e-mail e autenticação de dois fatores.
@@ -69,12 +78,14 @@ A documentação oficial consultada para o Laravel React Starter Kit confirma a 
 - Não desenvolver mecanismos próprios de 2FA nem adicionar outra biblioteca de autenticação para esse efeito.
 
 ### Perfil de utilizador
+
 - O perfil de acesso da V1 contém apenas nome de apresentação e e-mail.
 - Reutilizar os mecanismos de conta do Starter Kit sempre que compatíveis; não criar um subsistema de perfil independente.
 - A alteração do e-mail usa um fluxo próprio de pedido e confirmação, distinto da verificação normal de e-mail do Fortify. Exige confirmação da palavra-passe atual, reserva o novo endereço como pendente e mantém o endereço atual como login até à confirmação. O link enviado ao novo endereço é de utilização única e expira em 24 horas; o reenvio invalida a confirmação anterior. A disponibilidade é revalidada na confirmação, que atualiza atomicamente o endereço principal e o estado verificado. O pedido pode ser cancelado ou expirar sem alterar o endereço principal. Fortify continua responsável pelos fluxos normais de autenticação e verificação de e-mail.
 - Não introduzir campos pessoais adicionais sem decisão de produto.
 
 ## Frontend
+
 - React + TypeScript + Inertia.
 - Tailwind CSS 4 como estratégia de estilos e responsividade, conforme a fundação do Starter Kit.
 - shadcn/ui como base de componentes, com Radix UI para primitivas acessíveis.
@@ -98,6 +109,7 @@ A documentação oficial consultada para o Laravel React Starter Kit confirma a 
 - **TypeScript:** manter tipagem explícita nas props dos componentes próprios e evitar abstrações genéricas sem necessidade funcional.
 
 Referências oficiais:
+
 - [Laravel React Starter Kit](https://laravel.com/starter-kits)
 - [Tailwind CSS 4](https://tailwindcss.com/docs)
 - [shadcn/ui](https://ui.shadcn.com/docs)
@@ -120,6 +132,7 @@ A interface deve ser construída por composição de componentes reutilizáveis.
 A reutilização deve ser avaliada entre módulos e dentro de cada módulo. A semelhança visual, isoladamente, não torna dois componentes semanticamente equivalentes; inversamente, componentes com o mesmo significado e comportamento não devem ser duplicados apenas por aparecerem em páginas diferentes.
 
 Referências oficiais:
+
 - [React — Thinking in React](https://react.dev/learn/thinking-in-react)
 - [React — Passing Props to a Component](https://react.dev/learn/passing-props-to-a-component)
 - [React — Sharing State Between Components](https://react.dev/learn/sharing-state-between-components)
@@ -185,19 +198,19 @@ Se um ficheiro começar a concentrar responsabilidades distintas, dividir antes 
 
 ## Auditoria da fundação — baseline e verificação pós-scaffold
 
-A direção arquitetural e o inventário de auditoria estão fechados. A verificação das rotas/controllers executados não pode ser declarada concluída neste repositório: o branch main atual contém documentação, mas ainda não contém composer.json, package.json, routes/, config/fortify.php ou lockfiles. Não inventar a saída de route:list nem afirmar que uma rota específica já existe.
+A fundação Laravel + React + Inertia foi integrada na `main` durante a Sprint 0. A auditoria técnica da fundação, incluindo rotas, controllers, Fortify, migrations, dependências e workflows, foi concluída em 29/12/2026. O estado, as evidências e as limitações verificadas estão registados em `docs/05-estado-e-plano.md`. Não inferir que todos os fluxos funcionais financeiros já estejam implementados: a auditoria da fundação não equivale à implementação do domínio V1.
 
 ### Baseline oficial do Laravel React Starter Kit
 
 A documentação oficial Laravel 13 descreve o Starter Kit React com React 19, TypeScript, Inertia 3, Tailwind 4 e shadcn/ui. O Orbe preserva Laravel/React/Inertia/TypeScript/Vite e adota o frontend incluído no Starter Kit: Tailwind CSS 4, shadcn/ui e Radix UI.
 
-Os Starter Kits usam Fortify como backend headless de autenticação. Os fluxos base documentados incluem registo, login/logout, recuperação de palavra-passe e verificação de e-mail. A autenticação de dois fatores TOTP é suportada e configurada em config/fortify.php. No Orbe, a configuração pretendida exige confirmação TOTP antes da ativação (`confirm=true`) e confirmação da palavra-passe para ativar/desativar (`confirmPassword=true`), conforme as opções suportadas pelo Fortify. A V1 mantém 2FA voluntário. A configuração e as rotas reais ainda terão de ser verificadas após o scaffold.
+Os Starter Kits usam Fortify como backend headless de autenticação. Os fluxos base documentados incluem registo, login/logout, recuperação de palavra-passe e verificação de e-mail. A autenticação de dois fatores TOTP é suportada e configurada em config/fortify.php. No Orbe, a configuração pretendida exige confirmação TOTP antes da ativação (`confirm=true`) e confirmação da palavra-passe para ativar/desativar (`confirmPassword=true`), conforme as opções suportadas pelo Fortify. A V1 mantém 2FA voluntário. A configuração e as rotas reais foram incluídas na auditoria da Sprint 0; qualquer fluxo 2FA não coberto pela evidência dessa auditoria deve ser confirmado antes da implementação da interface.
 
 Fortify fornece backend, rotas e lógica; a experiência visual é construída com React e os componentes do Starter Kit. A interface tem de cobrir configuração/QR, confirmação TOTP, desafio no login, apresentação/regeneração dos recovery codes e desativação. Não presumir que todos os ecrãs já existem.
 
 Referências oficiais: [Laravel 13 — Starter Kits](https://laravel.com/php/docs/13.x/starter-kits) e [Laravel 13 — Fortify](https://laravel.com/php/docs/13.x/fortify). Fortify fornece backend e rotas; o Starter Kit inclui a interface inicial de autenticação, mas a presença/configuração de cada fluxo deve ser comprovada no código gerado. Estas fontes descrevem a capacidade do framework; não provam qual versão ou conjunto de rotas será gerado no repositório.
 
-### Checklist obrigatório quando a fundação for criada
+### Checklist de auditoria pós-scaffold — referência e evidência
 
 1. **Fixar versões:** registar versões de PHP, Laravel, React, TypeScript, Inertia, Tailwind CSS, shadcn/ui, Radix UI, Vite, MySQL e bibliotecas auxiliares nos lockfiles/ambiente. Não instalar versões flutuantes em produção.
 2. **Inventariar rotas:** executar php artisan route:list --except-vendor e php artisan route:list -v; separar rotas web/Inertia, autenticação Fortify e API. Registar método, URI, nome, middleware e controller/action.
@@ -207,19 +220,21 @@ Referências oficiais: [Laravel 13 — Starter Kits](https://laravel.com/php/doc
 6. **Auditar CI:** executar os workflows gerados, registar comandos reais e adaptar lint, typecheck, testes e build à stack final.
 7. **Registar diferenças:** classificar cada função/rota ausente como configuração, reutilização ou interface React necessária. Não duplicar lógica Fortify nem inventar fluxos financeiros.
 
-A ausência atual do código-fonte gerado é uma dependência de execução pós-scaffold, não uma decisão arquitetural em aberto e não impede o fecho documental da Fase 6.
+O checklist acima foi utilizado na auditoria da Sprint 0. A conclusão e os resultados observados estão registados em `docs/05-estado-e-plano.md`; qualquer nova alteração estrutural deve revalidar apenas os itens afetados, sem repetir a auditoria integral por rotina.
 
 ## PWA (Progressive Web App)
 
 A V1 deve ser concebida como uma PWA instalável, mantendo a aplicação web como produto principal e uma única base de código React/TypeScript/Inertia. A instalação é uma forma de acesso à mesma aplicação, não uma aplicação ou cliente financeiro separado. Esta é a primeira etapa da estratégia multiplataforma aprovada: no futuro, o produto poderá evoluir também para uma aplicação nativa com React Native + Expo, consumindo o mesmo backend e os mesmos contratos da API.
 
 ### Objetivos
+
 - Permitir instalação no Android, iOS/iPadOS e desktop nos navegadores/plataformas compatíveis.
 - Abrir em modo standalone, com nome, ícones e cores do Orbe, respeitando os modos Claro/Escuro/Automático já aprovados.
 - Garantir carregamento rápido e uma experiência offline explícita, sem apresentar dados desatualizados como se fossem atuais.
 - Manter todas as regras financeiras, autorização e validação no backend Laravel. A PWA não constitui fonte de verdade nem altera os contratos financeiros.
 
 ### Fundação técnica
+
 - Implementar Web App Manifest com id, name, short_name, start_url, scope, display: standalone, cores de tema/fundo e ícones adequados, incluindo tamanhos 192×192 e 512×512 e variantes maskable quando aplicável.
 - Servir a aplicação exclusivamente por HTTPS em produção.
 - Implementar Service Worker com estratégia de atualização previsível e controlo de versões; avaliar Workbox ou integração equivalente com Vite, sem introduzir dependências redundantes.
@@ -229,6 +244,7 @@ A V1 deve ser concebida como uma PWA instalável, mantendo a aplicação web com
 - Não considerar IndexedDB ou Cache Storage como armazenamento seguro por si só. Qualquer cache local de dados financeiros exige avaliação de risco, proteção contra exposição por XSS, política de retenção e decisão explícita.
 
 ### Comportamento offline e integridade financeira
+
 - Na primeira entrega, garantir abertura da aplicação, apresentação da interface offline e acesso aos recursos estáticos essenciais sem rede. Indicar claramente o estado de ligação e a última sincronização conhecida quando houver dados disponíveis.
 - Não permitir criar, editar, pagar, receber, transferir, liquidar faturas ou executar qualquer operação financeira offline na primeira entrega. Não simular sucesso nem alterar saldos localmente.
 - Não apresentar informação financeira em cache como atual; se futuramente for aprovado acesso offline de leitura, mostrar data/hora da última sincronização e distinguir dados locais desatualizados.
@@ -236,6 +252,7 @@ A V1 deve ser concebida como uma PWA instalável, mantendo a aplicação web com
 - A recuperação da ligação deve atualizar os dados a partir do backend; não assumir que o evento online significa que o servidor está acessível.
 
 ### Instalação e compatibilidade
+
 - Disponibilizar orientação de instalação contextual: usar o prompt nativo quando suportado e instruções específicas para iOS/Safari e navegadores sem prompt programático. Não insistir nem bloquear o uso web para quem não instalar.
 - Testar separadamente Android/Chrome, iOS/Safari (PWA instalada), Windows/Chrome ou Edge e macOS/Safari ou Chrome. Detetar capacidades em runtime e oferecer fallback; não presumir paridade entre plataformas.
 
@@ -263,6 +280,7 @@ A V1 deve ser concebida como uma PWA instalável, mantendo a aplicação web com
 - Testar perda/recuperação de rede, sessão expirada, logout, isolamento entre utilizadores, cache, instalação e atualização.
 
 ### Referências técnicas e benchmark Mobills
+
 - MDN — [Caching](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Caching), [Using Service Workers](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers), [Progressive Web Apps](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps), [Making PWAs installable](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable), [Best practices](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Best_practices) e [Offline and background operation](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation).
 - web.dev — [Progressive Web Apps](https://web.dev/learn/pwa/progressive-web-apps) e [Getting started](https://web.dev/learn/pwa/getting-started).
 - Mobills — [Minhas transações não estão sincronizando](https://ajuda.mobills.com.br/artigo/360052096654-minhas-transacoes-nao-estao-sincronizando-o-que-devo-fazer.html): a documentação descreve a Web como base principal dos dados na nuvem e a necessidade de conectividade para sincronização; também alerta para risco de perda de registos locais ainda não sincronizados ao terminar sessão.
@@ -273,6 +291,7 @@ A V1 deve ser concebida como uma PWA instalável, mantendo a aplicação web com
 - Frontend apresenta resultados; não duplicar regras financeiras no cliente.
 
 ### Categorias e classificação
+
 - Categorias têm tipo explícito DESPESA ou RECEITA e natureza obrigatória FIXA ou VARIÁVEL. Não existem categorias principais, subcategorias ou relações hierárquicas.
 - A natureza pertence à categoria independente; não é herdada de outra categoria.
 - Cada movimento de despesa/receita tem obrigatoriamente uma referência a uma categoria ativa compatível com o seu tipo. Não existe categoria sem classificação nem fallback «Sem categoria». Transferências não recebem categoria.
@@ -290,15 +309,19 @@ A V1 deve ser concebida como uma PWA instalável, mantendo a aplicação web com
 Os contratos, semântica, fontes e limites dos read models de Reports estão especificados em `07 — Dados e efeitos financeiros`. As regras funcionais dos três relatórios permanecem em `02 — Regras financeiras` e a experiência de utilização em `03 — Interface`.
 
 Este documento mantém apenas a direção arquitetural: os relatórios usam a mesma fonte de verdade financeira, não duplicam pagamentos de faturas como consumo e permitem drill-down para os movimentos de origem. Não implementar cálculos financeiros paralelos no frontend.
+
 ## Rota e read models
 
 A semântica funcional da Rota permanece em `02 — Regras financeiras`. A responsabilidade do read model, recomposição retroativa, consistência e materialização estão detalhadas em `07 — Dados e efeitos financeiros`.
 
 O backend devolve a sequência diária calculada; o frontend não recompõe saldos. Não manter snapshots de previsões como fonte de verdade.
+
 ## Notificações
+
 Notificações e lembretes estão descontinuados e excluídos do âmbito da V1. Não existe módulo de domínio, serviço de elegibilidade, agendamento, fila, canal, entrega ou integração Push nesta versão. A descontinuação não altera operações, vencimentos, estados, saldos ou regras de liquidação.
 
 ## Qualidade
+
 Testes devem cobrir saldos, pagamentos parciais/múltiplos, recebimentos parciais/múltiplos, edição de valores e vencimentos após liquidações, exclusão de compromissos com preservação dos movimentos efetivos, reconfiguração e exclusão de planos parcelados com prestações pagas/parcialmente pagas, liquidações antecipadas e em atraso, recomposição retroativa de dias e meses anteriores, faturas, parcelamentos, estornos, recorrências, alterações e contratos de dados. Aproveitar os workflows de CI do Starter Kit como ponto de partida, validando-os após a adaptação da interface Orbe sobre o Starter Kit.
 
 ## Sequência técnica

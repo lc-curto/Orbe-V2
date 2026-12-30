@@ -96,6 +96,7 @@ A compra, as prestações, os estornos, os cancelamentos elegíveis, as antecipa
 Este documento especifica a separação entre factos de domínio, efeitos de conta derivados e read models. A proposta de módulos proprietários, dependências e responsabilidades de ficheiros está em `04 — Arquitetura`.
 
 Princípios obrigatórios:
+
 - factos de domínio são a fonte de verdade;
 - efeitos de conta são derivados e não editáveis;
 - read models são consultas/projeções reconstruíveis, sem autoridade para alterar o domínio;
@@ -103,17 +104,20 @@ Princípios obrigatórios:
 - cada contexto de leitura tem contrato e responsabilidade próprios.
 
 Não duplicar aqui a especificação dos efeitos, payloads ou consultas. Consultar os documentos técnicos dedicados.
+
 ### Modelo físico relacional — baseline técnico V1
 
 Este baseline fecha a fronteira lógica do modelo físico para a V1. Não é um schema executável nem uma migration. Os nomes são nomes lógicos de tabelas; durante a implementação podem ser adaptados às convenções do Laravel Starter Kit desde que preservem as FKs, constraints, unicidade e invariantes definidas aqui.
 
 #### Identidade, propriedade e chaves
+
 - Manter as tabelas de identidade/autenticação fornecidas pelo Laravel Starter Kit. Preferências do Orbe ficam numa relação 1:1 com o utilizador (user_preferences), sem duplicar credenciais.
 - Para entidades financeiras, usar uma chave interna numérica BIGINT UNSIGNED e FKs InnoDB. IDs numéricos nunca substituem autorização: todas as consultas e mutações filtram pelo utilizador proprietário e verificam a propriedade de cada relação recebida.
 - A API deve serializar IDs como strings para evitar perda de precisão em clientes JavaScript. Não usar IDs sequenciais como mecanismo de segurança.
 - Entidades de negócio com dono direto devem guardar user_id. Entidades filhas devem validar também que o pai pertence ao mesmo utilizador; cartão, fatura, compra, prestação e crédito devem validar a mesma cadeia de propriedade/cartão.
 
 #### Tabelas lógicas do baseline
+
 - user_preferences: moeda global, timezone IANA, aparência, visibilidade global dos valores e modo inicial de Transações.
 - accounts: nome/descrição, tipo BANK/CASH/WALLET e estado operacional. Não persistir saldo corrente como fonte de verdade. O saldo inicial é um registo separado em `account_opening_balances`, criado atomicamente quando informado.
 - categories: nome, `icon_key` opcional, tipo DESPESA/RECEITA, natureza FIXA/VARIÁVEL e estado. Não existe `parent_category_id` nem relação hierárquica.
@@ -141,7 +145,9 @@ Esta decomposição separa agregados com ciclos de vida distintos. Os nomes/tabe
 #### Efeitos de conta e integridade referencial
 
 A utilização de `account_effects` como projeção derivada com FKs tipadas foi aprovada. O desenho lógico das FKs, constraints e chaves compostas em MySQL 8.4 está consolidado nas secções seguintes e no fecho técnico deste documento. A instalação e prova DDL continuam dependentes da fundação e não autorizam migrations nesta fase.
+
 #### Transações e concorrência
+
 - Cada comando financeiro multi-registo é uma única transação InnoDB: validar propriedade/estado, bloquear os agregados afetados, recalcular limites/somas, persistir alterações e atualizar/inutilizar projeções antes do commit.
 - Para evitar corrida entre dois pagamentos simultâneos, bloquear a obrigação/fatura relevante antes de validar saldo em aberto e inserir liquidação/alocações. A validação não pode depender de uma leitura sem lock seguida de escrita.
 - Idempotência deve ser limitada ao âmbito do utilizador e do tipo de comando. A mesma chave com o mesmo conteúdo devolve o resultado original; a mesma chave com conteúdo diferente é conflito e não repete efeitos.
@@ -150,6 +156,7 @@ A utilização de `account_effects` como projeção derivada com FKs tipadas foi
 - Falha em qualquer passo implica rollback integral: nunca deixar uma perna de transferência, liquidação, alocação, crédito ou reconciliação de compromisso parcialmente aplicada.
 
 #### Política de eliminação e histórico
+
 - Exclusão definitiva é exceção, permitida apenas onde as regras funcionais dizem que não há histórico associado.
 - Operações com liquidações efetivas não podem ser apagadas em cascata. A exclusão do compromisso preserva liquidações e efeitos reais.
 - Transferências podem ser corrigidas/removidas como operação inteira segundo a regra aprovada; os dois efeitos correspondentes são atualizados/removidos na mesma transação.
@@ -159,6 +166,7 @@ A utilização de `account_effects` como projeção derivada com FKs tipadas foi
 ### Verificações dependentes da implementação
 
 As decisões de modelação e integridade estão fechadas neste documento. Depois da criação da fundação, ainda será necessário executar:
+
 - criação das migrations InnoDB e prova das FKs compostas, CHECKs, índices únicos e regras RESTRICT/NO ACTION em MySQL 8.4 real;
 - testes concorrentes em conexões MySQL independentes para liquidações, alocações, créditos, reversões, transferências e idempotência;
 - medição de consultas, índices e planos de execução com dados representativos, antes de decidir se algum read model deve ser materializado;
@@ -191,11 +199,13 @@ Uma obrigação pendente, compra de cartão, crédito de cartão ou previsão n�
 Cada consulta de saldo combina, por `UNION ALL` ou mecanismo equivalente, os eventos que afetam contas: liquidações, pernas de transferências, saldos de abertura, pagamentos de fatura e reversões efetivas.
 
 **Vantagens**
+
 - Não duplica a representação dos efeitos em tabela própria.
 - A relação com o facto de origem é naturalmente tipada e referencial.
 - Não exige sincronizar uma tabela de efeitos adicional.
 
 **Desvantagens**
+
 - A lógica de composição repete-se em saldo por conta, saldo consolidado, Rota e reconciliação, salvo criação de views/consultas comuns.
 - A adição de um novo tipo de evento exige alterar várias consultas ou a view central.
 - Consultas temporais e agregações podem ficar mais complexas; performance e planos de execução precisam de validação com dados representativos.
@@ -206,6 +216,7 @@ Cada consulta de saldo combina, por `UNION ALL` ou mecanismo equivalente, os eve
 Uma tabela conceptual `account_effects` representa cada consequência efetiva numa conta. Cada linha aponta para exatamente um facto de origem através de uma FK tipada; não usa `source_type/source_id` polimórfico sem FK.
 
 Origens possíveis na V1:
+
 - `settlement_id` para liquidações de operações comuns e prestações fora do cartão;
 - `transfer_id` + `transfer_leg` para cada uma das duas pernas de uma transferência;
 - `account_opening_balance_id` para saldo de abertura;
@@ -215,6 +226,7 @@ Origens possíveis na V1:
 Campos conceptuais mínimos: identificador, utilizador, conta, data efetiva, direção, montante, referências tipadas opcionais e papel da perna quando a origem for transferência. A direção e o montante são derivados do facto de origem; não são editáveis de forma independente.
 
 A estrutura deve impor:
+
 - exatamente uma FK de origem preenchida;
 - FK válida para impedir órfãos;
 - para transferência, exatamente uma linha por papel `OUT` e `IN`, com unicidade por transferência/papel;
@@ -225,12 +237,14 @@ A estrutura deve impor:
 MySQL 8.4 suporta `CHECK` constraints e FKs; o desenho lógico final e as suas limitações estão fechados no contrato físico deste documento. A compatibilidade executável deve ser provada por migrations/testes em MySQL 8.4 depois da fundação. Uma constraint não substitui validações de domínio que dependem de várias linhas, somas ou concorrência.
 
 **Vantagens**
+
 - Saldo e Rota consultam uma representação uniforme, indexável por conta/data.
 - Uma única fonte de consulta para efeitos efetivos, sem duplicar a lógica de composição em cada read model.
 - FKs tipadas mantêm integridade referencial e permitem localizar a origem de cada efeito.
 - A tabela pode ser reconstruída e comparada com os factos de origem.
 
 **Desvantagens**
+
 - Duplica dados derivados e exige disciplina de escrita/reconstrução.
 - Cada novo tipo de origem exige nova FK/constraint e atualização da tabela.
 - A transação de cada comando tem de criar, corrigir ou remover os efeitos correspondentes atomicamente.
@@ -251,6 +265,7 @@ A tabela uniforme foi aceite para servir as consultas temporais de saldo por con
 7. O desenho físico das FKs, constraints e chaves compostas está consolidado no contrato MySQL 8.4 deste documento. A sua prova executável ocorre antes da aceitação das migrations, sem reabrir a decisão de usar uma projeção derivada com integridade referencial.
 
 A aprovação é arquitetural. Não autoriza implementação; esta permanece bloqueada até existir autorização expressa do utilizador.
+
 ## 2.1. Resumo da decisão física de account_effects
 
 A decisão de usar account_effects como projeção derivada com FKs tipadas está aprovada. A tabela contém uma linha por efeito, com utilizador, conta, data efetiva, direção, montante positivo e origem tipada exclusiva. Transferências usam duas linhas, identificadas por transfer_id + transfer_leg (OUT/IN).
@@ -258,6 +273,7 @@ A decisão de usar account_effects como projeção derivada com FKs tipadas est�
 As constraints de propriedade, unicidade, exatamente uma origem, associação conta/origem e limites das CHECKs estão consolidadas em **Fecho técnico do modelo e constraints MySQL 8.4**, no final deste documento. Essa secção é a especificação normativa única do modelo físico; este resumo não cria uma segunda variante.
 
 As invariantes funcionais são:
+
 - os factos de domínio continuam a ser a única fonte de verdade;
 - account_effects não tem CRUD nem edição independente;
 - a escrita/correção/remoção do efeito ocorre na mesma transação do facto;
@@ -335,6 +351,7 @@ As invariantes funcionais são:
 ## 4. Estratégia de materialização e consistência
 
 Recomendação V1:
+
 - Manter consultas de leitura específicas por contexto como primeira opção.
 - Materializar apenas quando a medição demonstrar custo relevante ou quando a recomposição diária da Rota justificar uma projeção persistida.
 - Qualquer materialização deve ter chave/escopo explícito, versão ou marca de atualização e origem reconstruível.
@@ -418,16 +435,16 @@ O desenho relacional necessário à V1 está fechado como contrato de implementa
 
 ### Unicidade dos agregados e concorrência
 
-| Área | Constraint | Validação complementar |
-|---|---|---|
-| Idempotência | UNIQUE(user_id, command_type, idempotency_key) | Hash igual devolve resultado; hash diferente gera IDEMPOTENCY_KEY_REUSED. |
-| Recorrências | UNIQUE(recurrence_series_id, occurrence_date) | Gerador bloqueia a série e cria a ocorrência uma vez. |
-| Planos | UNIQUE(installment_plan_id, sequence_number) | Quantidade, calendário e total exatos. |
-| Faturas | UNIQUE(credit_card_id, cycle_key) | Ciclo pertence ao cartão e segue calendário aprovado. |
-| Prestações cartão | UNIQUE(card_purchase_id, installment_number) | Uma prestação pertence a um único ciclo. |
-| Créditos | UNIQUE(card_credit_source_id, card_invoice_id) | Soma aplicada não excede a origem; bloqueio da origem. |
-| Aplicação revertida | UNIQUE(invoice_payment_reversal_id, card_credit_application_id) | Reversão LIFO, sem alterar pagamentos reais na fatura destino. |
-| Abertura | UNIQUE(account_id) | Correções preservam auditoria técnica separada. |
+| Área                | Constraint                                                      | Validação complementar                                                    |
+| ------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Idempotência        | UNIQUE(user_id, command_type, idempotency_key)                  | Hash igual devolve resultado; hash diferente gera IDEMPOTENCY_KEY_REUSED. |
+| Recorrências        | UNIQUE(recurrence_series_id, occurrence_date)                   | Gerador bloqueia a série e cria a ocorrência uma vez.                     |
+| Planos              | UNIQUE(installment_plan_id, sequence_number)                    | Quantidade, calendário e total exatos.                                    |
+| Faturas             | UNIQUE(credit_card_id, cycle_key)                               | Ciclo pertence ao cartão e segue calendário aprovado.                     |
+| Prestações cartão   | UNIQUE(card_purchase_id, installment_number)                    | Uma prestação pertence a um único ciclo.                                  |
+| Créditos            | UNIQUE(card_credit_source_id, card_invoice_id)                  | Soma aplicada não excede a origem; bloqueio da origem.                    |
+| Aplicação revertida | UNIQUE(invoice_payment_reversal_id, card_credit_application_id) | Reversão LIFO, sem alterar pagamentos reais na fatura destino.            |
+| Abertura            | UNIQUE(account_id)                                              | Correções preservam auditoria técnica separada.                           |
 
 Idempotency records guardam hash canónico, utilizador, tipo, chave e referência do resultado confirmado na mesma transação dos factos; não guardam payload bruto e não expiram por TTL arbitrário. Para sobrepagamento, o crédito é uma origem rastreável, nunca receita ou saldo bancário. Ao reverter, bloquear pagamento, crédito, aplicações e faturas; desfazer as aplicações posteriores da mais recente para a mais antiga (applied_at DESC, id DESC). Restaurar o saldo em aberto das faturas destino sem mexer nos pagamentos efetivos que nelas ocorreram; só o remanescente repõe a obrigação original.
 

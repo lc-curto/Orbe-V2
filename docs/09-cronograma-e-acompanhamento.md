@@ -14,7 +14,7 @@ O cronograma transforma as especificações funcionais e técnicas aprovadas nos
 ### Regras obrigatórias
 
 1. Manter este documento atualizado durante todo o desenvolvimento.
-2. Marcar uma tarefa como concluída apenas quando o código estiver integrado na `main`, os testes aplicáveis passarem e os critérios de aceitação forem satisfeitos.
+2. Em tarefas de implementação, marcar como concluída apenas quando o código estiver integrado na `main`, os testes aplicáveis passarem e os critérios de aceitação forem satisfeitos. Tarefas exclusivamente documentais podem ser concluídas após entrega, revisão e aprovação explícita, mantendo claro que isso não equivale a implementação.
 3. Não considerar uma página concluída apenas por existir visualmente: persistência, regras de domínio, estados, permissões e efeitos financeiros também têm de estar implementados.
 4. Não reabrir decisões já aprovadas nos documentos normativos. Se surgir uma contradição real ou uma lacuna que altere comportamento, suspender apenas a tarefa afetada e pedir decisão.
 5. Cada sprint deve produzir um incremento integrado, testável e documentado.
@@ -75,21 +75,29 @@ Estimativa inicial: **20–26 semanas**, organizada em sprints de aproximadament
 - [x] Auditar rotas, controllers, Fortify, migrations e dependências existentes. Concluído em 29/12/2026; resultados, limitações e riscos registados em `docs/05-estado-e-plano.md`.
 - [x] Confirmar ambiente de testes MySQL 8.4. Concluído e validado em 29/12/2026: MySQL local 8.4.13 identificado; job `mysql-84` do GitHub Actions passou no commit `e952fc1` (incluindo migration backfill/rollback e `composer ci:check`).
 - [x] Confirmar CI, comandos de qualidade e baseline de testes. Concluído em 29/12/2026: `composer ci:check` local aprovado (frontend check, TypeScript, Pint, PHPStan 48/48 e 50 testes/165 assertions); `npm run build`, `composer audit` e `npm audit` aprovados. No commit `e952fc1`, os jobs GitHub Actions `ci` (SQLite) e `mysql-84` passaram, incluindo a verificação de backfill/rollback.
-- [x] Registar limitações, dívida técnica e riscos que afetem os sprints seguintes. Concluído em 29/12/2026; riscos e ações posteriores atualizados em `docs/05-estado-e-plano.md`: rollback funcional da migration de endereços, avaliar `npm ci` no CI, configuração segura de produção, aviso opcional `fontaine` e exclusões de âmbito da auditoria (domínio financeiro/PWA).
+- [x] Registar limitações, dívida técnica e riscos que afetem os sprints seguintes. Concluído em 29/12/2026; riscos e ações posteriores atualizados em `docs/05-estado-e-plano.md`: rollback funcional da migration de endereços, configuração segura de produção, aviso opcional `fontaine` e exclusões de âmbito da auditoria (domínio financeiro/PWA). A antiga pendência de instalação npm foi substituída pela migração pnpm/Vite+ e fechada em 30/12/2026.
 
 **Gate de saída:** documentação sem contradições relevantes; ambiente e testes reproduzíveis; baseline técnico registado.
 
 ### Sprint 1A — Fundação Visual
 
+**Decisões iniciais de Design System (29/12/2026):** foram confirmadas escolhas de localização, tema, direção visual, tipografia, densidade, acessibilidade, feedback, privacidade, movimento e adiamento da biblioteca de gráficos. A consolidação, incluindo a confirmação complementar de idioma automático, hora 24h, paleta teal e Lucide, foi formalmente aprovada pelo utilizador em 29/12/2026 e está registada em `docs/10-design-system-e-fundacao-visual.md`, com resumo em `docs/05-estado-e-plano.md`. A aprovação fecha o gate documental das decisões. A 1A.1 está concluída documentalmente; a 1A.2 foi aprovada visual e tecnicamente pelo utilizador em 29/12/2026, permanecendo pendente apenas a integração na `main` para cumprir a regra de fecho.
+
 **Estimativa:** a definir após a auditoria de referências; execução por etapas com aprovação obrigatória do utilizador.  
 **Objetivo:** estabelecer a identidade visual, o Design System, o Layout Master e o laboratório visual antes de desenvolver as páginas financeiras. Esta sprint é independente da Sprint 1 funcional e não altera as suas tarefas.
 
-- [ ] **1A.1 — Auditar referências e especificações visuais.** Inventariar referências do repositório/documentação, classificar o seu estado e produzir matriz de rastreabilidade. Entrega e gate: auditoria revista e aprovada pelo utilizador.
-- [ ] **1A.2 — Especificar e implementar Design System.** Definir e implementar tokens semânticos, temas claro/escuro, tipografia, espaçamento, superfícies, estados, ícones e variantes de componentes. Entrega e gate: documentação e tokens implementados, com aprovação visual.
-- [ ] **1A.3 — Implementar Layout Master responsivo.** Construir estrutura autenticada, navegação mobile, adaptação tablet e desktop coerente, cabeçalho e área de conteúdo. Entrega e gate: layout navegável aprovado em mobile e tablet.
-- [ ] **1A.4 — Implementar biblioteca de componentes.** Construir componentes reutilizáveis de navegação, formulários, superfícies, listas, diálogos/drawers, seletores e feedback. Entrega e gate: catálogo demonstrável e aprovado.
-- [ ] **1A.5 — Criar laboratório visual permanente.** Demonstrar tokens, temas, componentes, estados e interações numa página acessível em desenvolvimento e não exposta indevidamente em produção. Entrega e gate: utilizador consegue inspecionar e aprovar no navegador.
-- [ ] **1A.6 — Validar responsividade e qualidade.** Validar 375px, 430px, 768px e 1024px, além de desktop como adaptação; rever acessibilidade, overflow, áreas de toque, testes, lint, TypeScript e build. Entrega e gate: aprovação visual e técnica final.
+- [x] **1A.1 — Auditar referências e especificações visuais.** Inventário recursivo e inspeção visual das 40 imagens, classificação e matriz de rastreabilidade concluídos. Relatório `docs/referencias/interface/SPRINT-1A-1-AUDITORIA.md` revisto e aprovado formalmente pelo utilizador em 29/12/2026. Conclusão exclusivamente documental; não implica código implementado nem integração na `main`.
+- [~] **1A.2 — Especificar e implementar Design System.** Proposta visual e tokens implementados em `resources/css/app.css`. Checks técnicos reportados pelo utilizador como aprovados: `npm run check` (64 ficheiros), `npm run types:check`, `npm run build`, `composer run lint:check` (79 ficheiros), `composer run types:check` (56 ficheiros), `composer run ci:check` e 93/93 testes (406 assertions). Validação visual no navegador aprovada pelo utilizador em 29/12/2026, com capturas dos temas claro/escuro, sidebar desktop e página de definições. A regra responsiva foi formalizada: bottom bar abaixo de 1024 px; sidebar a partir de 1024 px (`lg` do Tailwind CSS). Gate visual/técnico aprovado; permanece pendente integração na `main`, exigida pela regra de fecho do cronograma.
+- [~] **1A.3 — Implementar Layout Master responsivo.** Implementados MobileBottomBar, ocultação da sidebar abaixo de `lg` e apresentação da sidebar a partir de 1024 px. O utilizador aprovou visualmente as capturas mobile, tablet e desktop em 29/12/2026. A integração na `main` permanece pendente; validação funcional completa e checks após as alterações também devem ser confirmados.
+- [~] **1A.4 — Implementar biblioteca de componentes.** Biblioteca base implementada na branch de trabalho: FormField, Surface, EmptyState, SectionHeader, Tabs (Radix UI), SearchableSelect e ajustes aos primitivos Button, Input, Select, Sheet, Skeleton, Spinner, Checkbox, DropdownMenu e Dialog. O utilizador confirmou a demonstração visual e o funcionamento dos componentes no laboratório, incluindo navegação por teclado, gestão de foco e reposicionamento do Select junto aos limites do viewport. Checks locais confirmados: `npm run check`, `npm run types:check` e `npm run build`. A utilização de SearchableSelect em fusos horários fica para a implementação desse campo na Sprint 1. A tarefa permanece [~] apenas por ainda não estar integrada na `main`, conforme o critério global de conclusão. A atualização de segurança de Vite Plus foi concluída e validada na atualização de 30/12/2026 registada no final deste documento.
+- [~] **1A.5 — Criar laboratório visual permanente.** Página Inertia `resources/js/pages/dev/design-system.tsx` e rota autenticada `/dev/design-system` implementadas; a rota só é registada em ambiente `local`. O laboratório apresenta componentes, tokens e estados interativos. O utilizador aprovou visualmente o laboratório em 30/12/2026 e confirmou os checks `npm run check`, `npm run types:check` e `npm run build`. A validação responsiva e de interações foi concluída no âmbito da 1A.6. A tarefa permanece [~] apenas por ainda não estar integrada na `main`.
+- [~] **1A.6 — Validar responsividade e qualidade.** Validação manual concluída e confirmada pelo utilizador em 30/12/2026: laboratório inspecionado em 375px, 430px, 600px, 640px, 768px, 900px, 1023px e 1024px; temas claro/escuro; navegação por teclado e foco nos Tabs, DropdownMenu, Dialog, Sheet, Select e SearchableSelect; reposicionamento do Select junto aos limites superior/inferior do viewport. O utilizador confirmou que todos os comportamentos funcionam. Checks locais confirmados: `npm run check`, `npm run types:check` e `npm run build`. A correção de colisões do Select está no commit `598c3210bde9bcdf12b2693aca76c8e77440f891`. A tarefa permanece `[~]` apenas porque o critério global do cronograma exige integração na `main`; não fazer merge sem autorização explícita.
+- [~] **Implementar página Mais (interface aprovada).** Implementada em `resources/js/pages/more.tsx`, com cabeçalho «Mais opções», secções Gerir/Geral/Sobre e ligações para Preferências, Perfil, Segurança e Aparência. O utilizador aprovou o padrão visual. A navegação desktop foi ajustada: «Mais» não aparece na sidebar; a ação «Definições» no menu do utilizador abre `/more`. Mobile/tablet mantém a bottom bar global. As secções sem páginas funcionais (Gestão financeira e Sobre) apresentam estados informativos, sem destinos fictícios. A implementação e a validação estão na branch de trabalho; integração na `main` pendente.
+- [ ] **Revisão da experiência de Definições (Mais).** Rever a arquitetura de navegação interna, hierarquia e densidade da página, layout dos formulários, navegação entre Perfil/Segurança/Preferências/Aparência e comportamento em 375–1023px, mantendo a navegação desktop a partir de `lg`. A solução provisória de navegação horizontal/por grelha em mobile/tablet não fecha esta tarefa; a página deve ser revista no laboratório visual e validada com conteúdo real. Esta revisão visual deve ser coordenada com a Sprint 1, que cobre os fluxos funcionais e persistência das preferências.
+
+**Estado da 1A.2 (29/12/2026):** proposta visual, tokens, validação visual no navegador e checks técnicos foram aprovados pelo utilizador. A implementação inclui tokens semânticos claro/escuro, paleta teal, estados, tipografia, espaçamento e raios em `resources/css/app.css`; a fonte externa Instrument Sans foi removida da configuração Vite para respeitar a escolha `system-ui`. Os pares cromáticos avaliados cumprem WCAG AA na verificação estática. Os resultados técnicos reportados pelo utilizador estão registados no item 1A.2 acima. A tarefa permanece `[~]` exclusivamente porque ainda não foi integrada na `main`, conforme o critério de conclusão deste cronograma.
+
+**Estado da 1A.1 (29/12/2026):** auditoria documental concluída e aprovada formalmente pelo utilizador. O relatório e a matriz estão atualizados. Não houve implementação de código nesta tarefa; a branch de trabalho contém as entregas posteriores da Sprint 1A.
 
 **Regras específicas:** mobile-first; aprovação obrigatória no fim de cada etapa antes de iniciar a seguinte; não avançar com base apenas em mockups; não marcar concluído sem implementação integrada, revisão no navegador, checks aplicáveis e evidência. Consultar `docs/10-design-system-e-fundacao-visual.md` como documento normativo da sprint.
 
@@ -105,13 +113,14 @@ Estimativa inicial: **20–26 semanas**, organizada em sprints de aproximadament
 - [x] Validar recuperação e alteração de palavra-passe. Alteração exige palavra-passe atual e confirmação da nova; recuperação usa Fortify. Respostas de pedido são uniformes para não revelar existência de conta. Testes de pedido, token, single-use, validação e alteração aprovados; run 104 com 67 testes/267 assertions e jobs SQLite/MySQL 8.4 aprovados.
 - [x] Concluir 2FA opcional com Fortify, incluindo confirmação e códigos de recuperação. Ativação pendente até confirmação TOTP; login testado com TOTP e recovery code; consulta/regeneração protegidas por password confirmation; desativação protegida. Os códigos são carregados apenas a pedido e limpos ao ocultar. Run 112 aprovado: 78 testes/320 assertions; jobs SQLite e MySQL 8.4 aprovados.
 - [x] Implementar preferências persistidas por utilizador. Criada `user_preferences` 1:1, com backfill, defaults, criação automática e partilha autenticada via Inertia. Run 119 aprovado: 83 testes/345 assertions; jobs SQLite e MySQL 8.4 aprovados. Interfaces de moeda, timezone, aparência, visualização padrão e visibilidade global continuam nas tarefas seguintes.
-- [ ] Implementar moeda principal e catálogo ISO 4217 aprovado.
-- [ ] Implementar fuso horário e visualização inicial de Transações.
+- [ ] Implementar moeda principal e catálogo ISO 4217 aprovado, usando o Select pesquisável para localizar moedas por código, nome e símbolo.
+- [ ] Implementar fuso horário e visualização inicial de Transações, usando o Select pesquisável para localizar fusos por região/cidade e identificador IANA.
 - [ ] Implementar aparência Claro/Escuro/Automático.
 - [ ] Implementar visibilidade global dos valores.
+- [ ] **Implementar internacionalização extensível (i18n/l10n):** registo central de locales; catálogos frontend e backend; seletor funcional em Preferências; deteção inicial e fallback; persistência por utilizador; tradução integral da interface, validações, mensagens, acessibilidade e estados; formatação regional; testes de paridade dos catálogos e de troca de idioma. `pt-PT` e `en-GB` são o mínimo inicial, não uma lista fechada. Novos idiomas só podem aparecer no seletor depois de terem cobertura completa e validada.
 - [ ] Validar persistência entre sessões e dispositivos.
 
-**Gate de saída:** fluxos de conta e preferências completos, seguros e cobertos por testes.
+**Gate de saída:** fluxos de conta e preferências completos, seguros e cobertos por testes; troca de idioma efetiva em toda a interface; arquitetura preparada para adicionar locales; selects de catálogos extensos com pesquisa funcional e acessível.
 
 ### Sprint 2 — Contas e categorias
 
@@ -284,27 +293,27 @@ Estimativa inicial: **20–26 semanas**, organizada em sprints de aproximadament
 
 Atualizar esta secção no fecho de cada sprint.
 
-| Sprint | Estado | Início | Fim real | Observações |
-|---|---|---|---|---|
-| 0 — Baseline | Concluída | 29/12/2026 | 29/12/2026 | Tarefas 0.1–0.6 concluídas e verificadas na `main`. MySQL local 8.4.13; jobs `ci` e `mysql-84` aprovados no commit `e952fc1`; baseline local e riscos registados em `docs/05-estado-e-plano.md`. A Sprint 0 valida a fundação, não implementa domínio financeiro nem PWA. |
-| 1 — Identidade | Em andamento | 29/12/2026 | — | Alteração de e-mail, perfil, palavra-passe, 2FA e infraestrutura de preferências concluídos e validados na `main`. Run 119 aprovado: 83 testes/345 assertions; jobs SQLite e MySQL 8.4 aprovados. Restam interfaces e persistência das preferências individuais: moeda, fuso horário, aparência, visualização inicial de Transações e visibilidade global dos valores. |
-| 2 — Contas/categorias | Por iniciar | Por definir | — | — |
-| 3 — Operações | Por iniciar | Por definir | — | — |
-| 4 — Liquidações | Por iniciar | Por definir | — | — |
-| 5 — Parcelamentos/recorrências | Por iniciar | Por definir | — | — |
-| 6 — Cartões/estrutura | Por iniciar | Por definir | — | — |
-| 7 — Cartões/operações | Por iniciar | Por definir | — | — |
-| 8 — Rota Financeira | Por iniciar | Por definir | — | — |
-| 9 — Dashboard/relatórios | Por iniciar | Por definir | — | — |
-| 10 — PWA/qualidade | Por iniciar | Por definir | — | — |
+| Sprint                         | Estado       | Início      | Fim real   | Observações                                                                                                                                                                                                                                                                                                                                                            |
+| ------------------------------ | ------------ | ----------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0 — Baseline                   | Concluída    | 29/12/2026  | 29/12/2026 | Tarefas 0.1–0.6 concluídas e verificadas na `main`. MySQL local 8.4.13; jobs `ci` e `mysql-84` aprovados no commit `e952fc1`; baseline local e riscos registados em `docs/05-estado-e-plano.md`. A Sprint 0 valida a fundação, não implementa domínio financeiro nem PWA.                                                                                              |
+| 1 — Identidade                 | Em andamento | 29/12/2026  | —          | Alteração de e-mail, perfil, palavra-passe, 2FA e infraestrutura de preferências concluídos e validados na `main`. Run 119 aprovado: 83 testes/345 assertions; jobs SQLite e MySQL 8.4 aprovados. Restam interfaces e persistência das preferências individuais: moeda, fuso horário, aparência, visualização inicial de Transações e visibilidade global dos valores. |
+| 2 — Contas/categorias          | Por iniciar  | Por definir | —          | —                                                                                                                                                                                                                                                                                                                                                                      |
+| 3 — Operações                  | Por iniciar  | Por definir | —          | —                                                                                                                                                                                                                                                                                                                                                                      |
+| 4 — Liquidações                | Por iniciar  | Por definir | —          | —                                                                                                                                                                                                                                                                                                                                                                      |
+| 5 — Parcelamentos/recorrências | Por iniciar  | Por definir | —          | —                                                                                                                                                                                                                                                                                                                                                                      |
+| 6 — Cartões/estrutura          | Por iniciar  | Por definir | —          | —                                                                                                                                                                                                                                                                                                                                                                      |
+| 7 — Cartões/operações          | Por iniciar  | Por definir | —          | —                                                                                                                                                                                                                                                                                                                                                                      |
+| 8 — Rota Financeira            | Por iniciar  | Por definir | —          | —                                                                                                                                                                                                                                                                                                                                                                      |
+| 9 — Dashboard/relatórios       | Por iniciar  | Por definir | —          | —                                                                                                                                                                                                                                                                                                                                                                      |
+| 10 — PWA/qualidade             | Por iniciar  | Por definir | —          | —                                                                                                                                                                                                                                                                                                                                                                      |
 
 ## 6. Bloqueios e decisões
 
 Registar apenas bloqueios que impeçam uma tarefa ou alterem o planeamento.
 
 | Data | Sprint/tarefa | Bloqueio ou decisão | Resolução | Estado |
-|---|---|---|---|---|
-| — | — | Nenhum registado | — | — |
+| ---- | ------------- | ------------------- | --------- | ------ |
+| —    | —             | Nenhum registado    | —         | —      |
 
 ## 7. Fora do âmbito da V1
 
@@ -327,4 +336,146 @@ No início de cada sessão de desenvolvimento:
 6. Atualizar este documento e a documentação normativa afetada.
 7. Marcar [x] apenas após validação real e integração na `main`.
 
-**Próximo trabalho previsto:** Sprint 1A — Fundação Visual, começando pela auditoria de referências e especificações (tarefa 1A.1). A Sprint 1 funcional mantém-se independente e prossegue conforme as suas dependências.
+**Trabalho atual:** Sprint 1A.6 — validação responsiva e acessibilidade em curso. O laboratório visual foi aprovado; `npm run check`, `npm run types:check` e `npm run build` passaram após correção de formatação. As oito larguras de referência (375, 430, 600, 640, 768, 900, 1023 e 1024 px) foram inspecionadas visualmente, incluindo os temas claro e escuro. A bottom bar dinâmica — oculta na rolagem descendente e reapresentada na ascendente — foi validada no navegador e aprovada pelo utilizador em 30/12/2026. Permanecem por validar teclado/foco, acessibilidade e comportamento dos componentes interativos nos limites do viewport. A integração na `main` continua pendente e depende de autorização explícita.
+
+### Registo de aprovação — Design System (29/12/2026)
+
+- [x] Consolidação documental das decisões do Design System aprovada formalmente pelo utilizador.
+- [x] Sprint 1A.1 — auditoria de referências e especificações (concluída documentalmente e aprovada em 29/12/2026).
+- [~] Sprint 1A.2 — especificação e implementação do Design System (proposta, validação visual e checks técnicos aprovados; integração na `main` pendente).
+
+**Limite de autorização:** a aprovação da proposta autoriza a implementação dos tokens aprovados. Não autoriza alterações de migrations, componentes, layouts ou integração na `main`.
+
+### Registo de aprovação — Sprint 1A.3 e 1A.4 (29/12/2026)
+
+- [x] Sprint 1A.3 — Layout Master responsivo: aprovação visual do utilizador após revisão das capturas mobile, tablet e desktop; integração na `main` pendente.
+- [x] Sprint 1A.4 — auditoria inicial e decisões de catálogo: aprovação formal do utilizador.
+- [~] Sprint 1A.4 — implementação da biblioteca: demonstrada no laboratório visual e aprovada visualmente pelo utilizador em 30/12/2026; permanece pendente fechar os checks aplicáveis e a integração na `main`.
+
+Decisões aprovadas para 1A.4: Sheet/Drawer como padrão para formulários e ações contextuais mobile; Dialog para confirmações e diálogos compactos; Tabs incluído no catálogo base; FormField como composição comum de label, controlo, ajuda e erro.
+
+### Registo de acompanhamento — experiência de Definições (30/12/2026)
+
+- [~] Página de Definições acessada por «Mais»: identificada necessidade de revisão responsiva, sobretudo entre 600 e 1023 px. A proposta provisória de navegação horizontal/por grelha foi aceite para continuidade, mas não representa aprovação final da página.
+- [ ] Rever navegação interna, hierarquia, formulários e adaptação mobile/tablet no laboratório visual da 1A.5 e validar na 1A.6.
+- [ ] Rever em conjunto com a Sprint 1 os fluxos funcionais de Perfil, Segurança, Preferências e Aparência, evitando duplicar trabalho entre a fundação visual e a implementação funcional.
+
+### Registo de planeamento — página Mais (30/12/2026)
+
+- [x] Referência visual recebida e direção geral identificada: cabeçalho, navegação segmentada, grupos de opções, ícones e integração com a navegação inferior.
+- [ ] Aprovar arquitetura final dos grupos e destinos da página.
+- [ ] Implementar a interface Mais após a estabilização da biblioteca e do laboratório visual.
+- [ ] Validar responsividade e navegação em mobile/tablet e adaptação desktop.
+- [ ] Ligar apenas destinos funcionais existentes; não simular funcionalidades não implementadas.
+
+- [~] Revisão responsiva inicial da biblioteca (30/12/2026): ajustes registados em SectionHeader, Select, DialogFooter, Checkbox, DropdownMenu e Sheet. A validação local e visual continua pendente; não marcar como concluída antes dos testes em 375, 430, 600, 640, 768, 900, 1023 e 1024 px.
+
+### Registo de aprovação — padrão visual da página Mais (30/12/2026)
+
+- [x] Direção visual aprovada: cabeçalho compacto, tabs segmentadas Gerir/Geral/Sobre, lista vertical com ícones Lucide, divisórias subtis e bottom bar global.
+- [x] Especificação incorporada em `docs/03-interface.md`; não manter documento separado para esta página.
+- [x] Âmbito funcional preservado: apenas destinos V1 já definidos; Cartões não é duplicado; não criar Tags, Objetivos ou páginas institucionais como funcionalidades disponíveis sem aprovação e implementação próprias.
+- [ ] Implementação da página Mais — permanece planeada para depois de 1A.4, 1A.5 e 1A.6.
+- [ ] Revisão responsiva da experiência de Definições — continua como tarefa separada, a validar no laboratório visual e na 1A.6.
+
+A aprovação fecha a direção visual e a organização em três separadores, mas não antecipa a implementação nem altera a sequência das etapas de fundação.
+
+### Registo de implementação — página Mais
+
+- [~] Criada a rota autenticada `/more` e a página Inertia `resources/js/pages/more.tsx`.
+- [~] Implementados os separadores Gerir/Geral/Sobre com o ToggleGroup Radix já existente no projeto.
+- [~] Separador Geral ligado às páginas existentes de Preferências, Perfil, Segurança e Aparência.
+- [~] Ligação Mais adicionada à navegação inferior mobile/tablet; a entrada direta na sidebar desktop foi removida e o acesso ao hub passa pela ação «Settings/Definições» do menu do utilizador.
+- [ ] Gerir aguarda as páginas reais de Contas e Categorias; Sobre aguarda conteúdo institucional aprovado.
+- [ ] Executar checks finais e validar visualmente a navegação e os destinos em mobile/tablet/desktop. A implementação não está concluída até estes gates passarem.
+
+### Ajuste de navegação desktop — página Mais (30/12/2026)
+
+- [x] Removido «Mais» da navegação principal da sidebar desktop.
+- [x] A ação «Settings/Definições» existente no menu do utilizador passa a abrir `/more`, preservando o acesso às opções de Perfil, Segurança, Preferências e Aparência através do hub.
+- [x] Navegação inferior mobile/tablet mantida sem alterações.
+- [ ] Validar visualmente o acesso no desktop e confirmar que os destinos internos continuam funcionais.
+
+### Registo de aprovação — Laboratório visual (30/12/2026)
+
+- [x] Laboratório visual da Sprint 1A.5 revisto no navegador e aprovado visualmente pelo utilizador.
+- [x] Demonstração dos componentes, tokens e estados aceite como referência de inspeção da fundação visual.
+- [x] `npm run types:check` passou e `npm run build` passou na execução local reportada pelo utilizador.
+- [x] Corrigir a formatação reportada por `npm run check` e confirmar execução verde dos checks técnicos.
+- [ ] Prosseguir para Sprint 1A.6 — validação responsiva, temas, teclado/foco, acessibilidade e estados nos breakpoints definidos.
+
+A aprovação visual não equivale à conclusão técnica da 1A.5 nem autoriza integração na `main`. A branch de trabalho mantém-se `docs/design-system-decisions-proposal`.
+
+### Ajuste de navegação — bottom bar dinâmica (30/12/2026)
+
+- [x] Implementado recolhimento da bottom bar durante rolagem descendente e reaparecimento durante rolagem ascendente.
+- [x] Transição suave de 300 ms, com respeito por `prefers-reduced-motion`.
+- [x] Mantida visível no topo e protegida contra recolhimento quando um controlo da navegação tem foco.
+- [x] Validar no navegador: direção, estabilidade em pequenos movimentos e suavidade da transição; comportamento aprovado pelo utilizador em 30/12/2026.
+- [ ] Validar safe area em dispositivos físicos e navegação por teclado.
+
+### Validação responsiva e bottom bar dinâmica — 30/12/2026
+
+- [x] Inspeção visual do laboratório nas larguras 375, 430, 600, 640, 768, 900, 1023 e 1024 px.
+- [x] Confirmada a transição da bottom bar para sidebar desktop no breakpoint de 1024 px.
+- [x] Inspeção visual nos temas claro e escuro.
+- [x] Bottom bar recolhe na rolagem descendente e reaparece na ascendente, com transição suave; utilizador validou e aprovou o comportamento.
+- [x] `npm run check`, `npm run types:check` e `npm run build` passaram após correção de formatação.
+- [ ] Prosseguir com teclado, foco, acessibilidade, reduced motion e testes de Dialog, Sheet, Select e SearchableSelect nos limites do viewport.
+
+### Sprint 1A.6 — auditoria inicial de teclado e viewport (30/12/2026)
+
+- [x] Auditoria estática dos wrappers Radix de Dialog, Sheet, Select e Tabs.
+- [x] Identificada e removida a desativação explícita de `avoidCollisions` em `SelectContent`, restaurando a prevenção de colisões do Radix.
+- [ ] Validar no navegador Select junto aos limites superior/inferior e confirmar reposicionamento.
+- [ ] Validar sequência de Tab/Shift+Tab, Enter, Espaço, setas e Escape em Tabs, DropdownMenu, Dialog, Sheet e Select.
+- [ ] Validar SearchableSelect com teclado, foco de retorno, leitura por tecnologia assistiva e fecho ao sair do controlo.
+- [ ] Confirmar nomes acessíveis, estados disabled e indicadores de foco visível.
+
+A alteração de código foi feita na branch `docs/design-system-decisions-proposal`; a validação interativa permanece pendente de execução local.
+
+## Auditoria pré-integração — correções aplicadas (30/12/2026)
+
+Na revisão remota da branch `docs/design-system-decisions-proposal`, foram corrigidos os seguintes pontos:
+
+- O middleware Inertia deixou de recalcular o idioma de forma independente. O locale é resolvido uma única vez por `SetLocale`; o frontend recebe o identificador BCP 47 (`pt-PT` / `en-GB`) e o Laravel mantém o formato interno (`pt_PT` / `en_GB`).
+- A navegação inferior oculta passa a usar `aria-hidden` e `inert`, removendo os seus controlos da árvore de acessibilidade e da ordem de foco durante a animação de recolha.
+- A página Mais restaura também o separador Sobre quando recebe `?section=about`.
+- Adicionado teste feature para precedência da preferência guardada, resolução por `Accept-Language`, fallback, persistência e rejeição de locale não suportado.
+- README alinhado com o estado validado da Sprint 1A.
+
+**Validação CI concluída em 30/12/2026:** no commit `4f97f71da0f211380820382f21e3217446564124`, o GitHub Actions run `52748461285` terminou com sucesso nos dois jobs:
+
+- `ci` (SQLite): sucesso.
+- `mysql-84`: sucesso, incluindo backfill/rollback de migrations, concorrência de alteração de e-mail e checks gerais.
+
+A causa do erro PHPStan foi corrigida na origem, normalizando explicitamente as chaves de idiomas suportados para strings antes de as utilizar. O commit seguinte deve preservar esta validação verde.
+
+**Risco Vite Plus — resolvido em 30/12/2026:** a branch utiliza `vite-plus@1.12.0` e Vite 8.4.5, com pnpm 12.6.0 e `pnpm-lock.yaml`. A instalação foi reproduzida com `pnpm install --frozen-lockfile`; `pnpm audit` não encontrou vulnerabilidades conhecidas. Os comandos `pnpm run check`, `pnpm run types:check` e `pnpm run build` passaram localmente. O CI #198 passou nos jobs SQLite e MySQL 8.4. O lockfile foi gerado pelo gestor de pacotes; não foi editado manualmente.
+
+A integração na `main` continua pendente e não foi autorizada. O sucesso do CI nesta branch valida o HEAD testado, mas não satisfaz por si só o critério de integração definido no cronograma.
+
+### Atualização — migração PNPM/Vite+ e validação final (30/12/2026)
+
+- [x] Atualizado `vite-plus` de 1.8.0 para 1.12.0, versão corrigida para o advisory de segurança identificado; Vite atualizado para 8.4.5.
+- [x] Migrado o gestor de pacotes frontend de npm para pnpm 12.6.0, com catálogo e overrides em `pnpm-workspace.yaml`.
+- [x] Incorporado `pnpm-lock.yaml` gerado pelo pnpm; removido o lockfile npm obsoleto.
+- [x] Atualizado o setup e os checks do Composer/CI para utilizar `pnpm install --frozen-lockfile` e comandos pnpm.
+- [x] CI #198 aprovado nos dois jobs: SQLite e MySQL 8.4. Inclui checks de frontend, TypeScript, PHPStan, Pint, testes, build e verificações específicas de migration/concorrência no MySQL.
+- [x] Validação local confirmada pelo utilizador após sincronização do remoto: instalação congelada; `pnpm audit` sem vulnerabilidades conhecidas; `pnpm run check`, `pnpm run types:check` e `pnpm run build` aprovados.
+- [ ] Avaliar aviso não bloqueante de bundle: chunk principal de aproximadamente 611 kB minificado, acima do limite de aviso de 500 kB. Não alterar o limite apenas para ocultar o aviso; avaliar code splitting e carregamento diferido quando houver escopo próprio.
+- [ ] Rever diff completo da branch e preparar integração. Não criar PR nem integrar na `main` sem autorização explícita.
+
+**Estado:** migração de dependências e validação técnica concluídas na branch de trabalho. A Sprint 1A e as restantes alterações da branch continuam sem integração na `main`; por isso, os estados globais do cronograma não são automaticamente marcados como concluídos.
+
+### Auditoria i18n — disponibilidade real de locales (30/12/2026)
+
+- [x] Identificada divergência: `en-GB` era apresentado como suportado apesar de não existir catálogo integral nem cobertura completa da interface.
+- [x] Removido `en-GB` do registo de locales disponíveis no backend e no frontend; cabeçalho `Accept-Language: en-GB` passa a usar fallback `pt-PT`.
+- [x] Bloqueada a persistência de `en-GB` enquanto idioma incompleto, com teste de rejeição.
+- [x] Ocultado o seletor de idioma enquanto só existir um locale completo disponível.
+- [x] Atualizados `docs/05-estado-e-plano.md` e `docs/11-internacionalizacao-e-localizacao.md`; README alinhado com o estado pendente da Sprint 1A.6.
+- [ ] Criar catálogos frontend/backend completos e testes de paridade antes de reativar `en-GB`.
+- [ ] Executar validação interativa de teclado, foco e tecnologia assistiva da Sprint 1A.6.
+
+**Estado:** `pt-PT` é o único locale disponibilizado. `en-GB` permanece planeado, mas não é anunciado como funcional até cumprir os critérios de tradução integral.
