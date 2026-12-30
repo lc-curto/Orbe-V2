@@ -30,7 +30,9 @@ export default function Login({ status, canResetPassword }: Props) {
                     <>
                         <div className="grid gap-6">
                             <div className="grid gap-2">
-                                <Label htmlFor="email">Endereço de e-mail</Label>
+                                <Label htmlFor="email">
+                                    Endereço de e-mail
+                                </Label>
                                 <Input
                                     id="email"
                                     type="email"
@@ -46,7 +48,9 @@ export default function Login({ status, canResetPassword }: Props) {
 
                             <div className="grid gap-2">
                                 <div className="flex items-center">
-                                    <Label htmlFor="password">Palavra-passe</Label>
+                                    <Label htmlFor="password">
+                                        Palavra-passe
+                                    </Label>
                                     {canResetPassword && (
                                         <TextLink
                                             href={request()}
@@ -74,7 +78,9 @@ export default function Login({ status, canResetPassword }: Props) {
                                     name="remember"
                                     tabIndex={3}
                                 />
-                                <Label htmlFor="remember">Manter sessão iniciada</Label>
+                                <Label htmlFor="remember">
+                                    Manter sessão iniciada
+                                </Label>
                             </div>
 
                             <Button
@@ -110,5 +116,6 @@ export default function Login({ status, canResetPassword }: Props) {
 
 Login.layout = {
     title: 'Iniciar sessão na tua conta',
-    description: 'Introduz o teu e-mail e a tua palavra-passe para iniciar sessão',
+    description:
+        'Introduz o teu e-mail e a tua palavra-passe para iniciar sessão',
 };

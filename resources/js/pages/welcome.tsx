@@ -10,16 +10,26 @@ export default function Welcome() {
             <Head title="Gestão financeira pessoal" />
             <main className="flex min-h-svh flex-col bg-background text-foreground">
                 <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
-                    <Link href="/" className="text-xl font-semibold tracking-tight">
+                    <Link
+                        href="/"
+                        className="text-xl font-semibold tracking-tight"
+                    >
                         Orbe
                     </Link>
-                    <nav aria-label="Navegação da conta" className="flex items-center gap-3">
+                    <nav
+                        aria-label="Navegação da conta"
+                        className="flex items-center gap-3"
+                    >
                         {auth.user ? (
                             <Link
                                 href={dashboard()}
                                 className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground"
                             >
-                                Abrir aplicação <ArrowRight className="size-4" aria-hidden="true" />
+                                Abrir aplicação{' '}
+                                <ArrowRight
+                                    className="size-4"
+                                    aria-hidden="true"
+                                />
                             </Link>
                         ) : (
                             <>
@@ -51,7 +61,9 @@ export default function Welcome() {
                                 As tuas finanças, com mais clareza e controlo.
                             </h1>
                             <p className="max-w-2xl text-lg leading-8 text-muted-foreground">
-                                Organiza a tua vida financeira, acompanha os teus movimentos e toma decisões com informação clara.
+                                Organiza a tua vida financeira, acompanha os
+                                teus movimentos e toma decisões com informação
+                                clara.
                             </p>
                         </div>
                         {!auth.user && (
@@ -60,7 +72,11 @@ export default function Welcome() {
                                     href={register()}
                                     className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground"
                                 >
-                                    Começar a utilizar <ArrowRight className="size-4" aria-hidden="true" />
+                                    Começar a utilizar{' '}
+                                    <ArrowRight
+                                        className="size-4"
+                                        aria-hidden="true"
+                                    />
                                 </Link>
                                 <Link
                                     href={login()}
@@ -71,7 +87,10 @@ export default function Welcome() {
                             </div>
                         )}
                         <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                            <ShieldCheck className="size-4" aria-hidden="true" />
+                            <ShieldCheck
+                                className="size-4"
+                                aria-hidden="true"
+                            />
                             A tua conta e os teus dados protegidos.
                         </div>
                     </div>

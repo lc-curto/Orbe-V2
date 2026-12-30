@@ -81,7 +81,8 @@ export default function TwoFactorRecoveryCodes({
                             className="size-4"
                             aria-hidden="true"
                         />
-                        {codesAreVisible ? 'Ocultar' : 'Ver'} códigos de recuperação
+                        {codesAreVisible ? 'Ocultar' : 'Ver'} códigos de
+                        recuperação
                     </Button>
 
                     {canRegenerateCodes && (
