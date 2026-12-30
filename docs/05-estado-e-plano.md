@@ -295,6 +295,6 @@ A validação manual de responsividade, temas, teclado, foco e posicionamento do
 
 A auditoria pré-integração corrigiu a duplicação da resolução de locale entre os middlewares, a acessibilidade da navegação inferior recolhida e a restauração do separador Sobre por query string. Foi adicionado teste feature cobrindo resolução, precedência, fallback, persistência e rejeição de idiomas inválidos.
 
-A documentação README foi alinhada ao estado validado da Sprint 1A. A atualização de `vite-plus` permanece como bloqueio técnico até ser feita em conjunto com o lockfile e validada com instalação reproduzível; não foi aplicada uma atualização parcial que pudesse quebrar `npm ci`.
+A documentação README foi alinhada ao estado validado da Sprint 1A. **Atualização posterior de 30/12/2026:** a migração foi concluída na branch `docs/design-system-decisions-proposal`: `vite-plus@1.12.0`, Vite 8.4.5, pnpm 12.6.0, `pnpm-lock.yaml` e instalação reproduzível com `pnpm install --frozen-lockfile`. O CI #198 passou nos jobs SQLite e MySQL 8.4. A validação local posterior do utilizador confirmou instalação congelada, `pnpm audit` sem vulnerabilidades conhecidas, `pnpm run check`, `pnpm run types:check` e `pnpm run build` aprovados. A migração substitui o fluxo npm; o README e o workflow devem usar PNPM. O aviso de chunk frontend acima de 500 kB permanece não bloqueante e deve ser avaliado numa tarefa de otimização própria.
 
-As alterações permanecem na branch de trabalho, sem merge na `main`. Os testes e a CI no HEAD atualizado ainda precisam de confirmação.
+As alterações permanecem na branch de trabalho, sem merge na `main`. A integração continua dependente de revisão e autorização explícita.
