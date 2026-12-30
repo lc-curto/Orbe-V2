@@ -32,15 +32,15 @@ export default function Profile({
 
     return (
         <>
-            <Head title="Profile settings" />
+            <Head title="Definições do perfil" />
 
-            <h1 className="sr-only">Profile settings</h1>
+            <h1 className="sr-only">Definições do perfil</h1>
 
             <div className="space-y-6">
                 <Heading
                     variant="small"
-                    title="Profile"
-                    description="Update your name. Email changes require a separate confirmation process."
+                    title="Perfil"
+                    description="Atualiza o teu nome. A alteração do e-mail requer uma confirmação separada."
                 />
 
                 <Form
@@ -53,7 +53,7 @@ export default function Profile({
                     {({ processing, errors }) => (
                         <>
                             <div className="grid gap-2">
-                                <Label htmlFor="name">Name</Label>
+                                <Label htmlFor="name">Nome</Label>
 
                                 <Input
                                     id="name"
@@ -62,7 +62,7 @@ export default function Profile({
                                     name="name"
                                     required
                                     autoComplete="name"
-                                    placeholder="Full name"
+                                    placeholder="Nome completo"
                                 />
 
                                 <InputError
@@ -72,7 +72,7 @@ export default function Profile({
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="email">Email address</Label>
+                                <Label htmlFor="email">Endereço de e-mail</Label>
 
                                 <Input
                                     id="email"
@@ -90,8 +90,8 @@ export default function Profile({
                                 >
                                     This address is{' '}
                                     {user.email_verified_at
-                                        ? 'verified'
-                                        : 'not verified'}
+                                        ? 'verificado'
+                                        : 'por verificar'}
                                     . To change it, request a confirmation link
                                     sent to the new email.
                                 </p>
@@ -137,7 +137,7 @@ export default function Profile({
                 <section className="space-y-4 border-t pt-6">
                     <div className="space-y-1">
                         <h2 className="text-base font-medium">
-                            Change email address
+                            Alterar endereço de e-mail
                         </h2>
                         <p className="text-sm text-muted-foreground">
                             Your current address remains active until you
@@ -154,7 +154,7 @@ export default function Profile({
                             <>
                                 <div className="grid gap-2">
                                     <Label htmlFor="new-email">
-                                        New email address
+                                        Novo endereço de e-mail
                                     </Label>
                                     <Input
                                         id="new-email"
@@ -162,12 +162,12 @@ export default function Profile({
                                         type="email"
                                         required
                                         autoComplete="email"
-                                        placeholder="name@example.com"
+                                        placeholder="nome@exemplo.com"
                                     />
                                     <InputError message={errors.email} />
                                 </div>
                                 <Button type="submit" disabled={processing}>
-                                    Send confirmation link
+                                    Enviar link de confirmação
                                 </Button>
                             </>
                         )}
@@ -189,7 +189,7 @@ export default function Profile({
                                         size="sm"
                                         disabled={processing}
                                     >
-                                        Cancel request
+                                        Cancelar pedido
                                     </Button>
                                 )}
                             </Form>
@@ -203,7 +203,7 @@ export default function Profile({
                     )}
                     {status === 'email-change-cancelled' && (
                         <p className="text-sm text-muted-foreground">
-                            The pending email change was cancelled.
+                            A alteração pendente do e-mail foi cancelada.
                         </p>
                     )}
                 </section>
