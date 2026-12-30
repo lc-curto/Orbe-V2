@@ -387,6 +387,14 @@ A aprovação fecha a direção visual e a organização em três separadores, m
 - [~] Criada a rota autenticada `/more` e a página Inertia `resources/js/pages/more.tsx`.
 - [~] Implementados os separadores Gerir/Geral/Sobre com o ToggleGroup Radix já existente no projeto.
 - [~] Separador Geral ligado às páginas existentes de Preferências, Perfil, Segurança e Aparência.
-- [~] Ligação Mais adicionada à navegação inferior mobile/tablet e à sidebar desktop.
+- [~] Ligação Mais adicionada à navegação inferior mobile/tablet; a entrada direta na sidebar desktop foi removida e o acesso ao hub passa pela ação «Settings/Definições» do menu do utilizador.
 - [ ] Gerir aguarda as páginas reais de Contas e Categorias; Sobre aguarda conteúdo institucional aprovado.
 - [ ] Executar checks, TypeScript, build e validação visual em mobile/tablet/desktop. A implementação não está concluída até estes gates passarem.
+
+
+### Ajuste de navegação desktop — página Mais (30/12/2026)
+
+- [x] Removido «Mais» da navegação principal da sidebar desktop.
+- [x] A ação «Settings/Definições» existente no menu do utilizador passa a abrir `/more`, preservando o acesso às opções de Perfil, Segurança, Preferências e Aparência através do hub.
+- [x] Navegação inferior mobile/tablet mantida sem alterações.
+- [ ] Validar visualmente o acesso no desktop e confirmar que os destinos internos continuam funcionais.
