@@ -92,7 +92,7 @@ export default function Login({ status, canResetPassword }: Props) {
                         <div className="text-center text-sm text-muted-foreground">
                             Ainda não tens conta?{' '}
                             <TextLink href={register()} tabIndex={5}>
-                                Sign up
+                                Criar conta
                             </TextLink>
                         </div>
                     </>
@@ -109,6 +109,6 @@ export default function Login({ status, canResetPassword }: Props) {
 }
 
 Login.layout = {
-    title: 'Iniciar sessão to your account',
-    description: 'Enter your email and password below to log in',
+    title: 'Iniciar sessão na tua conta',
+    description: 'Introduz o teu e-mail e a tua palavra-passe para iniciar sessão',
 };
