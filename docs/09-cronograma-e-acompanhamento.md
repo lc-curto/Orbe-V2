@@ -485,3 +485,13 @@ A integração na `main` continua pendente e não foi autorizada. O sucesso do C
 - [ ] Executar validação interativa de teclado, foco e tecnologia assistiva da Sprint 1A.6.
 
 **Estado:** `pt-PT` é o único locale disponibilizado. `en-GB` permanece planeado, mas não é anunciado como funcional até cumprir os critérios de tradução integral.
+
+### Correção de consistência — Mais e Preferências (30/12/2026)
+
+- [x] Removida a entrada autónoma «Aparência» de Mais → Geral; o tema é configurado apenas em Preferências.
+- [x] Removida a rota e a página legada de Aparência, evitando dois destinos para a mesma configuração.
+- [x] A secção «Idioma» permanece visível em Preferências mesmo quando só existe um locale completo; apresenta o idioma atual e explica a indisponibilidade de outras opções.
+- [x] Textos da página Mais migrados para o catálogo Laravel lang/pt_PT/ui.php, mantendo Laravel como fonte única de traduções.
+- [ ] Confirmar os checks do CI para o HEAD atualizado e validar visualmente a navegação no browser.
+
+**Limite funcional:** pt-PT continua a ser o único locale completo e selecionável. A secção visível não implica que exista outro idioma para escolher.
