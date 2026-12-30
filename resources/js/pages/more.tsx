@@ -8,7 +8,6 @@ import {
     UserRound,
 } from 'lucide-react';
 import { useState } from 'react';
-import { usePage } from '@inertiajs/react';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 
 type Section = 'manage' | 'general' | 'about';
@@ -35,9 +34,7 @@ function EmptySection({
 }
 
 export default function More() {
-    const page = usePage();
-    const { locale } = page.props;
-    const url = page.url;
+    const url = window.location.href;
     const initialSection = new URLSearchParams(url.split('?')[1] ?? '').get(
         'section',
     );
