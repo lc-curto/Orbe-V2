@@ -53,7 +53,9 @@ export default function Preferences({
                 />
                 <section className="space-y-3">
                     <div className="space-y-1">
-                        <h2 className="text-base font-medium">Moeda principal</h2>
+                        <h2 className="text-base font-medium">
+                            Moeda principal
+                        </h2>
                         <p className="text-sm text-muted-foreground">
                             Utilizada na apresentação dos valores.
                         </p>
@@ -62,9 +64,7 @@ export default function Preferences({
                         aria-label="Moeda principal"
                         value={selectedCurrency}
                         onValueChange={setSelectedCurrency}
-                        searchPlaceholder={
-                            'Pesquisar moeda por nome ou código'
-                        }
+                        searchPlaceholder="Pesquisar moeda por nome ou código"
                         emptyMessage="Nenhum resultado."
                         options={currencies.map((code) => ({
                             value: code,
