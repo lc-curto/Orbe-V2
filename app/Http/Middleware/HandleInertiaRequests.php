@@ -35,9 +35,14 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $locale = $request->user()?->preferences?->locale
+            ?? (str_starts_with($request->getPreferredLanguage(['pt-PT', 'en-GB']) ?? '', 'en') ? 'en-GB' : 'pt-PT');
+        app()->setLocale($locale);
+
         return [
             ...parent::share($request),
             'name' => config('app.name'),
+            'locale' => $locale,
             'auth' => [
                 'user' => $request->user(),
             ],
@@ -47,6 +52,7 @@ class HandleInertiaRequests extends Middleware
                 'appearance',
                 'values_visible',
                 'transactions_default_view',
+                'locale',
             ]),
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
