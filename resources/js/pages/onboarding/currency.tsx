@@ -27,13 +27,13 @@ export default function CurrencyOnboarding({
                         Orbe · Configuração da conta
                     </p>
                     <h1 className="text-3xl font-semibold tracking-tight">
-                        Choose your main currency
+                        Escolhe a tua moeda principal
                     </h1>
                     <p className="text-sm leading-6 text-muted-foreground">
-                        This currency will be used throughout your account. You
-                        can change it later in Preferences. Changing the
-                        currency only changes how amounts are displayed; it does
-                        not convert or recalculate values.
+                        Esta moeda será utilizada em toda a tua conta. Podes
+                        alterá-la mais tarde em Preferências. A alteração muda
+                        apenas a apresentação dos montantes; não converte nem
+                        recalcula os valores guardados.
                     </p>
                 </div>
 
@@ -68,7 +68,7 @@ export default function CurrencyOnboarding({
                                 className="w-full"
                                 disabled={processing}
                             >
-                                Continue
+                                Continuar
                             </Button>
                         </>
                     )}
