@@ -7,26 +7,31 @@ As capturas são referências observadas do Mobills, não requisitos funcionais 
 ## Capturas
 
 ### 01 — Lista de faturas abertas
+
 ![Lista de faturas abertas](01-lista-faturas-abertas.jpeg)
 
 Mostra a alternância entre faturas abertas e fechadas, o resumo do cartão (limite disponível e valor total), a fatura aberta e a ação para adicionar despesa.
 
 ### 02 — Lista de faturas fechadas
+
 ![Lista de faturas fechadas](02-lista-faturas-fechadas.jpeg)
 
 Mostra a vista de faturas fechadas, a próxima data de vencimento e um cartão com fatura zerada.
 
 ### 03 — Menu de opções do cartão
+
 ![Menu de opções do cartão](03-menu-opcoes-cartao.jpeg)
 
 Mostra ações contextuais como pagar adiantado, lançar estorno, listar despesas, despesas fixas, visão geral, gráfico de despesas, histórico de faturas, editar e arquivar. A captura está parcialmente cortada; não inferir opções que não estão visíveis.
 
 ### 04 — Detalhe da fatura
+
 ![Detalhe da fatura](04-detalhe-fatura.jpeg)
 
 Mostra cartão, mês/ciclo, datas de fechamento e vencimento, estado, total da fatura e despesa associada ao ciclo.
 
 ### 05 — Edição de despesa no cartão
+
 ![Edição de despesa no cartão](05-edicao-despesa-cartao.jpeg)
 
 Mostra o formulário de edição de uma despesa associada ao cartão, incluindo valor, data, descrição, categoria, cartão, fatura, anexo e observação. A captura também mostra Tags e «Ignorar despesa», que não devem ser transportados automaticamente para o Orbe V2.

@@ -40,7 +40,8 @@ export function FormField({
     const fieldId = id ?? `field-${generatedId}`;
     const descriptionId = description ? `${fieldId}-description` : undefined;
     const errorId = error ? `${fieldId}-error` : undefined;
-    const describedBy = [descriptionId, errorId].filter(Boolean).join(' ') || undefined;
+    const describedBy =
+        [descriptionId, errorId].filter(Boolean).join(' ') || undefined;
 
     const control = isValidElement<FormControlProps>(children)
         ? cloneElement(children, {
@@ -61,7 +62,11 @@ export function FormField({
                 )}
             </Label>
 
-            <div data-slot="form-control" data-invalid={error ? 'true' : undefined} className="min-w-0">
+            <div
+                data-slot="form-control"
+                data-invalid={error ? 'true' : undefined}
+                className="min-w-0"
+            >
                 {control}
             </div>
 
@@ -72,7 +77,11 @@ export function FormField({
             )}
 
             {error && (
-                <p id={errorId} role="alert" className="text-sm text-destructive">
+                <p
+                    id={errorId}
+                    role="alert"
+                    className="text-sm text-destructive"
+                >
                     {error}
                 </p>
             )}

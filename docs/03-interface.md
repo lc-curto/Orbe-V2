@@ -1,6 +1,7 @@
 # 03 — Interface
 
 ## Direção visual
+
 - O escopo prioritário de definição e referência visual é **mobile/tablet**; Mobills é a referência observável principal nestes formatos.
 - **Regra de navegação responsiva:** mobile e tablet utilizam a bottom bar global aprovada. A sidebar é exclusiva de desktop e segue o breakpoint padrão `lg` do Tailwind CSS (a partir de 1024 px). Não substituir a bottom bar por sidebar em mobile/tablet.
 - Desktop não é o alvo principal desta etapa e será adaptado de forma própria; não reproduzir a interface desktop do Mobills nem ampliar mecanicamente os ecrãs mobile. A referência de sidebar aprovada em 29/12/2026 orienta apenas a sua apresentação visual no breakpoint `lg` e acima.
@@ -9,7 +10,9 @@
 - Não criar protótipos paralelos que se afastem da aplicação real.
 
 ## Navegação mobile/tablet
+
 Ordem aprovada:
+
 1. Principal — Dashboard.
 2. Transações — área operacional.
 3. Botão central elevado (+) — criação de operações.
@@ -19,7 +22,9 @@ Ordem aprovada:
 A área Planejamento não existe na primeira versão.
 
 ### Botão central de criação
+
 Seguir a referência de menu flutuante do Mobills, não um Bottom Sheet tradicional:
+
 - página atual visível sob camada escura;
 - quatro ações circulares com ícone e texto;
 - botão central transforma-se em X;
@@ -37,7 +42,9 @@ Ao selecionar **Receita** ou **Despesa**, abrir o respetivo formulário comum. N
 Esta integração é exclusivamente de experiência de utilização. Os módulos e regras de domínio de `Recurrences`, `Installments`, `Cards & Invoices` e `Transfers` permanecem separados.
 
 ## Área Transações: dois modos exclusivos
+
 Transações é uma única área com duas visualizações mutuamente exclusivas:
+
 - **Transações:** experiência operacional para consultar e gerir operações.
 - **Rota Financeira:** experiência cronológica da evolução financeira.
 
@@ -69,19 +76,21 @@ A imagem seguinte regista a direção visual aprovada para a relação entre os 
 
 ![Referência visual — Transações e Rota Financeira no Orbe](referencias/interface/rota-financeira/04-orbe-alternancia-transacoes-rota.png)
 
-
 Em Mais → Configurações → Preferências estarão disponíveis:
+
 - **Aparência:** Claro, Escuro ou Automático. Automático acompanha a preferência do sistema operativo/navegador em tempo real; Claro e Escuro são escolhas manuais e prevalecem sobre o sistema. A predefinição para novos utilizadores é Automático. A escolha persiste por utilizador entre sessões e dispositivos.
 - **Moeda principal:** permite alterar a moeda global escolhida no onboarding. A alteração muda a apresentação dos montantes, sem conversão cambial nem recálculo dos valores armazenados. Não existe seleção de moeda por conta.
 - **Fuso horário:** apresenta o fuso detetado automaticamente no primeiro acesso (por exemplo, `Europe/Lisbon`) e permite selecioná-lo manualmente através de uma lista pesquisável. Inclui a ação explícita «Detetar novamente» para substituir a escolha pelo fuso atualmente detetado no dispositivo. A escolha persiste por utilizador e sincroniza entre sessões/dispositivos.
 - **Visualização padrão de Transações:**
-  - Transações: abrir a listagem de transações ao entrar na área Transações.
-  - Rota Financeira: abrir a experiência da Rota Financeira ao entrar em Transações.
+    - Transações: abrir a listagem de transações ao entrar na área Transações.
+    - Rota Financeira: abrir a experiência da Rota Financeira ao entrar em Transações.
 
 As preferências desta área persistem por utilizador. Não alteram operações nem criam uma segunda opção na navegação.
 
 ## Dashboard / Principal
+
 Ordem aprovada:
+
 1. Saldo consolidado atual das contas ativas, excluindo cartões e contas arquivadas; acesso a Contas. O Dashboard disponibiliza um ícone de olho para alternar globalmente entre mostrar e ocultar os valores monetários apresentados na aplicação. Os valores começam visíveis; a escolha persiste por utilizador entre sessões e dispositivos.
 2. Receitas do mês selecionado e Despesas do mês selecionado lado a lado, apenas valores realizados pela respetiva data efetiva.
 3. Despesas pendentes e Faturas vencidas na situação atual, sem depender do mês selecionado; apresentar quantidade e valor, com acesso às operações.
@@ -92,10 +101,12 @@ Ordem aprovada:
 ### Comportamento do seletor de mês
 
 O seletor de mês altera apenas os blocos analíticos relativos ao período selecionado:
+
 - **Receitas do mês e Despesas do mês:** apresentar valores realizados no mês selecionado, usando a data efetiva de cada movimento.
 - **Despesas por categoria:** apresentar a distribuição das despesas realizadas no mês selecionado, com a classificação vigente de cada movimento e a agregação definida em 02-regras-financeiras.md.
 
 Os restantes blocos representam sempre a situação atual, independentemente do mês selecionado:
+
 - **Saldo consolidado:** saldo atual das contas ativas.
 - **Despesas pendentes e Faturas vencidas:** situação atual das obrigações ainda em aberto e das faturas vencidas; não filtrar pelo mês selecionado.
 - **Contas:** saldos atuais das contas escolhidas para aparecer no bloco.
@@ -104,10 +115,11 @@ Os restantes blocos representam sempre a situação atual, independentemente do 
 O seletor não transforma valores previstos em valores realizados, não altera operações, saldos ou vencimentos e não cria uma fotografia histórica da situação atual. Ao selecionar um mês sem movimentos realizados, os indicadores de receitas/despesas apresentam zero e o gráfico por categoria apresenta o estado vazio próprio, sem dados fictícios.
 
 Cabeçalho:
+
 - seletor de mês para os blocos analíticos dependentes, conforme as regras acima;
 - controlo global ocultar/revelar valores;
 - acesso ao perfil.
-Não acrescentar atalhos no cabeçalho.
+  Não acrescentar atalhos no cabeçalho.
 
 Estados vazios são próprios de cada bloco, sem valores fictícios. Sem contas: orientar criação. Sem receitas/despesas: apresentar zero. Sem cartões: permitir adicionar. Sem dados por categoria: informar ausência de dados, sem gráfico artificial.
 
@@ -130,6 +142,7 @@ A divisão final em componentes e ficheiros deve seguir a responsabilidade real 
 ### Acessos da Principal — inferências de interação
 
 #### Cartões
+
 - Tocar no cartão abre o respetivo detalhe/listagem de faturas.
 - Para cada cartão, a fatura apresentada por predefinição é escolhida nesta ordem: (1) fatura do ciclo atual no estado ABERTA; (2) fatura FECHADA ou EM ATRASO com saldo em aberto, escolhendo a de vencimento mais recente; (3) na ausência destas, a fatura mais recente, incluindo PAGA. Esta seleção serve apenas a apresentação da Principal e não altera os ciclos nem o estado das faturas.
 - Quando a fatura apresentada tiver saldo em aberto superior a zero, o atalho principal é «Registar pagamento», abrindo o formulário normal de pagamento dessa fatura.
@@ -142,6 +155,7 @@ A divisão final em componentes e ficheiros deve seguir a responsabilidade real 
 Estas decisões são inferências de interface. Os efeitos financeiros e as condições de pagamento continuam exclusivamente determinados pelas regras de Cartões e Faturas.
 
 #### Pendências
+
 O bloco apresenta apenas duas classes de pendência: despesas ainda não liquidadas e faturas de cartão vencidas com saldo em aberto. Não incluir receitas pendentes neste bloco.
 
 - Tocar no indicador de despesas pendentes abre a página Transações com o contexto de navegação `kind=EXPENSE` e `status=PENDING`. A listagem mantém os filtros visíveis aprovados (Todos, Realizados, Pendentes); o contexto restringe os resultados a despesas pendentes sem criar um novo filtro visual.
@@ -217,17 +231,22 @@ Esta interpretação é uma inferência de produto baseada na opção observada 
 - A confirmação de arquivamento explica que a conta sai da lista principal e deixa de integrar o consolidado e a Rota. O arquivamento não cancela obrigações pendentes.
 - O encerramento exige saldo calculado zero e ausência de operações pendentes dependentes da conta. Não criar ajustes ou transferências automáticos.
 - A exclusão definitiva só é permitida sem qualquer histórico financeiro.
+
 ## Mais — estrutura aprovada para a V1
+
 A área Mais apresenta entradas organizadas em três grupos, sem uma lista única e sem níveis adicionais desnecessários:
 
 **Gestão financeira**
+
 - **Contas:** gestão das contas ativas e acesso às contas arquivadas. Também é acessível pelo bloco Contas do Dashboard.
 - **Categorias:** gestão das categorias independentes de Despesas e Receitas.
 
 **Análises**
+
 - **Relatórios:** acesso aos três relatórios predefinidos da V1 — Despesas, Receitas e Receitas versus Despesas.
 
 **Configurações**
+
 - **Preferências:** aparência (Claro, Escuro ou Automático), moeda principal, fuso horário e visualização padrão de Transações.
 - **Perfil:** nome de apresentação e e-mail de acesso. Também é acessível pelo atalho no cabeçalho do Dashboard; ambos os acessos conduzem ao mesmo perfil.
 - **Segurança:** alteração e recuperação de palavra-passe, verificação de e-mail e autenticação de dois fatores opcional através do Laravel Fortify.
@@ -235,6 +254,7 @@ A área Mais apresenta entradas organizadas em três grupos, sem uma lista únic
 Cartões permanece como área principal na navegação inferior, não sendo duplicada em Mais.
 
 ### Perfil
+
 - O perfil contém apenas nome de apresentação e e-mail de acesso. Não apresentar campos para telefone, morada, data de nascimento ou outros dados pessoais.
 - O mesmo perfil é acessível pelo atalho no cabeçalho do Dashboard e por Mais → Configurações → Perfil; ambos conduzem à mesma informação.
 - Apresentar o nome de apresentação e o e-mail atual, identificando o estado de verificação do e-mail.
@@ -243,6 +263,7 @@ Cartões permanece como área principal na navegação inferior, não sendo dupl
 - Não presumir alteração do e-mail como concluída apenas por o formulário ter sido submetido; a confirmação é uma etapa obrigatória.
 
 ### Direção visual e modos de cor
+
 - Manter uma única identidade visual do Orbe, com modos Claro, Escuro e Automático; não oferecer temas/skins alternativos na V1.
 - Modo Claro: utilizar a direção de cor primária azul-petróleo/teal aprovada em `docs/10-design-system-e-fundacao-visual.md`. Os valores concretos da paleta, incluindo fundo, superfícies e escalas semânticas, serão definidos e validados em amostras claro/escuro na Sprint 1A.2; não reutilizar o azul `#315C99` como requisito da identidade final. Verde semântico identifica receitas/positivo e vermelho identifica despesas, exclusões e cancelamentos, com valores finais sujeitos à validação de contraste.
 - Modo Escuro mantém a mesma identidade, hierarquia e funções semânticas, com superfícies e fundos escuros e cores ajustadas para legibilidade/contraste. Não é uma simples inversão automática de cores.
@@ -251,6 +272,7 @@ Cartões permanece como área principal na navegação inferior, não sendo dupl
 - O modo de cor altera apenas apresentação; não modifica dados nem efeitos financeiros.
 
 ### Preferências
+
 - Apresentar exclusivamente os quatro grupos aprovados: Aparência, Moeda principal, Fuso horário e Visualização padrão de Transações. Não incluir controlo de ocultação de valores, que existe apenas no ícone de olho do Dashboard.
 - Aparência: controlo de seleção única entre Claro, Escuro e Automático. Automático acompanha `prefers-color-scheme`; a escolha persiste por utilizador e sincroniza entre sessões/dispositivos.
 - Moeda principal: seletor da moeda global escolhida no onboarding, com todas as moedas correntes do catálogo ISO 4217, identificadas por código alfabético de três letras. Excluir códigos de fundos, metais preciosos, unidades de conta e códigos de teste. O catálogo é interno, versionado com a aplicação e não depende de API externa. A alteração muda apenas símbolo/formatação, sem conversão cambial nem recálculo de montantes. Apresentar nomes e símbolos localizados; quando o símbolo for ambíguo, manter o código da moeda visível para desambiguar.
@@ -259,6 +281,7 @@ Cartões permanece como área principal na navegação inferior, não sendo dupl
 - Cada alteração é persistida por utilizador. Durante a gravação, indicar estado pendente; após confirmação do servidor, atualizar o valor confirmado. Em erro, manter a preferência anteriormente confirmada e permitir repetir a alteração. Não apresentar uma seleção local como persistida antes da confirmação.
 
 ### Segurança da conta
+
 - A página apresenta os mecanismos de conta disponibilizados pelo Laravel Fortify: alteração de palavra-passe, recuperação de palavra-passe, estado de verificação de e-mail e 2FA opcional. Não criar mecanismos paralelos.
 - Alteração de palavra-passe: recolher palavra-passe atual, nova palavra-passe e confirmação; apresentar validações do servidor junto dos campos, estado de gravação e confirmação apenas após sucesso. Não revelar a palavra-passe nem reutilizá-la em mensagens.
 - Recuperação de palavra-passe: utilizar o fluxo de recuperação por e-mail do Fortify, distinguindo pedido submetido, mensagem de confirmação e estado de erro sem revelar se um endereço de terceiros possui conta.
@@ -273,22 +296,26 @@ Cartões permanece como área principal na navegação inferior, não sendo dupl
 Disponibilizar três relatórios predefinidos, sem construtor livre:
 
 **Despesas**
+
 - Apresentar total realizado no período, evolução ao longo do tempo e distribuição por categoria.
 - Permitir analisar e filtrar por natureza Fixa/Variável.
 - Não incluir compromissos ainda não liquidados como despesas realizadas.
 - Compras no cartão são contadas uma única vez segundo os registos da compra/prestações; o pagamento da fatura não é contado novamente como despesa.
 
 **Receitas**
+
 - Apresentar total efetivamente recebido no período, evolução ao longo do tempo e distribuição por categoria.
 - Permitir analisar e filtrar por natureza Fixa/Variável.
 - Não incluir valores ainda por receber como receitas realizadas.
 
 **Receitas versus Despesas**
+
 - Comparar os totais realizados de receitas e despesas, agrupados por mês.
 - Apresentar a diferença do período: receitas realizadas menos despesas realizadas.
 - Identificar claramente que esta diferença é analítica e não corresponde ao saldo bancário nem à Rota Financeira.
 
 **Comportamento comum**
+
 - Permitir selecionar um período e filtrar/agrupar por categoria independente e natureza Fixa/Variável, quando aplicável. Categorias não têm subcategorias nem hierarquia.
 - Despesas e Receitas apresentam totais realizados, evolução temporal mensal e distribuição por categoria. Ao abrir qualquer relatório, apresentar por predefinição o mês civil atual, permitindo ao utilizador alterar livremente o período de análise.
 - Receitas versus Despesas compara os totais realizados agrupados por mês e apresenta receitas menos despesas como diferença analítica do período.
@@ -299,6 +326,7 @@ Disponibilizar três relatórios predefinidos, sem construtor livre:
 - Não criar relatórios de património líquido, investimentos, previsões estatísticas ou um construtor livre na primeira versão.
 
 ### Gestão de categorias
+
 - Apresentar duas áreas selecionáveis: **Despesas** e **Receitas**. Cada área contém lista contínua de categorias independentes, sem hierarquia.
 - Criar uma única vez a estrutura inicial plana aprovada em 02-regras-financeiras.md.
 - Cada linha apresenta ícone, nome e natureza Fixa/Variável. Disponibilizar menu contextual e acesso às categorias arquivadas.
@@ -310,9 +338,10 @@ Disponibilizar três relatórios predefinidos, sem construtor livre:
 
 Nos formulários de despesa/receita, categoria ativa compatível é obrigatória. Seletor plano, identificando natureza. Transferências não apresentam categoria. A natureza decorre da categoria selecionada.
 
-
 ## Transações
+
 ### Âmbito dos registos apresentados — decisão aprovada
+
 - A listagem geral apresenta operações de despesa/receita e faturas de cartão já fechadas. As faturas aparecem como obrigações próprias, para acompanhar o respetivo pagamento e preservar o histórico.
 - Incluir faturas nos estados **FECHADA**, **EM ATRASO** e **PAGA**. As faturas PAGA permanecem na listagem; não são removidas depois da liquidação.
 - Não apresentar nesta listagem as compras individuais feitas com cartão, nem as faturas que ainda estejam no estado **ABERTA**. As compras individuais são consultadas e geridas exclusivamente no contexto da respetiva fatura, na área Cartões/Faturas.
@@ -321,6 +350,7 @@ Nos formulários de despesa/receita, categoria ativa compatível é obrigatória
 - Esta regra define apenas a visibilidade na listagem geral. Não altera os estados/ciclos da fatura nem as condições de pagamento permitidas na área Cartões/Faturas.
 
 ### Composição da listagem principal — aprovada
+
 - O cabeçalho apresenta o título **Transações**, um acesso à pesquisa e um ícone discreto para abrir o painel de filtros já especificado. A presença visual da pesquisa fica aprovada; o seu comportamento e contrato de pesquisa serão especificados separadamente, sem inferir critérios ou resultados nesta decisão.
 - A pesquisa abre um campo simples e pesquisa por descrição da transação. Os resultados permanecem na listagem cronológica e agrupada por dia; os filtros já aplicados continuam ativos. Disponibilizar uma ação clara para limpar a pesquisa. Não acrescentar critérios avançados, etiquetas, notas ou filtros próprios da pesquisa.
 - Abaixo do cabeçalho, apresentar um seletor de mês com navegação para o mês anterior e seguinte.
@@ -335,10 +365,10 @@ Nos formulários de despesa/receita, categoria ativa compatível é obrigatória
 - O cabeçalho apresenta um ícone de filtro discreto, sem manter os critérios expostos permanentemente na listagem.
 - Ao tocar no ícone, abrir um painel/ecrã dedicado de filtros, inspirado na organização visual da referência Mobills, com identidade própria do Orbe.
 - O painel contém:
-  - **Situação:** Todos, Realizados (`REALIZED`) e Pendentes (`PENDING`), seleção única; Todos é a opção predefinida.
-  - **Categorias:** seleção múltipla de categorias compatíveis com o tipo de transação; Todas é a opção predefinida. A seleção de Todas é exclusiva e equivale a não restringir por categoria.
-  - **Contas:** seleção múltipla de contas; Todas é a opção predefinida. A seleção de Todas é exclusiva e equivale a não restringir por conta.
-  - **Período:** filtro opcional por data inicial e final; permanece inativo por omissão. Quando ativado, exige intervalo válido, com data inicial não posterior à final.
+    - **Situação:** Todos, Realizados (`REALIZED`) e Pendentes (`PENDING`), seleção única; Todos é a opção predefinida.
+    - **Categorias:** seleção múltipla de categorias compatíveis com o tipo de transação; Todas é a opção predefinida. A seleção de Todas é exclusiva e equivale a não restringir por categoria.
+    - **Contas:** seleção múltipla de contas; Todas é a opção predefinida. A seleção de Todas é exclusiva e equivale a não restringir por conta.
+    - **Período:** filtro opcional por data inicial e final; permanece inativo por omissão. Quando ativado, exige intervalo válido, com data inicial não posterior à final.
 - O botão inferior **Aplicar filtros** confirma os critérios e atualiza a listagem. A aplicação dos filtros não altera operações nem efeitos financeiros.
 - Não incluir Tags, filtros guardados ou outros critérios.
 - A listagem permanece cronológica e agrupada visualmente por dia, com a data como cabeçalho de cada grupo.
@@ -367,6 +397,7 @@ Detalhes: Bottom Sheet no mobile e Drawer no desktop. A listagem permanece como 
 - A barra e o toggle são representações derivadas dos valores/liquidações persistidos; não criam nem alteram estados ou efeitos financeiros.
 
 ### Operações com pagamentos/recebimentos parciais
+
 No detalhe de uma despesa ou receita, apresentar de forma clara o valor total, o total já pago/recebido e o saldo em aberto, além do histórico de liquidações individuais.
 
 - A ação Editar reutiliza o formulário completo da operação. Mostrar o total já liquidado e recalcular o saldo em aberto após a alteração. Validar que o novo valor total não é inferior ao montante já liquidado.
@@ -383,6 +414,7 @@ No detalhe de uma despesa ou receita, apresentar de forma clara o valor total, o
 - O utilizador pode indicar que a primeira ocorrência já foi parcialmente ou totalmente paga/recebida, usando a conta e a data efetiva; sem essa opção, a ocorrência começa pendente.
 
 ### Planos parcelados fora do cartão
+
 O detalhe do plano apresenta as prestações, o valor total liquidado, o saldo restante e o estado de cada prestação, incluindo o histórico de pagamentos parciais.
 
 - Editar o plano permite ajustar o saldo ainda por liquidar, a quantidade de prestações restantes e as respetivas datas/periodicidade no mesmo formulário.
@@ -392,6 +424,7 @@ O detalhe do plano apresenta as prestações, o valor total liquidado, o saldo r
 - As opções de âmbito continuam a ser as definidas em 02-regras-financeiras.md.
 
 ## Rota Financeira
+
 A Rota apresenta a evolução diária do saldo consolidado das contas ativas BANK, CASH e WALLET, excluindo contas arquivadas e cartões de crédito. Arquivar uma conta retira o saldo dessa conta do saldo consolidado e da projeção; não remove operações pendentes nem valores a receber, que continuam projetados nas datas previstas.
 
 - Partir do saldo efetivamente disponível e projetar receitas e despesas pendentes, recorrências e faturas de cartão abertas e futuras nas respetivas datas de vencimento.
@@ -456,6 +489,7 @@ A referência visual Mobills orienta a composição e hierarquia, não determina
 A reutilização deve ocorrer onde existe o mesmo significado e comportamento, não apenas semelhança visual.
 
 **Partilhados entre Transações e Rota Financeira:**
+
 - O cabeçalho de área que contém o switch animado, com o rótulo e estado ativo adequados. É um componente comum; o conteúdo abaixo dele é fornecido pelo modo ativo.
 - A estrutura de página, alinhamentos, espaçamentos, tipografia, tokens de tema, ícones e padrões responsivos do sistema visual.
 - A navegação inferior global e os mecanismos globais de acessibilidade/ocultação de valores, quando aplicáveis.
@@ -463,20 +497,24 @@ A reutilização deve ocorrer onde existe o mesmo significado e comportamento, n
 - Primitivas visuais neutras (por exemplo, linha/divisor, ícone, valor monetário formatado e indicador de carregamento/erro), desde que não incorporem regras financeiras ou semântica específica de um modo.
 
 **Específicos de Transações:**
+
 - Pesquisa, filtros da listagem, agrupamento e ordenação de transações.
 - Linhas/cartões de operação da listagem.
 
 **Fluxos operacionais partilhados, acessíveis a partir de ambos os modos:**
+
 - Detalhe operacional da operação de origem.
 - Ações e fluxos de criação, edição, exclusão, registo/correção de liquidações e gestão de recorrências, prestações e faturas, respeitando a elegibilidade da operação.
 
 **Específicos da Rota Financeira:**
+
 - Resumo mensal, navegação temporal e controlo «Só dias com lançamentos».
 - Evolução diária, linha de dia, detalhe dos movimentos do dia e respetivos filtros Todos/Entradas/Saídas.
 - Indicadores circulares verde/check, vermelho/pin e amarelo/relógio; etiqueta de atraso.
 - Entrada contextual no detalhe operacional partilhado, preservando a referência ao efeito selecionado e os estados especiais próprios da projeção.
 
 **Não reutilizar como se fossem equivalentes:**
+
 - Os filtros de Transações e os filtros Todos/Entradas/Saídas da Rota: os nomes, significado e critérios são diferentes.
 - O seletor temporal de Transações e a navegação mensal da Rota, salvo se existir uma primitiva visual neutra; os estados e consultas permanecem independentes.
 - A linha de transação operacional e a linha de efeito financeiro da Rota representam conceitos diferentes e podem partilhar primitivas visuais, mas conduzem ao mesmo detalhe operacional da origem.
@@ -507,8 +545,8 @@ A navegação segue a sequência **Rota Financeira → Movimentos do dia → Det
 - A mudança explícita de mês apresenta o período escolhido; ao regressar dos níveis de detalhe, deve ser preservado o mês atualmente selecionado.
 - A navegação deve manter o contexto durante o percurso, sem duplicar dados financeiros no cliente nem recalcular saldos.
 
-
 ## Formulários
+
 Referência visual Mobills: no mobile, páginas completas em vez de modais; cabeçalho com retorno e título; valor em destaque; campos em linhas com ícones/divisores; ação principal destacada; calculadora integrada. Detalhes secundários podem ser agrupados.
 
 Edição reutiliza o formulário de criação preenchido. Após guardar, regressar ao contexto de origem, atualizar os dados e apresentar confirmação discreta. Em erro, manter os dados introduzidos.
@@ -576,7 +614,7 @@ A página é minimalista e orientada ao trabalho sobre a fatura. A estrutura apr
 
 1. **Cabeçalho e navegação entre ciclos:** nome do cartão, pesquisa, menu contextual, mês/ano da fatura e controlos para navegar entre ciclos. A pesquisa limita-se à fatura selecionada; para pesquisar outro ciclo, o utilizador navega primeiro para essa fatura.
 2. **Resumo da fatura:** identificação do cartão/bandeira, datas de fechamento e vencimento, estado e total da fatura em destaque. Apresentar uma barra horizontal proporcional ao montante efetivamente pago, com «Pago» à esquerda e «Em aberto» à direita. A barra fica vazia quando nada foi pago, parcialmente preenchida quando existe pagamento parcial e completa quando o saldo em aberto é zero. Esta representação não cria um estado financeiro adicional.
-   - Quando a fatura incluir um `CardOpeningBalance` ainda não totalmente identificado, apresentar no próprio resumo uma linha secundária e discreta com o rótulo **Dívida não identificada**, o valor remanescente e a ação textual **Identificar** acompanhada de seta. A linha fica integrada no resumo, sem cartão/superfície independente, badge ou botão de destaque; não compete visualmente com o total nem com a secção principal de compras. A ação inicia a identificação, no contexto da fatura selecionada e sem reabrir a reconstrução inicial, de compras anteriores à data de registo do cartão que já compõem a dívida distribuída. Não permitir edição direta do valor remanescente nem registo de compras novas através deste fluxo: a identificação substitui a parcela correspondente por uma compra passada e respetivas prestações, preservando o total da obrigação e evitando duplicação. Quando a compra for parcelada, as prestações correspondentes podem refletir-se em faturas atuais e futuras. O remanescente continua apresentado enquanto existir.
+    - Quando a fatura incluir um `CardOpeningBalance` ainda não totalmente identificado, apresentar no próprio resumo uma linha secundária e discreta com o rótulo **Dívida não identificada**, o valor remanescente e a ação textual **Identificar** acompanhada de seta. A linha fica integrada no resumo, sem cartão/superfície independente, badge ou botão de destaque; não compete visualmente com o total nem com a secção principal de compras. A ação inicia a identificação, no contexto da fatura selecionada e sem reabrir a reconstrução inicial, de compras anteriores à data de registo do cartão que já compõem a dívida distribuída. Não permitir edição direta do valor remanescente nem registo de compras novas através deste fluxo: a identificação substitui a parcela correspondente por uma compra passada e respetivas prestações, preservando o total da obrigação e evitando duplicação. Quando a compra for parcelada, as prestações correspondentes podem refletir-se em faturas atuais e futuras. O remanescente continua apresentado enquanto existir.
 3. **Compras:** secção principal, sempre visível, agrupada por dia em ordem cronológica decrescente. Cada linha apresenta ícone da categoria, descrição, categoria, número da prestação quando aplicável e valor alinhado à direita. Selecionar uma compra abre o respetivo detalhe e ações. Não expor ações de edição, estorno ou antecipação diretamente nas linhas.
 4. **Pagamentos:** secção compacta, apresentada apenas quando existirem pagamentos e recolhida inicialmente. Expandir permite consultar os pagamentos; selecionar um pagamento abre o respetivo detalhe, onde está disponível «Corrigir pagamento» segundo as regras aprovadas.
 5. **Créditos e estornos:** secção compacta, apresentada apenas quando existirem créditos relevantes aplicados/transportados para a fatura e recolhida inicialmente. Distinguir a origem de cada crédito (por exemplo, estorno comercial, desconto de antecipação ou crédito transportado). Nunca apresentar créditos como compras negativas, pagamentos ou receitas.
@@ -602,11 +640,12 @@ Quando existir saldo credor no cartão, a interface deve apresentá-lo separadam
 No detalhe de uma compra, distinguir três situações e ações, sem as apresentar como sinónimos:
 
 - **Corrigir ou remover compra lançada por engano:** disponível mesmo quando a fatura já está fechada ou paga. Corrige um registo de compra que não correspondeu a uma compra real; não exige consulta a terceiros nem reabertura da fatura. Os pagamentos efetivamente realizados permanecem preservados. Se a correção fizer com que o valor já pago exceda a obrigação remanescente, o excedente é apresentado como saldo credor do cartão.
-- **Estornar compra:** aplica-se quando a compra aconteceu e o utilizador regista que recebeu uma devolução. 
+- **Estornar compra:** aplica-se quando a compra aconteceu e o utilizador regista que recebeu uma devolução.
 - **Cancelar prestações futuras:** permite ao utilizador registar o cancelamento das prestações que ainda não entraram numa fatura.
 - **Antecipar prestações:** disponível no detalhe da compra/plano parcelado para transferir prestações ainda não incluídas em qualquer fatura para uma fatura de destino escolhida pelo utilizador. Não disponibilizar esta ação na linha geral da listagem.
 
 Para compras parceladas, as ações **Editar prestação**, **Corrigir/remover compra**, **Estornar compra** e **Cancelar prestações futuras** mantêm os seguintes comportamentos:
+
 - Não existe uma ação autónoma **Cancelar prestação faturada** nem uma ação genérica de remoção integral de uma prestação já incluída numa fatura, mesmo que esta esteja aberta ou por pagar.
 - Se o valor da prestação estiver incorreto, o utilizador edita essa prestação individualmente.
 - Se a compra original tiver sido lançada por engano ou nunca tiver acontecido, o utilizador corrige ou remove a compra original.
@@ -628,19 +667,22 @@ Para compras parceladas, as ações **Editar prestação**, **Corrigir/remover c
 Não criar estas ações na linha da listagem nem agrupá-las numa ação genérica. A correção de compra lançada por engano também não deve ser confundida com estorno comercial. A disponibilidade concreta de cada ação depende das condições financeiras definidas em 02-regras-financeiras.md; a interface não deve presumir ações além das condições expressamente aprovadas.
 
 ### Antecipação de prestações
+
 O fluxo deve permitir ao utilizador:
+
 - escolher uma prestação inicial que ainda não tenha sido incluída numa fatura e indicar quantas prestações consecutivas pretende antecipar; não permitir selecionar prestações dispersas;
 - escolher qualquer fatura/ciclo do mesmo cartão que seja anterior aos ciclos originais de todas as prestações selecionadas, mesmo que a fatura esteja fechada ou paga;
 - informar opcionalmente o desconto, entre zero e o valor bruto total das prestações selecionadas;
 - rever, antes de confirmar, as prestações selecionadas, os ciclos de origem, o ciclo de destino, o valor transferido, o desconto e o impacto líquido na fatura de destino.
-Após confirmação, as prestações deixam de aparecer como obrigações nos ciclos de origem e passam a integrar a fatura de destino. O desconto aparece como crédito dessa fatura, separado de estornos comerciais. A interface não deve apresentar a operação como pagamento, estorno ou cancelamento de compra.
+  Após confirmação, as prestações deixam de aparecer como obrigações nos ciclos de origem e passam a integrar a fatura de destino. O desconto aparece como crédito dessa fatura, separado de estornos comerciais. A interface não deve apresentar a operação como pagamento, estorno ou cancelamento de compra.
 - **Editar antecipação:** permitir alterar as prestações selecionadas, a fatura de destino e o desconto de uma antecipação já registada. Apresentar os valores recalculados antes de guardar.
 - **Cancelar antecipação:** permitir devolver as prestações aos ciclos de origem e retirar o crédito do desconto da fatura de destino, apresentando o impacto financeiro antes de confirmar.
 - Ao editar ou cancelar, preservar todos os pagamentos já realizados. Não criar movimentos bancários para simular a reversão da antecipação.
-A interface deve evitar qualquer apresentação que conte as prestações simultaneamente nos ciclos de origem e de destino. O detalhe da antecipação deve permitir consultar a compra original, prestações transferidas, ciclos de origem, fatura de destino, desconto e ações de editar/cancelar. Não criar uma camada de auditoria contabilística nem exigir um fluxo separado de correção: edição e cancelamento são ações normais da própria antecipação.
-Critérios da primeira versão: o destino pode ser qualquer fatura/ciclo do mesmo cartão (aberto, fechado ou pago), desde que seja anterior às prestações selecionadas; o utilizador escolhe uma prestação inicial ainda não faturada e a quantidade de prestações consecutivas a partir dela; não são permitidas seleções dispersas. O desconto é opcional, não pode ser negativo nem superior ao valor bruto selecionado; desconto igual ao valor bruto é permitido. Estes critérios também se aplicam à edição da antecipação. Na confirmação, mostrar num único resumo as prestações e ciclos de origem, destino, valor bruto, desconto e impacto líquido.
+  A interface deve evitar qualquer apresentação que conte as prestações simultaneamente nos ciclos de origem e de destino. O detalhe da antecipação deve permitir consultar a compra original, prestações transferidas, ciclos de origem, fatura de destino, desconto e ações de editar/cancelar. Não criar uma camada de auditoria contabilística nem exigir um fluxo separado de correção: edição e cancelamento são ações normais da própria antecipação.
+  Critérios da primeira versão: o destino pode ser qualquer fatura/ciclo do mesmo cartão (aberto, fechado ou pago), desde que seja anterior às prestações selecionadas; o utilizador escolhe uma prestação inicial ainda não faturada e a quantidade de prestações consecutivas a partir dela; não são permitidas seleções dispersas. O desconto é opcional, não pode ser negativo nem superior ao valor bruto selecionado; desconto igual ao valor bruto é permitido. Estes critérios também se aplicam à edição da antecipação. Na confirmação, mostrar num único resumo as prestações e ciclos de origem, destino, valor bruto, desconto e impacto líquido.
 
 ### Edição de estorno
+
 A edição de um estorno deve reutilizar o próprio registo e o formulário de edição, sem criar um fluxo autónomo de transferência de crédito. O utilizador pode escolher qualquer fatura/ciclo do mesmo cartão, independentemente de estar aberta, fechada ou paga. Alterar apenas o destino preserva automaticamente o valor, a data efetiva e a ligação à compra original; os restantes campos continuam editáveis no próprio registo.
 A confirmação deve deixar claro que o crédito será retirado da fatura de origem e aplicado à fatura de destino. O Orbe recalcula ambas, preserva os pagamentos já efetuados e aplica as regras existentes de saldo em aberto e saldo credor. Não apresentar a edição como um novo estorno, pagamento ou movimento bancário.
 
@@ -651,6 +693,7 @@ Disponibilizar a ação **Reconstruir histórico** no menu contextual de gestão
 Antes das quatro etapas, apresentar uma introdução breve que explique o objetivo, as etapas e que nenhum pagamento histórico será criado. O fluxo mantém quatro etapas: configuração do cartão, distribuição da dívida faturada, reconstrução opcional por fatura e revisão final. Usar indicação discreta de progresso (etapa atual e total), sem acrescentar etapas funcionais.
 
 **Rascunho persistente**
+
 - Permitir interromper e retomar a reconstrução noutra sessão/dispositivo.
 - Guardar como rascunho os dados introduzidos e ainda não confirmados, preservando a etapa/contexto necessário para retomar.
 - O rascunho guarda exclusivamente os dados e o progresso da reconstrução; alterações à configuração do cartão são guardadas pelo fluxo normal de edição do cartão.
@@ -666,6 +709,7 @@ A confirmação final continua a ser a única fronteira que produz obrigações 
 Reutilizar os campos e comportamentos já definidos em **Criar/editar cartão**. A conta preferencial para pagamento é opcional. Não criar um ecrã intermédio de detalhe do cartão.
 
 **2. Distribuição da dívida faturada**
+
 - Pedir o montante total que permanece em dívida nas faturas já emitidas.
 - Apresentar os ciclos elegíveis: faturas fechadas com saldo por liquidar e a fatura do ciclo atual ainda aberta. Não apresentar faturas totalmente liquidadas.
 - Apresentar o total em dívida em destaque e as faturas em linhas compactas, sem cartões individuais.
@@ -674,6 +718,7 @@ Reutilizar os campos e comportamentos já definidos em **Criar/editar cartão**.
 - Não criar ciclos nem obrigações sem dívida real. Todos os valores ficam pendentes; não disponibilizar campos para pagamentos anteriores.
 
 **3. Reconstrução opcional por fatura**
+
 - A lista de faturas é o ponto de entrada. Apresentar o valor atribuído, o valor identificado e o saldo por identificar em cada fatura; permitir reconstruir ou consultar cada fatura.
 - A reconstrução abre uma página própria, focada exclusivamente na fatura selecionada. Não apresentar informação de outras faturas nem prestações futuras nessa página.
 - Apresentar compras anteriores à data de registo do cartão em linhas simples e compactas. Uma compra parcelada identifica a prestação correspondente à fatura (por exemplo, «3/4») e o valor ainda em dívida. Prestações anteriores à prestação de referência são apenas informativas e não geram obrigações ou movimentos; as prestações seguintes são distribuídas pelos ciclos/faturas correspondentes, incluindo faturas atuais e futuras.
@@ -691,6 +736,7 @@ Apresentar quatro indicadores: **Limite total do cartão** (com barra de utiliza
 Explicar brevemente que a confirmação regista obrigações pendentes, sem criar pagamentos históricos nem movimentos bancários. A ação principal é **Confirmar reconstrução**. A confirmação final é única, valida o conjunto completo e promove os dados atomicamente; não existe confirmação individual por fatura.
 
 ### Ciclo de vida e pagamentos das faturas
+
 Apresentar apenas quatro estados, calculados pelo Orbe: **Aberta**, **Fechada**, **Em atraso** e **Paga**. Não criar um estado «Parcialmente paga» nem uma ação manual para reabrir a fatura.
 
 - **Aberta:** mantém-se até à data de fechamento, mesmo que o saldo esteja a zero; nesse período ainda pode receber compras do ciclo.
@@ -705,6 +751,7 @@ A fatura apresenta total, total pago, saldo em aberto, datas de fechamento/venci
 A única ação de pagamento é **Registar pagamento**. O formulário recolhe valor, conta de origem e data efetiva. Se existir uma conta preferida no cartão, ela é pré-selecionada; o utilizador pode escolher qualquer outra conta ativa. Pode ser usado várias vezes na mesma fatura, antes ou depois do vencimento, para pagamentos parciais, múltiplos ou antecipados. Cada pagamento permanece visível no detalhe da fatura e reduz o saldo em aberto.
 
 No detalhe de cada pagamento existe uma única ação **Corrigir pagamento**. O fluxo identifica o que efetivamente aconteceu:
+
 - Se o pagamento foi registado por engano e o dinheiro nunca saiu, permite corrigir ou remover o registo original.
 - Se o dinheiro saiu e depois voltou, permite registar uma reversão parcial ou total, ligada ao pagamento original, informando valor, data em que voltou e conta ativa que recebeu o dinheiro.
 - Não apresentar duas ações distintas para exclusão e reversão. Não apagar um pagamento efetivo nem criar uma entrada bancária para um pagamento que nunca aconteceu.
@@ -719,6 +766,7 @@ O fechamento não bloqueia as correções e edições já aprovadas para compras
 ### Gestão do cartão — encerrar, arquivar e excluir
 
 No detalhe/gestão do cartão, disponibilizar ações distintas conforme as condições:
+
 - **Encerrar:** impede novas compras e mantém faturas, prestações, pagamentos, créditos e histórico acessíveis para regularização.
 - **Arquivar:** retira o cartão da lista principal apenas quando não existirem obrigações em aberto nem prestações futuras por regularizar. Deve existir acesso aos cartões arquivados e possibilidade de desarquivar.
 - **Excluir definitivamente:** disponível apenas para cartões sem qualquer operação financeira associada. Cartões com histórico não podem ser eliminados.
@@ -726,10 +774,11 @@ No detalhe/gestão do cartão, disponibilizar ações distintas conforme as cond
 Não tratar encerrar e arquivar como sinónimos nem oferecer exclusão definitiva de cartões com histórico.
 
 ## Responsividade mobile/tablet e fronteira desktop
+
 Mobile-first. Desktop com hierarquia e navegação coerentes. Detalhes em Drawer; formulários adaptados ao espaço disponível. Não assumir que padrões mobile devem ser simplesmente esticados.
 
-
 ## Transferências entre contas
+
 - O formulário apresenta apenas conta de origem, conta de destino, valor e data efetiva.
 - As contas devem ser distintas, pertencer ao utilizador e estar ativas. Não apresentar categoria, recorrência, vencimento, estado pendente ou opção de agendamento.
 - A confirmação regista a saída e a entrada como uma única operação; a interface nunca permite confirmar ou editar apenas uma das pernas.
@@ -741,6 +790,7 @@ Mobile-first. Desktop com hierarquia e navegação coerentes. Detalhes em Drawer
 - Se a transferência ainda não aconteceu, não a registar. A data introduzida corresponde ao acontecimento efetivo.
 
 ## Saldo de abertura da conta
+
 - Na gestão/detalhe da conta, disponibilizar a ação de corrigir o registo `ACCOUNT_OPENING_BALANCE`.
 - Permitir corrigir valor e data efetiva ou remover o registo, quando aplicável. Não apresentar um campo para editar diretamente o saldo calculado da conta.
 - Antes de confirmar, identificar que a alteração recalcula o saldo da conta, o saldo consolidado e a Rota Financeira nos períodos afetados.

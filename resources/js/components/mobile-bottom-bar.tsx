@@ -1,5 +1,11 @@
 import { Link } from '@inertiajs/react';
-import { ArrowLeftRight, CreditCard, House, MoreHorizontal, Plus } from 'lucide-react';
+import {
+    ArrowLeftRight,
+    CreditCard,
+    House,
+    MoreHorizontal,
+    Plus,
+} from 'lucide-react';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { dashboard } from '@/routes';
 import { edit as editProfile } from '@/routes/profile';
@@ -19,7 +25,9 @@ export function MobileBottomBar() {
                 <Link
                     href={dashboard()}
                     prefetch
-                    aria-current={isCurrentUrl(dashboard()) ? 'page' : undefined}
+                    aria-current={
+                        isCurrentUrl(dashboard()) ? 'page' : undefined
+                    }
                     className={`${itemClass} ${isCurrentUrl(dashboard()) ? 'text-primary' : 'text-muted-foreground'}`}
                 >
                     <House className="size-5" aria-hidden="true" />
@@ -45,7 +53,9 @@ export function MobileBottomBar() {
                     className="relative -mt-5 flex size-14 shrink-0 items-center justify-center rounded-full border-4 border-background bg-primary text-primary-foreground shadow-md disabled:cursor-not-allowed disabled:opacity-60"
                 >
                     <Plus className="size-6" aria-hidden="true" />
-                    <span className="sr-only">Criar operação — indisponível nesta etapa</span>
+                    <span className="sr-only">
+                        Criar operação — indisponível nesta etapa
+                    </span>
                 </button>
 
                 <button
@@ -62,7 +72,9 @@ export function MobileBottomBar() {
                 <Link
                     href={editProfile()}
                     prefetch
-                    aria-current={isCurrentOrParentUrl(editProfile()) ? 'page' : undefined}
+                    aria-current={
+                        isCurrentOrParentUrl(editProfile()) ? 'page' : undefined
+                    }
                     className={`${itemClass} ${isCurrentOrParentUrl(editProfile()) ? 'text-primary' : 'text-muted-foreground'}`}
                 >
                     <MoreHorizontal className="size-5" aria-hidden="true" />

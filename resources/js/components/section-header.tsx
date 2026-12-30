@@ -16,12 +16,27 @@ export function SectionHeader({
     className,
 }: SectionHeaderProps) {
     return (
-        <header className={cn('flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between', className)}>
+        <header
+            className={cn(
+                'flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between',
+                className,
+            )}
+        >
             <div className="min-w-0 space-y-1">
-                <h2 className="text-base font-semibold tracking-tight text-foreground">{title}</h2>
-                {description && <p className="text-sm text-muted-foreground">{description}</p>}
+                <h2 className="text-base font-semibold tracking-tight text-foreground">
+                    {title}
+                </h2>
+                {description && (
+                    <p className="text-sm text-muted-foreground">
+                        {description}
+                    </p>
+                )}
             </div>
-            {action && <div className="flex min-w-0 flex-wrap items-center gap-2 lg:shrink-0">{action}</div>}
+            {action && (
+                <div className="flex min-w-0 flex-wrap items-center gap-2 lg:shrink-0">
+                    {action}
+                </div>
+            )}
         </header>
     );
 }

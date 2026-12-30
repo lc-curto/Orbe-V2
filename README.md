@@ -16,27 +16,28 @@ A existência da fundação técnica não significa que os módulos funcionais d
 
 ### Stack aprovada
 
-| Camada | Tecnologia |
-|---|---|
-| Backend | Laravel 13 |
-| Linguagem backend | PHP 8.5 |
-| Frontend | React 19 |
-| Linguagem frontend | TypeScript |
-| Integração | Inertia 3 |
-| Build e desenvolvimento | Vite Plus |
-| Estilização | Tailwind CSS 4 |
-| Componentes | shadcn/ui |
-| Primitivos de interface | Radix UI |
-| Autenticação | Laravel Fortify |
-| Banco de dados de referência | MySQL 8.4 LTS |
-| Aritmética financeira | Brick Math |
-| Testes backend | PHPUnit |
+| Camada                       | Tecnologia      |
+| ---------------------------- | --------------- |
+| Backend                      | Laravel 13      |
+| Linguagem backend            | PHP 8.5         |
+| Frontend                     | React 19        |
+| Linguagem frontend           | TypeScript      |
+| Integração                   | Inertia 3       |
+| Build e desenvolvimento      | Vite Plus       |
+| Estilização                  | Tailwind CSS 4  |
+| Componentes                  | shadcn/ui       |
+| Primitivos de interface      | Radix UI        |
+| Autenticação                 | Laravel Fortify |
+| Banco de dados de referência | MySQL 8.4 LTS   |
+| Aritmética financeira        | Brick Math      |
+| Testes backend               | PHPUnit         |
 
 A camada frontend utiliza a base do Laravel React Starter Kit, adaptada às especificações do Orbe. MUI e Emotion não fazem parte da stack atual. A biblioteca de gráficos permanece por selecionar durante a implementação dos relatórios.
 
 ### Estado da implementação
 
 **Já integrado na `main`:**
+
 - Fundação Laravel 13 + React 19 + TypeScript + Inertia 3.
 - Estrutura inicial de autenticação baseada em Laravel Fortify.
 - Estrutura de frontend, componentes e ferramentas de build do Starter Kit.
@@ -44,6 +45,7 @@ A camada frontend utiliza a base do Laravel React Starter Kit, adaptada às espe
 - Implementação inicial do fluxo próprio de alteração de e-mail e respetivas estruturas de persistência, sujeita à auditoria da Sprint 0.
 
 **Ainda não equivale a funcionalidade financeira concluída:**
+
 - Módulos e operações financeiras da V1.
 - Modelo completo de domínio, efeitos financeiros e respetivos read models.
 - Interfaces funcionais de contas, categorias, transações, cartões, faturas, Rota Financeira, Dashboard e relatórios.
@@ -68,18 +70,18 @@ A aprovação da CI no commit referido não comprova, por si só, que todas as r
 
 Os documentos abaixo são normativos e devem ser consultados antes de qualquer alteração relevante.
 
-| Documento | Conteúdo |
-|---|---|
-| [Protocolo Operacional](docs/PROTOCOLO-OPERACIONAL-CHATGPT.md) | Regras de trabalho, continuidade, decisões e execução |
-| [01 — Produto](docs/01-produto.md) | Escopo, funcionalidades e decisões de produto |
-| [02 — Regras Financeiras](docs/02-regras-financeiras.md) | Regras de domínio e efeitos financeiros |
-| [03 — Interface](docs/03-interface.md) | Interface, navegação, componentes e comportamentos |
-| [04 — Arquitetura](docs/04-arquitetura.md) | Arquitetura técnica e organização da aplicação |
-| [05 — Estado e Plano](docs/05-estado-e-plano.md) | Estado do projeto, fases e decisões consolidadas |
-| [06 — API](docs/06-api.md) | Contratos, operações e interfaces de comunicação |
-| [07 — Dados e Efeitos Financeiros](docs/07-dados-e-efeitos-financeiros.md) | Modelo de dados e efeitos das operações financeiras |
-| [08 — Testes e Qualidade](docs/08-testes-e-qualidade.md) | Estratégia de testes, critérios de aceitação e qualidade |
-| [09 — Cronograma e Acompanhamento](docs/09-cronograma-e-acompanhamento.md) | Sprints, tarefas, marcos, evidências e bloqueios |\n| [10 — Design System e Fundação Visual](docs/10-design-system-e-fundacao-visual.md) | Identidade visual, tokens, componentes e validação visual |
+| Documento                                                                  | Conteúdo                                                 |
+| -------------------------------------------------------------------------- | -------------------------------------------------------- |
+| [Protocolo Operacional](docs/PROTOCOLO-OPERACIONAL-CHATGPT.md)             | Regras de trabalho, continuidade, decisões e execução    |
+| [01 — Produto](docs/01-produto.md)                                         | Escopo, funcionalidades e decisões de produto            |
+| [02 — Regras Financeiras](docs/02-regras-financeiras.md)                   | Regras de domínio e efeitos financeiros                  |
+| [03 — Interface](docs/03-interface.md)                                     | Interface, navegação, componentes e comportamentos       |
+| [04 — Arquitetura](docs/04-arquitetura.md)                                 | Arquitetura técnica e organização da aplicação           |
+| [05 — Estado e Plano](docs/05-estado-e-plano.md)                           | Estado do projeto, fases e decisões consolidadas         |
+| [06 — API](docs/06-api.md)                                                 | Contratos, operações e interfaces de comunicação         |
+| [07 — Dados e Efeitos Financeiros](docs/07-dados-e-efeitos-financeiros.md) | Modelo de dados e efeitos das operações financeiras      |
+| [08 — Testes e Qualidade](docs/08-testes-e-qualidade.md)                   | Estratégia de testes, critérios de aceitação e qualidade |
+| [09 — Cronograma e Acompanhamento](docs/09-cronograma-e-acompanhamento.md) | Sprints, tarefas, marcos, evidências e bloqueios         | \n  | [10 — Design System e Fundação Visual](docs/10-design-system-e-fundacao-visual.md) | Identidade visual, tokens, componentes e validação visual |
 
 ### Referências complementares
 
@@ -191,6 +193,7 @@ O projeto utiliza `package-lock.json`; quando a instalação reproduzível for n
 Criar o ficheiro `.env` a partir do exemplo, apenas se ainda não existir:
 
 PowerShell:
+
 ```powershell
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
@@ -218,36 +221,43 @@ composer dev
 ### Verificações disponíveis
 
 Verificação frontend (lint e formatação):
+
 ```bash
 npm run check
 ```
 
 Verificação TypeScript:
+
 ```bash
 npm run types:check
 ```
 
 Build frontend:
+
 ```bash
 npm run build
 ```
 
 Verificação de estilo PHP:
+
 ```bash
 composer lint:check
 ```
 
 Análise estática PHP:
+
 ```bash
 composer types:check
 ```
 
 Testes automatizados:
+
 ```bash
 php artisan test
 ```
 
 Verificação integrada definida pelo projeto:
+
 ```bash
 composer ci:check
 ```
@@ -261,6 +271,7 @@ Nota: `composer ci:check` executa as verificações frontend, TypeScript, Pint, 
 A branch `main` é a referência principal do projeto. O cronograma em `docs/09-cronograma-e-acompanhamento.md` determina a sequência e o estado das tarefas.
 
 Antes de começar:
+
 ```bash
 git status --short --branch
 git fetch origin
@@ -268,11 +279,13 @@ git rev-list --left-right --count HEAD...origin/main
 ```
 
 Sincronizar apenas quando a árvore de trabalho estiver limpa e a relação entre as branches permitir avanço rápido:
+
 ```bash
 git pull --ff-only origin main
 ```
 
 Antes de commit:
+
 ```bash
 git status
 git diff --check
@@ -282,6 +295,7 @@ git diff
 Verificar cuidadosamente se ficheiros locais, credenciais, caches ou artefactos gerados estão a ser incluídos.
 
 Não versionar:
+
 - `.env`
 - `vendor/`
 - `node_modules/`

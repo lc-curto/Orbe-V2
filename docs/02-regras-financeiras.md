@@ -3,6 +3,7 @@
 Este documento contém regras de domínio acordadas. Os acontecimentos financeiros são registados pelo utilizador; esses registos são a fonte de verdade operacional do Orbe. O backend valida a consistência e calcula os efeitos financeiros, mas não consulta bancos, comerciantes ou emissores para confirmar acontecimentos. Uma integração externa só poderá ser acrescentada mediante decisão explícita.
 
 ## Conceitos gerais
+
 - Uma única realidade financeira alimenta todas as áreas.
 - Movimentos realizados produzem efeitos efetivos; operações pendentes representam compromissos ainda não liquidados.
 - Pagamentos/recebimentos parciais reduzem o saldo em aberto; podem existir várias liquidações.
@@ -22,8 +23,8 @@ Este documento contém regras de domínio acordadas. Os acontecimentos financeir
 - O backend é responsável por aplicar explicitamente esta regra antes da persistência. Não depender apenas do arredondamento implícito da base de dados.
 - É proibido utilizar `float`/`double` ou aritmética binária aproximada para cálculos financeiros.
 
-
 ## Contas e saldos
+
 O saldo consolidado considera apenas contas ativas dos tipos BANK, CASH e WALLET (contas bancárias, dinheiro e carteiras). Contas arquivadas e cartões de crédito são excluídos.
 
 ### Criação de conta — campos e saldo inicial
@@ -35,6 +36,7 @@ O saldo consolidado considera apenas contas ativas dos tipos BANK, CASH e WALLET
 - Não existe integração bancária, pesquisa de instituições, importação ou sincronização na V1. A conta é criada manualmente.
 
 O estado operacional da conta controla a sua disponibilidade na interface e a sua inclusão nos saldos atuais, sem apagar nem reescrever o histórico financeiro:
+
 - **Ativa:** disponível para utilização corrente. O seu saldo calculado integra o saldo consolidado e a Rota Financeira.
 - **Arquivada:** pode ser arquivada independentemente do saldo ou da existência de operações pendentes. Deixa de aparecer na lista principal e deixa de integrar o saldo consolidado e a Rota Financeira. O histórico, o saldo próprio e todos os lançamentos permanecem preservados; a conta pode ser consultada e desarquivada. Ao desarquivar, o seu saldo calculado volta a integrar os totais atuais. Não pode ser escolhida para novas operações nem para novas liquidações enquanto estiver arquivada.
 - **Encerrada:** representa o fim efetivo da utilização da conta. Só pode ser encerrada quando o saldo calculado for zero e não existirem operações pendentes explicitamente dependentes dessa conta. Os valores remanescentes devem ser movimentados através de operações financeiras reais (por exemplo, uma transferência para outra conta); o encerramento nunca cria um ajuste automático ou um movimento fictício. O histórico permanece consultável e a conta deixa de estar disponível para novas operações.
@@ -45,6 +47,7 @@ Uma operação por pagar ou por receber continua a ser considerada na Rota Finan
 O saldo de abertura não é uma receita nem um campo de saldo isolado na conta. É registado no histórico financeiro como uma entrada do tipo `ACCOUNT_OPENING_BALANCE`, com estado `REALIZED`, efeito `INCREASE`, valor e data efetiva. O lançamento permanece no histórico mesmo quando a conta é arquivada; o seu efeito integra o saldo consolidado apenas enquanto a conta estiver ativa.
 
 ### Correção do saldo de abertura — decisão aprovada
+
 - O utilizador pode corrigir ou remover o próprio registo `ACCOUNT_OPENING_BALANCE` da conta. Não existe edição direta do saldo calculado nem criação de receita, despesa ou transferência compensatória.
 - A correção substitui os dados incorretos do registo original (valor e, quando necessário, data efetiva) ou remove esse registo quando o saldo de abertura não deveria existir.
 - Após a alteração, os saldos da conta, o saldo consolidado e a Rota Financeira são recalculados, incluindo os períodos históricos afetados. Os restantes movimentos e efeitos efetivos permanecem intactos.
@@ -60,12 +63,15 @@ Existem duas áreas independentes: **Despesas** e **Receitas**. Todas as categor
 Compras com cartão são classificadas como despesas; o pagamento da fatura não cria uma segunda despesa. Estornos e créditos de compras com cartão seguem as regras próprias de cartões e não são classificados como receitas. «Reembolsos» destina-se a recebimentos reais classificados como receita, não a créditos de estorno de cartão.
 
 ### Natureza fixa ou variável
+
 Cada categoria tem obrigatoriamente uma natureza **FIXA** ou **VARIÁVEL**, independente do tipo DESPESA/RECEITA. A natureza pertence à própria categoria e é a natureza analítica dos movimentos associados. Alterar a natureza atualiza a classificação analítica dos movimentos associados, incluindo históricos, sem alterar valores, datas, contas, estados, liquidações ou efeitos financeiros. A natureza não determina recorrência, vencimento, frequência de pagamento ou comportamento da Rota Financeira.
 
 ### Categorias predefinidas
+
 Na primeira utilização, o Orbe cria uma única vez por utilizador:
 
 **Despesas**
+
 - Alimentação — Variável
 - Supermercado — Variável
 - Restaurantes — Variável
@@ -76,6 +82,7 @@ Na primeira utilização, o Orbe cria uma única vez por utilizador:
 - Água — Variável
 
 **Receitas**
+
 - Rendimentos — Fixa
 - Salário — Fixa
 - Comissões — Variável
@@ -86,16 +93,21 @@ Na primeira utilização, o Orbe cria uma única vez por utilizador:
 O utilizador pode acrescentar categorias e editar nome, ícone e natureza. A estrutura inicial não é reposta automaticamente após personalização. Não existe categorização automática baseada em descrições, comerciantes, histórico ou regras inferidas.
 
 ### Arquivamento, reativação, exclusão e reclassificação
+
 Arquivar impede a utilização em novos movimentos, mas preserva os movimentos existentes e a classificação histórica. Categorias arquivadas continuam consultáveis e incluídas nos relatórios dos períodos correspondentes; podem ser reativadas.
+
 - Deve existir pelo menos uma categoria ativa de Despesas e uma de Receitas.
 - A reclassificação pode ser individual ou em conjunto para outra categoria ativa compatível. Altera apenas a classificação, nunca valor, data, conta, estado, pagamentos/recebimentos ou efeitos financeiros.
 - A exclusão definitiva só é permitida sem movimentos associados. A exclusão nunca elimina movimentos financeiros.
 
 ### Relatórios e agregação
+
 Os relatórios permitem analisar por tipo (Despesa/Receita), natureza (Fixa/Variável) e categoria. Cada movimento é contado uma única vez na categoria associada. Categorias arquivadas continuam representadas no histórico.
 
 ### Relatórios da primeira versão — decisão aprovada
+
 A V1 disponibiliza **Despesas**, **Receitas** e **Receitas versus Despesas**. São leituras analíticas, sem criar movimentos nem alterar saldos.
+
 - **Despesas:** evolução e distribuição por categoria e natureza Fixa/Variável; apenas despesas realizadas. Pagamentos parciais contam pelas parcelas efetivamente liquidadas e respetivas datas. Compras no cartão contam uma única vez; pagamento da fatura não volta a contar como despesa.
 - **Receitas:** evolução e distribuição por categoria e natureza; apenas valores efetivamente recebidos. Recebimentos parciais contam pelas parcelas e datas efetivas.
 - **Receitas versus Despesas:** compara mensalmente totais realizados e a diferença (receitas menos despesas). Exclui transferências, saldos de abertura, compromissos não liquidados e pagamentos de faturas como segunda despesa. A diferença é analítica, não equivale ao saldo bancário nem substitui a Rota Financeira.
@@ -103,6 +115,7 @@ A V1 disponibiliza **Despesas**, **Receitas** e **Receitas versus Despesas**. S�
 Permitir selecionar período, filtrar/agrupar por categoria e natureza e abrir os movimentos que compõem cada total. A classificação é a atual da categoria associada; alterar natureza atualiza a análise histórica sem alterar efeitos financeiros.
 
 ## Despesas e receitas
+
 ### Criação de despesa/receita comum
 
 - A criação de uma despesa/receita comum exige valor, data prevista/vencimento e categoria ativa compatível. A descrição é opcional; quando estiver vazia, a interface identifica o movimento pela categoria selecionada.
@@ -113,6 +126,7 @@ Permitir selecionar período, filtrar/agrupar por categoria e natureza e abrir o
 - Anexos, etiquetas/Tags, observações livres, lembretes individuais e automatismos de categorização não integram a V1.
 
 Estados operacionais definidos para obrigações parceladas fora do cartão:
+
 - PENDENTE: não venceu e tem saldo em aberto.
 - PARCIALMENTE PAGA: recebeu pagamento parcial e não está vencida.
 - EM ATRASO: vencida com saldo em aberto; prevalece sobre parcialmente paga.
@@ -121,6 +135,7 @@ Estados operacionais definidos para obrigações parceladas fora do cartão:
 Pagamento antecipado é permitido. A data original de vencimento permanece distinta da data efetiva de pagamento.
 
 ### Edição e exclusão com liquidações parciais — decisão aprovada
+
 A edição e a exclusão de uma despesa ou receita continuam disponíveis mesmo quando já existem pagamentos/recebimentos parciais ou múltiplos. Não bloquear a operação apenas porque já houve liquidações.
 
 - Cada pagamento/recebimento já registado é preservado individualmente, incluindo valor, conta e data efetiva. A edição da operação não altera nem redistribui esses registos.
@@ -137,9 +152,11 @@ Recorrências comuns aplicam-se a despesas e receitas, não a transferências. F
 Não expor estado CANCELADA na listagem normal. Operações anuladas não devem continuar a produzir efeitos financeiros; os efeitos efetivos já registados permanecem preservados conforme as regras acima.
 
 ## Parcelamentos fora do cartão
+
 Cada prestação é uma linha independente em Transações, com valor, vencimento e estado próprios. A obrigação original pode ser consultada nos detalhes sem criar uma linha duplicada. O plano guarda tipo DESPESA/RECEITA, descrição, valor a parcelar, categoria independente, quantidade de prestações, primeira data de vencimento e periodicidade semanal, mensal ou anual. Todas as prestações herdam a classificação do plano; não existe escolha de categoria distinta por prestação na V1. A quantidade e distribuição são calculadas preservando o total exato, com eventual residual na última prestação. Permitir pagamento individual, múltiplas prestações numa operação, pagamento parcial e antecipado, escolha livre das prestações e histórico de pagamentos. A primeira prestação pode ser registada como parcialmente ou totalmente paga no ato de criação, com conta ativa e data efetiva; as restantes começam pendentes.
 
 ### Alteração do plano com prestações liquidadas — decisão aprovada
+
 O utilizador pode reconfigurar um plano mesmo depois de uma ou mais prestações terem sido pagas. Não exigir cancelar o plano inteiro e criar outro apenas para modificar o saldo restante.
 
 - As prestações totalmente pagas permanecem intactas: valor, vencimento, pagamentos e efeitos nas contas não são alterados, eliminados, redistribuídos ou recriados.
@@ -153,6 +170,7 @@ O utilizador pode reconfigurar um plano mesmo depois de uma ou mais prestações
 - A Rota Financeira recalcula todos os dias afetados pelo novo saldo, quantidade e datas, incluindo dias anteriores quando a alteração modifica uma obrigação vencida.
 
 ### Exclusão do plano com prestações liquidadas — decisão aprovada
+
 A exclusão de prestações ou do plano remove apenas compromissos ainda não liquidados.
 
 - Mantêm-se os âmbitos de exclusão: somente esta prestação, esta e as seguintes, ou todas as prestações ainda em aberto do plano.
@@ -164,6 +182,7 @@ A exclusão de prestações ou do plano remove apenas compromissos ainda não li
 A alteração e a exclusão do plano não se aplicam a compras parceladas no cartão de crédito. Essas operações seguem exclusivamente as regras próprias da secção Cartões e faturas.
 
 ## Cartões e faturas
+
 A compra no cartão cria obrigação na fatura, não uma saída imediata de uma conta bancária. A Rota Financeira considera o valor da fatura, não cada compra individual. O pagamento da fatura reduz a obrigação e produz saída efetiva na conta escolhida.
 
 A compra individual é a unidade de gestão na página da fatura; não é apresentada como transação individual na listagem geral de Transações. A listagem geral de Transações apresenta as faturas apenas depois do fechamento, incluindo os estados FECHADA, EM ATRASO e PAGA. Uma fatura paga permanece no histórico e não desaparece da listagem. Esta regra de apresentação não altera o ciclo de vida da fatura nem impede pagamentos permitidos pelas regras desta secção.
@@ -195,12 +214,14 @@ O limite utilizado considera a totalidade do capital ainda em dívida nas compra
 A V1 permite iniciar a utilização de um cartão já existente sem exigir a reconstrução integral do histórico. O registo inicial distingue a dívida já faturada, a identificação opcional da origem das compras e os compromissos futuros ainda não faturados.
 
 **Distribuição inicial da dívida faturada**
+
 - O utilizador declara o montante total que permanece em dívida nas faturas já emitidas e distribui esse valor pelos ciclos correspondentes.
 - São elegíveis faturas fechadas com saldo por liquidar e a fatura do ciclo atual ainda aberta. Faturas totalmente liquidadas são excluídas.
 - A soma dos valores distribuídos tem de coincidir exatamente com o total de dívida faturada declarado. Não criar dívida em ciclos sem obrigação real.
 - Os montantes distribuídos são obrigações iniciais pendentes associadas às respetivas faturas; não representam compras fictícias nem despesas categorizadas.
 
 **Reconstrução opcional da origem por fatura**
+
 - Depois da distribuição, o utilizador pode reconstruir a origem das compras anteriores ao registo do cartão em cada fatura de forma independente. Pode detalhar uma, várias ou nenhuma fatura; não existe obrigação de reconstruir todo o histórico. Esta identificação posterior serve exclusivamente para reconhecer compras passadas que já compõem a dívida declarada e distribuída; não permite introduzir compras novas como substituição do saldo não identificado.
 - Durante a reconstrução, a navegação pelas setas percorre os ciclos até ao último que contenha valores de compras em reconstrução, mesmo que esses ciclos não tenham recebido dívida faturada na Etapa 2. A página mantém o foco no ciclo selecionado. Também pode voltar à etapa de distribuição para escolher outra fatura. O rascunho preserva todas as alterações; não existe confirmação individual por fatura. A confirmação financeira ocorre apenas na revisão final.
 - As compras anteriores à data de registo do cartão, à vista ou parceladas, substituem parte da obrigação agregada já atribuída à fatura. Não aumentam o total em dívida dessa fatura. A identificação não cria uma compra adicional à dívida reconstruída: converte parte do saldo anterior não identificado numa compra passada reconhecida.
@@ -209,6 +230,7 @@ A V1 permite iniciar a utilização de um cartão já existente sem exigir a rec
 - Se já tiverem sido pagas parcelas de uma compra antiga, não recriar as parcelas pagas nem aceitar pagamentos históricos. Incluir apenas a obrigação ainda em dívida.
 
 **Compromissos futuros sem origem identificada**
+
 - O utilizador pode declarar um único montante agregado, ao nível do cartão, correspondente a prestações futuras que já comprometem o limite, mas cuja origem detalhada ainda não consegue identificar.
 - Este montante não é associado artificialmente a faturas/ciclos futuros, não cria compra fictícia nem despesa categorizada e permanece separado da dívida faturada.
 - O compromisso futuro não identificado integra o capital ainda comprometido e o cálculo do limite utilizado/disponível. Deve ser apresentado separadamente da dívida faturada.
@@ -217,12 +239,14 @@ A V1 permite iniciar a utilização de um cartão já existente sem exigir a rec
 Depois da confirmação, a identificação de compras passadas que substitui saldo anterior não identificado numa fatura e a identificação de parcelas do compromisso futuro agregado são operações de reconciliação distintas, cada uma limitada ao respetivo montante ainda não identificado e sem duplicação. O saldo anterior não identificado de uma fatura não pode ser editado livremente: só pode diminuir através da identificação de compras passadas anteriores ao registo do cartão que já compõem a dívida distribuída. A identificação não permite registar compras novas nem aumentar a obrigação.
 
 **Integridade da reconstrução**
+
 - Todos os valores introduzidos na reconstrução representam obrigações pendentes. Não aceitar pagamentos anteriores, liquidações históricas nem valores indicados como já pagos.
 - A reconstrução não cria saídas bancárias, pagamentos, receitas ou movimentos realizados e não altera saldos históricos de contas.
 - Pagamentos efetivos só passam a existir no Orbe quando registados separadamente pelo fluxo normal **Registar pagamento**, com valor, conta de origem e data efetiva.
 - A dívida faturada, os compromissos futuros identificados e o compromisso futuro não identificado são dimensões distintas. O total comprometido do cartão e o limite disponível são calculados sem duplicação a partir dessas obrigações e dos pagamentos/créditos posteriores.
 
 ### Estorno de compra e cancelamento de prestações futuras — decisão aprovada
+
 Estornar uma compra e cancelar o saldo futuro do respetivo plano são operações distintas:
 
 - **Estorno da compra:** regista um crédito no cartão e exige que o utilizador escolha a fatura/ciclo de destino em cada registo. O estorno mantém a ligação à compra original. Não altera, elimina, reduz nem redistribui automaticamente as prestações do plano original.
@@ -244,6 +268,7 @@ Estornar uma compra e cancelar o saldo futuro do respetivo plano são operaçõe
 A separação é funcional: registar uma devolução informada pelo utilizador não implica, por si só, que o plano de prestações tenha sido cancelado. Da mesma forma, registar o cancelamento de prestações futuras não cria um crédito adicional pelas mesmas prestações.
 
 ### Alterar o destino de um estorno já registado — decisão aprovada
+
 O utilizador pode editar o registo de um estorno já criado e escolher outra fatura/ciclo do mesmo cartão como destino, sem criar um segundo estorno.
 
 - O destino pode ser qualquer fatura/ciclo disponível do mesmo cartão, não apenas a fatura anterior ou seguinte. A escolha não fica limitada ao estado da fatura; pode incluir faturas abertas, fechadas ou pagas.
@@ -256,6 +281,7 @@ O utilizador pode editar o registo de um estorno já criado e escolher outra fat
 - A edição altera o destino de um único registo de estorno. Não cria receita, entrada bancária, novo estorno nem pagamento.
 
 ### Correção de compra lançada por engano — decisão aprovada
+
 Uma compra introduzida no Orbe por engano, que na realidade não aconteceu, pode ser corrigida ou removida mesmo que a fatura de origem já esteja fechada ou paga.
 
 - Esta operação é uma correção do registo no Orbe, não um estorno comercial nem uma devolução confirmada pelo emissor. Não exige comprovativo de crédito do emissor nem deve ser registada como um estorno de compra.
@@ -267,9 +293,11 @@ Uma compra introduzida no Orbe por engano, que na realidade não aconteceu, pode
 - A correção e o respetivo efeito no saldo credor devem manter ligação interna ao registo original, sem expor ao utilizador uma camada de auditoria contabilística.
 
 ### Prestação já faturada: ações permitidas e limites — decisão aprovada
+
 Uma prestação já incluída numa fatura não dispõe de uma ação autónoma de cancelamento ou remoção integral. O utilizador deve usar o fluxo correspondente ao que aconteceu: edição individual do valor, correção ou remoção da compra original lançada por engano, ou estorno se houve devolução. Não apresentar nem implementar um quarto fluxo genérico de cancelamento da prestação.
 
 ### Edição de prestação já faturada — decisão aprovada
+
 O utilizador pode editar individualmente o valor de uma prestação de compra parcelada mesmo depois de essa prestação ter sido incluída numa fatura fechada ou paga.
 
 - Não é necessário reabrir a fatura para editar a prestação.
@@ -282,6 +310,7 @@ O utilizador pode editar individualmente o valor de uma prestação de compra pa
 - Exemplo: uma prestação de 100 € já incluída numa fatura paga é corrigida para 80 €. O pagamento de 100 € continua intacto; a obrigação é reduzida em 20 € e esses 20 € passam a crédito do cartão. As outras prestações mantêm os valores originais.
 
 ### Antecipação de prestações no cartão — decisão aprovada
+
 O utilizador pode antecipar prestações de uma compra parcelada que ainda não tenham sido incluídas em nenhuma fatura, transferindo-as dos respetivos ciclos de origem para uma fatura de destino escolhida pelo próprio.
 
 - A operação é iniciada explicitamente pelo utilizador.
@@ -299,16 +328,14 @@ O utilizador pode antecipar prestações de uma compra parcelada que ainda não 
 - A Rota Financeira deve refletir a distribuição atualizada das obrigações e o desconto aplicado ou retirado, sem duplicar o valor antecipado.
 - A antecipação não é uma ação de cancelamento de prestações, nem altera o valor original da compra ou o número total de prestações do plano.
 
-
 ### Critérios operacionais da antecipação — decisão aprovada para a primeira versão
+
 - **Fatura de destino:** pode ser qualquer fatura/ciclo do mesmo cartão, independentemente de estar aberta, fechada ou paga, desde que seja cronologicamente anterior a todas as prestações selecionadas. O destino não pode ser igual ou posterior ao ciclo original de qualquer prestação transferida.
 - **Seleção:** o utilizador escolhe uma prestação inicial ainda não faturada e a quantidade de prestações consecutivas que pretende antecipar a partir dela. Não há seleção de prestações dispersas/não contíguas. Todas as prestações incluídas têm de continuar sem faturação no momento da operação.
 - **Desconto:** opcional, registado como um único valor para a operação. Deve ser igual ou superior a zero e não pode exceder o valor bruto total das prestações selecionadas. Desconto igual ao total é permitido; o valor líquido da antecipação nunca pode ser negativo.
 - **Faturas fechadas ou pagas:** podem ser destino. Os respetivos pagamentos permanecem intactos; após a transferência, qualquer excesso pago sobre a nova obrigação é tratado pela regra existente de saldo credor do cartão.
 - Estes critérios aplicam-se também quando o utilizador edita uma antecipação. Cancelar uma antecipação continua sempre disponível e devolve as prestações aos ciclos de origem, preservando pagamentos e recalculando os efeitos.
 - A confirmação apresenta num resumo único as prestações selecionadas, ciclos de origem, fatura de destino, valor bruto, desconto e impacto líquido. Não exigir configuração ou confirmação externa.
-
-
 
 ### Ciclo de vida do cartão — decisões aprovadas
 
@@ -318,15 +345,18 @@ O utilizador pode antecipar prestações de uma compra parcelada que ainda não 
 - Encerrar e arquivar são ações diferentes: encerrar impede nova utilização; arquivar altera a organização/visibilidade do cartão. Um cartão encerrado pode continuar visível e exigir gestão até estar regularizado.
 
 ### Ciclo de vida das faturas — decisão aprovada
+
 O ciclo da fatura é determinado pelas datas de fechamento e vencimento e pelo saldo em aberto. O estado é calculado automaticamente; não existe ação manual para reabrir ou alterar o estado da fatura.
 
 Estados:
+
 - **ABERTA:** desde o início do ciclo até à data de fechamento. Continua aberta mesmo que o saldo chegue a zero antes do fechamento, pois ainda pode receber compras do ciclo.
 - **FECHADA:** a data de fechamento passou, ainda existe saldo em aberto e a data de vencimento ainda não passou.
 - **EM ATRASO:** a data de vencimento passou e ainda existe saldo em aberto.
 - **PAGA:** a fatura já fechou e o saldo em aberto é zero, por pagamentos registados e/ou créditos aplicados.
 
 Fechamento e vencimento são eventos distintos:
+
 - O fechamento encerra a entrada de novas compras nesse ciclo. Compras registadas depois do fechamento integram a fatura seguinte.
 - O vencimento define a data-limite para regularizar o saldo em aberto. Não fecha a fatura nem cria, por si só, um novo lançamento.
 - Uma fatura com saldo zero antes do fechamento mantém o estado ABERTA até à data de fechamento; nessa data passa a PAGA se continuar com saldo zero.
@@ -334,6 +364,7 @@ Fechamento e vencimento são eventos distintos:
 - Quando o saldo chega a zero depois do fechamento, a fatura passa a PAGA, independentemente de o pagamento ter sido total ou de o saldo ter sido totalmente coberto por créditos aplicados.
 
 Pagamentos:
+
 - Existe uma única ação **Registar pagamento**, utilizável em faturas abertas, fechadas e em atraso.
 - Cada registo informa valor, conta de origem e data efetiva. O utilizador pode registar vários pagamentos para a mesma fatura, incluindo pagamentos parciais e antecipados.
 - Cada pagamento é preservado como registo individual e produz a saída efetiva correspondente na conta escolhida. O saldo em aberto é reduzido pelo valor pago.
@@ -342,12 +373,12 @@ Pagamentos:
 - Não existe um estado separado «PARCIALMENTE PAGA». A interface mostra o total da fatura, o total pago e o saldo em aberto.
 
 Alterações depois do fechamento:
+
 - O fechamento não bloqueia a edição/correção de compras, prestações, estornos ou antecipações já contemplados nas regras aprovadas. Não é necessário reabrir a fatura.
 - O Orbe recalcula as obrigações e o estado da fatura a partir dos registos atualizados, sem apagar, reduzir ou recriar pagamentos efetivamente realizados nem os movimentos correspondentes nas contas.
 - Se uma alteração aumentar o saldo em aberto de uma fatura anteriormente PAGA, o estado é recalculado para FECHADA ou EM ATRASO conforme a data de vencimento. Não é criada uma ação manual de reabertura.
 - Se uma alteração reduzir a obrigação abaixo do total efetivamente pago, o excesso segue a regra aprovada de saldo credor do cartão.
 - A fatura original mantém o seu saldo por pagar; esse valor não é copiado como uma nova despesa para a fatura seguinte.
-
 
 ### Corrigir pagamento de fatura — decisão aprovada
 
@@ -363,11 +394,12 @@ A interface disponibiliza uma única ação: **Corrigir pagamento**. Não expõe
 - Esta regra evita manter simultaneamente o crédito do pagamento revertido e as faturas futuras abatidas por esse mesmo crédito. Cada remoção de aplicação fica ligada à reversão e à aplicação de crédito original.
 - Não apagar um pagamento que realmente aconteceu. Não criar entrada bancária quando o dinheiro nunca saiu. O utilizador regista o acontecimento real através da mesma ação de correção.
 
-
 ## Rota Financeira
+
 A Rota Financeira apresenta a evolução diária do saldo consolidado das contas bancárias, carteiras e dinheiro ativas, excluindo contas arquivadas e cartões de crédito. Parte do saldo efetivamente disponível nas contas ativas e projeta os efeitos das receitas e despesas pendentes, recorrências e faturas de cartão de crédito em aberto, conforme as respetivas datas previstas. Para cartões, considera as faturas abertas e futuras, incluindo os valores das prestações que vão sendo associados aos ciclos à medida que as compras são registadas. Cada fatura é projetada pelo saldo em aberto na respetiva data de vencimento; as compras individuais nunca são projetadas na data da compra.
 
 ### Base de saldo
+
 - O saldo consolidado de referência é a soma dos saldos efetivamente disponíveis nas contas ativas elegíveis: BANK, CASH e WALLET. Contas arquivadas e cartões de crédito não entram no consolidado. A seleção de contas visíveis no Dashboard não altera este cálculo.
 - Os saldos de abertura são lançamentos realizados do tipo `ACCOUNT_OPENING_BALANCE`, com efeito `INCREASE` e data efetiva. Não são receitas nem despesas.
 - Operações realizadas afetam o saldo pela data efetiva. Depois de realizadas, deixam de integrar o conjunto de operações pendentes projetadas.
@@ -375,6 +407,7 @@ A Rota Financeira apresenta a evolução diária do saldo consolidado das contas
 - As operações pendentes e os valores ainda por receber continuam projetados nas respetivas datas, independentemente do estado de arquivamento das contas. O arquivamento exclui o saldo da própria conta, não cancela compromissos nem elimina a sua projeção. Cada liquidação efetiva deve selecionar uma conta ativa.
 
 ### Projeção diária
+
 - A Rota projeta os efeitos das receitas e despesas pendentes, das ocorrências de recorrências e das faturas de cartão em aberto, sempre nas respetivas datas previstas.
 - Cada compromisso é considerado apenas pelo valor ainda em aberto. Pagamentos e recebimentos parciais reduzem a obrigação ou o valor a receber, evitando que o montante já liquidado volte a ser projetado.
 - Pagamentos ou recebimentos antecipados produzem o efeito realizado na respetiva data efetiva e eliminam da projeção a parte correspondente da operação.
@@ -383,6 +416,7 @@ A Rota Financeira apresenta a evolução diária do saldo consolidado das contas
 - As projeções devem ser acumuladas diariamente sobre o saldo de referência, respeitando a ordem cronológica dos efeitos.
 
 ### Transferências entre contas — decisão aprovada
+
 - Na V1, só se registam transferências efetivamente realizadas. Não existem transferências futuras/pendentes nem recorrentes.
 - Uma transferência liga duas contas distintas e ativas do mesmo utilizador. O utilizador informa conta de origem, conta de destino, valor e data efetiva.
 - A transferência é uma única operação atómica: cria simultaneamente a saída na origem e a entrada no destino, pelo mesmo valor e na mesma data. Ambas as pernas são confirmadas ou nenhuma é registada; não existem estados independentes por perna.
@@ -392,6 +426,7 @@ A Rota Financeira apresenta a evolução diária do saldo consolidado das contas
 - Se o dinheiro for posteriormente devolvido à conta de origem, registar uma nova transferência real em sentido inverso; não apagar nem reverter a transferência original.
 
 ### Cartões de crédito e transferências
+
 - As transferências entre contas seguem as regras atómicas acima e não alteram o saldo consolidado.
 - Compras com cartão de crédito não reduzem o saldo consolidado na data da compra. O seu efeito na Rota ocorre através da fatura.
 - Faturas de cartão em aberto são consideradas pelo saldo em aberto, na data prevista de vencimento. Os pagamentos são refletidos nas respetivas datas efetivas; na data de vencimento permanece apenas a obrigação ainda não liquidada.
@@ -399,20 +434,24 @@ A Rota Financeira apresenta a evolução diária do saldo consolidado das contas
 - Créditos aplicados às faturas reduzem a obrigação uma única vez. Saldo credor de cartão não é receita, não é saldo bancário e não constitui entrada numa conta.
 
 ### Horizonte e leitura mensal
+
 - A Rota calcula saldos diários para um horizonte configurável de 1 a 24 meses, com 24 meses como horizonte padrão.
 - Cada mês apresenta o saldo inicial, a evolução diária e o saldo final.
 - Os valores mensais devem derivar da mesma sequência diária de saldos; não manter cálculos independentes que possam divergir do detalhe diário.
 
 ### Integridade do cálculo
+
 - A Rota não deve inventar valores quando não for possível determinar o saldo com segurança. Se houver dados inconsistentes ou insuficientes para calcular a projeção, o saldo correspondente deve ser apresentado como indisponível (`null`), não como zero.
 - A Rota é uma leitura da mesma realidade financeira usada pelas restantes áreas. Não cria lançamentos, não altera operações e não mantém uma segunda fonte de saldos.
 
 ### Recomposição diária após liquidações efetivas — decisão aprovada
+
 Esta regra aplica-se transversalmente a todas as operações com valor a pagar ou a receber e data prevista/vencimento, incluindo despesas e receitas comuns, prestações e parcelamentos fora do cartão, faturas de cartão e outras obrigações ou recebimentos com liquidação parcial, múltipla, antecipada ou em atraso.
 
 A Rota representa a situação financeira atualizada com base nos registos atualmente existentes. Não preserva fotografias das previsões que teriam sido apresentadas em cada data antes de o utilizador registar uma liquidação. Quando um pagamento ou recebimento é registado, todos os dias afetados devem ser recalculados, mesmo que pertençam a meses anteriores.
 
 Regras:
+
 - Enquanto existir valor por pagar ou por receber, apenas o saldo atualmente em aberto é projetado, a partir da data original de vencimento/data prevista, permanecendo refletido nos dias seguintes enquanto continuar em aberto.
 - Cada parcela efetivamente paga ou recebida deixa de integrar a projeção na data original de vencimento. O respetivo efeito passa a ocorrer exclusivamente na data efetiva do pagamento ou recebimento.
 - Quando a liquidação é registada depois do vencimento, a Rota recalcula retroativamente os dias entre a data original e a data efetiva: remove desses dias o valor que foi liquidado e apresenta esse valor apenas na data efetiva.
@@ -426,22 +465,25 @@ Regras:
 
 Exemplo — despesa de 200 €, vencimento em 10/12, saldo inicial de 1.000 € e pagamento parcial de 120 € em 08/12:
 
-| Data | 80 € continuam por pagar | Os 80 € são pagos em 12/12 |
-|---|---:|---:|
-| 07/12 | 1.000 € | 1.000 € |
-| 08/12 | 880 € | 880 € |
-| 09/12 | 880 € | 880 € |
-| 10/12 | 800 € | 880 € |
-| 11/12 | 800 € | 880 € |
-| 12/12 | 800 € | 800 € |
+| Data  | 80 € continuam por pagar | Os 80 € são pagos em 12/12 |
+| ----- | -----------------------: | -------------------------: |
+| 07/12 |                  1.000 € |                    1.000 € |
+| 08/12 |                    880 € |                      880 € |
+| 09/12 |                    880 € |                      880 € |
+| 10/12 |                    800 € |                      880 € |
+| 11/12 |                    800 € |                      880 € |
+| 12/12 |                    800 € |                      800 € |
 
 No primeiro cenário, os 80 € continuam projetados desde o vencimento. No segundo, depois do registo do pagamento em 12/12, os dias 10 e 11 são recalculados sem a projeção desses 80 €; o pagamento afeta o saldo apenas em 12/12.
 
 A mesma regra deve ser testada com recebimentos, operações em atraso, liquidações integrais, vários pagamentos/recebimentos parciais e operações que atravessem limites de mês.
 
 ## Notificações e lembretes — fora do âmbito da V1
+
 Notificações e lembretes estão descontinuados na V1. Não existe comportamento de apresentação ou entrega associado às operações financeiras. Esta exclusão não altera a data prevista/vencimento, o estado da obrigação, o saldo por liquidar, a elegibilidade para liquidação nem os efeitos financeiros definidos neste documento.
+
 ## Verificação histórica não bloqueante
+
 As fórmulas históricas de saldo e ajustes do Orbe anterior foram inventariadas na auditoria de compatibilidade. Só voltar a consultá-las se surgir uma divergência concreta entre os resultados esperados do Orbe V2 e um comportamento antigo; não as tratar como regras normativas nem reabrir as regras aprovadas neste documento.
 
 Não acrescentar camadas de auditoria visíveis ao utilizador sem necessidade concreta.

@@ -5,19 +5,24 @@ Capturas mobile/tablet observadas no Mobills. São material inspiracional e não
 ## Capturas
 
 ### 01 — Estado vazio de categorias arquivadas
+
 ![Estado vazio de categorias arquivadas](./WhatsApp%20Image%202026-12-22%20at%2014.33.42.jpeg)
 
 ### 02 — Menu contextual de categoria
-![Menu contextual de categoria](./WhatsApp%20Image%202026-12-22%20at%2014.33.42%20(1).jpeg)
+
+![Menu contextual de categoria](<./WhatsApp%20Image%202026-12-22%20at%2014.33.42%20(1).jpeg>)
 
 ### 03 — Edição de categoria
-![Edição de categoria](./WhatsApp%20Image%202026-12-22%20at%2014.33.42%20(2).jpeg)
+
+![Edição de categoria](<./WhatsApp%20Image%202026-12-22%20at%2014.33.42%20(2).jpeg>)
 
 ### 04 — Lista de categorias
-![Lista de categorias](./WhatsApp%20Image%202026-12-22%20at%2014.33.42%20(3).jpeg)
+
+![Lista de categorias](<./WhatsApp%20Image%202026-12-22%20at%2014.33.42%20(3).jpeg>)
 
 ### 05 — Menu Mais (referência contextual)
-![Menu Mais](./WhatsApp%20Image%202026-12-22%20at%2014.33.42%20(4).jpeg)
+
+![Menu Mais](<./WhatsApp%20Image%202026-12-22%20at%2014.33.42%20(4).jpeg>)
 
 ## Âmbito e interpretação
 

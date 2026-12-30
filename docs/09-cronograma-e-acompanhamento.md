@@ -83,7 +83,6 @@ Estimativa inicial: **20–26 semanas**, organizada em sprints de aproximadament
 
 **Decisões iniciais de Design System (29/12/2026):** foram confirmadas escolhas de localização, tema, direção visual, tipografia, densidade, acessibilidade, feedback, privacidade, movimento e adiamento da biblioteca de gráficos. A consolidação, incluindo a confirmação complementar de idioma automático, hora 24h, paleta teal e Lucide, foi formalmente aprovada pelo utilizador em 29/12/2026 e está registada em `docs/10-design-system-e-fundacao-visual.md`, com resumo em `docs/05-estado-e-plano.md`. A aprovação fecha o gate documental das decisões. A 1A.1 está concluída documentalmente; a 1A.2 foi aprovada visual e tecnicamente pelo utilizador em 29/12/2026, permanecendo pendente apenas a integração na `main` para cumprir a regra de fecho.
 
-
 **Estimativa:** a definir após a auditoria de referências; execução por etapas com aprovação obrigatória do utilizador.  
 **Objetivo:** estabelecer a identidade visual, o Design System, o Layout Master e o laboratório visual antes de desenvolver as páginas financeiras. Esta sprint é independente da Sprint 1 funcional e não altera as suas tarefas.
 
@@ -289,27 +288,27 @@ Estimativa inicial: **20–26 semanas**, organizada em sprints de aproximadament
 
 Atualizar esta secção no fecho de cada sprint.
 
-| Sprint | Estado | Início | Fim real | Observações |
-|---|---|---|---|---|
-| 0 — Baseline | Concluída | 29/12/2026 | 29/12/2026 | Tarefas 0.1–0.6 concluídas e verificadas na `main`. MySQL local 8.4.13; jobs `ci` e `mysql-84` aprovados no commit `e952fc1`; baseline local e riscos registados em `docs/05-estado-e-plano.md`. A Sprint 0 valida a fundação, não implementa domínio financeiro nem PWA. |
-| 1 — Identidade | Em andamento | 29/12/2026 | — | Alteração de e-mail, perfil, palavra-passe, 2FA e infraestrutura de preferências concluídos e validados na `main`. Run 119 aprovado: 83 testes/345 assertions; jobs SQLite e MySQL 8.4 aprovados. Restam interfaces e persistência das preferências individuais: moeda, fuso horário, aparência, visualização inicial de Transações e visibilidade global dos valores. |
-| 2 — Contas/categorias | Por iniciar | Por definir | — | — |
-| 3 — Operações | Por iniciar | Por definir | — | — |
-| 4 — Liquidações | Por iniciar | Por definir | — | — |
-| 5 — Parcelamentos/recorrências | Por iniciar | Por definir | — | — |
-| 6 — Cartões/estrutura | Por iniciar | Por definir | — | — |
-| 7 — Cartões/operações | Por iniciar | Por definir | — | — |
-| 8 — Rota Financeira | Por iniciar | Por definir | — | — |
-| 9 — Dashboard/relatórios | Por iniciar | Por definir | — | — |
-| 10 — PWA/qualidade | Por iniciar | Por definir | — | — |
+| Sprint                         | Estado       | Início      | Fim real   | Observações                                                                                                                                                                                                                                                                                                                                                            |
+| ------------------------------ | ------------ | ----------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0 — Baseline                   | Concluída    | 29/12/2026  | 29/12/2026 | Tarefas 0.1–0.6 concluídas e verificadas na `main`. MySQL local 8.4.13; jobs `ci` e `mysql-84` aprovados no commit `e952fc1`; baseline local e riscos registados em `docs/05-estado-e-plano.md`. A Sprint 0 valida a fundação, não implementa domínio financeiro nem PWA.                                                                                              |
+| 1 — Identidade                 | Em andamento | 29/12/2026  | —          | Alteração de e-mail, perfil, palavra-passe, 2FA e infraestrutura de preferências concluídos e validados na `main`. Run 119 aprovado: 83 testes/345 assertions; jobs SQLite e MySQL 8.4 aprovados. Restam interfaces e persistência das preferências individuais: moeda, fuso horário, aparência, visualização inicial de Transações e visibilidade global dos valores. |
+| 2 — Contas/categorias          | Por iniciar  | Por definir | —          | —                                                                                                                                                                                                                                                                                                                                                                      |
+| 3 — Operações                  | Por iniciar  | Por definir | —          | —                                                                                                                                                                                                                                                                                                                                                                      |
+| 4 — Liquidações                | Por iniciar  | Por definir | —          | —                                                                                                                                                                                                                                                                                                                                                                      |
+| 5 — Parcelamentos/recorrências | Por iniciar  | Por definir | —          | —                                                                                                                                                                                                                                                                                                                                                                      |
+| 6 — Cartões/estrutura          | Por iniciar  | Por definir | —          | —                                                                                                                                                                                                                                                                                                                                                                      |
+| 7 — Cartões/operações          | Por iniciar  | Por definir | —          | —                                                                                                                                                                                                                                                                                                                                                                      |
+| 8 — Rota Financeira            | Por iniciar  | Por definir | —          | —                                                                                                                                                                                                                                                                                                                                                                      |
+| 9 — Dashboard/relatórios       | Por iniciar  | Por definir | —          | —                                                                                                                                                                                                                                                                                                                                                                      |
+| 10 — PWA/qualidade             | Por iniciar  | Por definir | —          | —                                                                                                                                                                                                                                                                                                                                                                      |
 
 ## 6. Bloqueios e decisões
 
 Registar apenas bloqueios que impeçam uma tarefa ou alterem o planeamento.
 
 | Data | Sprint/tarefa | Bloqueio ou decisão | Resolução | Estado |
-|---|---|---|---|---|
-| — | — | Nenhum registado | — | — |
+| ---- | ------------- | ------------------- | --------- | ------ |
+| —    | —             | Nenhum registado    | —         | —      |
 
 ## 7. Fora do âmbito da V1
 
@@ -334,7 +333,6 @@ No início de cada sessão de desenvolvimento:
 
 **Trabalho atual:** Sprint 1A.4 — Biblioteca e catálogo de componentes, em implementação na branch `docs/design-system-decisions-proposal`. A 1A.2 e a 1A.3 receberam aprovação visual/técnica conforme os registos, mas a integração na `main` permanece pendente. A 1A.5 e 1A.6 ainda não começaram. A página Mais está planeada para depois da estabilização da biblioteca/laboratório; não está concluída nem deve ser confundida com a revisão futura das páginas internas de Definições. A Sprint 1 funcional mantém-se independente e prossegue conforme as suas dependências.
 
-
 ### Registo de aprovação — Design System (29/12/2026)
 
 - [x] Consolidação documental das decisões do Design System aprovada formalmente pelo utilizador.
@@ -342,7 +340,6 @@ No início de cada sessão de desenvolvimento:
 - [~] Sprint 1A.2 — especificação e implementação do Design System (proposta, validação visual e checks técnicos aprovados; integração na `main` pendente).
 
 **Limite de autorização:** a aprovação da proposta autoriza a implementação dos tokens aprovados. Não autoriza alterações de migrations, componentes, layouts ou integração na `main`.
-
 
 ### Registo de aprovação — Sprint 1A.3 e 1A.4 (29/12/2026)
 
@@ -352,13 +349,11 @@ No início de cada sessão de desenvolvimento:
 
 Decisões aprovadas para 1A.4: Sheet/Drawer como padrão para formulários e ações contextuais mobile; Dialog para confirmações e diálogos compactos; Tabs incluído no catálogo base; FormField como composição comum de label, controlo, ajuda e erro.
 
-
 ### Registo de acompanhamento — experiência de Definições (30/12/2026)
 
 - [~] Página de Definições acessada por «Mais»: identificada necessidade de revisão responsiva, sobretudo entre 600 e 1023 px. A proposta provisória de navegação horizontal/por grelha foi aceite para continuidade, mas não representa aprovação final da página.
 - [ ] Rever navegação interna, hierarquia, formulários e adaptação mobile/tablet no laboratório visual da 1A.5 e validar na 1A.6.
 - [ ] Rever em conjunto com a Sprint 1 os fluxos funcionais de Perfil, Segurança, Preferências e Aparência, evitando duplicar trabalho entre a fundação visual e a implementação funcional.
-
 
 ### Registo de planeamento — página Mais (30/12/2026)
 
@@ -367,6 +362,5 @@ Decisões aprovadas para 1A.4: Sheet/Drawer como padrão para formulários e aç
 - [ ] Implementar a interface Mais após a estabilização da biblioteca e do laboratório visual.
 - [ ] Validar responsividade e navegação em mobile/tablet e adaptação desktop.
 - [ ] Ligar apenas destinos funcionais existentes; não simular funcionalidades não implementadas.
-
 
 - [~] Revisão responsiva inicial da biblioteca (30/12/2026): ajustes registados em SectionHeader, Select, DialogFooter, Checkbox, DropdownMenu e Sheet. A validação local e visual continua pendente; não marcar como concluída antes dos testes em 375, 430, 600, 640, 768, 900, 1023 e 1024 px.

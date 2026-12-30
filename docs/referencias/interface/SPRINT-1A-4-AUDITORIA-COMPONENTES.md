@@ -12,27 +12,27 @@ Identificar os componentes já existentes no projeto, separar primitivos de infr
 
 A inspeção dos ficheiros existentes confirmou os seguintes componentes em `resources/js/components/ui`:
 
-| Componente | Base | Estado observado | Decisão inicial |
-|---|---|---|---|
-| Button | Radix Slot + CVA | Variantes default, destructive, outline, secondary, ghost e link; tamanhos default, sm, lg e icon | Reutilizar; rever alturas e variantes face aos tokens Orbe |
-| Input | HTML input | Estilo base e foco/erro | Reutilizar como primitivo; rever altura para padrão mobile 44–48 px |
-| Label | Radix Label | Label acessível | Reutilizar |
-| Checkbox | Radix Checkbox | Estados checked/disabled e foco | Reutilizar; validar target de toque na composição |
-| Select | Radix Select | Trigger, content, item e estados | Reutilizar; rever largura, altura, colisão e experiência mobile |
-| Dialog | Radix Dialog | Portal, overlay, content, título, descrição, footer e close | Reutilizar como base; não assumir que substitui bottom sheet |
-| Dropdown Menu | Radix Dropdown Menu | Menu, item, checkbox e radio item | Reutilizar para menus de contexto |
-| Separator | Radix Separator | Horizontal/vertical | Reutilizar |
-| Alert | HTML + CVA | Variantes default/destructive, role alert | Reutilizar como base; completar semântica de estados conforme necessidade |
-| Badge | CVA + Radix Slot | Variantes default, secondary, destructive e outline | Reutilizar como primitivo; definir semântica visual Orbe |
-| Skeleton | HTML | Placeholder animado | Reutilizar; rever reduced motion |
-| Spinner | Lucide | Indicador com role=status e label em inglês | Reutilizar após internacionalizar texto acessível |
-| Tooltip | Radix Tooltip | Provider, trigger e content | Reutilizar como complemento; nunca como único acesso a informação essencial |
-| Avatar | Radix Avatar | Image e fallback | Reutilizar |
-| Toggle | Radix Toggle + CVA | Variantes default/outline e tamanhos | Reutilizar quando existir caso de uso |
-| Toggle Group | Radix Toggle Group | Grupo single/multiple herdando variantes | Reutilizar quando existir caso de uso |
-| Sidebar | Composição própria sobre Radix Slot e Sheet | Navegação desktop/mobile do starter kit | Manter como componente estrutural; não duplicar na biblioteca genérica |
-| Sonner Toaster | Sonner | Toaster global ligado a appearance e flash toast | Manter infraestrutura; rever posição/comportamento mobile e regras de feedback |
-| PlaceholderPattern | SVG próprio | Padrão usado em conteúdo placeholder | Não incluir no catálogo de produção; manter apenas enquanto a página de demonstração precisar |
+| Componente         | Base                                        | Estado observado                                                                                  | Decisão inicial                                                                               |
+| ------------------ | ------------------------------------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Button             | Radix Slot + CVA                            | Variantes default, destructive, outline, secondary, ghost e link; tamanhos default, sm, lg e icon | Reutilizar; rever alturas e variantes face aos tokens Orbe                                    |
+| Input              | HTML input                                  | Estilo base e foco/erro                                                                           | Reutilizar como primitivo; rever altura para padrão mobile 44–48 px                           |
+| Label              | Radix Label                                 | Label acessível                                                                                   | Reutilizar                                                                                    |
+| Checkbox           | Radix Checkbox                              | Estados checked/disabled e foco                                                                   | Reutilizar; validar target de toque na composição                                             |
+| Select             | Radix Select                                | Trigger, content, item e estados                                                                  | Reutilizar; rever largura, altura, colisão e experiência mobile                               |
+| Dialog             | Radix Dialog                                | Portal, overlay, content, título, descrição, footer e close                                       | Reutilizar como base; não assumir que substitui bottom sheet                                  |
+| Dropdown Menu      | Radix Dropdown Menu                         | Menu, item, checkbox e radio item                                                                 | Reutilizar para menus de contexto                                                             |
+| Separator          | Radix Separator                             | Horizontal/vertical                                                                               | Reutilizar                                                                                    |
+| Alert              | HTML + CVA                                  | Variantes default/destructive, role alert                                                         | Reutilizar como base; completar semântica de estados conforme necessidade                     |
+| Badge              | CVA + Radix Slot                            | Variantes default, secondary, destructive e outline                                               | Reutilizar como primitivo; definir semântica visual Orbe                                      |
+| Skeleton           | HTML                                        | Placeholder animado                                                                               | Reutilizar; rever reduced motion                                                              |
+| Spinner            | Lucide                                      | Indicador com role=status e label em inglês                                                       | Reutilizar após internacionalizar texto acessível                                             |
+| Tooltip            | Radix Tooltip                               | Provider, trigger e content                                                                       | Reutilizar como complemento; nunca como único acesso a informação essencial                   |
+| Avatar             | Radix Avatar                                | Image e fallback                                                                                  | Reutilizar                                                                                    |
+| Toggle             | Radix Toggle + CVA                          | Variantes default/outline e tamanhos                                                              | Reutilizar quando existir caso de uso                                                         |
+| Toggle Group       | Radix Toggle Group                          | Grupo single/multiple herdando variantes                                                          | Reutilizar quando existir caso de uso                                                         |
+| Sidebar            | Composição própria sobre Radix Slot e Sheet | Navegação desktop/mobile do starter kit                                                           | Manter como componente estrutural; não duplicar na biblioteca genérica                        |
+| Sonner Toaster     | Sonner                                      | Toaster global ligado a appearance e flash toast                                                  | Manter infraestrutura; rever posição/comportamento mobile e regras de feedback                |
+| PlaceholderPattern | SVG próprio                                 | Padrão usado em conteúdo placeholder                                                              | Não incluir no catálogo de produção; manter apenas enquanto a página de demonstração precisar |
 
 Componentes adicionais fora de `ui` confirmados:
 

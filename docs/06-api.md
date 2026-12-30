@@ -5,12 +5,14 @@
 Este documento especifica os contratos externos da aplicação: comandos, consultas, payloads, erros e idempotência. A organização dos módulos está em `04 — Arquitetura`; o modelo relacional, efeitos e read models estão em `07 — Dados e efeitos financeiros`. Evitar repetir aqui regras internas de domínio ou detalhes físicos de persistência.
 
 ## Princípio
+
 Os registos explicitamente introduzidos pelo utilizador são a fonte de verdade operacional. Os contratos da API recebem esses dados, validam a sua consistência e aplicam os efeitos financeiros. A API não depende de consulta automática a bancos, comerciantes ou emissores para confirmar pagamentos, devoluções, créditos ou cancelamentos. Integrações externas futuras exigem decisão explícita.
 Usar os contratos do Orbe anterior como inventário e evidência histórica para comparação, não como contratos-padrão a copiar. Reutilizar apenas os conceitos e padrões cuja compatibilidade com as regras V2 esteja demonstrada; adaptar ou substituir os restantes conforme a matriz de compatibilidade deste documento. Não redesenhar contratos por preferência ou antecipação: qualquer mudança deve responder a uma incompatibilidade concreta com um requisito aprovado da V2.
 
 A semântica dos comandos, os formatos dos payloads e os read models V1 estão definidos neste documento. Os paths/nomes das rotas Laravel serão confirmados na auditoria pós-scaffold; a API REST mobile futura só será especificada quando esse cliente entrar no âmbito. A Web V1 usa Inertia e não terá uma API REST paralela.
 
 ## Responsabilidades
+
 - Laravel valida e aplica regras financeiras.
 - React/Inertia consome dados e apresenta a interface.
 - Read models fornecem saldos, agregações, estado de faturas e Rota Financeira.
@@ -18,6 +20,7 @@ A semântica dos comandos, os formatos dos payloads e os read models V1 estão d
 - A API não trata dados externos não confirmados como fonte de verdade; os factos financeiros considerados pelo sistema são os que o utilizador registou.
 
 ## Requisitos para contratos
+
 - Receber e devolver montantes financeiros como strings decimais com exatamente duas casas. Rejeitar montantes externos com escala superior a duas casas; a precisão intermediária de até quatro casas é exclusiva do backend e nunca é exposta na API.
 - Distinguir data prevista/vencimento original de cada data efetiva de pagamento ou recebimento.
 - Suportar liquidações parciais, múltiplas e antecipadas, mantendo a associação de cada liquidação à operação/obrigação correspondente, com valor, conta e data efetiva individual.
@@ -55,6 +58,7 @@ A semântica dos comandos, os formatos dos payloads e os read models V1 estão d
 Esta secção define regras transversais para futuros contratos. Não fixa ainda caminhos HTTP, nomes finais de rotas nem payloads completos; esses elementos dependem da inspeção final das rotas/controllers Fortify e da matriz de compatibilidade.
 
 ### Representação e validação
+
 - Montantes entram e saem como strings decimais com exatamente duas casas (por exemplo, "1234.56"). Não aceitar números JSON para dinheiro, separadores localizados, notação científica ou escala superior a duas casas.
 - IDs são serializados como strings, mesmo quando a chave interna é numérica.
 - Datas civis financeiras usam YYYY-MM-DD; timestamps de acontecimentos que exigem instante usam ISO 8601 com offset na entrada e UTC na persistência. A resposta deve indicar claramente se um campo é data civil ou instante.
@@ -63,6 +67,7 @@ Esta secção define regras transversais para futuros contratos. Não fixa ainda
 - O backend valida proprietário, estado elegível, compatibilidade entre entidades e invariantes financeiros em cada comando. IDs recebidos não provam autorização.
 
 ### Comandos e idempotência
+
 - Cada mutação representa uma intenção de domínio explícita (criar/editar operação, registar/editar/remover liquidação, criar transferência, corrigir saldo de abertura, pagar fatura, corrigir pagamento, registar estorno, antecipar prestações, etc.); evitar endpoints genéricos que aceitem qualquer alteração de saldo.
 - Comandos financeiros suscetíveis de repetição recebem uma chave de idempotência. A chave é única no âmbito do utilizador e do tipo de comando. Repetir a mesma chave e o mesmo conteúdo não duplica efeitos; repetir a chave com conteúdo diferente devolve conflito.
 - A resposta de sucesso devolve o recurso atualizado e os read models diretamente afetados ou uma indicação consistente para os consultar novamente. Não devolver sucesso antes do commit.
@@ -72,6 +77,7 @@ Esta secção define regras transversais para futuros contratos. Não fixa ainda
 ### Contratos de leitura e read models
 
 A semântica e a propriedade arquitetural de cada read model estão em `07 — Dados e efeitos financeiros`. Este documento define a forma do contrato externo: campos, filtros aprovados, paginação, ordenação, contexto temporal, drill-down e erros.
+
 - Dashboard, Transações, Cartões/Faturas, Rota e Relatórios são contratos de leitura orientados às páginas, não espelhos das tabelas.
 - O read model da listagem geral de Transações inclui operações de despesa/receita e faturas de cartão apenas depois do fechamento, incluindo estados FECHADA, EM ATRASO e PAGA. Faturas PAGA permanecem consultáveis como histórico. Não inclui compras individuais de cartão nem faturas no estado ABERTA.
 - No filtro `status` do read model de Transações, faturas FECHADA e EM ATRASO são classificadas como `PENDING`; faturas PAGA são classificadas como `REALIZED`. `ALL` inclui os três estados. Esta classificação é uma projeção para o filtro da listagem e não substitui nem altera o estado de domínio da fatura.
@@ -85,6 +91,7 @@ A semântica e a propriedade arquitetural de cada read model estão em `07 — D
 - A API futura da aplicação nativa consumirá os mesmos contratos de domínio e read models; a Web V1 usa Inertia e não deve criar uma API REST paralela apenas para uso interno.
 
 ### Separação de escrita e leitura
+
 - Mutação e cálculo financeiro pertencem ao backend. React/Inertia apenas envia comandos e apresenta a resposta.
 - Read models podem ser calculados por consulta ou materializados, mas devem ser reconstruíveis a partir das tabelas de origem e reconciliáveis por processo técnico.
 - Se houver materialização assíncrona no futuro, a interface não pode apresentar um estado antigo como confirmado. A V1 deve manter consistência imediata para as operações financeiras confirmadas; a estratégia concreta de invalidação/reconstrução será fechada na arquitetura.
@@ -103,7 +110,6 @@ O utilizador aprovou o reaproveitamento dos padrões técnicos identificados na 
 - Saldos e projeções derivados dos registos; read models reconstruíveis e reconciliáveis.
 
 A aplicação Web V2 usa sessão Laravel/Inertia. A futura aplicação React Native deverá consumir a API REST com autenticação API apropriada, na direção atual Sanctum. Não manter uma API REST paralela apenas para comunicação interna da Web.
-
 
 ## Investigação histórica de compatibilidade
 
@@ -145,11 +151,11 @@ Para a API REST futura, a resposta de sucesso usa:
 
 ```json
 {
-  "data": {},
-  "meta": {
-    "request_id": "opaque-request-id",
-    "generated_at": "2026-12-20T16:00:00Z"
-  }
+    "data": {},
+    "meta": {
+        "request_id": "opaque-request-id",
+        "generated_at": "2026-12-20T16:00:00Z"
+    }
 }
 ```
 
@@ -164,16 +170,16 @@ Requests JSON usam **Problem Details** do RFC 9457 (`Content-Type: application/p
 
 ```json
 {
-  "type": "urn:orbe:problem:validation-error",
-  "title": "Request validation failed",
-  "status": 422,
-  "detail": "One or more fields failed validation.",
-  "instance": "/api/resource",
-  "code": "VALIDATION_ERROR",
-  "request_id": "opaque-request-id",
-  "errors": {
-    "amount": ["The amount must have exactly two decimal places."]
-  }
+    "type": "urn:orbe:problem:validation-error",
+    "title": "Request validation failed",
+    "status": 422,
+    "detail": "One or more fields failed validation.",
+    "instance": "/api/resource",
+    "code": "VALIDATION_ERROR",
+    "request_id": "opaque-request-id",
+    "errors": {
+        "amount": ["The amount must have exactly two decimal places."]
+    }
 }
 ```
 
@@ -184,17 +190,17 @@ Requests JSON usam **Problem Details** do RFC 9457 (`Content-Type: application/p
 
 #### Mapeamento HTTP e códigos de domínio estáveis
 
-| HTTP | Código(s) | Utilização |
-|---|---|---|
-| 400 | `BAD_REQUEST`, `IDEMPOTENCY_KEY_REQUIRED` | Corpo malformado, formato de transporte impossível ou chave obrigatória ausente. |
-| 401 | `AUTHENTICATION_REQUIRED` | Sessão/token ausente ou inválido na API negociada como JSON. |
-| 403 | `ACTION_FORBIDDEN` | Utilizador autenticado sem permissão para a ação; sem revelar recursos de terceiros. |
-| 404 | `RESOURCE_NOT_FOUND` | Recurso inexistente ou não pertencente ao utilizador. |
-| 409 | `RESOURCE_STATE_CONFLICT`, `IDEMPOTENCY_KEY_REUSED`, `CONCURRENT_MODIFICATION` | Estado incompatível, reutilização da chave com conteúdo diferente ou conflito concorrente não resolvido após retry limitado. |
-| 422 | `VALIDATION_ERROR`, `FINANCIAL_RULE_VIOLATION` | Campo inválido ou regra de domínio que rejeita comando sem conflito de versão/estado. |
-| 429 | `RATE_LIMITED` | Limite de pedidos excedido, com cabeçalho `Retry-After` quando aplicável. |
-| 500 | `INTERNAL_ERROR` | Falha inesperada; detalhe genérico e `request_id`. |
-| 503 | `FINANCIAL_READ_UNAVAILABLE`, `SERVICE_UNAVAILABLE` | Não foi possível produzir leitura financeira consistente ou o serviço está temporariamente indisponível. Nunca substituir saldo/projeção indisponível por zero. |
+| HTTP | Código(s)                                                                      | Utilização                                                                                                                                                      |
+| ---- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 400  | `BAD_REQUEST`, `IDEMPOTENCY_KEY_REQUIRED`                                      | Corpo malformado, formato de transporte impossível ou chave obrigatória ausente.                                                                                |
+| 401  | `AUTHENTICATION_REQUIRED`                                                      | Sessão/token ausente ou inválido na API negociada como JSON.                                                                                                    |
+| 403  | `ACTION_FORBIDDEN`                                                             | Utilizador autenticado sem permissão para a ação; sem revelar recursos de terceiros.                                                                            |
+| 404  | `RESOURCE_NOT_FOUND`                                                           | Recurso inexistente ou não pertencente ao utilizador.                                                                                                           |
+| 409  | `RESOURCE_STATE_CONFLICT`, `IDEMPOTENCY_KEY_REUSED`, `CONCURRENT_MODIFICATION` | Estado incompatível, reutilização da chave com conteúdo diferente ou conflito concorrente não resolvido após retry limitado.                                    |
+| 422  | `VALIDATION_ERROR`, `FINANCIAL_RULE_VIOLATION`                                 | Campo inválido ou regra de domínio que rejeita comando sem conflito de versão/estado.                                                                           |
+| 429  | `RATE_LIMITED`                                                                 | Limite de pedidos excedido, com cabeçalho `Retry-After` quando aplicável.                                                                                       |
+| 500  | `INTERNAL_ERROR`                                                               | Falha inesperada; detalhe genérico e `request_id`.                                                                                                              |
+| 503  | `FINANCIAL_READ_UNAVAILABLE`, `SERVICE_UNAVAILABLE`                            | Não foi possível produzir leitura financeira consistente ou o serviço está temporariamente indisponível. Nunca substituir saldo/projeção indisponível por zero. |
 
 Os códigos específicos de regra (conta inativa, categoria incompatível, montante acima do saldo em aberto ou ciclo de fatura inelegível) pertencem a `VALIDATION_ERROR` ou `FINANCIAL_RULE_VIOLATION` e são identificados por `code`/erro de campo estável, sem proliferar status HTTP.
 
@@ -205,6 +211,7 @@ Os códigos específicos de regra (conta inativa, categoria incompatível, monta
 Intenção: criar um compromisso de despesa ou receita.
 
 Dados:
+
 - tipo: DESPESA ou RECEITA;
 - valor total;
 - data prevista/vencimento;
@@ -222,6 +229,7 @@ Intenção: alterar o compromisso sem reescrever liquidações existentes.
 Dados alteráveis conforme regras aprovadas: descrição, valor total, vencimento e classificação compatível.
 
 Pré-condições:
+
 - novo valor total não pode ser inferior à soma já liquidada;
 - vencimento alterado aplica-se apenas ao saldo em aberto;
 - liquidações existentes permanecem intactas.
@@ -241,12 +249,14 @@ Não criar estado CANCELADA na listagem normal.
 Intenção: registar pagamento/recebimento total ou parcial de uma operação.
 
 Dados:
+
 - operação;
 - montante;
 - conta ativa;
 - data efetiva.
 
 Validações:
+
 - conta pertence ao utilizador e está ativa;
 - montante positivo;
 - montante não excede o saldo em aberto;
@@ -267,12 +277,14 @@ O comando deve bloquear a operação e as contas afetadas, recalcular limites e 
 #### Criar transferência efetiva
 
 Dados:
+
 - conta de origem;
 - conta de destino;
 - montante;
 - data efetiva.
 
 Validações:
+
 - contas distintas, ativas e pertencentes ao utilizador;
 - montante positivo;
 - ambas as contas elegíveis;
@@ -293,6 +305,7 @@ Uma transferência inversa posterior é uma nova transferência efetiva, não co
 O saldo de abertura é um facto de abertura da conta, não uma receita, despesa ou transferência.
 
 Dados:
+
 - conta;
 - valor;
 - data efetiva.
@@ -304,6 +317,7 @@ A correção altera o registo original. A remoção elimina o registo de abertur
 #### Criar série
 
 Dados:
+
 - tipo DESPESA/RECEITA;
 - atributos da ocorrência-base: valor, descrição opcional, categoria ativa compatível e data prevista inicial;
 - frequência: semanal, mensal ou anual;
@@ -327,6 +341,7 @@ A estratégia técnica de geração idempotente e concorrência permanece detalh
 #### Criar plano
 
 Dados:
+
 - tipo DESPESA/RECEITA;
 - descrição opcional;
 - valor total a parcelar;
@@ -341,12 +356,14 @@ Cada prestação é uma linha de obrigação autónoma. O valor total é dividid
 #### Reconfigurar plano
 
 Dados:
+
 - plano;
 - saldo ainda por liquidar;
 - quantidade de prestações restantes;
 - próxima data e periodicidade/datas futuras.
 
 Pré-condições e invariantes:
+
 - prestações totalmente pagas e respetivos pagamentos permanecem intactos;
 - numa prestação parcialmente paga, a parte liquidada permanece; apenas o saldo em aberto pode ser reprogramado;
 - o novo saldo é distribuído pelas prestações restantes;
@@ -366,6 +383,7 @@ Os comandos deste módulo pertencem a Cards & Invoices. Não os implementar como
 Intenção: registar uma compra efetivamente realizada num cartão, através da ação de criação **Despesa cartão** aprovada em `03 — Interface`.
 
 Dados obrigatórios:
+
 - `card_id`;
 - `description`;
 - `purchase_date`;
@@ -377,6 +395,7 @@ Dados obrigatórios:
 O cartão padrão, quando definido, é apenas o valor inicial do seletor. O Orbe pré-seleciona a fatura elegível segundo a data da compra e o ciclo/fechamento; o formulário permite escolher outra fatura elegível do mesmo cartão e atualiza as opções quando a data muda. O servidor valida que a fatura pertence ao cartão e ainda aceita novas compras. O valor total é dividido em prestações mensais consecutivas, com residual na última.
 
 Resultado:
+
 - criar uma `CardPurchase` e as prestações correspondentes;
 - associar cada prestação à fatura/ciclo validado;
 - não criar saída nem efeito numa conta BANK/CASH/WALLET;
@@ -390,6 +409,7 @@ Não há campos Tags, anexos, observações livres, transação ignorada ou desp
 Intenção: registar a dívida já existente nas faturas emitidas, sem reconstruir compras nem pagamentos históricos.
 
 O comando recebe o cartão, o total de dívida faturada declarado e a distribuição desse total pelos ciclos elegíveis. O servidor valida que:
+
 - cada fatura pertence ao cartão e é fechada com saldo por liquidar ou corresponde ao ciclo atual ainda aberto;
 - faturas totalmente liquidadas e ciclos sem obrigação não são aceites;
 - a soma dos valores distribuídos coincide exatamente com o total declarado;
@@ -402,6 +422,7 @@ Resultado: obrigações iniciais pendentes associadas às faturas indicadas, pre
 A reconstrução inicial é preparada num rascunho persistente, separado dos factos financeiros efetivos. O contrato deve permitir guardar/atualizar o progresso não confirmado, consultar e retomar o rascunho e confirmar a reconstrução completa numa única operação atómica. Os nomes finais de rotas, payloads e campos serão formalizados na especificação técnica da implementação; esta decisão não os fixa antecipadamente.
 
 Regras do contrato:
+
 - Dados de rascunho não são lidos pelos read models financeiros como obrigações, compras, prestações, créditos ou compromissos efetivos.
 - Guardar/atualizar o rascunho não altera saldos, limite utilizado/disponível, faturas nem `account_effects`.
 - A leitura do contexto de gestão do cartão deve permitir identificar se existe rascunho retomável e recuperar os dados necessários para continuar.
@@ -416,6 +437,7 @@ Regras do contrato:
 Intenção: identificar opcionalmente a origem de parte da obrigação agregada de uma fatura, sem aumentar o seu total.
 
 O comando atua sobre uma fatura de cada vez e pode ser repetido independentemente para outras faturas. Permite identificar exclusivamente compras passadas anteriores à data de registo do cartão, à vista ou parceladas, com os dados conhecidos. Não permite registar compras novas nem alterar diretamente o saldo anterior não identificado. O servidor valida que:
+
 - a soma das compras identificadas não excede a obrigação faturada atribuída;
 - cada compra identificada substitui igual montante do saldo agregado não identificado, em vez de criar dívida adicional;
 - a compra identificada tem de ser anterior à data de registo do cartão e já estar representada na dívida inicial distribuída; não pode aumentar o total comprometido reconstruído;
@@ -430,6 +452,7 @@ O remanescente permanece como saldo anterior não identificado na fatura. Todos 
 Intenção: declarar, ao nível do cartão, o montante agregado de prestações futuras que já comprometem o limite, mas cuja origem detalhada não é conhecida.
 
 O montante:
+
 - não é associado a uma fatura/ciclo futuro;
 - não cria compra fictícia, despesa categorizada, pagamento ou efeito bancário;
 - é apresentado separadamente da dívida faturada;
@@ -439,11 +462,10 @@ Quando a origem de parte do montante for identificada, o comando de reconciliaç
 
 A alteração livre do valor declarado que permaneça não identificado (sem identificação de origem) não tem comando nem comportamento funcional aprovado nesta versão; não deve ser confundida com a reconciliação por identificação.
 
-
-
 #### Registar pagamento de fatura
 
 Dados:
+
 - fatura;
 - montante;
 - conta ativa de origem;
@@ -463,6 +485,7 @@ Reversões acumuladas não podem exceder o montante ainda não revertido do paga
 #### Estornar compra
 
 Dados:
+
 - compra;
 - valor;
 - data efetiva;
@@ -489,6 +512,7 @@ Editar apenas o valor da prestação selecionada, mesmo em fatura fechada/paga. 
 #### Antecipar prestações
 
 Dados:
+
 - compra/plano;
 - prestação inicial ainda não faturada;
 - quantidade de prestações consecutivas;
@@ -516,6 +540,7 @@ Não expor exclusão física onde exista histórico financeiro protegido. Não c
 ### 9. Transação e efeitos derivados
 
 Todo comando que afeta factos financeiros e `account_effects` deve:
+
 1. validar utilizador, propriedade, estado e relações;
 2. bloquear os agregados afetados em ordem consistente;
 3. validar limites/somas sob lock;
@@ -530,6 +555,7 @@ Uma falha em qualquer etapa faz rollback integral. Não permitir escrita direta 
 ### 10. Erros de domínio mínimos
 
 Os contratos devem distinguir pelo menos:
+
 - recurso inexistente ou não pertencente ao utilizador;
 - estado atual incompatível;
 - montante inválido ou acima do saldo/limite permitido;
@@ -542,7 +568,6 @@ Os contratos devem distinguir pelo menos:
 
 A resposta não deve revelar existência de recursos pertencentes a outro utilizador.
 
-
 ## Contratos de leitura V1
 
 Os payloads definem a estrutura externa V1 por página, alinhada às regras aprovadas em 02 e às páginas de 03. Os nomes de campos aqui especificados são a base normativa para a implementação; não implicam criação de endpoints REST paralelos para a Web V1.
@@ -550,6 +575,7 @@ Os payloads definem a estrutura externa V1 por página, alinhada às regras apro
 ### 1. Regras transversais
 
 Todas as respostas de leitura são colocadas em `data` e `meta` na API REST futura; nas páginas Web são props Inertia equivalentes.
+
 - serializam IDs como strings;
 - serializam montantes como strings decimais com duas casas;
 - usam datas civis `YYYY-MM-DD` e timestamps ISO 8601 quando necessário;
@@ -569,6 +595,7 @@ Não enviar números JavaScript para montantes financeiros. A interface formata 
 Responsabilidade: saldo atual por conta e saldo consolidado das contas ativas BANK/CASH/WALLET.
 
 Campos da resposta:
+
 - `data.as_of`: data de referência;
 - `data.currency`: moeda global;
 - `data.consolidated_balance`: saldo das contas ativas elegíveis;
@@ -577,6 +604,7 @@ Campos da resposta:
 Contas arquivadas podem aparecer na gestão/histórico com saldo próprio, mas não entram no consolidado nem na Rota. Cartões de crédito não aparecem como contas elegíveis. `show_on_dashboard` controla exclusivamente a apresentação no bloco Contas da Principal; não altera `included_in_consolidated`, o saldo, a Rota ou a disponibilidade para operações. O valor inicial é `true` para novas contas; contas arquivadas são sempre omitidas do bloco, mesmo que o atributo esteja ativo.
 
 Detalhe de conta (`data.account`):
+
 - `id`, `name`, `type`, `status`, `balance`, `included_in_consolidated` e `show_on_dashboard`;
 - `data.account.opening_balance`, quando existir: `amount` e `effective_date`, referentes ao lançamento original ACCOUNT_OPENING_BALANCE; não representa uma coluna de saldo editável na conta;
 - `data.account.activity_counts`: contagens de receitas, despesas e transferências efetivamente realizadas e associadas à conta. ACCOUNT_OPENING_BALANCE não conta como receita. Cada transferência conta uma vez para cada conta participante;
@@ -585,6 +613,7 @@ Detalhe de conta (`data.account`):
 - atualizar `show_on_dashboard` é uma preferência de apresentação da conta, sem qualquer efeito financeiro.
 
 A consulta da página Contas combina:
+
 - saldo atual consolidado e saldos atuais individuais provenientes de Account Balance;
 - saldo previsto consolidado proveniente da Rota Financeira, calculado até ao final do mês selecionado;
 - lista de contas ativas ordenada alfabeticamente por nome, sem ordenação manual na V1;
@@ -597,11 +626,13 @@ O mês selecionado altera apenas o horizonte da projeção consolidada. Não alt
 Responsabilidade: listar operações/obrigações e transferências como movimentos lógicos, sem duplicar liquidações ou efeitos.
 
 Campos da resposta da listagem:
+
 - `data.items[]`: `id`, `kind`, `description`, `amount`, `settled_amount`, `outstanding_amount`, `planned_date`, `group_date`, `status`, `category`, `nature`, `recurrence` e `installment_plan` quando aplicáveis;
 - para transferências, `transfer`: `source_account`, `destination_account`, `amount` e `effective_date`; não inclui categoria;
 - `meta.pagination`: cursor, limite efetivo e indicador de mais resultados; `meta.applied_filters` e `meta.sort` identificam filtros e ordenação aplicados.
 
 Regras:
+
 - uma despesa/receita comum é uma linha lógica; prestações fora do cartão são linhas individuais e herdam a categoria/natureza do plano, sem duplicar o plano como outro movimento;
 - liquidações individuais são apresentadas no detalhe, não como novas despesas/receitas na lista principal;
 - transferência é uma única linha lógica;
@@ -611,6 +642,7 @@ Regras:
 - filtros: `status` com valor único `ALL`, `REALIZED` ou `PENDING`; para faturas, FECHADA/EM ATRASO mapeiam para `PENDING` e PAGA para `REALIZED`; `category_ids[]` e `account_ids[]` como coleções opcionais de IDs, cada uma com seleção múltipla; ausência/vazio significa sem restrição e não se combina com uma opção especial «Todas» no payload; `date_from` e `date_to` são opcionais e devem ser enviados em conjunto quando o filtro de período estiver ativo, como datas civis `YYYY-MM-DD`, com `date_from <= date_to`. O backend valida propriedade, compatibilidade e elegibilidade dos IDs, aplica todos os critérios em conjunto (AND entre dimensões e OR dentro de cada coleção) e devolve os filtros efetivamente aplicados em `meta.applied_filters`.
 
 Detalhe de operação (`data.operation`):
+
 - `id`, `kind`, `description`, `amount`, `planned_date`, `status`, `category` e `nature`;
 - `settled_amount` e `outstanding_amount` calculados pelo servidor;
 - `settlement_progress_percentage`, percentagem inteira entre 0 e 100 calculada pelo servidor a partir do montante total e do montante liquidado; serve exclusivamente para apresentação da barra informativa;
@@ -621,11 +653,13 @@ Detalhe de operação (`data.operation`):
 - `data.available_actions[]`: apenas ações permitidas para o tipo e estado atuais.
 
 Detalhe de plano parcelado (`data.plan` e `data.installments[]`):
+
 - plano: `id`, `kind`, `description`, `total_amount`, `category`, `frequency`, `installment_count` e `status`;
 - prestação: `id`, `sequence_number`, `amount`, `due_date`, `settled_amount`, `outstanding_amount` e `status`;
 - cada prestação inclui as respetivas liquidações individuais e as ações contextuais disponíveis.
 
 Detalhe de transferência:
+
 - origem, destino, valor e data efetiva;
 - operação indivisível e ações contextuais aplicáveis.
 
@@ -634,6 +668,7 @@ Detalhe de transferência:
 Responsabilidade: resumo do cartão, não saldo bancário.
 
 Campos da resposta (`data.cards[]`):
+
 - `id`, `name`, `brand` (opcional), `status`, `credit_limit`, `closing_day`, `due_day`, `is_default` e `preferred_payment_account` (nullable; null quando não existe conta preferencial ou quando não há conta preferencial ativa para pré-seleção);
 - `billed_outstanding_debt`: dívida faturada ainda em aberto;
 - `future_identified_commitments`: capital de prestações futuras identificadas ainda em dívida;
@@ -650,6 +685,7 @@ Dívida, crédito e disponível são valores distintos. Saldo credor nunca é ap
 Responsabilidade: composição da obrigação de um ciclo e respetiva regularização.
 
 Campos da resposta (`data.invoice`):
+
 - `id`, `card`, `cycle`, `closing_date`, `due_date`, `status`, `gross_amount`, `credits_applied`, `paid_amount` e `outstanding_amount`;
 - `data.items[]`: compras, prestações e saldos anteriores que compõem a fatura; o detalhe deve distinguir compras identificadas e `unidentified_opening_balance` remanescente, permitindo reconciliar o total da obrigação sem dupla contagem;
 - `data.payments[]`: `id`, `amount`, `source_account`, `effective_date` e `reversed_amount`;
@@ -684,52 +720,52 @@ Responsabilidade: fornecer à área Transações, no modo Rota Financeira, a seq
 
 A resposta disponível contém os seguintes campos:
 
-| Campo | Tipo | Semântica |
-|---|---|---|
-| `status` | `AVAILABLE` | Indica que a sequência foi calculada com segurança. |
-| `currency` | string | Código da moeda global do utilizador. |
-| `as_of` | data civil `YYYY-MM-DD` | Data de referência da situação financeira conhecida no cálculo. |
-| `horizon_start` | data civil `YYYY-MM-DD` | Primeiro dia incluído na sequência devolvida. |
-| `horizon_end` | data civil `YYYY-MM-DD` | Último dia incluído na sequência devolvida. |
-| `opening_balance` | string decimal | Saldo consolidado efetivamente disponível na referência que inicia a projeção. |
-| `months[]` | array | Meses abrangidos pelo horizonte, por ordem cronológica. |
+| Campo             | Tipo                    | Semântica                                                                      |
+| ----------------- | ----------------------- | ------------------------------------------------------------------------------ |
+| `status`          | `AVAILABLE`             | Indica que a sequência foi calculada com segurança.                            |
+| `currency`        | string                  | Código da moeda global do utilizador.                                          |
+| `as_of`           | data civil `YYYY-MM-DD` | Data de referência da situação financeira conhecida no cálculo.                |
+| `horizon_start`   | data civil `YYYY-MM-DD` | Primeiro dia incluído na sequência devolvida.                                  |
+| `horizon_end`     | data civil `YYYY-MM-DD` | Último dia incluído na sequência devolvida.                                    |
+| `opening_balance` | string decimal          | Saldo consolidado efetivamente disponível na referência que inicia a projeção. |
+| `months[]`        | array                   | Meses abrangidos pelo horizonte, por ordem cronológica.                        |
 
 Cada elemento de `months[]` contém:
 
-| Campo | Tipo | Semântica |
-|---|---|---|
-| `year` | integer | Ano civil do mês. |
-| `month` | integer | Mês civil, de 1 a 12. |
-| `opening_balance` | string decimal | Saldo consolidado no início do segmento mensal devolvido. |
-| `closing_balance` | string decimal | Saldo consolidado no final do segmento mensal devolvido. |
-| `days[]` | array | Todos os dias civis incluídos nesse mês e dentro do horizonte solicitado, por ordem cronológica. |
+| Campo             | Tipo           | Semântica                                                                                        |
+| ----------------- | -------------- | ------------------------------------------------------------------------------------------------ |
+| `year`            | integer        | Ano civil do mês.                                                                                |
+| `month`           | integer        | Mês civil, de 1 a 12.                                                                            |
+| `opening_balance` | string decimal | Saldo consolidado no início do segmento mensal devolvido.                                        |
+| `closing_balance` | string decimal | Saldo consolidado no final do segmento mensal devolvido.                                         |
+| `days[]`          | array          | Todos os dias civis incluídos nesse mês e dentro do horizonte solicitado, por ordem cronológica. |
 
 Cada elemento de `days[]` contém:
 
-| Campo | Tipo | Semântica |
-|---|---|---|
-| `date` | data civil `YYYY-MM-DD` | Dia a que os efeitos e o saldo final pertencem. |
-| `opening_balance` | string decimal | Saldo consolidado transportado do dia anterior ou saldo de referência no primeiro dia. |
-| `increases` | string decimal | Soma dos efeitos que aumentam o consolidado nesse dia. |
-| `decreases` | string decimal | Soma dos efeitos que reduzem o consolidado nesse dia, apresentada como valor positivo. |
-| `closing_balance` | string decimal | Saldo consolidado acumulado no final do dia. |
-| `effects[]` | array | Efeitos financeiros atribuídos ao dia e necessários ao detalhe dos movimentos. |
+| Campo             | Tipo                    | Semântica                                                                              |
+| ----------------- | ----------------------- | -------------------------------------------------------------------------------------- |
+| `date`            | data civil `YYYY-MM-DD` | Dia a que os efeitos e o saldo final pertencem.                                        |
+| `opening_balance` | string decimal          | Saldo consolidado transportado do dia anterior ou saldo de referência no primeiro dia. |
+| `increases`       | string decimal          | Soma dos efeitos que aumentam o consolidado nesse dia.                                 |
+| `decreases`       | string decimal          | Soma dos efeitos que reduzem o consolidado nesse dia, apresentada como valor positivo. |
+| `closing_balance` | string decimal          | Saldo consolidado acumulado no final do dia.                                           |
+| `effects[]`       | array                   | Efeitos financeiros atribuídos ao dia e necessários ao detalhe dos movimentos.         |
 
 Cada elemento de `effects[]` contém:
 
-| Campo | Tipo | Semântica |
-|---|---|---|
-| `source_type` | string | Tipo da origem financeira, por exemplo operação, prestação, ocorrência de recorrência, fatura ou saldo de abertura. |
-| `source_id` | string | Identificador da origem, autorizado no servidor para o utilizador autenticado. |
-| `effect_type` | string | Tipo do efeito de origem, incluindo `ACCOUNT_OPENING_BALANCE` quando aplicável. |
-| `description` | string | Descrição apresentada na linha do movimento. |
-| `amount` | string decimal | Valor do efeito atribuído exclusivamente a este dia. |
-| `direction` | `INCREASE` ou `DECREASE` | Direção do efeito no saldo consolidado. |
-| `recognition` | `REALIZED` ou `PROJECTED` | Distingue efeito efetivo de efeito ainda projetado. |
-| `settlement_status` | `SETTLED`, `PENDING` ou `PARTIAL` | Estado de liquidação da unidade operacional representada. |
-| `planned_date` | data civil ou null | Data original prevista/vencimento, quando aplicável. |
-| `effective_date` | data civil ou null | Data efetiva do efeito, quando realizado. |
-| `overdue_days` | integer ou null | Dias de atraso quando a obrigação mantém saldo em aberto e está vencida; caso contrário null. |
+| Campo               | Tipo                              | Semântica                                                                                                           |
+| ------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `source_type`       | string                            | Tipo da origem financeira, por exemplo operação, prestação, ocorrência de recorrência, fatura ou saldo de abertura. |
+| `source_id`         | string                            | Identificador da origem, autorizado no servidor para o utilizador autenticado.                                      |
+| `effect_type`       | string                            | Tipo do efeito de origem, incluindo `ACCOUNT_OPENING_BALANCE` quando aplicável.                                     |
+| `description`       | string                            | Descrição apresentada na linha do movimento.                                                                        |
+| `amount`            | string decimal                    | Valor do efeito atribuído exclusivamente a este dia.                                                                |
+| `direction`         | `INCREASE` ou `DECREASE`          | Direção do efeito no saldo consolidado.                                                                             |
+| `recognition`       | `REALIZED` ou `PROJECTED`         | Distingue efeito efetivo de efeito ainda projetado.                                                                 |
+| `settlement_status` | `SETTLED`, `PENDING` ou `PARTIAL` | Estado de liquidação da unidade operacional representada.                                                           |
+| `planned_date`      | data civil ou null                | Data original prevista/vencimento, quando aplicável.                                                                |
+| `effective_date`    | data civil ou null                | Data efetiva do efeito, quando realizado.                                                                           |
+| `overdue_days`      | integer ou null                   | Dias de atraso quando a obrigação mantém saldo em aberto e está vencida; caso contrário null.                       |
 
 Os campos financeiros são sempre strings decimais com duas casas. IDs são strings. Datas financeiras são datas civis, não timestamps UTC. Campos não aplicáveis são devolvidos como `null`, não como datas ou valores fictícios.
 
@@ -761,6 +797,7 @@ Este contrato formaliza a resposta de leitura sem criar estados financeiros, efe
 Responsabilidade: compor os indicadores aprovados para a página principal.
 
 Campos da resposta:
+
 - data de referência e moeda;
 - saldo consolidado atual;
 - indicadores de entradas/saídas realizados e demais totais definidos em `01` e `03`;
@@ -775,6 +812,7 @@ Não inventar métricas nem duplicar compras de cartão com pagamentos de fatura
 Responsabilidade: agregações analíticas dos três relatórios V1: Despesas, Receitas e Receitas versus Despesas.
 
 Campos da resposta:
+
 - período selecionado;
 - granularidade mensal das séries de Despesas/Receitas; período selecionado por predefinição correspondente ao mês civil atual;
 - totais por período;
@@ -783,6 +821,7 @@ Campos da resposta:
 - identificadores/contagens dos movimentos de origem para drill-down.
 
 Regras:
+
 - transferências excluídas;
 - pagamento de fatura não contabilizado como segunda despesa de consumo;
 - categorias arquivadas permanecem disponíveis no histórico;
@@ -794,11 +833,13 @@ Regras:
 Responsabilidade: carregar categorias independentes para gestão e seleção nos formulários.
 
 Campos da resposta:
+
 - áreas separadas DESPESA e RECEITA;
 - categorias independentes: id, nome, icon_key, tipo, natureza e estado;
 - referência/contagem de movimentos associados apenas quando necessária para habilitar/desabilitar exclusão e reclassificação.
 
 Regras:
+
 - cada categoria pertence ao utilizador e a uma única área/tipo;
 - não existe parent_category_id, categoria principal, subcategoria ou hierarquia;
 - categorias arquivadas não entram em seletores de novos movimentos, mas permanecem na gestão e nos relatórios históricos;
@@ -810,6 +851,7 @@ Regras:
 ### 10. Profile and Preferences — perfil e preferências
 
 Campos da resposta:
+
 - perfil: display_name e e-mail de acesso verificado;
 - preferências: moeda global, timezone IANA, aparência (Claro/Escuro/Automático), visibilidade global dos valores e modo inicial de Transações;
 - estado da verificação de e-mail e disponibilidade do 2FA são obtidos dos fluxos Fortify, não mantidos num perfil de autenticação paralelo.
@@ -819,6 +861,7 @@ A alteração de e-mail só substitui o endereço principal após confirmação 
 ### 11. Drill-down e navegação
 
 Cada total agregado que permite abrir movimentos deve fornecer contexto suficiente para reproduzir a seleção:
+
 - período inicial/final;
 - tipo de movimento;
 - categoria/natureza, quando aplicável;
@@ -834,12 +877,12 @@ A página de destino aplica os filtros no servidor. Não depender de estado loca
 - A resposta pode incluir versão/data de atualização técnica para diagnóstico, mas não expor mecanismo interno desnecessário ao utilizador.
 - Cache genérico da PWA não armazena estas respostas autenticadas/financeiras.
 
-
 ## Fecho dos contratos e verificações dependentes da fundação
 
 A semântica dos comandos V1, os formatos, a idempotência, o envelope REST futuro, a classificação de erros e os campos dos read models estão fechados documentalmente. Não há autorização para criar uma API REST paralela na Web V1.
 
 Restam verificações de execução que dependem de a fundação existir. Só podem ser iniciadas depois da Fase 7 e de autorização expressa do utilizador:
+
 1. Gerar o Laravel React Starter Kit na versão fixada e guardar `composer.lock` e `package-lock.json`; executar `php artisan route:list` e comparar rotas/controllers/middleware reais com o inventário de autenticação aprovado em 04. Não presumir nomes de rotas Fortify antes desse inventário.
 2. Inspecionar `config/fortify.php`, providers e middleware gerados; confirmar registo, recuperação, verificação de email e 2FA opcional com `confirm=true` e `confirmPassword=true`. Confirmar também os componentes React do Starter Kit necessários para QR, confirmação TOTP, desafio e recovery codes.
 3. Provar os contratos Inertia com testes HTTP de página, redirect, flash e validação. Problem Details aplica-se a JSON/API futura, não substitui o protocolo Inertia.

@@ -175,7 +175,6 @@ Serviços auxiliares, como Mailpit, são infraestrutura de desenvolvimento e nã
 
 As especificações funcionais em 03 prevalecem sobre exemplos visuais genéricos deste documento. Em caso de conflito, suspender apenas a tarefa afetada e registar a decisão necessária.
 
-
 ## 10. Decisões iniciais de Design System — proposta consolidada de 29/12/2026
 
 **Estado:** consolidação documental aprovada formalmente pelo utilizador em 29/12/2026. A aprovação fecha as decisões documentais registadas, mas não autoriza implementação de código.  
@@ -183,19 +182,20 @@ As especificações funcionais em 03 prevalecem sobre exemplos visuais genérico
 
 ### 10.1. Idiomas e localização
 
-| Decisão | Escolha | Regra proposta |
-|---|---|---|
-| Idiomas | Português e inglês | Disponibilizar `pt-PT` e `en-GB` desde a V1. |
-| Idioma inicial | Deteção automática | Na primeira visita, usar o idioma do dispositivo/navegador quando suportado; caso contrário, usar `pt-PT`. Permitir alteração manual nas Preferências e persistir por utilizador. |
-| Fuso horário | Automático | Detetar no primeiro acesso, persistir por utilizador e permitir alteração manual e ação explícita «Detetar novamente». Não substituir uma escolha guardada silenciosamente quando o utilizador muda de dispositivo. |
-| Moeda principal | Configurável | Escolhida no onboarding e alterável nas Preferências. A moeda de apresentação não implica conversão cambial, alteração do valor armazenado nem moeda por conta. |
-| Data | `DD/MM/YYYY` | Manter este formato numérico nos dois idiomas. Nomes de meses e outros textos de calendário seguem o idioma ativo. |
-| Hora | 24 horas | Usar relógio de 24 horas em toda a interface, incluindo seletores e apresentação de instantes. |
-| Início da semana | Segunda-feira | Aplicar a calendários e seletores de período. |
-| Formatação numérica | Automática | Usar separadores e convenções do idioma ativo: por exemplo, `1.234,56` em `pt-PT` e `1,234.56` em `en-GB`. |
-| Datas e instantes | Fuso horário do utilizador | Persistir instantes de forma inequívoca no backend e apresentar datas/horas no fuso guardado; datas civis sem hora não devem sofrer conversões de fuso. |
+| Decisão             | Escolha                    | Regra proposta                                                                                                                                                                                                      |
+| ------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Idiomas             | Português e inglês         | Disponibilizar `pt-PT` e `en-GB` desde a V1.                                                                                                                                                                        |
+| Idioma inicial      | Deteção automática         | Na primeira visita, usar o idioma do dispositivo/navegador quando suportado; caso contrário, usar `pt-PT`. Permitir alteração manual nas Preferências e persistir por utilizador.                                   |
+| Fuso horário        | Automático                 | Detetar no primeiro acesso, persistir por utilizador e permitir alteração manual e ação explícita «Detetar novamente». Não substituir uma escolha guardada silenciosamente quando o utilizador muda de dispositivo. |
+| Moeda principal     | Configurável               | Escolhida no onboarding e alterável nas Preferências. A moeda de apresentação não implica conversão cambial, alteração do valor armazenado nem moeda por conta.                                                     |
+| Data                | `DD/MM/YYYY`               | Manter este formato numérico nos dois idiomas. Nomes de meses e outros textos de calendário seguem o idioma ativo.                                                                                                  |
+| Hora                | 24 horas                   | Usar relógio de 24 horas em toda a interface, incluindo seletores e apresentação de instantes.                                                                                                                      |
+| Início da semana    | Segunda-feira              | Aplicar a calendários e seletores de período.                                                                                                                                                                       |
+| Formatação numérica | Automática                 | Usar separadores e convenções do idioma ativo: por exemplo, `1.234,56` em `pt-PT` e `1,234.56` em `en-GB`.                                                                                                          |
+| Datas e instantes   | Fuso horário do utilizador | Persistir instantes de forma inequívoca no backend e apresentar datas/horas no fuso guardado; datas civis sem hora não devem sofrer conversões de fuso.                                                             |
 
 **Regras de integridade:**
+
 - Idioma, fuso horário e moeda são preferências independentes; alterar uma não deve alterar as outras.
 - A moeda principal é uma preferência de apresentação e não um mecanismo de conversão. Os valores financeiros mantêm a moeda/unidade definida pelo contrato financeiro e não são recalculados por mudar a preferência.
 - A localização automática só atua na primeira configuração ou mediante ação explícita de deteção novamente; não deve sobrescrever escolhas persistidas.
@@ -261,10 +261,10 @@ A direção teal está aprovada, mas não constitui ainda um token implementado 
 
 **Gate documental:** aprovado formalmente em 29/12/2026. As lacunas de detalhe identificadas permanecem como trabalho técnico das etapas seguintes, sem reabrir as escolhas já aprovadas. A aprovação da proposta visual autorizou a implementação dos tokens; não autorizou migrations, componentes, layouts ou integração na `main`.
 
-
 ### 10.8. Confirmação complementar — 29/12/2026
 
 O utilizador confirmou os seguintes pontos complementares:
+
 - Idioma inicial: deteção automática, com fallback para português de Portugal (`pt-PT`).
 - Formato da hora: 24 horas.
 - Direção da paleta: azul-petróleo/teal.
@@ -272,13 +272,11 @@ O utilizador confirmou os seguintes pontos complementares:
 
 A dependência `lucide-react` está declarada em `package.json` na branch `main` (versão `^0.475.0`), pelo que a escolha está tecnicamente alinhada com a dependência atual. A direção teal e os valores concretos da paleta foram aprovados pelo utilizador em 29/12/2026 e implementados como tokens base em `resources/css/app.css`. A validação visual em componentes reais foi aprovada pelo utilizador em 29/12/2026; a integração na `main` permanece pendente.
 
-
 ### 10.9. Registo de aprovação formal — 29/12/2026
 
 O utilizador aprovou formalmente a consolidação documental do Design System. Ficam aprovadas as escolhas e regras registadas nas secções 10.1–10.6, incluindo idioma e localização, direção visual teal, tipografia de sistema, densidade equilibrada, Lucide, temas, ocultação global de montantes, animações discretas, WCAG 2.2 AA, feedback contextual, tratamento monetário decimal exato e adiamento da escolha de biblioteca de gráficos.
 
 A aprovação documental não significa que o catálogo de moedas ou a persistência de idioma estejam implementados. Esses detalhes permanecem sujeitos à especificação técnica própria, respeitando os contratos existentes e sem alterar schema antes de decisão fundamentada. A aprovação visual autorizou a implementação dos tokens; não autorizou alterações de migrations, componentes, layouts ou integração na `main`.
-
 
 ### 10.10. Biblioteca de componentes — decisões e implementação inicial (29/12/2026)
 
@@ -324,7 +322,6 @@ A auditoria e os commits iniciais não substituem validação TypeScript, lint, 
 - Validar foco, teclado, nomes acessíveis, estados disabled/loading/invalid e reduced motion.
 - Criar demonstrações no laboratório visual da Sprint 1A.5.
 - Executar checks técnicos e revisão no navegador antes de solicitar aprovação final da Sprint 1A.4.
-
 
 #### Ajustes de responsividade na biblioteca (30/12/2026)
 

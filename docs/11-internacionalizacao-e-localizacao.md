@@ -8,15 +8,15 @@ A internacionalização é transversal: novas páginas e componentes devem nasce
 
 ## 2. Idiomas suportados
 
-| Locale | Idioma | Estado |
-|---|---|---|
+| Locale  | Idioma               | Estado                     |
+| ------- | -------------------- | -------------------------- |
 | `pt-PT` | Português (Portugal) | Idioma inicial recomendado |
-| `pt-BR` | Português (Brasil) | Suportado |
-| `es` | Espanhol | Suportado |
-| `en` | Inglês | Fallback obrigatório |
-| `fr` | Francês | Expansão inicial |
-| `de` | Alemão | Expansão inicial |
-| `it` | Italiano | Expansão inicial |
+| `pt-BR` | Português (Brasil)   | Suportado                  |
+| `es`    | Espanhol             | Suportado                  |
+| `en`    | Inglês               | Fallback obrigatório       |
+| `fr`    | Francês              | Expansão inicial           |
+| `de`    | Alemão               | Expansão inicial           |
+| `it`    | Italiano             | Expansão inicial           |
 
 O locale é uma preferência de apresentação e não determina residência, moeda, fuso horário ou país fiscal. A moeda e o fuso horário permanecem preferências independentes.
 
@@ -59,6 +59,7 @@ Usar os catálogos nativos do Laravel em `lang/{locale}/` para validações, aut
 ## 5. Persistência e resolução do idioma
 
 Ordem de resolução:
+
 1. Locale guardado nas preferências do utilizador autenticado.
 2. Locale escolhido durante o onboarding/preferências.
 3. Locale do navegador, apenas para primeira visita sem preferência persistida.
