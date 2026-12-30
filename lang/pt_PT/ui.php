@@ -36,7 +36,6 @@ return [
             'description' => 'Gere as preferências da tua conta Orbe.',
             'language' => 'Idioma',
             'language_description' => 'Idioma da interface e das mensagens.',
-            'language_unavailable' => 'Neste momento, só o Português (Portugal) está totalmente disponível. Os restantes idiomas serão apresentados quando a tradução integral estiver concluída.',
             'appearance' => 'Aparência',
             'appearance_description' => 'Escolhe como o Orbe é apresentado.',
             'light' => 'Claro',
