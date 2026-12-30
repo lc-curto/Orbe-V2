@@ -59,7 +59,7 @@ export default function Preferences({
                         </p>
                     </div>
                     <SearchableSelect
-                        aria-label={t.currency}
+                        aria-label="Moeda principal"
                         value={selectedCurrency}
                         onValueChange={setSelectedCurrency}
                         searchPlaceholder={
