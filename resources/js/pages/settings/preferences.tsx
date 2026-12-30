@@ -168,7 +168,9 @@ export default function Preferences({
                                 {t('settings.preferences.language')}
                             </h2>
                             <p className="text-sm text-muted-foreground">
-                                {t('settings.preferences.language_description')}
+                                {t(
+                                    'settings.preferences.language_description',
+                                )}
                             </p>
                         </div>
                         <SearchableSelect
@@ -213,7 +215,9 @@ export default function Preferences({
                                 key={value}
                                 type="button"
                                 variant={
-                                    appearance === value ? 'default' : 'outline'
+                                    appearance === value
+                                        ? 'default'
+                                        : 'outline'
                                 }
                                 aria-pressed={appearance === value}
                                 onClick={() => setAppearance(value)}
@@ -324,10 +328,14 @@ export default function Preferences({
                             {t('settings.preferences.default_view')}
                         </h2>
                         <p className="text-sm text-muted-foreground">
-                            {t('settings.preferences.default_view_description')}
+                            {t(
+                                'settings.preferences.default_view_description',
+                            )}
                         </p>
                     </div>
-                    <label className="flex min-h-11 items-center gap-3 rounded-md border px-3">
+                    <label
+                        className="flex min-h-11 items-center gap-3 rounded-md border px-3"
+                    >
                         <input
                             type="radio"
                             name="transactions_default_view"
@@ -339,7 +347,9 @@ export default function Preferences({
                             {t('navigation.transactions')}
                         </span>
                     </label>
-                    <label className="flex min-h-11 items-center gap-3 rounded-md border px-3">
+                    <label
+                        className="flex min-h-11 items-center gap-3 rounded-md border px-3"
+                    >
                         <input
                             type="radio"
                             name="transactions_default_view"
@@ -359,7 +369,9 @@ export default function Preferences({
                             {t('settings.preferences.values_privacy')}
                         </h2>
                         <p className="text-sm text-muted-foreground">
-                            {t('settings.preferences.values_privacy_description')}
+                            {t(
+                                'settings.preferences.values_privacy_description',
+                            )}
                         </p>
                     </div>
                     <label className="flex min-h-11 items-center gap-3">
@@ -379,7 +391,9 @@ export default function Preferences({
 
                 {Object.entries(errors).some(
                     ([key, value]) =>
-                        key !== 'currency_code' && key !== 'timezone' && value,
+                        key !== 'currency_code' &&
+                        key !== 'timezone' &&
+                        value,
                 ) && (
                     <div role="alert" className="text-sm text-destructive">
                         {t('settings.preferences.save_error')}
