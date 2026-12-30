@@ -98,6 +98,7 @@ class LocalePreferenceTest extends TestCase
 
             if ($referenceKeys === null) {
                 $referenceKeys = $keys;
+
                 continue;
             }
 
