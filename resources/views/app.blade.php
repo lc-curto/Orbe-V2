@@ -8,7 +8,11 @@
         <script>
             (function() {
                 const appearance = '{{ $appearance ?? "system" }}';
-                localStorage.setItem('appearance', appearance);
+                try {
+                    localStorage.setItem('appearance', appearance);
+                } catch (_) {
+                    // Theme still applies to the current document if storage is unavailable.
+                }
 
                 if (appearance === 'system') {
                     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
