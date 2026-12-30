@@ -13,7 +13,7 @@ A internacionalização é transversal: novas páginas e componentes devem nasce
 | `pt-PT` | Português (Portugal) | Suportado e idioma inicial por predefinição |
 | `en-GB` | Inglês (Reino Unido) | Suportado                                   |
 
-O locale é uma preferência de apresentação e não determina residência, moeda, fuso horário ou país fiscal. A moeda e o fuso horário permanecem preferências independentes.
+Até existir cobertura integral e verificável, apenas `pt-PT` é disponibilizado no backend e no frontend. `en-GB` permanece planeado e não pode ser selecionado, persistido como opção ativa ou inferido como idioma suportado.\n\nO locale é uma preferência de apresentação e não determina residência, moeda, fuso horário ou país fiscal. A moeda e o fuso horário permanecem preferências independentes.
 
 ## 3. Organização dos catálogos
 
@@ -30,7 +30,7 @@ resources/js/locales/
 
 As chaves são estáveis e organizadas por domínio funcional (common, auth, navigation, preferences, validation, dashboard, transactions, accounts, cards, reports). Os ficheiros contêm apenas texto traduzido; não duplicar lógica nem componentes.
 
-O catálogo `pt-PT` é o fallback da aplicação. Todas as chaves devem existir nos dois catálogos; a CI deve detetar chaves ausentes e excedentes.
+O catálogo `pt-PT` será o fallback da aplicação. Todas as chaves devem existir em cada locale disponibilizado; a CI deve detetar chaves ausentes e excedentes. **Estado atual:** os catálogos JSON descritos nesta secção ainda não estão implementados. A existência de alguns textos traduzidos em páginas isoladas não constitui suporte completo a `en-GB`.
 
 ### Backend
 
@@ -73,7 +73,7 @@ O seletor de idioma deve estar em Mais → Geral → Preferências e mostrar o n
 
 ## 7. Critérios de aceitação
 
-- [ ] Registo central de locales disponíveis e extensível, sem lista fixa codificada no seletor.
+- [x] Registo central de locales efetivamente disponíveis no backend e frontend; atualmente apenas `pt-PT`.\n- [ ] Registo extensível alimentado pelos catálogos completos, sem lista fixa codificada no seletor.
 - [ ] Catálogos frontend e backend estruturados.
 - [ ] Locale persistido por utilizador, independente de moeda e fuso horário.
 - [ ] Resolução de idioma e fallback implementados.
