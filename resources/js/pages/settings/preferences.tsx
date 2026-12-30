@@ -161,16 +161,16 @@ export default function Preferences({
                     description={t('settings.preferences.description')}
                 />
 
-                {Object.keys(supportedLocales).length > 1 && (
-                    <section className="space-y-3">
-                        <div className="space-y-1">
-                            <h2 className="text-base font-medium">
-                                {t('settings.preferences.language')}
-                            </h2>
-                            <p className="text-sm text-muted-foreground">
-                                {t('settings.preferences.language_description')}
-                            </p>
-                        </div>
+                <section className="space-y-3">
+                    <div className="space-y-1">
+                        <h2 className="text-base font-medium">
+                            {t('settings.preferences.language')}
+                        </h2>
+                        <p className="text-sm text-muted-foreground">
+                            {t('settings.preferences.language_description')}
+                        </p>
+                    </div>
+                    {Object.keys(supportedLocales).length > 1 ? (
                         <SearchableSelect
                             aria-label={t('settings.preferences.language')}
                             value={preferences.locale ?? locale}
@@ -185,8 +185,17 @@ export default function Preferences({
                                 ([value, label]) => ({ value, label }),
                             )}
                         />
-                    </section>
-                )}
+                    ) : (
+                        <div className="rounded-lg border border-border px-3 py-3">
+                            <p className="text-sm font-medium">
+                                {supportedLocales[preferences.locale ?? locale] ?? 'Português (Portugal)'}
+                            </p>
+                            <p className="mt-1 text-sm text-muted-foreground">
+                                {t('settings.preferences.language_unavailable')}
+                            </p>
+                        </div>
+                    )}
+                </section>
 
                 <section className="space-y-3">
                     <div className="space-y-1">
