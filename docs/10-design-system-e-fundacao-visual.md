@@ -89,15 +89,19 @@ O Starter Kit é uma base técnica. Os seus padrões visuais devem ser adaptados
 
 ### 1A.4 — Biblioteca e catálogo de componentes
 
-- [ ] Definir e implementar botões e respetivas variantes.
-- [ ] Definir campos, labels, mensagens de validação e controlos de formulário.
-- [ ] Definir cards, superfícies, listas e divisores.
-- [ ] Definir badges, indicadores e estados.
-- [ ] Definir dialogs, drawers/bottom sheets e menus.
-- [ ] Definir seletores, tabs e controlos de navegação.
-- [ ] Definir feedback de sucesso, erro, aviso e carregamento.
-- [ ] Validar acessibilidade, teclado, foco e nomes acessíveis.
-- [ ] Documentar regras de composição e exemplos.
+**Estado da implementação na branch de trabalho:**
+
+- [~] Botões e variantes: tamanhos base ajustados; validação visual integrada ainda pendente.
+- [~] Campos e controlos: Input e Select ajustados; FormField criado; validar composição e semântica com controlos reais.
+- [~] Superfícies e estados vazios: Surface, EmptyState e SectionHeader criados; validar composição e consistência.
+- [~] Dialogs, drawers/bottom sheets e menus: Sheet, Dialog e Dropdown Menu ajustados para responsividade e interação por toque.
+- [!] Tabs: decisão aprovada, mas implementação pendente de `@radix-ui/react-tabs` e atualização conjunta de `package.json`/`package-lock.json`.
+- [~] Checkbox, Skeleton e Spinner: ajustes de dimensão, reduced motion e rótulo acessível aplicados.
+- [ ] Feedback de sucesso, erro, aviso e carregamento: rever integração e demonstração dos estados existentes.
+- [ ] Validar acessibilidade, teclado, foco e nomes acessíveis nos componentes reais.
+- [ ] Documentar regras de composição e exemplos no laboratório visual da 1A.5.
+
+Os checks `npm run check:fix`, `npm run check`, `npm run types:check` e `npm run build` foram reportados pelo utilizador como aprovados após os ajustes. A inspeção visual dos componentes em todos os breakpoints continua pendente; por isso, a 1A.4 permanece em andamento.
 
 **Entrega:** catálogo reutilizável implementado.  
 **Gate:** componentes essenciais demonstrados e aprovados.
