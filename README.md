@@ -66,6 +66,19 @@ A aprovação da CI no commit referido não comprova, por si só, que todas as r
 
 ---
 
+## Começar aqui — onboarding de colaboradores
+
+Antes de alterar código, seguir esta ordem:
+
+1. **Este README:** compreender o projeto, a stack, as regras operacionais e o ambiente.
+2. **`docs/PROTOCOLO-OPERACIONAL-CHATGPT.md`:** perceber o processo de trabalho, aprovações, continuidade e limites de execução.
+3. **`docs/05-estado-e-plano.md`:** confirmar o que está implementado, parcial, pendente e validado.
+4. **`docs/09-cronograma-e-acompanhamento.md`:** identificar a tarefa atual, dependências, bloqueios e critérios de conclusão.
+5. **Documento normativo da área:** consultar apenas o que corresponde à tarefa — por exemplo, `03-interface.md` para UI, `02-regras-financeiras.md` para domínio financeiro ou `04-arquitetura.md` para arquitetura.
+6. **Código existente e testes:** confirmar como a regra está implementada antes de propor alterações.
+
+**Regra de documentação:** os documentos oficiais listados abaixo são a fonte de verdade. Atualizar a secção existente que corresponde à decisão; não criar um novo Markdown para cada tarefa, captura, decisão ou etapa. Criar ficheiros documentais novos apenas quando surgir uma área normativa realmente distinta, sem local adequado nos documentos atuais, e após justificar essa necessidade.
+
 ## Documentação oficial
 
 Os documentos abaixo são normativos e devem ser consultados antes de qualquer alteração relevante.
