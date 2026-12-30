@@ -18,3 +18,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
 });
 
 require __DIR__.'/settings.php';
+
+// Development-only visual laboratory. This route is not registered outside local environments.
+if (app()->isLocal()) {
+    Route::middleware(['auth'])->group(function () {
+        Route::inertia('dev/design-system', 'dev/design-system')
+            ->name('dev.design-system');
+    });
+}
