@@ -26,7 +26,7 @@ class LocalePreferenceTest extends TestCase
 
     public function test_unsupported_browser_language_falls_back_to_portuguese(): void
     {
-        $this->withHeader('Accept-Language', 'en-GB,en;q=0.9')
+        $this->withHeader('Accept-Language', 'it-IT,it;q=0.9')
             ->get('/')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
@@ -57,12 +57,12 @@ class LocalePreferenceTest extends TestCase
         $user = User::factory()->create();
 
         $this->actingAs($user)
-            ->patch(route('preferences.locale.update'), ['locale' => 'pt-PT'])
+            ->patch(route('preferences.locale.update'), ['locale' => 'en-GB'])
             ->assertRedirect();
 
         $this->assertDatabaseHas('user_preferences', [
             'user_id' => $user->id,
-            'locale' => 'pt-PT',
+            'locale' => 'en-GB',
         ]);
     }
 
@@ -72,7 +72,7 @@ class LocalePreferenceTest extends TestCase
 
         $this->actingAs($user)
             ->from(route('preferences.edit'))
-            ->patch(route('preferences.locale.update'), ['locale' => 'en-GB'])
+            ->patch(route('preferences.locale.update'), ['locale' => 'it-IT'])
             ->assertSessionHasErrors('locale');
 
         $this->assertNull($user->fresh()->preferences->locale);
