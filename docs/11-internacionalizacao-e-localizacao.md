@@ -66,7 +66,7 @@ Ordem de resolução:
 
 A escolha manual prevalece sobre o idioma do navegador. O locale deve ser partilhado pelo Laravel e Inertia e aplicado antes de gerar validações, notificações ou respostas.
 
-O seletor de idioma deve estar em Mais → Geral → Preferências e mostrar o nome nativo de cada locale disponível. Deve listar apenas locales efetivamente implementados e completos; não apresentar opções futuras como se já funcionassem. A seleção deve atualizar a interface sem exigir que o utilizador navegue manualmente para outra página, e a preferência só é considerada guardada após confirmação do servidor.
+A secção Idioma deve estar em Mais → Geral → Preferências e mostrar o nome nativo do locale atual. Quando existir mais de um locale completo, apresenta o seletor; enquanto só existir um, mantém a secção visível e explica que a alteração ainda não está disponível. Deve listar apenas locales efetivamente implementados e completos; não apresentar opções futuras como se já funcionassem. A seleção deve atualizar a interface sem exigir que o utilizador navegue manualmente para outra página, e a preferência só é considerada guardada após confirmação do servidor.
 
 ## 6. Testes e qualidade
 
