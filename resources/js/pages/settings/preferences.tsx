@@ -144,6 +144,10 @@ export default function Preferences({
         );
     }
 
+    const currentLocaleLabel =
+        supportedLocales[preferences.locale ?? locale] ??
+        'Português (Portugal)';
+
     const timezoneOptions = timezones.map((timezone) => ({
         value: timezone,
         label: timezone.replaceAll('_', ' '),
@@ -153,7 +157,7 @@ export default function Preferences({
     return (
         <>
             <Head title={t('settings.preferences.title')} />
-            <h1 className="sr-only">Preferências</h1>
+            <h1 className="sr-only">{t('settings.preferences.title')}</h1>
             <div className="w-full min-w-0 space-y-8">
                 <Heading
                     variant="small"
@@ -188,7 +192,7 @@ export default function Preferences({
                     ) : (
                         <div className="rounded-lg border border-border px-3 py-3">
                             <p className="text-sm font-medium">
-                                {supportedLocales[preferences.locale ?? locale] ?? 'Português (Portugal)'}
+                                {currentLocaleLabel}
                             </p>
                             <p className="mt-1 text-sm text-muted-foreground">
                                 {t('settings.preferences.language_unavailable')}
