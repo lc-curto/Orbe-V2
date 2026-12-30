@@ -15,7 +15,7 @@ class SetLocale
 
         $supported = array_keys(config('locales.supported', []));
         if (! in_array($locale, $supported, true)) {
-            $locale = config('locales.default', 'pt-PT');
+            $locale = (string) config('locales.default', 'pt-PT');
         }
 
         app()->setLocale(str_replace('-', '_', $locale));
@@ -36,6 +36,6 @@ class SetLocale
 
         return $preferred !== null
             ? $frameworkLocales[$preferred]
-            : config('locales.default', 'pt-PT');
+            : (string) config('locales.default', 'pt-PT');
     }
 }
