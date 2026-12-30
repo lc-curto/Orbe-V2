@@ -21,15 +21,15 @@ export default function Security(props: Props) {
 
     return (
         <>
-            <Head title="Security settings" />
+            <Head title="Definições de segurança" />
 
-            <h1 className="sr-only">Security settings</h1>
+            <h1 className="sr-only">Definições de segurança</h1>
 
             <div className="space-y-6">
                 <Heading
                     variant="small"
-                    title="Update password"
-                    description="Ensure your account is using a long, random password to stay secure"
+                    title="Alterar palavra-passe"
+                    description="Utiliza uma palavra-passe longa e aleatória para manter a tua conta segura."
                 />
 
                 <Form
@@ -58,7 +58,7 @@ export default function Security(props: Props) {
                         <>
                             <div className="grid gap-2">
                                 <Label htmlFor="current_password">
-                                    Current password
+                                    Palavra-passe atual
                                 </Label>
 
                                 <PasswordInput
@@ -74,7 +74,7 @@ export default function Security(props: Props) {
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="password">New password</Label>
+                                <Label htmlFor="password">Nova palavra-passe</Label>
 
                                 <PasswordInput
                                     id="password"
@@ -91,7 +91,7 @@ export default function Security(props: Props) {
 
                             <div className="grid gap-2">
                                 <Label htmlFor="password_confirmation">
-                                    Confirm password
+                                    Confirmar palavra-passe
                                 </Label>
 
                                 <PasswordInput
