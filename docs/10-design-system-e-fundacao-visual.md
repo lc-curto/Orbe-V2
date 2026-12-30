@@ -50,22 +50,22 @@ O Starter Kit é uma base técnica. Os seus padrões visuais devem ser adaptados
 
 ### 1A.2 — Especificação e implementação do Design System
 
-**Estado atual (29/12/2026):** proposta visual, validação visual no navegador e checks técnicos aprovados pelo utilizador. Os tokens de tema claro/escuro, identidade teal, cores semânticas, tipografia e raios foram implementados em `resources/css/app.css`. A integração na `main` permanece pendente; por isso, o cronograma mantém a tarefa em `[~]` até essa integração.
+**Estado atual (29/12/2026):** proposta visual, validação visual no navegador e checks técnicos aprovados pelo utilizador. Os tokens de tema claro/escuro, identidade teal, cores semânticas, tipografia, espaçamento e raios foram implementados em `resources/css/app.css`. A tarefa permanece em `[~]` apenas porque a integração na `main` está pendente.
 
 **Implementação técnica complementar:** a escala tipográfica (12/14/16/18/20/24/30 px), espaçamento-base de 4 px e raios de 8/12/16 px estão expostos como tokens Tailwind 4 em `resources/css/app.css`. A configuração Vite deixou de carregar a fonte externa Instrument Sans, alinhando-se à escolha aprovada de fontes nativas do sistema. O mecanismo existente de tema (`.dark` em `document.documentElement`) foi inspecionado e é compatível com os seletores CSS implementados.
 
 **Verificação estática de contraste:** os pares de texto/fundo definidos para primária, estados semânticos e texto secundário/terciário foram recalculados. Todos os pares avaliados cumprem WCAG AA para texto normal (mínimo 4,5:1); alguns cumprem AAA. Esta verificação não substitui testes de contraste de componentes reais, foco, bordas e estados interativos.
 
-- [ ] Definir princípios visuais e hierarquia da interface.
-- [ ] Definir paletas e tokens semânticos para temas claro e escuro.
-- [ ] Definir tipografia, escala, pesos e alturas de linha.
-- [ ] Definir espaçamento, dimensões, raios, bordas, sombras e elevação.
-- [ ] Definir superfícies, separadores, estados e cores semânticas.
-- [ ] Definir ícones e regras de utilização.
-- [ ] Definir tokens e convenções de Tailwind CSS 4.
-- [ ] Definir variantes e composição dos componentes shadcn/ui.
+- [x] Definir princípios visuais e hierarquia da interface.
+- [x] Definir paletas e tokens semânticos para temas claro e escuro.
+- [x] Definir tipografia, escala, pesos e alturas de linha.
+- [x] Definir espaçamento, dimensões, raios, bordas, sombras e elevação.
+- [x] Definir superfícies, separadores, estados e cores semânticas.
+- [x] Definir ícones e regras de utilização.
+- [x] Definir tokens e convenções de Tailwind CSS 4.
+- [x] Definir variantes e composição dos componentes shadcn/ui.
 - [x] Implementar os tokens base no projeto em `resources/css/app.css`; validação visual e checks técnicos aprovados em 29/12/2026.
-- [ ] Documentar exemplos e decisões.
+- [x] Documentar exemplos e decisões.
 
 **Entrega:** tokens implementados, documentação e exemplos.  
 **Gate:** temas e tokens coerentes, sem valores arbitrários repetidos, e aprovação visual do utilizador.
@@ -256,7 +256,7 @@ A direção teal está aprovada, mas não constitui ainda um token implementado 
 
 1. **Privacidade de apresentação — alinhada:** o controlo é acionado no Dashboard e a ocultação aplica-se globalmente, conforme 01/03. A formulação histórica divergente no documento 05 foi corrigida na consolidação documental.
 2. **Idioma e persistência:** o contrato atual de preferências documenta aparência, moeda, fuso horário e visualização padrão; a seleção de idioma ainda não está formalizada no modelo. É necessário aprovar a inclusão de idioma nas preferências persistidas antes de qualquer alteração de schema.
-3. **Paleta:** a direção teal está aprovada; os tokens, valores concretos e contraste em temas claro/escuro devem ser apresentados através de amostras visuais antes da implementação.
+3. **Paleta — decisão fechada:** a direção teal, os valores concretos dos tokens e as amostras para temas claro/escuro foram aprovados pelo utilizador em 29/12/2026 e implementados em `resources/css/app.css`. A verificação estática dos pares avaliados cumpre WCAG AA; a validação integral de componentes, foco, bordas e estados interativos continua a fazer parte das verificações visuais.
 4. **Moedas suportadas:** `docs/03-interface.md` já define a política: moedas correntes ISO 4217, códigos alfabéticos de três letras, exclusões e catálogo interno versionado. A implementação ainda deve materializar e testar esse catálogo; não inferir uma lista apenas a partir da moeda inicial do utilizador.
 
 **Gate documental:** aprovado formalmente em 29/12/2026. As lacunas de detalhe identificadas permanecem como trabalho técnico das etapas seguintes, sem reabrir as escolhas já aprovadas. A aprovação da proposta visual autorizou a implementação dos tokens; não autorizou migrations, componentes, layouts ou integração na `main`.
@@ -276,7 +276,7 @@ A dependência `lucide-react` está declarada em `package.json` na branch `main`
 
 O utilizador aprovou formalmente a consolidação documental do Design System. Ficam aprovadas as escolhas e regras registadas nas secções 10.1–10.6, incluindo idioma e localização, direção visual teal, tipografia de sistema, densidade equilibrada, Lucide, temas, ocultação global de montantes, animações discretas, WCAG 2.2 AA, feedback contextual, tratamento monetário decimal exato e adiamento da escolha de biblioteca de gráficos.
 
-A aprovação documental não significa que o catálogo de moedas ou a persistência de idioma estejam implementados. Esses detalhes permanecem sujeitos à especificação técnica própria, respeitando os contratos existentes e sem alterar schema antes de decisão fundamentada. A aprovação visual autorizou a implementação dos tokens; não autorizou alterações de migrations, componentes, layouts ou integração na `main`.
+A aprovação documental não significa que o catálogo de moedas ou a persistência de idioma estejam implementados. Esses detalhes permanecem sujeitos à especificação técnica própria, respeitando os contratos existentes e sem alterar schema antes de decisão fundamentada. A aprovação visual autorizou a implementação dos tokens; não autorizou alterações de migrations nem integração na `main`.
 
 ### 10.10. Biblioteca de componentes — decisões e implementação inicial (29/12/2026)
 
@@ -334,4 +334,4 @@ Na revisão da faixa mobile amplo/tablet foram aplicados ajustes preventivos aos
 - `DropdownMenuItem` e opções checkbox/radio: padding vertical aumentado para melhorar a área de interação por toque.
 - Botão de fechar do `Sheet`: alvo de interação aumentado para 44 × 44 px.
 
-Estes ajustes são alterações de código, ainda não validadas por execução local nem por inspeção visual. A cobertura deve incluir 375, 430, 600, 640, 768, 900, 1023 e 1024 px, em ambos os temas. Não representam a conclusão da Sprint 1A.4.
+Estes ajustes são alterações de código. O utilizador reportou posteriormente aprovação de `npm run check:fix`, `npm run check` (68 ficheiros), `npm run types:check` e `npm run build`; estes resultados validam formatação, análise estática, TypeScript e build, mas não substituem a inspeção visual responsiva. A cobertura visual da biblioteca deve incluir 375, 430, 600, 640, 768, 900, 1023 e 1024 px, em ambos os temas. Não representam a conclusão da Sprint 1A.4.
