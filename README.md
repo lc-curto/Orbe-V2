@@ -8,7 +8,7 @@ A documentação oficial é a fonte de verdade do projeto. O código deve perman
 
 ## Estado atual do projeto
 
-**Frente visual atual: Sprint 1A — Fundação Visual, tarefa 1A.4 (biblioteca e catálogo de componentes em implementação).** A Sprint 1 funcional continua em paralelo conforme as suas dependências.
+**Frente visual atual: Sprint 1A — Fundação Visual.** As tarefas 1A.1 a 1A.6 foram implementadas e validadas na branch `docs/design-system-decisions-proposal`; a integração na `main` permanece pendente de revisão e autorização explícita. A Sprint 1 funcional continua em paralelo conforme as suas dependências.
 
 A fundação técnica Laravel + React + Inertia já está integrada na branch `main`. O trabalho atual consiste em auditar essa fundação, alinhar a documentação ao estado real do repositório e estabelecer uma baseline reproduzível antes de avançar para os módulos financeiros.
 
@@ -325,9 +325,9 @@ Após publicação, confirmar o commit remoto e o resultado dos workflows aplic�
 
 ## Próximas etapas
 
-A sequência oficial é a definida em `docs/09-cronograma-e-acompanhamento.md`. A Sprint 0 está concluída. A frente visual atual é a Sprint 1A.4 — biblioteca e catálogo de componentes, em implementação na branch `docs/design-system-decisions-proposal`. A Sprint 1A.1 está concluída documentalmente; a 1A.2 e a 1A.3 receberam aprovação visual/técnica, mas aguardam integração na `main`. A 1A.5 e a 1A.6 ainda não começaram. A Sprint 1 funcional continua em paralelo, seguindo as suas dependências documentadas.
+A sequência oficial é a definida em `docs/09-cronograma-e-acompanhamento.md`. A Sprint 0 está concluída. A frente visual atual é a Sprint 1A — Fundação Visual, validada na branch `docs/design-system-decisions-proposal`. A integração na `main` permanece pendente de auditoria final e autorização explícita. A validação local reportada pelo utilizador não deve ser confundida com CI no HEAD remoto. A Sprint 1 funcional continua em paralelo, seguindo as suas dependências documentadas.
 
-O próximo trabalho da frente visual é concluir e validar a biblioteca de componentes, incluindo a decisão e implementação de Tabs com Radix UI e lockfile atualizado. Só depois da aprovação da 1A.4 se inicia o laboratório visual da 1A.5.
+O próximo trabalho é concluir a revisão pré-integração, resolver os bloqueios identificados, confirmar a execução de CI no HEAD da branch e preparar a proposta de PR. Não efetuar merge na `main` sem autorização explícita.
 
 ---
 
