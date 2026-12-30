@@ -97,7 +97,9 @@ Estimativa inicial: **20–26 semanas**, organizada em sprints de aproximadament
 
 **Estado da 1A.2 (29/12/2026):** proposta visual, tokens, validação visual no navegador e checks técnicos foram aprovados pelo utilizador. A implementação inclui tokens semânticos claro/escuro, paleta teal, estados, tipografia, espaçamento e raios em `resources/css/app.css`; a fonte externa Instrument Sans foi removida da configuração Vite para respeitar a escolha `system-ui`. Os pares cromáticos avaliados cumprem WCAG AA na verificação estática. Os resultados técnicos reportados pelo utilizador estão registados no item 1A.2 acima. A tarefa permanece `[~]` exclusivamente porque ainda não foi integrada na `main`, conforme o critério de conclusão deste cronograma.
 
-**Estado da 1A.1 (29/12/2026):** auditoria documental concluída e aprovada formalmente pelo utilizador. O relatório e a matriz estão atualizados. Não houve implementação de código nesta tarefa; a branch de trabalho contém as entregas posteriores da Sprint 1A.\n\n**Regras específicas:** mobile-first; aprovação obrigatória no fim de cada etapa antes de iniciar a seguinte; não avançar com base apenas em mockups; não marcar concluído sem implementação integrada, revisão no navegador, checks aplicáveis e evidência. Consultar `docs/10-design-system-e-fundacao-visual.md` como documento normativo da sprint.
+**Estado da 1A.1 (29/12/2026):** auditoria documental concluída e aprovada formalmente pelo utilizador. O relatório e a matriz estão atualizados. Não houve implementação de código nesta tarefa; a branch de trabalho contém as entregas posteriores da Sprint 1A.
+
+**Regras específicas:** mobile-first; aprovação obrigatória no fim de cada etapa antes de iniciar a seguinte; não avançar com base apenas em mockups; não marcar concluído sem implementação integrada, revisão no navegador, checks aplicáveis e evidência. Consultar `docs/10-design-system-e-fundacao-visual.md` como documento normativo da sprint.
 
 **Gate de saída:** Design System implementado e aprovado; Layout Master e componentes reutilizáveis integrados; laboratório visual disponível; validação responsiva e checks técnicos aprovados.
 
