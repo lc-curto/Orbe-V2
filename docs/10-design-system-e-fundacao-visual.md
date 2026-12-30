@@ -364,6 +364,15 @@ Foi criada a página autenticada `/dev/design-system`, registada apenas em ambie
 
 **Aprovação:** o utilizador reviu a página no navegador e aprovou visualmente o laboratório em 30/12/2026. Esta aprovação valida a direção visual e a utilidade do laboratório como ferramenta de inspeção; não substitui a validação sistemática de responsividade, acessibilidade, temas e interações prevista na Sprint 1A.6.
 
-**Verificações locais reportadas:** `npm run types:check` passou; `npm run build` passou. `npm run check` identificou apenas uma pendência de formatação em `resources/js/pages/dev/design-system.tsx`, a corrigir e validar novamente. Não registar este check como aprovado até existir execução verde.
+**Verificações locais reportadas:** `npm run check`, `npm run types:check` e `npm run build` passaram após a correção de formatação.
 
 **Próxima etapa:** Sprint 1A.6 — testar os componentes e o laboratório em mobile/tablet/desktop, nos breakpoints de referência e nos temas claro/escuro; validar teclado, foco, acessibilidade, reduced motion e estados. A integração na `main` permanece sujeita ao gate explícito de integração.
+
+
+### 10.12. Validação responsiva e bottom bar dinâmica (30/12/2026)
+
+O laboratório foi inspecionado visualmente nas larguras 375, 430, 600, 640, 768, 900, 1023 e 1024 px. A passagem da navegação inferior para a sidebar desktop ocorre no breakpoint de 1024 px. Foram observados os temas claro e escuro.
+
+A bottom bar mobile/tablet recolhe-se suavemente durante a rolagem descendente e reaparece durante a rolagem ascendente. O comportamento foi testado no navegador e aprovado pelo utilizador. A transição respeita `prefers-reduced-motion`; a navegação desktop não é afetada.
+
+Checks locais confirmados pelo utilizador: `npm run check`, `npm run types:check` e `npm run build` passaram. Permanecem por executar os testes sistemáticos de teclado/foco, acessibilidade e comportamento dos componentes interativos junto aos limites do viewport. A Sprint 1A.6 continua em curso.
