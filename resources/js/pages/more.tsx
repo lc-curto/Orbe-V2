@@ -7,16 +7,16 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 type Section = 'manage' | 'general' | 'about';
 
 const sections: { value: Section; label: string }[] = [
-    { value: 'manage', label: 'Gerir' },
-    { value: 'general', label: 'Geral' },
-    { value: 'about', label: 'Sobre' },
+    { value: 'manage', label: copy.manage },
+    { value: 'general', label: copy.general },
+    { value: 'about', label: copy.about },
 ];
 
 const generalItems = [
-    { title: 'Preferências', description: 'Moeda, fuso horário e visualização', href: '/settings/preferences', icon: Settings2 },
-    { title: 'Perfil', description: 'Nome e e-mail de acesso', href: '/settings/profile', icon: UserRound },
-    { title: 'Segurança', description: 'Palavra-passe e proteção da conta', href: '/settings/security', icon: LockKeyhole },
-    { title: 'Aparência', description: 'Tema claro, escuro ou automático', href: '/settings/appearance', icon: Palette },
+    { title: copy.preferences, description: copy.preferencesDescription, href: '/settings/preferences', icon: Settings2 },
+    { title: copy.profile, description: copy.profileDescription, href: '/settings/profile', icon: UserRound },
+    { title: copy.security, description: copy.securityDescription, href: '/settings/security', icon: LockKeyhole },
+    { title: copy.appearance, description: copy.appearanceDescription, href: '/settings/appearance', icon: Palette },
 ];
 
 function EmptySection({ title, description }: { title: string; description: string }) {
@@ -30,17 +30,20 @@ function EmptySection({ title, description }: { title: string; description: stri
 }
 
 export default function More() {
-    const { url } = usePage();
+    const { url, locale } = usePage<{ locale: string }>().props;
     const initialSection = new URLSearchParams(url.split('?')[1] ?? '').get('section');
     const [section, setSection] = useState<Section>(initialSection === 'general' ? 'general' : 'manage');
+    const copy = locale === 'en-GB'
+        ? { title: 'More options', subtitle: 'Manage your application and account', manage: 'Manage', general: 'General', about: 'About', managementTitle: 'Financial management', managementDescription: 'Accounts and Categories will appear here when their pages are available.', preferences: 'Preferences', preferencesDescription: 'Currency, time zone and display', profile: 'Profile', profileDescription: 'Name and sign-in email', security: 'Security', securityDescription: 'Password and account protection', appearance: 'Appearance', appearanceDescription: 'Light, dark or system theme', aboutTitle: 'About Orbe', aboutDescription: 'Company information and support resources will be available here when defined.' }
+        : { title: 'Mais opções', subtitle: 'Gestão e configurações da aplicação', manage: 'Gerir', general: 'Geral', about: 'Sobre', managementTitle: 'Gestão financeira', managementDescription: 'As áreas de Contas e Categorias serão apresentadas aqui quando as respetivas páginas estiverem disponíveis.', preferences: 'Preferências', preferencesDescription: 'Moeda, fuso horário e visualização', profile: 'Perfil', profileDescription: 'Nome e e-mail de acesso', security: 'Segurança', securityDescription: 'Palavra-passe e proteção da conta', appearance: 'Aparência', appearanceDescription: 'Tema claro, escuro ou automático', aboutTitle: 'Sobre o Orbe', aboutDescription: 'A informação institucional e os recursos de suporte serão disponibilizados quando estiverem definidos.' };
 
     return (
         <>
-            <Head title="Mais opções" />
+            <Head title={copy.title} />
             <main className="mx-auto w-full max-w-3xl space-y-6 px-4 py-6 sm:px-6 lg:py-8">
                 <header>
-                    <h1 className="text-2xl font-semibold tracking-tight text-foreground">Mais opções</h1>
-                    <p className="mt-1 text-sm text-muted-foreground">Gestão e configurações da aplicação</p>
+                    <h1 className="text-2xl font-semibold tracking-tight text-foreground">{copy.title}</h1>
+                    <p className="mt-1 text-sm text-muted-foreground">{copy.subtitle}</p>
                 </header>
                 <ToggleGroup
                     type="single"
@@ -61,7 +64,7 @@ export default function More() {
                 </ToggleGroup>
                 <section aria-live="polite" className="min-w-0">
                     {section === 'manage' && (
-                        <EmptySection title="Gestão financeira" description="As áreas de Contas e Categorias serão apresentadas aqui quando as respetivas páginas estiverem disponíveis." />
+                        <EmptySection title={copy.managementTitle} description={copy.managementDescription} />
                     )}
                     {section === 'general' && (
                         <nav aria-label="Configurações gerais" className="divide-y divide-border">
@@ -83,7 +86,7 @@ export default function More() {
                         </nav>
                     )}
                     {section === 'about' && (
-                        <EmptySection title="Sobre o Orbe" description="A informação institucional e os recursos de suporte serão disponibilizados nesta secção quando estiverem definidos." />
+                        <EmptySection title={copy.aboutTitle} description={copy.aboutDescription} />
                     )}
                 </section>
             </main>
