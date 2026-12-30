@@ -13,7 +13,7 @@ class SetLocale
         $locale = $request->user()?->preferences->locale
             ?? $this->resolveBrowserLocale($request);
 
-        $supported = array_keys(config('locales.supported', []));
+        $supported = array_map('strval', array_keys(config('locales.supported', [])));
         if (! in_array($locale, $supported, true)) {
             $locale = (string) config('locales.default', 'pt-PT');
         }
@@ -25,7 +25,7 @@ class SetLocale
 
     private function resolveBrowserLocale(Request $request): string
     {
-        $supported = array_keys(config('locales.supported', []));
+        $supported = array_map('strval', array_keys(config('locales.supported', [])));
         $frameworkLocales = [];
 
         foreach ($supported as $locale) {
