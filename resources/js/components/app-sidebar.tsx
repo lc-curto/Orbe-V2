@@ -22,6 +22,11 @@ const mainNavItems: NavItem[] = [
         href: dashboard(),
         icon: LayoutGrid,
     },
+    {
+        title: 'Mais',
+        href: '/more',
+        icon: MoreHorizontal,
+    },
 ];
 
 const footerNavItems: NavItem[] = [
