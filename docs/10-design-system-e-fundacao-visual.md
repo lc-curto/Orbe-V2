@@ -95,7 +95,7 @@ O Starter Kit é uma base técnica. Os seus padrões visuais devem ser adaptados
 - [~] Campos e controlos: Input e Select ajustados; FormField criado; validar composição e semântica com controlos reais.
 - [~] Superfícies e estados vazios: Surface, EmptyState e SectionHeader criados; validar composição e consistência.
 - [~] Dialogs, drawers/bottom sheets e menus: Sheet, Dialog e Dropdown Menu ajustados para responsividade e interação por toque.
-- [!] Tabs: decisão aprovada, mas implementação pendente de `@radix-ui/react-tabs` e atualização conjunta de `package.json`/`package-lock.json`.
+- [x] Tabs: componente Radix UI implementado em `resources/js/components/ui/tabs.tsx`; dependência `@radix-ui/react-tabs` instalada e `package-lock.json` atualizado. Em 30/12/2026, `npm install`, `npm run check` (70 ficheiros), `npm run types:check` e `npm run build` foram confirmados pelo utilizador como aprovados. A demonstração visual e a validação em contexto real permanecem pendentes, pelo que a conclusão do componente não fecha a etapa 1A.4.
 - [~] Checkbox, Skeleton e Spinner: ajustes de dimensão, reduced motion e rótulo acessível aplicados.
 - [ ] Feedback de sucesso, erro, aviso e carregamento: rever integração e demonstração dos estados existentes.
 - [ ] Validar acessibilidade, teclado, foco e nomes acessíveis nos componentes reais.
