@@ -14,16 +14,19 @@ import {
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
 import type { NavItem } from '@/types';
+import { useTranslation } from '@/lib/translations';
 
 const mainNavItems: NavItem[] = [
     {
-        title: 'Principal',
+        title: t('navigation.dashboard'),
         href: dashboard(),
         icon: LayoutGrid,
     },
 ];
 
 export function AppSidebar() {
+    const t = useTranslation();
+
     return (
         <Sidebar collapsible="icon" variant="inset">
             <SidebarHeader>

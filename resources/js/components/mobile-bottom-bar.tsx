@@ -9,12 +9,14 @@ import {
 } from 'lucide-react';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { dashboard } from '@/routes';
+import { useTranslation } from '@/lib/translations';
 
 const itemClass =
     'flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[11px] font-medium leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 
 export function MobileBottomBar() {
     const { isCurrentUrl } = useCurrentUrl();
+    const t = useTranslation();
     const [isVisible, setIsVisible] = useState(true);
     const previousScrollY = useRef(0);
     const accumulatedDelta = useRef(0);
@@ -41,7 +43,7 @@ export function MobileBottomBar() {
             if (accumulatedDelta.current > 12) {
                 if (
                     !document.activeElement?.closest(
-                        'nav[aria-label="Navegação principal"]',
+                        'nav[aria-label={t("navigation.primary")}]',
                     )
                 ) {
                     setIsVisible(false);
@@ -77,30 +79,30 @@ export function MobileBottomBar() {
                     className={`${itemClass} ${isCurrentUrl(dashboard()) ? 'text-primary' : 'text-muted-foreground'}`}
                 >
                     <House className="size-5" aria-hidden="true" />
-                    <span>Principal</span>
+                    <span>{t('navigation.dashboard')}</span>
                 </Link>
 
                 <button
                     type="button"
                     disabled
                     aria-disabled="true"
-                    title="A área Transações ainda não está disponível."
+                    title={t("navigation.transactions_unavailable")}
                     className={`${itemClass} cursor-not-allowed text-muted-foreground/50`}
                 >
                     <ArrowLeftRight className="size-5" aria-hidden="true" />
-                    <span>Transações</span>
+                    <span>{t('navigation.transactions')}</span>
                 </button>
 
                 <button
                     type="button"
                     disabled
                     aria-disabled="true"
-                    title="As ações de criação serão ativadas quando os formulários estiverem disponíveis."
+                    title={t("navigation.create_unavailable_title")}
                     className="relative -mt-5 flex size-14 shrink-0 items-center justify-center rounded-full border-4 border-background bg-primary text-primary-foreground shadow-md disabled:cursor-not-allowed disabled:opacity-60"
                 >
                     <Plus className="size-6" aria-hidden="true" />
                     <span className="sr-only">
-                        Criar operação — indisponível nesta etapa
+                        {t('navigation.create_unavailable')}
                     </span>
                 </button>
 
@@ -108,11 +110,11 @@ export function MobileBottomBar() {
                     type="button"
                     disabled
                     aria-disabled="true"
-                    title="A área Cartões ainda não está disponível."
+                    title={t("navigation.cards_unavailable")}
                     className={`${itemClass} cursor-not-allowed text-muted-foreground/50`}
                 >
                     <CreditCard className="size-5" aria-hidden="true" />
-                    <span>Cartões</span>
+                    <span>{t('navigation.cards')}</span>
                 </button>
 
                 <Link
@@ -122,7 +124,7 @@ export function MobileBottomBar() {
                     className={`${itemClass} ${isCurrentUrl('/more') ? 'text-primary' : 'text-muted-foreground'}`}
                 >
                     <MoreHorizontal className="size-5" aria-hidden="true" />
-                    <span>Mais</span>
+                    <span>{t('navigation.more')}</span>
                 </Link>
             </div>
         </nav>
