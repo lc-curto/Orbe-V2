@@ -144,10 +144,6 @@ export default function Preferences({
         );
     }
 
-    const currentLocaleLabel =
-        supportedLocales[preferences.locale ?? locale] ??
-        'Português (Portugal)';
-
     const timezoneOptions = timezones.map((timezone) => ({
         value: timezone,
         label: timezone.replaceAll('_', ' '),
@@ -174,31 +170,20 @@ export default function Preferences({
                             {t('settings.preferences.language_description')}
                         </p>
                     </div>
-                    {Object.keys(supportedLocales).length > 1 ? (
-                        <SearchableSelect
-                            aria-label={t('settings.preferences.language')}
-                            value={preferences.locale ?? locale}
-                            onValueChange={(value) =>
-                                router.patch(
-                                    '/settings/preferences/locale',
-                                    { locale: value },
-                                    { preserveScroll: true },
-                                )
-                            }
-                            options={Object.entries(supportedLocales).map(
-                                ([value, label]) => ({ value, label }),
-                            )}
-                        />
-                    ) : (
-                        <div className="rounded-lg border border-border px-3 py-3">
-                            <p className="text-sm font-medium">
-                                {currentLocaleLabel}
-                            </p>
-                            <p className="mt-1 text-sm text-muted-foreground">
-                                {t('settings.preferences.language_unavailable')}
-                            </p>
-                        </div>
-                    )}
+                    <SearchableSelect
+                        aria-label={t('settings.preferences.language')}
+                        value={preferences.locale ?? locale}
+                        onValueChange={(value) =>
+                            router.patch(
+                                '/settings/preferences/locale',
+                                { locale: value },
+                                { preserveScroll: true },
+                            )
+                        }
+                        options={Object.entries(supportedLocales).map(
+                            ([value, label]) => ({ value, label }),
+                        )}
+                    />
                 </section>
 
                 <section className="space-y-3">
