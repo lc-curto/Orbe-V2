@@ -3,12 +3,12 @@ import {
     ChevronRight,
     CircleHelp,
     LockKeyhole,
-    Palette,
     Settings2,
     UserRound,
 } from 'lucide-react';
 import { useState } from 'react';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { useTranslation } from '@/lib/translations';
 
 type Section = 'manage' | 'general' | 'about';
 
@@ -35,6 +35,7 @@ function EmptySection({
 
 export default function More() {
     const url = usePage().url;
+    const t = useTranslation();
     const initialSection = new URLSearchParams(url.split('?')[1] ?? '').get(
         'section',
     );
@@ -45,69 +46,44 @@ export default function More() {
               ? 'about'
               : 'manage',
     );
-    const copy = {
-        title: 'Mais opções',
-        subtitle: 'Gestão e configurações da aplicação',
-        manage: 'Gerir',
-        general: 'Geral',
-        about: 'Sobre',
-        managementTitle: 'Gestão financeira',
-        managementDescription:
-            'As áreas de Contas e Categorias serão apresentadas aqui quando as respetivas páginas estiverem disponíveis.',
-        preferences: 'Preferências',
-        preferencesDescription: 'Moeda, fuso horário e visualização',
-        profile: 'Perfil',
-        profileDescription: 'Nome e e-mail de acesso',
-        security: 'Segurança',
-        securityDescription: 'Palavra-passe e proteção da conta',
-        appearance: 'Aparência',
-        appearanceDescription: 'Tema claro, escuro ou automático',
-        aboutTitle: 'Sobre o Orbe',
-        aboutDescription:
-            'A informação institucional e os recursos de suporte serão disponibilizados quando estiverem definidos.',
-    };
+
     const sections: { value: Section; label: string }[] = [
-        { value: 'manage', label: copy.manage },
-        { value: 'general', label: copy.general },
-        { value: 'about', label: copy.about },
+        { value: 'manage', label: t('more.manage') },
+        { value: 'general', label: t('more.general') },
+        { value: 'about', label: t('more.about') },
     ];
+
     const generalItems = [
         {
-            title: copy.preferences,
-            description: copy.preferencesDescription,
+            title: t('more.preferences'),
+            description: t('more.preferences_description'),
             href: '/settings/preferences',
             icon: Settings2,
         },
         {
-            title: copy.profile,
-            description: copy.profileDescription,
+            title: t('more.profile'),
+            description: t('more.profile_description'),
             href: '/settings/profile',
             icon: UserRound,
         },
         {
-            title: copy.security,
-            description: copy.securityDescription,
+            title: t('more.security'),
+            description: t('more.security_description'),
             href: '/settings/security',
             icon: LockKeyhole,
-        },
-        {
-            title: copy.appearance,
-            description: copy.appearanceDescription,
-            href: '/settings/appearance',
-            icon: Palette,
         },
     ];
 
     return (
         <>
-            <Head title={copy.title} />
+            <Head title={t('more.title')} />
             <main className="mx-auto w-full max-w-3xl space-y-6 px-4 py-6 sm:px-6 lg:py-8">
                 <header>
                     <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-                        {copy.title}
+                        {t('more.title')}
                     </h1>
                     <p className="mt-1 text-sm text-muted-foreground">
-                        {copy.subtitle}
+                        {t('more.subtitle')}
                     </p>
                 </header>
                 <ToggleGroup
@@ -116,7 +92,7 @@ export default function More() {
                     onValueChange={(value) => {
                         if (value) setSection(value as Section);
                     }}
-                    aria-label="Secções de Mais opções"
+                    aria-label={t('more.sections')}
                     className="grid h-12 w-full grid-cols-3 rounded-xl bg-muted p-1"
                 >
                     {sections.map((item) => (
@@ -132,13 +108,13 @@ export default function More() {
                 <section aria-live="polite" className="min-w-0">
                     {section === 'manage' && (
                         <EmptySection
-                            title={copy.managementTitle}
-                            description={copy.managementDescription}
+                            title={t('more.management_title')}
+                            description={t('more.management_description')}
                         />
                     )}
                     {section === 'general' && (
                         <nav
-                            aria-label="Configurações gerais"
+                            aria-label={t('more.general_settings')}
                             className="divide-y divide-border"
                         >
                             {generalItems.map((item) => {
@@ -174,8 +150,8 @@ export default function More() {
                     )}
                     {section === 'about' && (
                         <EmptySection
-                            title={copy.aboutTitle}
-                            description={copy.aboutDescription}
+                            title={t('more.about_title')}
+                            description={t('more.about_description')}
                         />
                     )}
                 </section>

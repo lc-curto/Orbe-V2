@@ -6,7 +6,7 @@ Foi recebida confirmação das escolhas iniciais de idioma (português/inglês),
 
 **Estado na data da aprovação:** consolidação documental do Design System aprovada formalmente pelo utilizador em 29/12/2026. Essa aprovação, isoladamente, não autorizou implementação de código, migrations ou alterações ao schema; as implementações visuais posteriores foram autorizadas separadamente e estão registadas na Sprint 1A.
 
-**Atualização de 29/12/2026:** foram também confirmados idioma inicial automático (fallback `pt-PT`), hora em formato 24 horas, direção de paleta teal e ícones Lucide. A dependência `lucide-react` já consta do `package.json`. Os valores concretos da paleta foram aprovados e implementados como tokens na branch de trabalho. A persistência da preferência de idioma e a resolução automática estão implementadas para `pt-PT`; `en-GB` permanece indisponível até existir tradução integral e verificável, conforme `docs/11-internacionalizacao-e-localizacao.md`. A consolidação foi formalmente aprovada em 29/12/2026; as implementações visuais posteriores permanecem na branch de trabalho, sem integração na `main`.
+**Atualização de 29/12/2026:** foram também confirmados idioma inicial automático (fallback `pt-PT`), hora em formato 24 horas, direção de paleta teal e ícones Lucide. A dependência `lucide-react` já consta do `package.json`. Os valores concretos da paleta foram aprovados e implementados como tokens na branch de trabalho. A persistência da preferência de idioma e a resolução automática estão implementadas para `pt-PT`. A arquitetura de produto contempla cinco locales: `pt-PT`, `pt-BR`, `en-GB`, `es-ES` e `fr-FR`; apenas `pt-PT` permanece disponível até existir tradução integral e verificável de cada variante, conforme `docs/11-internacionalizacao-e-localizacao.md`. A consolidação foi formalmente aprovada em 29/12/2026; as implementações visuais posteriores permanecem na branch de trabalho, sem integração na `main`.
 
 **Compatibilidade documental:** a ocultação de valores é global na aplicação, conforme a regra aprovada em `docs/03-interface.md` e consolidada em `docs/10-design-system-e-fundacao-visual.md`.
 
@@ -221,7 +221,20 @@ Não foram alteradas as regras, a interface ou os payloads das secções da Rota
 
 Estas exceções não impedem o fecho documental da Fase 7: são dependências de implementação ou decisões fora do âmbito daquela auditoria. A integração posterior da fundação alterou o estado técnico e é refletida na secção «Estado da fundação técnica» acima.
 
-### Estado da implementação
+### Preferências funcionais — implementação em curso (30/12/2026)
+
+A branch `feat/preferences-i18n-completion`, criada diretamente a partir da `main` no commit `954875aec653e2e5df6ec38b1274293b0b14255b`, liga os campos já existentes em `user_preferences` à interface de Preferências.
+
+- Moeda: controlo pesquisável e endpoint existente; persistência já coberta por teste.
+- Timezone: catálogo IANA servido pelo backend, deteção inicial no dispositivo, escolha manual e validação Laravel com regra `timezone`.
+- Aparência: Claro/Escuro/Automático persistido por utilizador; o middleware usa a preferência autenticada no HTML inicial e sincroniza o valor antes da inicialização React.
+- Visualização padrão: opções Transações e Rota Financeira, com validação allowlist.
+- Visibilidade: preferência global persistida e partilhada pelo Inertia. A aplicação financeira ainda não tem os componentes de valores para aplicar o ocultamento; cada módulo financeiro deverá consumir esta preferência.
+- Idioma: apenas `pt-PT` está disponível. O seletor fica oculto enquanto não existir outro locale completo. O onboarding da moeda foi alinhado para pt-PT nesta branch. Catálogos completos e tradução integral das restantes páginas continuam pendentes.
+
+Foram acrescentados FormRequests para timezone e preferências de apresentação, rotas autenticadas/throttled, testes Feature para atualização, rejeição de valores inválidos, timezone IANA e props da página. O estado permanece **em validação** até GitHub Actions concluir SQLite e MySQL 8.4; não houve execução local nesta sessão.
+
+## Estado da implementação
 
 À data da auditoria documental de 22/12/2026, não existia ainda fundação técnica neste repositório e a Fase 7 não autorizava a sua criação. Esse registo é histórico: a fundação foi posteriormente integrada na `main`. O estado atual e as fronteiras entre fundação e implementação financeira estão descritos na secção «Estado da fundação técnica».
 
@@ -298,3 +311,6 @@ A auditoria pré-integração corrigiu a duplicação da resolução de locale e
 A documentação README foi alinhada ao estado validado da Sprint 1A. **Atualização posterior de 30/12/2026:** a migração foi concluída na branch `docs/design-system-decisions-proposal`: `vite-plus@1.12.0`, Vite 8.4.5, pnpm 12.6.0, `pnpm-lock.yaml` e instalação reproduzível com `pnpm install --frozen-lockfile`. O CI #198 passou nos jobs SQLite e MySQL 8.4. A validação local posterior do utilizador confirmou instalação congelada, `pnpm audit` sem vulnerabilidades conhecidas, `pnpm run check`, `pnpm run types:check` e `pnpm run build` aprovados. A migração substitui o fluxo npm; o README e o workflow devem usar PNPM. O aviso de chunk frontend acima de 500 kB permanece não bloqueante e deve ser avaliado numa tarefa de otimização própria.
 
 As alterações permanecem na branch de trabalho, sem merge na `main`. A integração continua dependente de revisão e autorização explícita.
+
+
+**Evidência CI desta branch (30/12/2026):** GitHub Actions run #255 (`52769189603`), commit `e3c6eb3bb9900c3ce78582923d4eddb3398d1c34`, concluído com sucesso nos jobs `ci` (SQLite) e `mysql-84`. O job SQLite executou `composer ci:check` com **103 testes e 475 assertions aprovados**; o job MySQL 8.4 passou também nas verificações de migrations/backfill/rollback e concorrência. O build frontend, lint/formatação, TypeScript, Pint e PHPStan passaram. O aviso do bundle acima de 500 kB mantém-se não bloqueante. Esta evidência valida a branch; não equivale a integração na `main` nem substitui validação visual manual.

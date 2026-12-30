@@ -108,19 +108,25 @@ Estimativa inicial: **20–26 semanas**, organizada em sprints de aproximadament
 **Estimativa:** 2 semanas  
 **Objetivo:** concluir a experiência de conta e preferências aprovada.
 
-- [x] Concluir e validar alteração de e-mail, incluindo expiração, reenvio, cancelamento e concorrência. Suite geral: 60 testes e 220 assertions aprovados, incluindo 10 testes adicionais para este fluxo; concorrência entre pedidos e corrida confirmação/cancelamento aprovadas em MySQL 8.4 no run 89 (commit `25994c78`).
-- [x] Concluir perfil: nome de apresentação e e-mail de acesso. Nome editável com validação obrigatória/máximo 255 caracteres; e-mail de acesso não editável no formulário normal, estado de verificação explícito e alteração através do fluxo separado já validado. Testes e CI aprovados no run 97: 63 testes/243 assertions; jobs SQLite e MySQL 8.4 aprovados.
-- [x] Validar recuperação e alteração de palavra-passe. Alteração exige palavra-passe atual e confirmação da nova; recuperação usa Fortify. Respostas de pedido são uniformes para não revelar existência de conta. Testes de pedido, token, single-use, validação e alteração aprovados; run 104 com 67 testes/267 assertions e jobs SQLite/MySQL 8.4 aprovados.
-- [x] Concluir 2FA opcional com Fortify, incluindo confirmação e códigos de recuperação. Ativação pendente até confirmação TOTP; login testado com TOTP e recovery code; consulta/regeneração protegidas por password confirmation; desativação protegida. Os códigos são carregados apenas a pedido e limpos ao ocultar. Run 112 aprovado: 78 testes/320 assertions; jobs SQLite e MySQL 8.4 aprovados.
-- [x] Implementar preferências persistidas por utilizador. Criada `user_preferences` 1:1, com backfill, defaults, criação automática e partilha autenticada via Inertia. Run 119 aprovado: 83 testes/345 assertions; jobs SQLite e MySQL 8.4 aprovados. Interfaces de moeda, timezone, aparência, visualização padrão e visibilidade global continuam nas tarefas seguintes.
-- [ ] Implementar moeda principal e catálogo ISO 4217 aprovado, usando o Select pesquisável para localizar moedas por código, nome e símbolo.
-- [ ] Implementar fuso horário e visualização inicial de Transações, usando o Select pesquisável para localizar fusos por região/cidade e identificador IANA.
-- [ ] Implementar aparência Claro/Escuro/Automático.
-- [ ] Implementar visibilidade global dos valores.
-- [ ] **Implementar internacionalização extensível (i18n/l10n):** registo central de locales; catálogos frontend e backend; seletor funcional em Preferências; deteção inicial e fallback; persistência por utilizador; tradução integral da interface, validações, mensagens, acessibilidade e estados; formatação regional; testes de paridade dos catálogos e de troca de idioma. `pt-PT` e `en-GB` são o mínimo inicial, não uma lista fechada. Novos idiomas só podem aparecer no seletor depois de terem cobertura completa e validada.
-- [ ] Validar persistência entre sessões e dispositivos.
+- [x] Concluir e validar alteração de e-mail, incluindo expiração, reenvio, cancelamento e concorrência. Suite e CI SQLite/MySQL 8.4 aprovados nos runs registados.
+- [x] Concluir perfil: nome de apresentação e e-mail de acesso. Nome editável; e-mail de acesso não editável no formulário normal e alteração através do fluxo separado.
+- [x] Validar recuperação e alteração de palavra-passe com Fortify, respostas uniformes e tokens single-use.
+- [x] Concluir 2FA opcional com Fortify, confirmação TOTP, códigos de recuperação e operações protegidas.
+- [x] Implementar persistência 1:1 de preferências por utilizador, backfill, defaults e partilha via Inertia.
+- [~] Moeda principal e catálogo ISO 4217: catálogo/backend, onboarding e Select pesquisável existentes; página Preferências ligada ao endpoint de persistência nesta branch. Aguardam CI e validação integrada.
+- [~] Fuso horário IANA: catálogo pesquisável, deteção inicial no primeiro acesso, ação explícita de redeteção e validação backend implementados nesta branch. Aguardam CI e validação integrada.
+- [~] Aparência Claro/Escuro/Automático: persistência no utilizador ligada à aplicação; preferência autenticada é usada no render inicial e sincronizada com o armazenamento local. Aguardam CI e validação integrada.
+- [~] Visibilidade global dos valores: preferência editável e persistida. A aplicação financeira ainda não tem componentes de valores implementados; estes devem consumir a preferência partilhada antes da entrega dos módulos financeiros.
+- [~] Visualização padrão de Transações/Rota Financeira: controlo e persistência implementados nesta branch. A navegação de Transações deve consumir `preferences.transactions_default_view` quando a página funcional for entregue.
+- [~] Internacionalização: apenas `pt-PT` disponível; `en-GB` permanece indisponível. Middleware, fallback, precedência e persistência backend existentes. Catálogos frontend/backend e tradução integral continuam pendentes; não declarar i18n concluída.
+- [ ] Validar persistência entre sessões e dispositivos e conflitos de atualização após CI.
 
-**Gate de saída:** fluxos de conta e preferências completos, seguros e cobertos por testes; troca de idioma efetiva em toda a interface; arquitetura preparada para adicionar locales; selects de catálogos extensos com pesquisa funcional e acessível.
+**Gate de saída:** preferências funcionais e persistidas; idioma efetivamente aplicado em toda a interface entregue; validações e mensagens coerentes; isolamento por utilizador; testes, lint, TypeScript, build e CI SQLite/MySQL 8.4 aprovados.
+
+**Estado desta continuação:** implementação remota na branch `feat/preferences-i18n-completion`; ainda não integrada na `main`. Não marcar os itens [~] como concluídos antes de CI e revisão funcional.
+
+**Evidência CI desta branch (30/12/2026):** GitHub Actions run #255 (`52769189603`), commit `e3c6eb3bb9900c3ce78582923d4eddb3398d1c34`, concluído com sucesso nos jobs `ci` (SQLite) e `mysql-84`. O job SQLite executou `composer ci:check` com **103 testes e 475 assertions aprovados**; o job MySQL 8.4 passou também nas verificações de migrations/backfill/rollback e concorrência. O build frontend, lint/formatação, TypeScript, Pint e PHPStan passaram. O aviso do bundle acima de 500 kB mantém-se não bloqueante. Esta evidência valida a branch; não equivale a integração na `main` nem substitui validação visual manual.
+
 
 ### Sprint 2 — Contas e categorias
 
@@ -479,3 +485,23 @@ A integração na `main` continua pendente e não foi autorizada. O sucesso do C
 - [ ] Executar validação interativa de teclado, foco e tecnologia assistiva da Sprint 1A.6.
 
 **Estado:** `pt-PT` é o único locale disponibilizado. `en-GB` permanece planeado, mas não é anunciado como funcional até cumprir os critérios de tradução integral.
+
+### Correção de consistência — Mais e Preferências (30/12/2026)
+
+- [x] Removida a entrada autónoma «Aparência» de Mais → Geral; o tema é configurado apenas em Preferências.
+- [x] Removida a rota e a página legada de Aparência, evitando dois destinos para a mesma configuração.
+- [x] A secção «Idioma» permanece visível em Preferências mesmo quando só existe um locale completo; apresenta o idioma atual e explica a indisponibilidade de outras opções.
+- [x] Textos da página Mais migrados para o catálogo Laravel lang/pt_PT/ui.php, mantendo Laravel como fonte única de traduções.
+- [ ] Confirmar os checks do CI para o HEAD atualizado e validar visualmente a navegação no browser.
+
+**Limite funcional:** pt-PT continua a ser o único locale completo e selecionável. A secção visível não implica que exista outro idioma para escolher.
+
+### Estratégia de locales — evolução paralela (30/12/2026)
+
+- [x] Os cinco locales aprovados (`pt-PT`, `pt-BR`, `en-GB`, `es-ES`, `fr-FR`) ficam disponíveis em paralelo.
+- [x] Seletor de idioma apresenta os cinco locales em Preferências.
+- [x] Catálogos Laravel `ui.php` criados para os quatro locales adicionais, alinhados em estrutura com `pt-PT`.
+- [x] Teste de Feature confirma a lista aprovada, persistência de locale suportado e paridade de chaves dos catálogos UI.
+- [ ] Confirmar CI para o HEAD atualizado e continuar a acrescentar traduções nos cinco idiomas a cada funcionalidade implementada.
+
+**Regra permanente:** não bloquear um locale até à tradução integral de toda a aplicação. Os cinco idiomas evoluem com cada funcionalidade; uma funcionalidade só fica concluída quando todos os cinco catálogos incluem os seus textos, estados, validações e mensagens.

@@ -18,14 +18,15 @@ class LocalePreferenceTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('welcome')
-                ->where('locale', 'pt-PT'));
+                ->where('locale', 'pt-PT')
+                ->where('translations.common.save', 'Guardar'));
 
         $this->assertSame('pt_PT', app()->getLocale());
     }
 
     public function test_unsupported_browser_language_falls_back_to_portuguese(): void
     {
-        $this->withHeader('Accept-Language', 'en-GB,en;q=0.9')
+        $this->withHeader('Accept-Language', 'it-IT,it;q=0.9')
             ->get('/')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
@@ -56,12 +57,12 @@ class LocalePreferenceTest extends TestCase
         $user = User::factory()->create();
 
         $this->actingAs($user)
-            ->patch(route('preferences.locale.update'), ['locale' => 'pt-PT'])
+            ->patch(route('preferences.locale.update'), ['locale' => 'en-GB'])
             ->assertRedirect();
 
         $this->assertDatabaseHas('user_preferences', [
             'user_id' => $user->id,
-            'locale' => 'pt-PT',
+            'locale' => 'en-GB',
         ]);
     }
 
@@ -71,9 +72,60 @@ class LocalePreferenceTest extends TestCase
 
         $this->actingAs($user)
             ->from(route('preferences.edit'))
-            ->patch(route('preferences.locale.update'), ['locale' => 'en-GB'])
+            ->patch(route('preferences.locale.update'), ['locale' => 'it-IT'])
             ->assertSessionHasErrors('locale');
 
         $this->assertNull($user->fresh()->preferences->locale);
+    }
+
+    public function test_all_approved_locales_are_available_and_have_matching_ui_keys(): void
+    {
+        $locales = config('locales.supported');
+
+        $this->assertSame([
+            'pt-PT',
+            'pt-BR',
+            'en-GB',
+            'es-ES',
+            'fr-FR',
+        ], array_keys($locales));
+
+        $referenceKeys = null;
+
+        foreach (array_keys($locales) as $locale) {
+            $catalogue = app('translator')->get('ui', [], str_replace('-', '_', $locale));
+            $keys = $this->flattenTranslationKeys($catalogue);
+
+            if ($referenceKeys === null) {
+                $referenceKeys = $keys;
+
+                continue;
+            }
+
+            $this->assertSame($referenceKeys, $keys, "Translation keys differ for {$locale}.");
+        }
+    }
+
+    /**
+     * @param  array<string, mixed>  $catalogue
+     * @return list<string>
+     */
+    private function flattenTranslationKeys(array $catalogue, string $prefix = ''): array
+    {
+        $keys = [];
+
+        foreach ($catalogue as $key => $value) {
+            $fullKey = $prefix === '' ? (string) $key : "{$prefix}.{$key}";
+
+            if (is_array($value)) {
+                $keys = [...$keys, ...$this->flattenTranslationKeys($value, $fullKey)];
+            } else {
+                $keys[] = $fullKey;
+            }
+        }
+
+        sort($keys);
+
+        return $keys;
     }
 }
