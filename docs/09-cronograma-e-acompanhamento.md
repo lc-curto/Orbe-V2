@@ -409,3 +409,12 @@ A aprovação fecha a direção visual e a organização em três separadores, m
 - [ ] Prosseguir para Sprint 1A.6 — validação responsiva, temas, teclado/foco, acessibilidade e estados nos breakpoints definidos.
 
 A aprovação visual não equivale à conclusão técnica da 1A.5 nem autoriza integração na `main`. A branch de trabalho mantém-se `docs/design-system-decisions-proposal`.
+
+
+### Ajuste de navegação — bottom bar dinâmica (30/12/2026)
+
+- [x] Implementado recolhimento da bottom bar durante rolagem descendente e reaparecimento durante rolagem ascendente.
+- [x] Transição suave de 300 ms, com respeito por `prefers-reduced-motion`.
+- [x] Mantida visível no topo e protegida contra recolhimento quando um controlo da navegação tem foco.
+- [ ] Validar no dispositivo/navegador: direção, estabilidade em pequenos movimentos, safe area e navegação por teclado.
+
