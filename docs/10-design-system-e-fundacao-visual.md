@@ -312,7 +312,7 @@ Componentes existentes fora de `ui`: PasswordInput, InputError, Heading e Mobile
 - `resources/js/components/ui/button.tsx`: tamanhos atualizados para 44 px (default), 40 px (sm), 48 px (lg) e 44 px (icon).
 - `resources/js/components/ui/input.tsx`: altura padrão atualizada para 44 px.
 - `resources/js/components/ui/select.tsx`: trigger default atualizado para 44 px e sm para 40 px.
-- **Select pesquisável/Combobox (pendente):** criar um componente reutilizável e acessível para catálogos extensos, com pesquisa textual, navegação por teclado, foco gerido, estado sem resultados e opção de limpar quando aplicável. Deve suportar pesquisa por código, nome e sinónimos/localizações relevantes. Não transformar automaticamente todos os selects em campos pesquisáveis: opções curtas e fechadas mantêm Select simples.
+- **Select pesquisável/Combobox (implementado e aprovado em 30/12/2026):** `resources/js/components/ui/searchable-select.tsx`, aplicado aos seletores de idioma e moeda em Preferências. Inclui pesquisa textual por label, valor/código e palavras-chave, navegação por teclado, foco gerido, estado sem resultados, fecho por Escape/clique exterior e opção configurável de limpar. Não transformar automaticamente todos os selects em campos pesquisáveis: opções curtas e fechadas mantêm Select simples.
 - `resources/js/components/ui/sheet.tsx`: Sheet inferior preparado para bottom sheet mobile, com altura máxima, scroll e safe area.
 - `resources/js/components/ui/skeleton.tsx`: animação desativada quando `prefers-reduced-motion` está ativo.
 - `resources/js/components/ui/spinner.tsx`: rótulo acessível configurável.
@@ -328,7 +328,7 @@ A auditoria e os commits iniciais não substituem validação TypeScript, lint, 
 
 #### Critérios ainda por concluir
 
-- Implementar e validar Select pesquisável/Combobox para listas extensas, mantendo o Select simples para conjuntos pequenos.
+- [x] Implementar e validar Select pesquisável/Combobox para listas extensas, mantendo o Select simples para conjuntos pequenos. Aprovado pelo utilizador em 30/12/2026.
 
 - Implementar Tabs com Radix e atualizar package/lockfile.
 - Rever e demonstrar Button, Input, Select, Checkbox, Badge, Alert, Dialog e Sheet em claro/escuro.
