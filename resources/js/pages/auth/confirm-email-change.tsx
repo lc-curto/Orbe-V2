@@ -5,11 +5,11 @@ import InputError from '@/components/input-error';
 export default function ConfirmEmailChange({ token }: { token: string }) {
     return (
         <>
-            <Head title="Confirm email address" />
+            <Head title="Confirmar endereço de e-mail" />
             <main className="mx-auto flex min-h-svh max-w-md flex-col justify-center gap-6 px-6">
                 <div className="space-y-2">
                     <h1 className="text-2xl font-semibold">
-                        Confirm email address
+                        Confirmar endereço de e-mail
                     </h1>
                     <p className="text-sm text-muted-foreground">
                         Confirm that you want to use this email address for your
@@ -28,7 +28,7 @@ export default function ConfirmEmailChange({ token }: { token: string }) {
                                 disabled={processing}
                                 className="w-full"
                             >
-                                Confirm email address
+                                Confirmar endereço de e-mail
                             </Button>
                         </div>
                     )}
