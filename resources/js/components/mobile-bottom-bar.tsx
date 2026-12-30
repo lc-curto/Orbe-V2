@@ -71,9 +71,7 @@ export function MobileBottomBar() {
                 <Link
                     href="/more"
                     prefetch
-                    aria-current={
-                        isCurrentUrl('/more') ? 'page' : undefined
-                    }
+                    aria-current={isCurrentUrl('/more') ? 'page' : undefined}
                     className={`${itemClass} ${isCurrentUrl('/more') ? 'text-primary' : 'text-muted-foreground'}`}
                 >
                     <MoreHorizontal className="size-5" aria-hidden="true" />
