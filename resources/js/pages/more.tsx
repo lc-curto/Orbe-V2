@@ -1,6 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 import { ChevronRight, CircleHelp, LockKeyhole, Palette, Settings2, UserRound } from 'lucide-react';
 import { useState } from 'react';
+import { usePage } from '@inertiajs/react';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 
 type Section = 'manage' | 'general' | 'about';
@@ -29,7 +30,9 @@ function EmptySection({ title, description }: { title: string; description: stri
 }
 
 export default function More() {
-    const [section, setSection] = useState<Section>('manage');
+    const { url } = usePage();
+    const initialSection = new URLSearchParams(url.split('?')[1] ?? '').get('section');
+    const [section, setSection] = useState<Section>(initialSection === 'general' ? 'general' : 'manage');
 
     return (
         <>
