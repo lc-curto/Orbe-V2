@@ -451,6 +451,19 @@ Na revisão remota da branch `docs/design-system-decisions-proposal`, foram corr
 
 A causa do erro PHPStan foi corrigida na origem, normalizando explicitamente as chaves de idiomas suportados para strings antes de as utilizar. O commit seguinte deve preservar esta validação verde.
 
-**Risco ainda aberto — Vite Plus:** a dependência continua em `vite-plus@1.8.0`. A atualização para a versão corrigida exige gerar e validar o lockfile com o gestor de pacotes; não foi possível executar `npm install` neste ambiente de edição remota do GitHub. Não alterar manualmente o lockfile nem declarar o alerta resolvido sem instalação e CI verdes.
+**Risco Vite Plus — resolvido em 30/12/2026:** a branch utiliza `vite-plus@1.12.0` e Vite 8.4.5, com pnpm 12.6.0 e `pnpm-lock.yaml`. A instalação foi reproduzida com `pnpm install --frozen-lockfile`; `pnpm audit` não encontrou vulnerabilidades conhecidas. Os comandos `pnpm run check`, `pnpm run types:check` e `pnpm run build` passaram localmente. O CI #198 passou nos jobs SQLite e MySQL 8.4. O lockfile foi gerado pelo gestor de pacotes; não foi editado manualmente.
 
-A integração na `main` continua pendente e não foi autorizada. O sucesso do CI nesta branch valida o HEAD indicado, mas não satisfaz por si só o critério de integração definido no cronograma.
+A integração na `main` continua pendente e não foi autorizada. O sucesso do CI nesta branch valida o HEAD testado, mas não satisfaz por si só o critério de integração definido no cronograma.
+
+### Atualização — migração PNPM/Vite+ e validação final (30/12/2026)
+
+- [x] Atualizado `vite-plus` de 1.8.0 para 1.12.0, versão corrigida para o advisory de segurança identificado; Vite atualizado para 8.4.5.
+- [x] Migrado o gestor de pacotes frontend de npm para pnpm 12.6.0, com catálogo e overrides em `pnpm-workspace.yaml`.
+- [x] Incorporado `pnpm-lock.yaml` gerado pelo pnpm; removido o lockfile npm obsoleto.
+- [x] Atualizado o setup e os checks do Composer/CI para utilizar `pnpm install --frozen-lockfile` e comandos pnpm.
+- [x] CI #198 aprovado nos dois jobs: SQLite e MySQL 8.4. Inclui checks de frontend, TypeScript, PHPStan, Pint, testes, build e verificações específicas de migration/concorrência no MySQL.
+- [x] Validação local confirmada pelo utilizador após sincronização do remoto: instalação congelada; `pnpm audit` sem vulnerabilidades conhecidas; `pnpm run check`, `pnpm run types:check` e `pnpm run build` aprovados.
+- [ ] Avaliar aviso não bloqueante de bundle: chunk principal de aproximadamente 611 kB minificado, acima do limite de aviso de 500 kB. Não alterar o limite apenas para ocultar o aviso; avaliar code splitting e carregamento diferido quando houver escopo próprio.
+- [ ] Rever diff completo da branch e preparar integração. Não criar PR nem integrar na `main` sem autorização explícita.
+
+**Estado:** migração de dependências e validação técnica concluídas na branch de trabalho. A Sprint 1A e as restantes alterações da branch continuam sem integração na `main`; por isso, os estados globais do cronograma não são automaticamente marcados como concluídos.
