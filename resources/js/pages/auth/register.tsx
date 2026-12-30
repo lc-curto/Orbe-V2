@@ -13,7 +13,7 @@ type Props = {
     passwordRules: string;
 };
 
-export default function Criar conta({ passwordRules }: Props) {
+export default function Register({ passwordRules }: Props) {
     return (
         <>
             <Head title="Criar conta" />
