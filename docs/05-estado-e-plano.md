@@ -283,3 +283,11 @@ Foram corrigidas nesta branch divergências documentais: estado da frente atual 
 ## Atualização — Sprint 1A.5 (30/12/2026)
 
 O Laboratório Visual foi revisto no navegador e aprovado visualmente pelo utilizador. A página permite inspecionar componentes, tokens e estados. Na validação local reportada, TypeScript e build passaram; permanece uma correção de formatação em `resources/js/pages/dev/design-system.tsx` antes de considerar o check estático verde. A próxima etapa da fundação visual é a Sprint 1A.6, dedicada à validação responsiva e de acessibilidade. A implementação continua na branch `docs/design-system-decisions-proposal`, sem integração na `main`.
+
+## Atualização — Sprint 1A validada na branch de trabalho (30/12/2026)
+
+A validação manual de responsividade, temas, teclado, foco e posicionamento dos componentes interativos foi confirmada pelo utilizador. Os checks locais `npm run check`, `npm run types:check` e `npm run build` também foram confirmados como aprovados. O detalhe dos testes e os limites de conclusão estão registados em `docs/09-cronograma-e-acompanhamento.md` e `docs/10-design-system-e-fundacao-visual.md`.
+
+**Estado de integração:** as alterações continuam na branch `docs/design-system-decisions-proposal`. A comparação com `main` indica 190 commits à frente e nenhum commit atrás. A validação local reportada pelo utilizador não equivale a uma execução de CI no commit mais recente; não foram encontrados status checks associados ao HEAD consultado. A integração na `main` continua pendente de revisão final e autorização explícita do utilizador.
+
+**Próximo passo:** auditoria do diff completo da branch, resolução de divergências documentais remanescentes e preparação de uma proposta de integração sem efetuar merge.
