@@ -16,7 +16,6 @@ export function resolveLocale(
     for (const language of browserLanguages) {
         const normalized = language.toLowerCase();
         if (normalized.startsWith('pt')) return 'pt-PT';
-        if (normalized.startsWith('en')) return 'en-GB';
     }
     return 'pt-PT';
 }
