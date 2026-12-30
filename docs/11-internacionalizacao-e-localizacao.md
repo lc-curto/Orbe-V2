@@ -11,9 +11,11 @@ A internacionalização é transversal: novas páginas e componentes devem nasce
 | Locale  | Idioma               | Estado                                      |
 | ------- | -------------------- | ------------------------------------------- |
 | `pt-PT` | Português (Portugal) | Suportado e idioma inicial por predefinição |
-| `en-GB` | Inglês (Reino Unido) | Suportado                                   |
+| `en-GB` | Inglês (Reino Unido) | Planeado — indisponível até tradução integral |
 
-Até existir cobertura integral e verificável, apenas `pt-PT` é disponibilizado no backend e no frontend. `en-GB` permanece planeado e não pode ser selecionado, persistido como opção ativa ou inferido como idioma suportado.\n\nO locale é uma preferência de apresentação e não determina residência, moeda, fuso horário ou país fiscal. A moeda e o fuso horário permanecem preferências independentes.
+Até existir cobertura integral e verificável, apenas `pt-PT` é disponibilizado no backend e no frontend. `en-GB` permanece planeado e não pode ser selecionado, persistido como opção ativa ou inferido como idioma suportado.
+
+O locale é uma preferência de apresentação e não determina residência, moeda, fuso horário ou país fiscal. A moeda e o fuso horário permanecem preferências independentes.
 
 ## 3. Organização dos catálogos
 
@@ -73,7 +75,8 @@ O seletor de idioma deve estar em Mais → Geral → Preferências e mostrar o n
 
 ## 7. Critérios de aceitação
 
-- [x] Registo central de locales efetivamente disponíveis no backend e frontend; atualmente apenas `pt-PT`.\n- [ ] Registo extensível alimentado pelos catálogos completos, sem lista fixa codificada no seletor.
+- [x] Registo central de locales efetivamente disponíveis no backend e frontend; atualmente apenas `pt-PT`.
+- [ ] Registo extensível alimentado pelos catálogos completos, sem lista fixa codificada no seletor.
 - [ ] Catálogos frontend e backend estruturados.
 - [ ] Locale persistido por utilizador, independente de moeda e fuso horário.
 - [ ] Resolução de idioma e fallback implementados.
