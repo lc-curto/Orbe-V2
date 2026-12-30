@@ -356,3 +356,14 @@ Na revisão da faixa mobile amplo/tablet foram aplicados ajustes preventivos aos
 - Botão de fechar do `Sheet`: alvo de interação aumentado para 44 × 44 px.
 
 Estes ajustes são alterações de código. O utilizador reportou posteriormente aprovação de `npm run check:fix`, `npm run check` (68 ficheiros), `npm run types:check` e `npm run build`; estes resultados validam formatação, análise estática, TypeScript e build, mas não substituem a inspeção visual responsiva. A cobertura visual da biblioteca deve incluir 375, 430, 600, 640, 768, 900, 1023 e 1024 px, em ambos os temas. Não representam a conclusão da Sprint 1A.4.
+
+
+### 10.11. Laboratório visual — implementação e aprovação (30/12/2026)
+
+Foi criada a página autenticada `/dev/design-system`, registada apenas em ambiente local, em `resources/js/pages/dev/design-system.tsx`. O laboratório apresenta três áreas — Componentes, Tokens e Estados — para inspeção dos elementos da biblioteca, tokens visuais e estados de interface, reutilizando os componentes existentes do projeto.
+
+**Aprovação:** o utilizador reviu a página no navegador e aprovou visualmente o laboratório em 30/12/2026. Esta aprovação valida a direção visual e a utilidade do laboratório como ferramenta de inspeção; não substitui a validação sistemática de responsividade, acessibilidade, temas e interações prevista na Sprint 1A.6.
+
+**Verificações locais reportadas:** `npm run types:check` passou; `npm run build` passou. `npm run check` identificou apenas uma pendência de formatação em `resources/js/pages/dev/design-system.tsx`, a corrigir e validar novamente. Não registar este check como aprovado até existir execução verde.
+
+**Próxima etapa:** Sprint 1A.6 — testar os componentes e o laboratório em mobile/tablet/desktop, nos breakpoints de referência e nos temas claro/escuro; validar teclado, foco, acessibilidade, reduced motion e estados. A integração na `main` permanece sujeita ao gate explícito de integração.
