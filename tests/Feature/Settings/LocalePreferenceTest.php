@@ -77,6 +77,7 @@ class LocalePreferenceTest extends TestCase
 
         $this->assertNull($user->fresh()->preferences->locale);
     }
+
     public function test_all_approved_locales_are_available_and_have_matching_ui_keys(): void
     {
         $locales = config('locales.supported');
@@ -126,5 +127,4 @@ class LocalePreferenceTest extends TestCase
 
         return $keys;
     }
-
 }
