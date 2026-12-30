@@ -8,17 +8,19 @@ A internacionalização é transversal: novas páginas e componentes devem nasce
 
 ## 2. Idiomas suportados
 
-| Locale  | Idioma               | Estado                                      |
-| ------- | -------------------- | ------------------------------------------- |
-| `pt-PT` | Português (Portugal) | Idioma inicial; único locale atualmente disponível |
-| `pt-BR` | Português (Brasil) | Planeado — indisponível até tradução integral |
-| `en-GB` | Inglês (Reino Unido) | Planeado — indisponível até tradução integral |
-| `es-ES` | Espanhol (Espanha) | Planeado — indisponível até tradução integral |
-| `fr-FR` | Francês (França) | Planeado — indisponível até tradução integral |
+| Locale  | Idioma               | Estado |
+| ------- | -------------------- | ------ |
+| `pt-PT` | Português (Portugal) | Disponível |
+| `pt-BR` | Português (Brasil) | Disponível |
+| `en-GB` | Inglês (Reino Unido) | Disponível |
+| `es-ES` | Espanhol (Espanha) | Disponível |
+| `fr-FR` | Francês (França) | Disponível |
 
-A arquitetura deve contemplar desde já os cinco locales. Até existir cobertura integral e verificável, apenas `pt-PT` é disponibilizado no backend e no frontend. Os outros quatro permanecem registados como planeados, mas não podem ser selecionados nem persistidos como idioma ativo. Português europeu e brasileiro são variantes distintas, com catálogos e convenções regionais próprios.
+Os cinco locales aprovados ficam disponíveis em paralelo. Não existe um idioma principal que tenha de atingir cobertura integral da aplicação antes dos restantes serem ativados. Cada funcionalidade deve ser implementada com as traduções correspondentes nos cinco locales, no mesmo âmbito de entrega. A cobertura deve crescer funcionalidade a funcionalidade, acompanhando a evolução real do Orbe.
 
-O locale é uma preferência de apresentação e não determina residência, moeda, fuso horário ou país fiscal. A moeda e o fuso horário permanecem preferências independentes.
+As chaves de uma funcionalidade devem existir em todos os catálogos antes de essa funcionalidade ser considerada concluída. A CI deve detetar chaves ausentes e impedir que o fallback `pt-PT` esconda lacunas. Quando uma funcionalidade ainda não foi implementada, não se inventam traduções ou ecrãs para antecipar o roadmap; quando é implementada, os cinco idiomas avançam com ela.
+
+Português europeu e brasileiro são variantes distintas, com catálogos e convenções regionais próprios. O locale é uma preferência de apresentação e não determina residência, moeda, fuso horário ou país fiscal. A moeda e o fuso horário permanecem preferências independentes.
 
 ## 3. Organização dos catálogos
 
@@ -42,7 +44,7 @@ lang/
 
 Os identificadores públicos e persistidos seguem BCP 47 (`pt-PT`, `pt-BR`, `en-GB`, `es-ES`, `fr-FR`). A conversão para o identificador de diretório do Laravel ocorre apenas na fronteira de integração. O React recebe os catálogos necessários através das props partilhadas do Inertia e usa um helper tipado `t()`; não manter uma segunda fonte de traduções em JSON no frontend.
 
-As chaves são estáveis e organizadas por domínio funcional (common, auth, navigation, preferences, validation, dashboard, transactions, accounts, cards, reports). Não duplicar lógica nem componentes. `pt-PT` é o fallback atual. Todas as chaves devem existir em cada locale disponibilizado; a CI deve detetar chaves ausentes, excedentes e duplicadas. Um locale só pode ser exposto no seletor após cobertura integral de frontend, backend, validações, acessibilidade e feedback.
+As chaves são estáveis e organizadas por domínio funcional (common, auth, navigation, preferences, validation, dashboard, transactions, accounts, cards, reports). Não duplicar lógica nem componentes. `pt-PT` é o fallback técnico, nunca um mecanismo para esconder traduções em falta. Todas as chaves da funcionalidade em entrega devem existir nos cinco locales; a CI deve detetar chaves ausentes, excedentes e duplicadas.
 
 ## 4. Identificadores e convenções
 
@@ -66,7 +68,7 @@ Ordem de resolução:
 
 A escolha manual prevalece sobre o idioma do navegador. O locale deve ser partilhado pelo Laravel e Inertia e aplicado antes de gerar validações, notificações ou respostas.
 
-A secção Idioma deve estar em Mais → Geral → Preferências e mostrar o nome nativo do locale atual. Quando existir mais de um locale completo, apresenta o seletor; enquanto só existir um, mantém a secção visível e explica que a alteração ainda não está disponível. Deve listar apenas locales efetivamente implementados e completos; não apresentar opções futuras como se já funcionassem. A seleção deve atualizar a interface sem exigir que o utilizador navegue manualmente para outra página, e a preferência só é considerada guardada após confirmação do servidor.
+A secção Idioma deve estar em Mais → Geral → Preferências e apresentar os cinco locales aprovados no seletor. A escolha deve atualizar a interface sem exigir que o utilizador navegue manualmente para outra página, e a preferência só é considerada guardada após confirmação do servidor. A seleção deve atualizar a interface sem exigir que o utilizador navegue manualmente para outra página, e a preferência só é considerada guardada após confirmação do servidor.
 
 ## 6. Testes e qualidade
 
@@ -81,17 +83,17 @@ A secção Idioma deve estar em Mais → Geral → Preferências e mostrar o nom
 
 ## 7. Critérios de aceitação
 
-- [~] Registo central preparado para cinco locales; apenas `pt-PT` está atualmente disponível.
+- [x] Os cinco locales aprovados estão registados e disponíveis em paralelo.
 - [ ] Registo extensível alimentado pelos catálogos completos, sem lista fixa codificada no seletor.
 - [ ] Catálogos frontend e backend estruturados.
 - [x] Locale persistido por utilizador, independente de moeda e fuso horário.
 - [x] Resolução de idioma e fallback implementados.
-- [ ] Seletor de idioma funcional quando existir mais de um locale completo; atualmente oculto porque apenas `pt-PT` está disponível.
+- [x] Seletor de idioma funcional com os cinco locales aprovados.
 - [ ] Autenticação, onboarding, navegação e preferências integralmente traduzidos.
 - [ ] Todas as páginas financeiras traduzidas antes da respetiva entrega.
-- [~] Arquitetura preparada para cinco locales e variantes regionais, sem exigir reescrita do mecanismo de i18n; catálogos e ativação dos quatro adicionais pendentes.
+- [x] Arquitetura e catálogos iniciais preparados para os cinco locales e variantes regionais.
 - [ ] Testes automatizados e CI aprovados.
 
 ## 8. Regra para desenvolvimento futuro
 
-Cada tarefa de interface deve incluir tradução de todos os textos, estados, validações, acessibilidade e mensagens de feedback. Uma página não pode ser considerada concluída se apenas o idioma principal estiver traduzido.
+Cada tarefa de interface deve incluir tradução de todos os textos, estados, validações, acessibilidade e mensagens de feedback nos cinco locales. Os cinco idiomas evoluem com cada funcionalidade; não se adia a ativação de quatro deles até uma tradução global.
