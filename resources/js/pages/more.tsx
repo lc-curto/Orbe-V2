@@ -2,10 +2,6 @@ import { Head, Link } from '@inertiajs/react';
 import { ChevronRight, CircleHelp, LockKeyhole, Palette, Settings2, UserRound } from 'lucide-react';
 import { useState } from 'react';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
-import { edit as editAppearance } from '@/routes/appearance';
-import { edit as editPreferences } from '@/routes/preferences';
-import { edit as editProfile } from '@/routes/profile';
-import { edit as editSecurity } from '@/routes/security';
 
 type Section = 'manage' | 'general' | 'about';
 
@@ -16,10 +12,10 @@ const sections: { value: Section; label: string }[] = [
 ];
 
 const generalItems = [
-    { title: 'Preferências', description: 'Moeda, fuso horário e visualização', href: editPreferences(), icon: Settings2 },
-    { title: 'Perfil', description: 'Nome e e-mail de acesso', href: editProfile(), icon: UserRound },
-    { title: 'Segurança', description: 'Palavra-passe e proteção da conta', href: editSecurity(), icon: LockKeyhole },
-    { title: 'Aparência', description: 'Tema claro, escuro ou automático', href: editAppearance(), icon: Palette },
+    { title: 'Preferências', description: 'Moeda, fuso horário e visualização', href: '/settings/preferences', icon: Settings2 },
+    { title: 'Perfil', description: 'Nome e e-mail de acesso', href: '/settings/profile', icon: UserRound },
+    { title: 'Segurança', description: 'Palavra-passe e proteção da conta', href: '/settings/security', icon: LockKeyhole },
+    { title: 'Aparência', description: 'Tema claro, escuro ou automático', href: '/settings/appearance', icon: Palette },
 ];
 
 function EmptySection({ title, description }: { title: string; description: string }) {
