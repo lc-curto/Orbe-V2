@@ -5,6 +5,7 @@ declare module '@inertiajs/core' {
         auth: Auth;
         name: string;
         locale: string;
+        translations: Record<string, unknown>;
         sidebarOpen: boolean;
     }
 }

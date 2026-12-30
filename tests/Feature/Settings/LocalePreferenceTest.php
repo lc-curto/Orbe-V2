@@ -18,7 +18,8 @@ class LocalePreferenceTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('welcome')
-                ->where('locale', 'pt-PT'));
+                ->where('locale', 'pt-PT')
+                ->where('translations.common.save', 'Guardar'));
 
         $this->assertSame('pt_PT', app()->getLocale());
     }
