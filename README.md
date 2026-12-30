@@ -8,7 +8,7 @@ A documentação oficial é a fonte de verdade do projeto. O código deve perman
 
 ## Estado atual do projeto
 
-**Frente visual atual: Sprint 1A — Fundação Visual.** As tarefas 1A.1 a 1A.6 foram implementadas e validadas na branch `docs/design-system-decisions-proposal`; a integração na `main` permanece pendente de revisão e autorização explícita. A Sprint 1 funcional continua em paralelo conforme as suas dependências.
+**Frente visual atual: Sprint 1A — Fundação Visual.** As tarefas 1A.1 a 1A.5 foram implementadas e validadas visualmente na branch `docs/design-system-decisions-proposal`. A tarefa 1A.6 está parcialmente concluída: a auditoria estática dos wrappers Radix e a correção de colisões do Select foram feitas, mas a validação interativa de teclado, foco, tecnologia assistiva e limites do viewport continua pendente. A integração na `main` permanece sujeita à revisão e autorização explícita. A Sprint 1 funcional continua em paralelo conforme as suas dependências.
 
 A fundação técnica Laravel + React + Inertia já está integrada na branch `main`. O trabalho atual consiste em auditar essa fundação, alinhar a documentação ao estado real do repositório e estabelecer uma baseline reproduzível antes de avançar para os módulos financeiros.
 
