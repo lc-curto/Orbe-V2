@@ -53,9 +53,9 @@ export default function Preferences({
     const [defaultView, setDefaultView] = useState<
         'transactions' | 'financial_route'
     >(preferences.transactions_default_view);
-    const [errors, setErrors] = useState<
-        Record<string, string | undefined>
-    >({});
+    const [errors, setErrors] = useState<Record<string, string | undefined>>(
+        {},
+    );
     const [savingCurrency, setSavingCurrency] = useState(false);
     const [savingTimezone, setSavingTimezone] = useState(false);
     const [savingDisplay, setSavingDisplay] = useState(false);
@@ -297,7 +297,8 @@ export default function Preferences({
                             }}
                             disabled={
                                 savingTimezone ||
-                                detectedTimezone.current === preferences.timezone
+                                detectedTimezone.current ===
+                                    preferences.timezone
                             }
                         >
                             Detetar novamente

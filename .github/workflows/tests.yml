@@ -51,11 +51,6 @@ jobs:
       - name: Setup Application
         run: composer setup
 
-      - name: Format diagnostics (temporary)
-        run: |
-          pnpm exec vp check --fix resources/js/pages/settings/preferences.tsx
-          git diff -- resources/js/pages/settings/preferences.tsx
-
       - name: Run CI Checks
         run: composer ci:check
 

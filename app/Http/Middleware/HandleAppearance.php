@@ -16,7 +16,7 @@ class HandleAppearance
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $appearance = $request->user()?->preferences?->appearance
+        $appearance = $request->user()?->preferences->appearance
             ?? $request->cookie('appearance')
             ?? 'system';
 
