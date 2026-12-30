@@ -1,19 +1,19 @@
 <?php
 
-namespace App\Http\Middleware;
+namespace App\\Http\\Middleware;
 
 use Closure;
-use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\Response;
+use Illuminate\\Http\\Request;
+use Symfony\\Component\\HttpFoundation\\Response;
 
 class SetLocale
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $locale = $request->user()?->preferences?->locale
+        $locale = $request->user()?->preferences->locale
             ?? $this->resolveBrowserLocale($request);
 
-        $supported = array_keys(config('locales.supported', []));
+        $supported = array_map('strval', array_keys(config('locales.supported', [])));
         if (! in_array($locale, $supported, true)) {
             $locale = config('locales.default', 'pt-PT');
         }
@@ -25,7 +25,7 @@ class SetLocale
 
     private function resolveBrowserLocale(Request $request): string
     {
-        $supported = array_keys(config('locales.supported', []));
+        $supported = array_map('strval', array_keys(config('locales.supported', [])));
         $preferred = $request->getPreferredLanguage($supported);
 
         return $preferred ?? config('locales.default', 'pt-PT');
