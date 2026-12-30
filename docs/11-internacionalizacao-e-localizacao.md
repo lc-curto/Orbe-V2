@@ -78,9 +78,9 @@ O seletor de idioma deve estar em Mais → Geral → Preferências e mostrar o n
 - [x] Registo central de locales efetivamente disponíveis no backend e frontend; atualmente apenas `pt-PT`.
 - [ ] Registo extensível alimentado pelos catálogos completos, sem lista fixa codificada no seletor.
 - [ ] Catálogos frontend e backend estruturados.
-- [ ] Locale persistido por utilizador, independente de moeda e fuso horário.
-- [ ] Resolução de idioma e fallback implementados.
-- [ ] Seletor de idioma funcional em Preferências.
+- [x] Locale persistido por utilizador, independente de moeda e fuso horário.
+- [x] Resolução de idioma e fallback implementados.
+- [ ] Seletor de idioma funcional quando existir mais de um locale completo; atualmente oculto porque apenas `pt-PT` está disponível.
 - [ ] Autenticação, onboarding, navegação e preferências integralmente traduzidos.
 - [ ] Todas as páginas financeiras traduzidas antes da respetiva entrega.
 - [ ] Adição de novos idiomas/variantes regionais suportada pela arquitetura, sem exigir reescrita do mecanismo de i18n.

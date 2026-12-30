@@ -14,7 +14,7 @@ type PreferencesData = {
     timezone: string | null;
     appearance: Appearance;
     values_visible: boolean;
-    transactions_default_view: 'transactions' | 'roadmap';
+    transactions_default_view: 'transactions' | 'financial_route';
 };
 
 type PageProps = InertiaPageProps & {
@@ -42,7 +42,7 @@ export default function Preferences({
     );
     const [appearance, setAppearance] = useState<Appearance>(preferences.appearance ?? 'system');
     const [valuesVisible, setValuesVisible] = useState(preferences.values_visible);
-    const [defaultView, setDefaultView] = useState<'transactions' | 'roadmap'>(
+    const [defaultView, setDefaultView] = useState<'transactions' | 'financial_route'>(
         preferences.transactions_default_view,
     );
     const [errors, setErrors] = useState<Record<string, string | undefined>>({});
@@ -232,9 +232,9 @@ export default function Preferences({
                         <input
                             type="radio"
                             name="transactions_default_view"
-                            value="roadmap"
-                            checked={defaultView === 'roadmap'}
-                            onChange={() => setDefaultView('roadmap')}
+                            value="financial_route"
+                            checked={defaultView === 'financial_route'}
+                            onChange={() => setDefaultView('financial_route')}
                         />
                         <span className="text-sm">Rota Financeira</span>
                     </label>

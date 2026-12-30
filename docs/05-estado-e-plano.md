@@ -221,7 +221,20 @@ Não foram alteradas as regras, a interface ou os payloads das secções da Rota
 
 Estas exceções não impedem o fecho documental da Fase 7: são dependências de implementação ou decisões fora do âmbito daquela auditoria. A integração posterior da fundação alterou o estado técnico e é refletida na secção «Estado da fundação técnica» acima.
 
-### Estado da implementação
+### Preferências funcionais — implementação em curso (30/12/2026)
+
+A branch `feat/preferences-i18n-completion`, criada diretamente a partir da `main` no commit `954875aec653e2e5df6ec38b1274293b0b14255b`, liga os campos já existentes em `user_preferences` à interface de Preferências.
+
+- Moeda: controlo pesquisável e endpoint existente; persistência já coberta por teste.
+- Timezone: catálogo IANA servido pelo backend, deteção inicial no dispositivo, escolha manual e validação Laravel com regra `timezone`.
+- Aparência: Claro/Escuro/Automático persistido por utilizador; o middleware usa a preferência autenticada no HTML inicial e sincroniza o valor antes da inicialização React.
+- Visualização padrão: opções Transações e Rota Financeira, com validação allowlist.
+- Visibilidade: preferência global persistida e partilhada pelo Inertia. A aplicação financeira ainda não tem os componentes de valores para aplicar o ocultamento; cada módulo financeiro deverá consumir esta preferência.
+- Idioma: apenas `pt-PT` está disponível. O seletor fica oculto enquanto não existir outro locale completo. Catálogos completos e tradução integral continuam pendentes.
+
+Foram acrescentados FormRequests para timezone e preferências de apresentação, rotas autenticadas/throttled, testes Feature para atualização, rejeição de valores inválidos, timezone IANA e props da página. O estado permanece **em validação** até GitHub Actions concluir SQLite e MySQL 8.4; não houve execução local nesta sessão.
+
+## Estado da implementação
 
 À data da auditoria documental de 22/12/2026, não existia ainda fundação técnica neste repositório e a Fase 7 não autorizava a sua criação. Esse registo é histórico: a fundação foi posteriormente integrada na `main`. O estado atual e as fronteiras entre fundação e implementação financeira estão descritos na secção «Estado da fundação técnica».
 
