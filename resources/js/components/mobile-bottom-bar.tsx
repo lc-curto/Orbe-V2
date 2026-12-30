@@ -61,6 +61,8 @@ export function MobileBottomBar() {
     return (
         <nav
             aria-label="Navegação principal"
+            aria-hidden={!isVisible}
+            inert={!isVisible}
             className={`fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none lg:hidden ${isVisible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-full opacity-0"}`}
         >
             <div className="mx-auto flex w-full max-w-xl items-end justify-between gap-1">
