@@ -25,6 +25,7 @@ Manter um ficheiro por locale, com a mesma estrutura de chaves:
 resources/js/locales/
   pt-PT.json
   en-GB.json
+  // um ficheiro por cada locale adicional aprovado
 ```
 
 As chaves são estáveis e organizadas por domínio funcional (common, auth, navigation, preferences, validation, dashboard, transactions, accounts, cards, reports). Os ficheiros contêm apenas texto traduzido; não duplicar lógica nem componentes.
@@ -57,11 +58,12 @@ Ordem de resolução:
 
 A escolha manual prevalece sobre o idioma do navegador. O locale deve ser partilhado pelo Laravel e Inertia e aplicado antes de gerar validações, notificações ou respostas.
 
-O seletor de idioma deve estar em Preferências e mostrar nomes nativos: Português (Portugal) e English (UK).
+O seletor de idioma deve estar em Mais → Geral → Preferências e mostrar o nome nativo de cada locale disponível. Deve listar apenas locales efetivamente implementados e completos; não apresentar opções futuras como se já funcionassem. A seleção deve atualizar a interface sem exigir que o utilizador navegue manualmente para outra página, e a preferência só é considerada guardada após confirmação do servidor.
 
 ## 6. Testes e qualidade
 
 - Validar que todos os catálogos têm o mesmo conjunto de chaves.
+- Validar a descoberta de locales a partir do registo central e a inclusão de um locale adicional sem alterações estruturais aos componentes.
 - Validar locale inválido e fallback.
 - Validar persistência da preferência entre sessões.
 - Validar que o locale do utilizador autenticado prevalece sobre o cabeçalho do navegador.
@@ -71,12 +73,14 @@ O seletor de idioma deve estar em Preferências e mostrar nomes nativos: Portugu
 
 ## 7. Critérios de aceitação
 
+- [ ] Registo central de locales disponíveis e extensível, sem lista fixa codificada no seletor.
 - [ ] Catálogos frontend e backend estruturados.
 - [ ] Locale persistido por utilizador, independente de moeda e fuso horário.
 - [ ] Resolução de idioma e fallback implementados.
 - [ ] Seletor de idioma funcional em Preferências.
 - [ ] Autenticação, onboarding, navegação e preferências integralmente traduzidos.
 - [ ] Todas as páginas financeiras traduzidas antes da respetiva entrega.
+- [ ] Adição de novos idiomas/variantes regionais suportada pela arquitetura, sem exigir reescrita do mecanismo de i18n.
 - [ ] Testes automatizados e CI aprovados.
 
 ## 8. Regra para desenvolvimento futuro
