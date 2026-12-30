@@ -1,5 +1,5 @@
 import { Check, ChevronsUpDown, Search } from 'lucide-react';
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
@@ -87,7 +87,7 @@ export function SearchableSelect({
         closeAndRestoreFocus();
     }
 
-    function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
+    function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
         if (event.key === 'ArrowDown') {
             event.preventDefault();
             setActiveIndex((index) => Math.min(index + 1, filtered.length - 1));
