@@ -230,7 +230,7 @@ A branch `feat/preferences-i18n-completion`, criada diretamente a partir da `mai
 - Aparência: Claro/Escuro/Automático persistido por utilizador; o middleware usa a preferência autenticada no HTML inicial e sincroniza o valor antes da inicialização React.
 - Visualização padrão: opções Transações e Rota Financeira, com validação allowlist.
 - Visibilidade: preferência global persistida e partilhada pelo Inertia. A aplicação financeira ainda não tem os componentes de valores para aplicar o ocultamento; cada módulo financeiro deverá consumir esta preferência.
-- Idioma: apenas `pt-PT` está disponível. O seletor fica oculto enquanto não existir outro locale completo. Catálogos completos e tradução integral continuam pendentes.
+- Idioma: apenas `pt-PT` está disponível. O seletor fica oculto enquanto não existir outro locale completo. O onboarding da moeda foi alinhado para pt-PT nesta branch. Catálogos completos e tradução integral das restantes páginas continuam pendentes.
 
 Foram acrescentados FormRequests para timezone e preferências de apresentação, rotas autenticadas/throttled, testes Feature para atualização, rejeição de valores inválidos, timezone IANA e props da página. O estado permanece **em validação** até GitHub Actions concluir SQLite e MySQL 8.4; não houve execução local nesta sessão.
 
@@ -313,4 +313,4 @@ A documentação README foi alinhada ao estado validado da Sprint 1A. **Atualiza
 As alterações permanecem na branch de trabalho, sem merge na `main`. A integração continua dependente de revisão e autorização explícita.
 
 
-**Evidência CI desta branch (30/12/2026):** GitHub Actions run #253 (`52768561951`), commit `5b1a0b97d800f609738eba3fd500c34b71877a6c`, concluído com sucesso nos jobs `ci` (SQLite) e `mysql-84`. O job SQLite executou `composer ci:check` com **103 testes e 475 assertions aprovados**; o job MySQL 8.4 passou também nas verificações de migrations/backfill/rollback e concorrência. O build frontend, lint/formatação, TypeScript, Pint e PHPStan passaram. O aviso do bundle acima de 500 kB mantém-se não bloqueante. Esta evidência valida a branch; não equivale a integração na `main` nem substitui validação visual manual.
+**Evidência CI desta branch (30/12/2026):** GitHub Actions run #255 (`52769189603`), commit `e3c6eb3bb9900c3ce78582923d4eddb3398d1c34`, concluído com sucesso nos jobs `ci` (SQLite) e `mysql-84`. O job SQLite executou `composer ci:check` com **103 testes e 475 assertions aprovados**; o job MySQL 8.4 passou também nas verificações de migrations/backfill/rollback e concorrência. O build frontend, lint/formatação, TypeScript, Pint e PHPStan passaram. O aviso do bundle acima de 500 kB mantém-se não bloqueante. Esta evidência valida a branch; não equivale a integração na `main` nem substitui validação visual manual.
