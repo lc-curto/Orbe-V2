@@ -105,23 +105,24 @@ Estimativa inicial: **20–26 semanas**, organizada em sprints de aproximadament
 
 ### Sprint 1 — Identidade, perfil e preferências
 
-**Estimativa:** 2 semanas  
+**Estimativa:** 2 semanas
 **Objetivo:** concluir a experiência de conta e preferências aprovada.
 
-- [x] Concluir e validar alteração de e-mail, incluindo expiração, reenvio, cancelamento e concorrência. Suite geral: 60 testes e 220 assertions aprovados, incluindo 10 testes adicionais para este fluxo; concorrência entre pedidos e corrida confirmação/cancelamento aprovadas em MySQL 8.4 no run 89 (commit `25994c78`).
-- [x] Concluir perfil: nome de apresentação e e-mail de acesso. Nome editável com validação obrigatória/máximo 255 caracteres; e-mail de acesso não editável no formulário normal, estado de verificação explícito e alteração através do fluxo separado já validado. Testes e CI aprovados no run 97: 63 testes/243 assertions; jobs SQLite e MySQL 8.4 aprovados.
-- [x] Validar recuperação e alteração de palavra-passe. Alteração exige palavra-passe atual e confirmação da nova; recuperação usa Fortify. Respostas de pedido são uniformes para não revelar existência de conta. Testes de pedido, token, single-use, validação e alteração aprovados; run 104 com 67 testes/267 assertions e jobs SQLite/MySQL 8.4 aprovados.
-- [x] Concluir 2FA opcional com Fortify, incluindo confirmação e códigos de recuperação. Ativação pendente até confirmação TOTP; login testado com TOTP e recovery code; consulta/regeneração protegidas por password confirmation; desativação protegida. Os códigos são carregados apenas a pedido e limpos ao ocultar. Run 112 aprovado: 78 testes/320 assertions; jobs SQLite e MySQL 8.4 aprovados.
-- [x] Implementar preferências persistidas por utilizador. Criada `user_preferences` 1:1, com backfill, defaults, criação automática e partilha autenticada via Inertia. Run 119 aprovado: 83 testes/345 assertions; jobs SQLite e MySQL 8.4 aprovados. Interfaces de moeda, timezone, aparência, visualização padrão e visibilidade global continuam nas tarefas seguintes.
-- [ ] Implementar moeda principal e catálogo ISO 4217 aprovado, usando o Select pesquisável para localizar moedas por código, nome e símbolo.
-- [ ] Implementar fuso horário e visualização inicial de Transações, usando o Select pesquisável para localizar fusos por região/cidade e identificador IANA.
-- [ ] Implementar aparência Claro/Escuro/Automático.
-- [ ] Implementar visibilidade global dos valores.
-- [ ] **Implementar internacionalização extensível (i18n/l10n):** registo central de locales; catálogos frontend e backend; seletor funcional em Preferências; deteção inicial e fallback; persistência por utilizador; tradução integral da interface, validações, mensagens, acessibilidade e estados; formatação regional; testes de paridade dos catálogos e de troca de idioma. `pt-PT` e `en-GB` são o mínimo inicial, não uma lista fechada. Novos idiomas só podem aparecer no seletor depois de terem cobertura completa e validada.
-- [ ] Validar persistência entre sessões e dispositivos.
+- [x] Concluir e validar alteração de e-mail, incluindo expiração, reenvio, cancelamento e concorrência. Suite e CI SQLite/MySQL 8.4 aprovados nos runs registados abaixo.
+- [x] Concluir perfil: nome de apresentação e e-mail de acesso. Nome editável; e-mail de acesso não editável no formulário normal e alteração através do fluxo separado.
+- [x] Validar recuperação e alteração de palavra-passe com Fortify, respostas uniformes e tokens single-use.
+- [x] Concluir 2FA opcional com Fortify, confirmação TOTP, códigos de recuperação e operações protegidas.
+- [x] Implementar persistência 1:1 de preferências por utilizador, backfill, defaults e partilha via Inertia.
+- [~] Implementar moeda principal e catálogo ISO 4217 com Select pesquisável. O catálogo/backend e o onboarding de moeda existem; falta concluir o controlo de Preferências e validar persistência ponta a ponta.
+- [ ] Implementar fuso horário e visualização inicial de Transações, incluindo deteção IANA, alteração manual e não substituição silenciosa entre dispositivos.
+- [ ] Implementar aparência Claro/Escuro/Automático e garantir sincronização/persistência.
+- [ ] Implementar visibilidade global dos valores e aplicar o estado a todos os pontos de apresentação.
+- [~] Implementar internacionalização extensível (i18n/l10n). A infraestrutura parcial já existe: registo central backend/frontend, SetLocale, resolução por utilizador/Accept-Language/fallback, coluna user_preferences.locale, rota validada e testes backend. Apenas pt-PT está disponível; en-GB permanece indisponível. Faltam catálogos frontend/backend, integração real de traduções, testes de paridade e validação de mensagens/formatos. Não disponibilizar idiomas incompletos.
+- [ ] Validar persistência das preferências entre sessões e dispositivos e conflitos de atualização.
 
-**Gate de saída:** fluxos de conta e preferências completos, seguros e cobertos por testes; troca de idioma efetiva em toda a interface; arquitetura preparada para adicionar locales; selects de catálogos extensos com pesquisa funcional e acessível.
+**Gate de saída:** preferências funcionais e persistidas; idioma efetivamente aplicado em toda a interface entregue; validações e mensagens coerentes; isolamento por utilizador; testes, lint, TypeScript, build e CI SQLite/MySQL 8.4 aprovados.
 
+**Evidência de baseline:** commit 954875aec653e2e5df6ec38b1274293b0b14255b; GitHub Actions run #249 concluído com sucesso. Esse run valida o commit de baseline, não as alterações desta continuação.
 ### Sprint 2 — Contas e categorias
 
 **Estimativa:** 2 semanas  

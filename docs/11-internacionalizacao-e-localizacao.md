@@ -2,90 +2,73 @@
 
 ## 1. Objetivo
 
-Estabelecer uma arquitetura única de internacionalização (i18n) e localização (l10n) para que a interface, as mensagens do backend e os dados formatados respeitem o idioma e a região escolhidos pelo utilizador.
+Estabelecer uma arquitetura única de internacionalização (i18n) e localização (l10n) para que a interface React, as mensagens Laravel e os dados formatados respeitem o idioma e a região escolhidos pelo utilizador. Toda a interface nova deve nascer preparada para tradução; locale não determina moeda, fuso horário, residência ou país fiscal.
 
-A internacionalização é transversal: novas páginas e componentes devem nascer preparados para tradução. Não é uma tarefa de tradução visual isolada.
+## 2. Idiomas disponíveis
 
-## 2. Idiomas suportados
+| Locale | Idioma | Estado |
+|---|---|---|
+| `pt-PT` | Português (Portugal) | Único locale disponibilizado |
+| `en-GB` | Inglês (Reino Unido) | Planeado; indisponível até tradução integral validada |
 
-| Locale  | Idioma               | Estado                                      |
-| ------- | -------------------- | ------------------------------------------- |
-| `pt-PT` | Português (Portugal) | Suportado e idioma inicial por predefinição |
-| `en-GB` | Inglês (Reino Unido) | Planeado — indisponível até tradução integral |
+Backend e frontend devem disponibilizar apenas idiomas com cobertura integral. Não apresentar idiomas incompletos no seletor nem aceitar a sua persistência como locale ativo. O registo central é a fonte de verdade de disponibilidade. A arquitetura deve permitir adicionar novos locales sem alterar a estrutura dos componentes.
 
-Até existir cobertura integral e verificável, apenas `pt-PT` é disponibilizado no backend e no frontend. `en-GB` permanece planeado e não pode ser selecionado, persistido como opção ativa ou inferido como idioma suportado.
+## 3. Registo e catálogos
 
-O locale é uma preferência de apresentação e não determina residência, moeda, fuso horário ou país fiscal. A moeda e o fuso horário permanecem preferências independentes.
+- Backend: `config/locales.php` regista os locales disponíveis e o fallback.
+- Frontend: `resources/js/lib/locales.ts` mantém os metadados/tipos e regras de resolução do locale.
+- Catálogos frontend: organizar traduções por domínio e locale, com estrutura de chaves equivalente entre todos os idiomas disponibilizados. A localização definitiva dos catálogos deve ser consolidada na implementação, sem duplicar strings nem lógica.
+- Backend: utilizar catálogos Laravel em `lang/{locale}/` para validações, autenticação, notificações e mensagens produzidas pelo servidor.
+- A CI deve detetar chaves ausentes, excedentes e duplicadas nos catálogos habilitados.
+- Texto visível não deve ficar hardcoded em páginas/componentes, salvo conteúdo técnico e nomes próprios aprovados.
 
-## 3. Organização dos catálogos
+**Estado auditado em 30/12/2026:** existe registo central com apenas `pt-PT` no backend e frontend. Ainda não existem catálogos completos integrados; alguns textos hardcoded continuam na interface. Portanto, a existência do registo/middleware não equivale a i18n concluída.
 
-### Frontend
+## 4. Convenções e formatação
 
-Manter um ficheiro por locale, com a mesma estrutura de chaves:
+- Utilizar tags BCP 47 no frontend e na persistência (ex.: `pt-PT`); converter para o formato interno Laravel apenas na fronteira de integração quando necessário.
+- Não concatenar frases traduzidas; usar parâmetros/interpolação e mecanismos explícitos de pluralização.
+- Datas: `DD/MM/YYYY`; horas: 24 horas; semana inicia à segunda-feira.
+- Números e moeda respeitam locale e preferências configuradas, com `Intl.DateTimeFormat`, `Intl.NumberFormat` e APIs equivalentes com locale explícito.
+- Não persistir valores monetários formatados; persistir montantes exatos e códigos de moeda. Cálculos monetários nunca usam `float`.
+- Moeda e fuso horário são preferências independentes do idioma.
 
-```text
-resources/js/locales/
-  pt-PT.json
-  en-GB.json
-  // um ficheiro por cada locale adicional aprovado
-```
-
-As chaves são estáveis e organizadas por domínio funcional (common, auth, navigation, preferences, validation, dashboard, transactions, accounts, cards, reports). Os ficheiros contêm apenas texto traduzido; não duplicar lógica nem componentes.
-
-O catálogo `pt-PT` será o fallback da aplicação. Todas as chaves devem existir em cada locale disponibilizado; a CI deve detetar chaves ausentes e excedentes. **Estado atual:** os catálogos JSON descritos nesta secção ainda não estão implementados. A existência de alguns textos traduzidos em páginas isoladas não constitui suporte completo a `en-GB`.
-
-### Backend
-
-Usar os catálogos nativos do Laravel em `lang/{locale}/` para validações, autenticação, notificações e mensagens produzidas no servidor. Não duplicar traduções de UI React no backend.
-
-## 4. Identificadores e convenções
-
-- Usar tags BCP 47: `pt-PT` e `en-GB`.
-- Converter para o formato esperado pelo Laravel apenas na fronteira de integração, se necessário.
-- Chaves semânticas, não frases como identificadores.
-- Não concatenar frases traduzidas; usar parâmetros/interpolação.
-- Plurais e género devem usar mecanismos explícitos, não condicionais espalhados pelos componentes.
-- Datas, números e moedas devem usar `Intl.DateTimeFormat`, `Intl.NumberFormat` e APIs equivalentes com locale explícito.
-- Não guardar valores monetários formatados; guardar valores e códigos de moeda.
-- Não usar texto visível hardcoded em páginas/componentes, exceto conteúdo técnico ou nomes próprios aprovados.
-
-## 5. Persistência e resolução do idioma
+## 5. Resolução, persistência e interface
 
 Ordem de resolução:
+1. Locale válido persistido nas preferências do utilizador autenticado.
+2. Para utilizador sem preferência persistida/primeiro acesso, melhor correspondência suportada em `Accept-Language`.
+3. Fallback `pt-PT`.
 
-1. Locale guardado nas preferências do utilizador autenticado.
-2. Locale escolhido durante o onboarding/preferências.
-3. Locale do navegador, apenas para primeira visita sem preferência persistida, aceitando apenas os idiomas suportados.
-4. Fallback `pt-PT`.
+A preferência manual prevalece sobre o navegador. O middleware `SetLocale` deve executar antes das respostas e mensagens Laravel; o locale BCP 47 deve ser partilhado pelo Inertia.
 
-A escolha manual prevalece sobre o idioma do navegador. O locale deve ser partilhado pelo Laravel e Inertia e aplicado antes de gerar validações, notificações ou respostas.
+O locale é persistido em `user_preferences.locale`, independente de moeda e timezone. O backend valida novamente o valor contra o registo central. A preferência só é considerada guardada após confirmação do servidor. O seletor fica em Mais → Geral → Preferências e lista apenas locales completos. Com um único idioma disponível, não apresentar um seletor que não permita escolha efetiva.
 
-O seletor de idioma deve estar em Mais → Geral → Preferências e mostrar o nome nativo de cada locale disponível. Deve listar apenas locales efetivamente implementados e completos; não apresentar opções futuras como se já funcionassem. A seleção deve atualizar a interface sem exigir que o utilizador navegue manualmente para outra página, e a preferência só é considerada guardada após confirmação do servidor.
+Timezone é detetado automaticamente no primeiro acesso, editável pelo utilizador e persistido por utilizador; deteção noutro dispositivo não deve substituir silenciosamente a escolha existente. O formato de data/hora/números e moeda deve seguir preferências regionais aplicáveis.
 
 ## 6. Testes e qualidade
 
-- Validar que todos os catálogos têm o mesmo conjunto de chaves.
-- Validar a descoberta de locales a partir do registo central e a inclusão de um locale adicional sem alterações estruturais aos componentes.
-- Validar locale inválido e fallback.
-- Validar persistência da preferência entre sessões.
-- Validar que o locale do utilizador autenticado prevalece sobre o cabeçalho do navegador.
-- Validar mensagens de validação e autenticação em cada idioma.
-- Verificar acentos, caracteres especiais, textos longos e layouts responsivos.
-- A CI deve falhar perante chaves ausentes ou duplicadas.
+- Paridade exata das chaves dos catálogos ativos; CI falha em chaves ausentes/excedentes/duplicadas.
+- Registo central e descoberta dos idiomas completos; inclusão futura de locale sem reestruturar componentes.
+- Locale inválido, `Accept-Language`, fallback e precedência da preferência guardada.
+- Persistência entre sessões/dispositivos e isolamento por utilizador.
+- Mensagens de validação/autenticação traduzidas em cada idioma ativo.
+- Formatação de datas, horas, números e moedas; acentos, caracteres especiais e textos longos.
+- Interface com navegação por teclado, nomes acessíveis e layouts responsivos.
 
 ## 7. Critérios de aceitação
 
-- [x] Registo central de locales efetivamente disponíveis no backend e frontend; atualmente apenas `pt-PT`.
-- [ ] Registo extensível alimentado pelos catálogos completos, sem lista fixa codificada no seletor.
-- [ ] Catálogos frontend e backend estruturados.
-- [ ] Locale persistido por utilizador, independente de moeda e fuso horário.
-- [ ] Resolução de idioma e fallback implementados.
-- [ ] Seletor de idioma funcional em Preferências.
-- [ ] Autenticação, onboarding, navegação e preferências integralmente traduzidos.
-- [ ] Todas as páginas financeiras traduzidas antes da respetiva entrega.
-- [ ] Adição de novos idiomas/variantes regionais suportada pela arquitetura, sem exigir reescrita do mecanismo de i18n.
-- [ ] Testes automatizados e CI aprovados.
+- [x] Registo central backend/frontend com apenas `pt-PT` disponível.
+- [x] Middleware backend resolve preferência, navegador e fallback.
+- [x] Locale é persistido por utilizador e validado no backend.
+- [ ] Registo alimentado apenas por catálogos completos, extensível sem lista paralela no seletor.
+- [ ] Catálogos frontend e backend completos e integrados.
+- [ ] Seletor de idioma efetivo em Preferências quando houver mais de um locale completo; oculto com apenas um.
+- [ ] Autenticação, onboarding, navegação, preferências e mensagens integralmente traduzidos.
+- [ ] Formatação regional aplicada de forma consistente.
+- [ ] Testes automáticos de paridade, fallback, precedência, persistência e mensagens; CI aprovada.
+- [ ] `en-GB` só disponibilizado após cobertura integral verificada.
 
-## 8. Regra para desenvolvimento futuro
+## 8. Regra de desenvolvimento
 
-Cada tarefa de interface deve incluir tradução de todos os textos, estados, validações, acessibilidade e mensagens de feedback. Uma página não pode ser considerada concluída se apenas o idioma principal estiver traduzido.
+Toda a nova interface inclui traduções de conteúdo, labels, placeholders, estados, validações, acessibilidade e feedback. Não declarar um locale suportado com base apenas na existência de ficheiro ou tradução parcial.

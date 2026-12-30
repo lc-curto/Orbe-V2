@@ -10,6 +10,18 @@ Foi recebida confirmação das escolhas iniciais de idioma (português/inglês),
 
 **Compatibilidade documental:** a ocultação de valores é global na aplicação, conforme a regra aprovada em `docs/03-interface.md` e consolidada em `docs/10-design-system-e-fundacao-visual.md`.
 
+## Estado de internacionalização e preferências — auditoria 30/12/2026
+
+A branch `main` no commit `954875aec653e2e5df6ec38b1274293b0b14255b` já contém a primeira infraestrutura de locale: coluna `user_preferences.locale`, modelo, registo `config/locales.php`, resolução por middleware `SetLocale`, partilha Inertia em BCP 47, rota de atualização com allowlist e testes feature para navegador, fallback, precedência, persistência e rejeição de `en-GB`. O GitHub Actions run #249 do commit foi concluído com sucesso.
+
+**Disponibilidade:** apenas `pt-PT`. `en-GB` não está disponível, não deve aparecer no seletor nem ser persistido enquanto não existir tradução integral.
+
+**Lacunas verificadas:** `resources/js/pages/settings/preferences.tsx` ainda não apresenta seletor de idioma, apesar de o controller enviar `supportedLocales`; o frontend não dispõe de catálogos JSON completos e a interface mantém texto hardcoded. O seletor deve permanecer oculto enquanto só existir um locale. A infraestrutura existente não representa a conclusão da internacionalização.
+
+**Preferências funcionais:** persistência base 1:1 está implementada; onboarding e catálogo de moeda já existem parcialmente. A página de Preferências ainda não implementa integralmente moeda, timezone, aparência, visualização inicial e visibilidade global. O estado deve permanecer parcial até os fluxos de UI, backend e testes estarem fechados.
+
+**Regra de continuidade:** não reabrir decisões aprovadas; implementar as lacunas em blocos funcionais, confirmar persistência do servidor e manter os documentos canónicos 09 e 11 alinhados com o código/testes.
+
 ## Estado atual
 
 - **Fase 5 — Dashboard, Relatórios e Configurações: concluída no âmbito funcional da V1.** Dashboard/Principal, relatórios, navegação Mais, Preferências, Perfil, Segurança, aparência e visibilidade de valores estão especificados. Notificações foram posteriormente descontinuadas e excluídas da V1 por decisão explícita de 22/12/2026.
