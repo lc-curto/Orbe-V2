@@ -324,3 +324,17 @@ A auditoria e os commits iniciais não substituem validação TypeScript, lint, 
 - Validar foco, teclado, nomes acessíveis, estados disabled/loading/invalid e reduced motion.
 - Criar demonstrações no laboratório visual da Sprint 1A.5.
 - Executar checks técnicos e revisão no navegador antes de solicitar aprovação final da Sprint 1A.4.
+
+
+#### Ajustes de responsividade na biblioteca (30/12/2026)
+
+Na revisão da faixa mobile amplo/tablet foram aplicados ajustes preventivos aos componentes reutilizáveis:
+
+- `SectionHeader`: mantém título e ações empilhados até ao breakpoint `lg` (1024 px), evitando uma disposição horizontal prematura entre 640 e 1023 px; ações podem quebrar linha.
+- `SelectTrigger`: passa a ocupar a largura disponível por padrão, evitando controlos estreitos e inconsistentes em formulários responsivos. É possível substituir a largura através de classes específicas quando necessário.
+- `DialogFooter`: mantém ações empilhadas até `lg`, passando à disposição horizontal em desktop; os elementos filhos ocupam a largura disponível em mobile/tablet.
+- `Checkbox`: área visual aumentada para 20 px; a área clicável final deve ser validada na composição com label.
+- `DropdownMenuItem` e opções checkbox/radio: padding vertical aumentado para melhorar a área de interação por toque.
+- Botão de fechar do `Sheet`: alvo de interação aumentado para 44 × 44 px.
+
+Estes ajustes são alterações de código, ainda não validadas por execução local nem por inspeção visual. A cobertura deve incluir 375, 430, 600, 640, 768, 900, 1023 e 1024 px, em ambos os temas. Não representam a conclusão da Sprint 1A.4.
