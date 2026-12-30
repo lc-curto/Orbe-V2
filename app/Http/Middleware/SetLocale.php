@@ -11,10 +11,23 @@ class SetLocale
     public function handle(Request $request, Closure $next): Response
     {
         $locale = $request->user()?->preferences?->locale
-            ?? (str_starts_with($request->getPreferredLanguage(['pt-PT', 'en-GB']) ?? '', 'en') ? 'en-GB' : 'pt-PT');
+            ?? $this->resolveBrowserLocale($request);
 
-        app()->setLocale($locale);
+        $supported = array_keys(config('locales.supported', []));
+        if (! in_array($locale, $supported, true)) {
+            $locale = config('locales.default', 'pt-PT');
+        }
+
+        app()->setLocale(str_replace('-', '_', $locale));
 
         return $next($request);
+    }
+
+    private function resolveBrowserLocale(Request $request): string
+    {
+        $supported = array_keys(config('locales.supported', []));
+        $preferred = $request->getPreferredLanguage($supported);
+
+        return $preferred ?? config('locales.default', 'pt-PT');
     }
 }
