@@ -18,6 +18,17 @@ class PreferencesController extends Controller
         ]);
     }
 
+    public function updateLocale(\Illuminate\\Http\\Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'locale' => ['required', 'string', \Illuminate\\Validation\\Rule::in(['pt-PT', 'en-GB'])],
+        ]);
+
+        $request->user()->preferences()->update(['locale' => $validated['locale']]);
+
+        return back()->with('status', 'locale-updated');
+    }
+
     public function updateCurrency(UpdateCurrencyPreferenceRequest $request): RedirectResponse
     {
         $request->user()->preferences()->update([
