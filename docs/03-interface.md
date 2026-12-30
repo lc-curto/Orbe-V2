@@ -232,26 +232,39 @@ Esta interpretação é uma inferência de produto baseada na opção observada 
 - O encerramento exige saldo calculado zero e ausência de operações pendentes dependentes da conta. Não criar ajustes ou transferências automáticos.
 - A exclusão definitiva só é permitida sem qualquer histórico financeiro.
 
-## Mais — estrutura aprovada para a V1
+## Mais — estrutura e padrão visual aprovados para a V1
 
-A área Mais apresenta entradas organizadas em três grupos, sem uma lista única e sem níveis adicionais desnecessários:
+A página Mais utiliza três separadores segmentados, nesta ordem: **Gerir**, **Geral** e **Sobre**. A referência visual e os critérios completos estão registados em `docs/referencias/interface/MAIS-ESPECIFICACAO-VISUAL-APROVADA.md`.
 
-**Gestão financeira**
+### Gerir
 
-- **Contas:** gestão das contas ativas e acesso às contas arquivadas. Também é acessível pelo bloco Contas do Dashboard.
+- **Contas:** gestão das contas ativas e acesso às contas arquivadas. Também é acessível pelo bloco Contas da Principal.
 - **Categorias:** gestão das categorias independentes de Despesas e Receitas.
+- Cartões permanece como área principal na navegação inferior e não é duplicado em Mais.
+- Tags e Objetivos não fazem parte do âmbito funcional V1 aprovado e não devem ser apresentados como funcionalidades disponíveis.
 
-**Análises**
+### Geral
 
 - **Relatórios:** acesso aos três relatórios predefinidos da V1 — Despesas, Receitas e Receitas versus Despesas.
+- **Preferências:** Aparência, Moeda principal, Fuso horário e Visualização padrão de Transações.
+- **Perfil:** nome de apresentação e e-mail de acesso. Também é acessível pelo atalho no cabeçalho da Principal; ambos os acessos conduzem à mesma informação.
+- **Segurança:** mecanismos de conta disponibilizados pelo Laravel Fortify.
 
-**Configurações**
+### Sobre
 
-- **Preferências:** aparência (Claro, Escuro ou Automático), moeda principal, fuso horário e visualização padrão de Transações.
-- **Perfil:** nome de apresentação e e-mail de acesso. Também é acessível pelo atalho no cabeçalho do Dashboard; ambos os acessos conduzem ao mesmo perfil.
-- **Segurança:** alteração e recuperação de palavra-passe, verificação de e-mail e autenticação de dois fatores opcional através do Laravel Fortify.
+Separador reservado a informação institucional e de suporte do Orbe. Só apresentar entradas quando existirem conteúdo, rota e âmbito aprovados. Não inventar páginas de Ajuda, Documentação, Privacidade ou Termos nem apresentar links quebrados. Até esses destinos estarem definidos, apresentar apenas informação institucional efetivamente disponível ou um estado vazio intencional e explicado.
 
-Cartões permanece como área principal na navegação inferior, não sendo duplicada em Mais.
+### Padrão visual e comportamento
+
+- Cabeçalho compacto com o título «Mais opções».
+- Tabs segmentadas Gerir/Geral/Sobre no topo.
+- Lista vertical de linhas com ícones Lucide, títulos e divisórias subtis; evitar transformar cada linha num cartão.
+- A linha inteira é acionável quando existe destino real. Indicador de navegação apenas quando útil.
+- Usar o componente Tabs partilhado baseado em Radix UI; estado ativo inequívoco, acessível e operável por teclado.
+- Aplicar os tokens semânticos Orbe nos temas claro e escuro; não copiar as cores ou identidade da referência.
+- Mobile/tablet: tabs no topo e bottom bar global fixa. Desktop a partir de `lg` (1024 px): manter a sidebar global e adaptar o conteúdo à área central.
+- Não criar rotas, funcionalidades, dados ou regras de domínio nesta página. Os destinos mantêm as suas próprias implementações e permissões.
+- Implementação planeada após a conclusão das etapas 1A.4, 1A.5 e 1A.6.
 
 ### Perfil
 
