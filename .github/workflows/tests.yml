@@ -46,11 +46,6 @@ jobs:
       - name: Setup Application
         run: composer setup
 
-      - name: Capture canonical formatting
-        run: |
-          npm run check:fix -- resources/js/pages/dev/design-system.tsx
-          git diff -- resources/js/pages/dev/design-system.tsx
-
       - name: Run CI Checks
         run: composer ci:check
 
