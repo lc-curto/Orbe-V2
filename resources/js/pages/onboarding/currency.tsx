@@ -19,12 +19,12 @@ export default function CurrencyOnboarding({
 }) {
     return (
         <>
-            <Head title="Choose your main currency" />
+            <Head title="Escolhe a tua moeda principal" />
 
             <main className="mx-auto flex min-h-svh w-full max-w-md flex-col justify-center gap-8 px-6 py-10">
                 <div className="space-y-3">
                     <p className="text-sm font-medium text-muted-foreground">
-                        Orbe · Account setup
+                        Orbe · Configuração da conta
                     </p>
                     <h1 className="text-3xl font-semibold tracking-tight">
                         Choose your main currency
@@ -47,7 +47,7 @@ export default function CurrencyOnboarding({
                             <div className="grid gap-2">
                                 <Select name="currency_code" required>
                                     <SelectTrigger className="w-full">
-                                        <SelectValue placeholder="Select a currency" />
+                                        <SelectValue placeholder="Seleciona uma moeda" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {currencies.map((code) => (
