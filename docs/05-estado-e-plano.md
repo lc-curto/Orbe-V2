@@ -6,7 +6,7 @@ Foi recebida confirmação das escolhas iniciais de idioma (português/inglês),
 
 **Estado:** consolidação documental do Design System aprovada formalmente pelo utilizador em 29/12/2026. A aprovação não autoriza implementação de código, migrations ou alterações ao schema.
 
-**Atualização de 29/12/2026:** foram também confirmados idioma inicial automático (fallback `pt-PT`), hora em formato 24 horas, direção de paleta teal e ícones Lucide. A dependência `lucide-react` já consta do `package.json`. Os valores concretos da paleta e o catálogo de moedas permanecem por fechar. A consolidação foi formalmente aprovada em 29/12/2026; não houve implementação nem integração na `main`.
+**Atualização de 29/12/2026:** foram também confirmados idioma inicial automático (fallback `pt-PT`), hora em formato 24 horas, direção de paleta teal e ícones Lucide. A dependência `lucide-react` já consta do `package.json`. Os valores concretos da paleta foram aprovados e implementados como tokens na branch de trabalho. O catálogo de moedas suportadas e a persistência de idioma continuam por especificar/validar. A consolidação foi formalmente aprovada em 29/12/2026; as implementações visuais posteriores permanecem na branch de trabalho, sem integração na `main`.
 
 **Compatibilidade documental:** a ocultação de valores é global na aplicação, conforme a regra aprovada em `docs/03-interface.md` e consolidada em `docs/10-design-system-e-fundacao-visual.md`.
 
