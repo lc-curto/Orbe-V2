@@ -442,3 +442,17 @@ A aprovação visual não equivale à conclusão técnica da 1A.5 nem autoriza i
 - [ ] Confirmar nomes acessíveis, estados disabled e indicadores de foco visível.
 
 A alteração de código foi feita na branch `docs/design-system-decisions-proposal`; a validação interativa permanece pendente de execução local.
+
+## Auditoria pré-integração — correções aplicadas (30/12/2026)
+
+Na revisão remota da branch `docs/design-system-decisions-proposal`, foram corrigidos os seguintes pontos:
+
+- O middleware Inertia deixou de recalcular o idioma de forma independente. O locale é resolvido uma única vez por `SetLocale`; o frontend recebe o identificador BCP 47 (`pt-PT` / `en-GB`) e o Laravel mantém o formato interno (`pt_PT` / `en_GB`).
+- A navegação inferior oculta passa a usar `aria-hidden` e `inert`, removendo os seus controlos da árvore de acessibilidade e da ordem de foco durante a animação de recolha.
+- A página Mais restaura também o separador Sobre quando recebe `?section=about`.
+- Adicionado teste feature para precedência da preferência guardada, resolução por `Accept-Language`, fallback, persistência e rejeição de locale não suportado.
+- README alinhado com o estado validado da Sprint 1A.
+
+**Validação pendente:** os novos testes e os checks devem ser executados por CI no HEAD atualizado. A revisão remota não executa PHP, npm ou navegador. A atualização de `vite-plus` não foi aplicada isoladamente: exige atualização coerente de `package.json` e `package-lock.json`, seguida de instalação e validação de compatibilidade. Não se deve declarar o alerta de dependência resolvido sem essa evidência.
+
+A integração na `main` continua pendente.
