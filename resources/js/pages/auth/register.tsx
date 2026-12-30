@@ -82,7 +82,7 @@ export default function Register({ passwordRules }: Props) {
                                     tabIndex={4}
                                     autoComplete="new-password"
                                     name="password_confirmation"
-                                    placeholder="Confirm password"
+                                    placeholder="Confirmar palavra-passe"
                                     passwordrules={passwordRules}
                                 />
                                 <InputError
@@ -114,7 +114,7 @@ export default function Register({ passwordRules }: Props) {
     );
 }
 
-Criar conta.layout = {
-    title: 'Create an account',
-    description: 'Enter your details below to create your account',
+Register.layout = {
+    title: 'Criar conta',
+    description: 'Introduz os teus dados para criares a tua conta',
 };
