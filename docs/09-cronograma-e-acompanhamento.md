@@ -467,3 +467,15 @@ A integração na `main` continua pendente e não foi autorizada. O sucesso do C
 - [ ] Rever diff completo da branch e preparar integração. Não criar PR nem integrar na `main` sem autorização explícita.
 
 **Estado:** migração de dependências e validação técnica concluídas na branch de trabalho. A Sprint 1A e as restantes alterações da branch continuam sem integração na `main`; por isso, os estados globais do cronograma não são automaticamente marcados como concluídos.
+
+### Auditoria i18n — disponibilidade real de locales (30/12/2026)
+
+- [x] Identificada divergência: `en-GB` era apresentado como suportado apesar de não existir catálogo integral nem cobertura completa da interface.
+- [x] Removido `en-GB` do registo de locales disponíveis no backend e no frontend; cabeçalho `Accept-Language: en-GB` passa a usar fallback `pt-PT`.
+- [x] Bloqueada a persistência de `en-GB` enquanto idioma incompleto, com teste de rejeição.
+- [x] Ocultado o seletor de idioma enquanto só existir um locale completo disponível.
+- [x] Atualizados `docs/05-estado-e-plano.md` e `docs/11-internacionalizacao-e-localizacao.md`; README alinhado com o estado pendente da Sprint 1A.6.
+- [ ] Criar catálogos frontend/backend completos e testes de paridade antes de reativar `en-GB`.
+- [ ] Executar validação interativa de teclado, foco e tecnologia assistiva da Sprint 1A.6.
+
+**Estado:** `pt-PT` é o único locale disponibilizado. `en-GB` permanece planeado, mas não é anunciado como funcional até cumprir os critérios de tradução integral.
