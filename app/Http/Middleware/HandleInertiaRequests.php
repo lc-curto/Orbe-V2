@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Http\Middleware;
+namespace App\\Http\\Middleware;
 
-use Illuminate\Http\Request;
-use Inertia\Middleware;
+use Illuminate\\Http\\Request;
+use Inertia\\Middleware;
 
 class HandleInertiaRequests extends Middleware
 {
@@ -35,9 +35,9 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
-        $locale = $request->user()?->preferences?->locale
-            ?? (str_starts_with($request->getPreferredLanguage(['pt-PT', 'en-GB']) ?? '', 'en') ? 'en-GB' : 'pt-PT');
-        app()->setLocale($locale);
+        // SetLocale is the single source of truth for locale resolution.
+        // Laravel uses underscores internally; the frontend receives BCP 47.
+        $locale = str_replace('_', '-', app()->getLocale());
 
         return [
             ...parent::share($request),
