@@ -376,3 +376,8 @@ O laboratório foi inspecionado visualmente nas larguras 375, 430, 600, 640, 768
 A bottom bar mobile/tablet recolhe-se suavemente durante a rolagem descendente e reaparece durante a rolagem ascendente. O comportamento foi testado no navegador e aprovado pelo utilizador. A transição respeita `prefers-reduced-motion`; a navegação desktop não é afetada.
 
 Checks locais confirmados pelo utilizador: `npm run check`, `npm run types:check` e `npm run build` passaram. Permanecem por executar os testes sistemáticos de teclado/foco, acessibilidade e comportamento dos componentes interativos junto aos limites do viewport. A Sprint 1A.6 continua em curso.
+
+
+### 10.13. Auditoria inicial de teclado e posicionamento (30/12/2026)
+
+Na auditoria estática dos componentes Radix foi identificado que `SelectContent` definia `avoidCollisions={false}`. A propriedade foi removida para restaurar o comportamento padrão de prevenção de colisões e reposicionamento do Radix UI. A correção ainda precisa de validação visual no navegador, junto aos limites do viewport. Também permanecem pendentes os testes manuais de teclado e foco dos componentes interativos, incluindo SearchableSelect.
