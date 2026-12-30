@@ -9,7 +9,6 @@ import {
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { dashboard } from '@/routes';
 
-
 const itemClass =
     'flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[11px] font-medium leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 
@@ -75,7 +74,7 @@ export function MobileBottomBar() {
                     aria-current={
                         isCurrentUrl('/more') ? 'page' : undefined
                     }
-                    className={`${itemClass} ${isCurrentOrParentUrl(editProfile()) ? 'text-primary' : 'text-muted-foreground'}`}
+                    className={`${itemClass} ${isCurrentUrl('/more') ? 'text-primary' : 'text-muted-foreground'}`}
                 >
                     <MoreHorizontal className="size-5" aria-hidden="true" />
                     <span>Mais</span>
