@@ -1,122 +1,69 @@
 import { Head, Link, usePage } from '@inertiajs/react';
-import {
-    ChevronRight,
-    CircleHelp,
-    LockKeyhole,
-    Palette,
-    Settings2,
-    UserRound,
-} from 'lucide-react';
+import { ChevronRight, CircleHelp, LockKeyhole, Settings2, UserRound } from 'lucide-react';
 import { useState } from 'react';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { useTranslation } from '@/lib/translations';
 
 type Section = 'manage' | 'general' | 'about';
 
-function EmptySection({
-    title,
-    description,
-}: {
-    title: string;
-    description: string;
-}) {
+function EmptySection({ title, description }: { title: string; description: string }) {
     return (
         <div className="flex min-h-44 flex-col items-center justify-center rounded-xl border border-dashed border-border px-6 py-10 text-center">
-            <CircleHelp
-                className="mb-3 size-6 text-muted-foreground"
-                aria-hidden="true"
-            />
+            <CircleHelp className="mb-3 size-6 text-muted-foreground" aria-hidden="true" />
             <h2 className="text-sm font-semibold text-foreground">{title}</h2>
-            <p className="mt-1 max-w-sm text-sm text-muted-foreground">
-                {description}
-            </p>
+            <p className="mt-1 max-w-sm text-sm text-muted-foreground">{description}</p>
         </div>
     );
 }
 
 export default function More() {
     const url = usePage().url;
-    const initialSection = new URLSearchParams(url.split('?')[1] ?? '').get(
-        'section',
-    );
+    const t = useTranslation();
+    const initialSection = new URLSearchParams(url.split('?')[1] ?? '').get('section');
     const [section, setSection] = useState<Section>(
-        initialSection === 'general'
-            ? 'general'
-            : initialSection === 'about'
-              ? 'about'
-              : 'manage',
+        initialSection === 'general' ? 'general' : initialSection === 'about' ? 'about' : 'manage',
     );
-    const copy = {
-        title: 'Mais opções',
-        subtitle: 'Gestão e configurações da aplicação',
-        manage: 'Gerir',
-        general: 'Geral',
-        about: 'Sobre',
-        managementTitle: 'Gestão financeira',
-        managementDescription:
-            'As áreas de Contas e Categorias serão apresentadas aqui quando as respetivas páginas estiverem disponíveis.',
-        preferences: 'Preferências',
-        preferencesDescription: 'Moeda, fuso horário e visualização',
-        profile: 'Perfil',
-        profileDescription: 'Nome e e-mail de acesso',
-        security: 'Segurança',
-        securityDescription: 'Palavra-passe e proteção da conta',
-        appearance: 'Aparência',
-        appearanceDescription: 'Tema claro, escuro ou automático',
-        aboutTitle: 'Sobre o Orbe',
-        aboutDescription:
-            'A informação institucional e os recursos de suporte serão disponibilizados quando estiverem definidos.',
-    };
+
     const sections: { value: Section; label: string }[] = [
-        { value: 'manage', label: copy.manage },
-        { value: 'general', label: copy.general },
-        { value: 'about', label: copy.about },
+        { value: 'manage', label: t('more.manage') },
+        { value: 'general', label: t('more.general') },
+        { value: 'about', label: t('more.about') },
     ];
+
     const generalItems = [
         {
-            title: copy.preferences,
-            description: copy.preferencesDescription,
+            title: t('more.preferences'),
+            description: t('more.preferences_description'),
             href: '/settings/preferences',
             icon: Settings2,
         },
         {
-            title: copy.profile,
-            description: copy.profileDescription,
+            title: t('more.profile'),
+            description: t('more.profile_description'),
             href: '/settings/profile',
             icon: UserRound,
         },
         {
-            title: copy.security,
-            description: copy.securityDescription,
+            title: t('more.security'),
+            description: t('more.security_description'),
             href: '/settings/security',
             icon: LockKeyhole,
-        },
-        {
-            title: copy.appearance,
-            description: copy.appearanceDescription,
-            href: '/settings/appearance',
-            icon: Palette,
         },
     ];
 
     return (
         <>
-            <Head title={copy.title} />
+            <Head title={t('more.title')} />
             <main className="mx-auto w-full max-w-3xl space-y-6 px-4 py-6 sm:px-6 lg:py-8">
                 <header>
-                    <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-                        {copy.title}
-                    </h1>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                        {copy.subtitle}
-                    </p>
+                    <h1 className="text-2xl font-semibold tracking-tight text-foreground">{t('more.title')}</h1>
+                    <p className="mt-1 text-sm text-muted-foreground">{t('more.subtitle')}</p>
                 </header>
                 <ToggleGroup
                     type="single"
                     value={section}
-                    onValueChange={(value) => {
-                        if (value) setSection(value as Section);
-                    }}
-                    aria-label="Secções de Mais opções"
+                    onValueChange={(value) => { if (value) setSection(value as Section); }}
+                    aria-label={t('more.sections')}
                     className="grid h-12 w-full grid-cols-3 rounded-xl bg-muted p-1"
                 >
                     {sections.map((item) => (
@@ -131,16 +78,10 @@ export default function More() {
                 </ToggleGroup>
                 <section aria-live="polite" className="min-w-0">
                     {section === 'manage' && (
-                        <EmptySection
-                            title={copy.managementTitle}
-                            description={copy.managementDescription}
-                        />
+                        <EmptySection title={t('more.management_title')} description={t('more.management_description')} />
                     )}
                     {section === 'general' && (
-                        <nav
-                            aria-label="Configurações gerais"
-                            className="divide-y divide-border"
-                        >
+                        <nav aria-label={t('more.general_settings')} className="divide-y divide-border">
                             {generalItems.map((item) => {
                                 const Icon = item.icon;
                                 return (
@@ -150,33 +91,20 @@ export default function More() {
                                         className="group flex min-h-16 items-center gap-4 py-3 transition-colors outline-none focus-visible:rounded-lg focus-visible:ring-2 focus-visible:ring-ring"
                                     >
                                         <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground">
-                                            <Icon
-                                                className="size-5"
-                                                aria-hidden="true"
-                                            />
+                                            <Icon className="size-5" aria-hidden="true" />
                                         </span>
                                         <span className="min-w-0 flex-1">
-                                            <span className="block text-sm font-medium text-foreground">
-                                                {item.title}
-                                            </span>
-                                            <span className="mt-0.5 block text-sm text-muted-foreground">
-                                                {item.description}
-                                            </span>
+                                            <span className="block text-sm font-medium text-foreground">{item.title}</span>
+                                            <span className="mt-0.5 block text-sm text-muted-foreground">{item.description}</span>
                                         </span>
-                                        <ChevronRight
-                                            className="size-5 text-muted-foreground transition-transform group-hover:translate-x-0.5"
-                                            aria-hidden="true"
-                                        />
+                                        <ChevronRight className="size-5 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                                     </Link>
                                 );
                             })}
                         </nav>
                     )}
                     {section === 'about' && (
-                        <EmptySection
-                            title={copy.aboutTitle}
-                            description={copy.aboutDescription}
-                        />
+                        <EmptySection title={t('more.about_title')} description={t('more.about_description')} />
                     )}
                 </section>
             </main>
