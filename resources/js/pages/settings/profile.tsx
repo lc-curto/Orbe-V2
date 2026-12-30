@@ -1,4 +1,5 @@
 import { Form, Head, Link, usePage } from '@inertiajs/react';
+import type { PageProps as InertiaPageProps } from '@inertiajs/core';
 import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController';
 import DeleteUser from '@/components/delete-user';
 import Heading from '@/components/heading';
@@ -9,7 +10,7 @@ import { Label } from '@/components/ui/label';
 import type { Auth } from '@/types';
 import { send } from '@/routes/verification';
 
-type PageProps = {
+type PageProps = InertiaPageProps & {
     auth: Auth;
 };
 
@@ -23,6 +24,11 @@ export default function Profile({
     pendingEmail?: string | null;
 }) {
     const { auth } = usePage<PageProps>().props;
+    const user = auth.user;
+
+    if (!user) {
+        return null;
+    }
 
     return (
         <>
@@ -52,7 +58,7 @@ export default function Profile({
                                 <Input
                                     id="name"
                                     className="mt-1 block w-full"
-                                    defaultValue={auth.user.name}
+                                    defaultValue={user.name}
                                     name="name"
                                     required
                                     autoComplete="name"
@@ -72,7 +78,7 @@ export default function Profile({
                                     id="email"
                                     type="email"
                                     className="mt-1 block w-full"
-                                    value={auth.user.email}
+                                    value={user.email}
                                     readOnly
                                     disabled
                                     autoComplete="username"
@@ -83,7 +89,7 @@ export default function Profile({
                                     className="text-sm text-muted-foreground"
                                 >
                                     This address is{' '}
-                                    {auth.user.email_verified_at
+                                    {user.email_verified_at
                                         ? 'verified'
                                         : 'not verified'}
                                     . To change it, request a confirmation link
