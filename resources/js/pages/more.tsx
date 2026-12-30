@@ -35,7 +35,7 @@ function EmptySection({
 }
 
 export default function More() {
-    const page = usePage<{ locale: string }>();
+    const page = usePage();
     const { locale } = page.props;
     const url = page.url;
     const initialSection = new URLSearchParams(url.split('?')[1] ?? '').get(
