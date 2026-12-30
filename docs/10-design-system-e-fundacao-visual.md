@@ -108,15 +108,21 @@ Os checks `npm run check:fix`, `npm run check`, `npm run types:check` e `npm run
 
 ### 1A.5 — Laboratório visual
 
-- [ ] Criar página permanente de demonstração de tokens e componentes.
-- [ ] Permitir visualizar temas claro e escuro.
-- [ ] Demonstrar estados normal, hover, focus, disabled, loading, erro e sucesso quando aplicáveis.
-- [ ] Demonstrar formulários, diálogos, drawers e navegação.
-- [ ] Garantir acesso à página apenas no ambiente de desenvolvimento, sem exposição indevida em produção.
+**Estado:** implementação inicial criada na branch `docs/design-system-decisions-proposal`; validação local e aprovação visual pendentes.
+
+- [x] Criar página Inertia permanente de demonstração em `resources/js/pages/dev/design-system.tsx`.
+- [x] Criar rota autenticada `/dev/design-system`, registada apenas quando `app()->isLocal()` é verdadeiro.
+- [x] Organizar a demonstração em separadores Componentes, Tokens e Estados.
+- [x] Demonstrar botões, campos, Select, SearchableSelect, Checkbox, DropdownMenu, Tabs, Dialog, Sheet, Surface, Separator, Spinner e Skeleton.
+- [x] Demonstrar cores semânticas, superfícies, hierarquia tipográfica e feedback/toasts.
+- [ ] Executar `npm run check`, `npm run types:check` e `npm run build` após a implementação.
+- [ ] Confirmar que a rota não é registada fora do ambiente local.
+- [ ] Validar interações, acessibilidade, tema claro/escuro e responsividade no navegador.
+- [ ] Rever visualmente e aprovar o catálogo com o utilizador.
 - [ ] Manter a página como ferramenta de regressão visual durante as sprints seguintes.
 
-**Entrega:** laboratório visual acessível no ambiente local.  
-**Gate:** utilizador consegue rever os componentes no navegador e aprovar o catálogo.
+**Entrega:** laboratório visual acessível no ambiente local e validado no navegador.  
+**Gate:** checks técnicos aprovados, ausência de exposição em produção e aprovação visual do utilizador.
 
 ### 1A.6 — Validação responsiva e fecho
 
