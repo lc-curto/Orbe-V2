@@ -77,4 +77,54 @@ class LocalePreferenceTest extends TestCase
 
         $this->assertNull($user->fresh()->preferences->locale);
     }
+    public function test_all_approved_locales_are_available_and_have_matching_ui_keys(): void
+    {
+        $locales = config('locales.supported');
+
+        $this->assertSame([
+            'pt-PT',
+            'pt-BR',
+            'en-GB',
+            'es-ES',
+            'fr-FR',
+        ], array_keys($locales));
+
+        $referenceKeys = null;
+
+        foreach (array_keys($locales) as $locale) {
+            $catalogue = app('translator')->get('ui', [], str_replace('-', '_', $locale));
+            $keys = $this->flattenTranslationKeys($catalogue);
+
+            if ($referenceKeys === null) {
+                $referenceKeys = $keys;
+                continue;
+            }
+
+            $this->assertSame($referenceKeys, $keys, "Translation keys differ for {$locale}.");
+        }
+    }
+
+    /**
+     * @param  array<string, mixed>  $catalogue
+     * @return list<string>
+     */
+    private function flattenTranslationKeys(array $catalogue, string $prefix = ''): array
+    {
+        $keys = [];
+
+        foreach ($catalogue as $key => $value) {
+            $fullKey = $prefix === '' ? (string) $key : "{$prefix}.{$key}";
+
+            if (is_array($value)) {
+                $keys = [...$keys, ...$this->flattenTranslationKeys($value, $fullKey)];
+            } else {
+                $keys[] = $fullKey;
+            }
+        }
+
+        sort($keys);
+
+        return $keys;
+    }
+
 }
