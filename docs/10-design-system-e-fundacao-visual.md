@@ -38,11 +38,13 @@ O Starter Kit é uma base técnica. Os seus padrões visuais devem ser adaptados
 
 ### 1A.1 — Auditoria de referências e especificações
 
-- [ ] Inventariar referências visuais existentes no repositório e na documentação.
-- [ ] Rever as especificações de navegação, páginas, formulários, drawers, diálogos, estados e responsividade.
-- [ ] Classificar cada referência como normativa, aprovada, inspiracional ou desatualizada.
-- [ ] Identificar decisões já fechadas e lacunas que exigem proposta.
-- [ ] Produzir matriz de rastreabilidade entre referências, decisões e componentes.
+- [x] Inventariar referências visuais existentes no repositório e na documentação.
+- [x] Rever as especificações de navegação, páginas, formulários, drawers, diálogos, estados e responsividade.
+- [x] Classificar cada referência como normativa, aprovada, inspiracional ou desatualizada.
+- [x] Identificar decisões já fechadas e lacunas que exigem proposta.
+- [x] Produzir matriz de rastreabilidade entre referências, decisões e componentes.
+
+**Conclusão:** auditoria documental aprovada formalmente em 29/12/2026; relatório em `docs/referencias/interface/SPRINT-1A-1-AUDITORIA.md`. A conclusão documental não significa integração na `main`.
 
 **Entrega:** inventário e matriz de referências.  
 **Gate:** nenhuma decisão visual já aprovada é contradita; lacunas estão identificadas.  
@@ -72,13 +74,15 @@ O Starter Kit é uma base técnica. Os seus padrões visuais devem ser adaptados
 
 ### 1A.3 — Layout Master responsivo
 
-- [ ] Definir estrutura global da aplicação autenticada.
-- [ ] Implementar navegação inferior mobile conforme especificação aprovada.
-- [ ] Implementar adaptação para tablet.
-- [ ] Definir e implementar comportamento desktop coerente, sem o tornar prioridade de desenho.
-- [ ] Implementar cabeçalho, área de conteúdo, menus e pontos de entrada globais.
-- [ ] Integrar estados de navegação, foco, ativo e interação.
-- [ ] Garantir que o layout não depende de conteúdo financeiro fictício.
+- [x] Definir estrutura global da aplicação autenticada.
+- [x] Implementar navegação inferior mobile conforme especificação aprovada.
+- [x] Implementar adaptação para tablet, mantendo bottom bar abaixo de `lg`.
+- [x] Definir e implementar comportamento desktop coerente, com sidebar a partir de `lg` (1024 px).
+- [x] Implementar cabeçalho e área de conteúdo no layout existente.
+- [ ] Validar integralmente estados de navegação, foco, ativo e interação.
+- [x] Manter o layout independente de conteúdo financeiro fictício.
+
+**Estado:** implementação e aprovação visual mobile/tablet/desktop registadas; integração na `main` e validação funcional/checks após as alterações continuam pendentes.
 
 **Entrega:** Layout Master integrado e navegável.  
 **Gate:** navegação e composição aprovadas em mobile e tablet antes de avançar.
@@ -114,8 +118,12 @@ O Starter Kit é uma base técnica. Os seus padrões visuais devem ser adaptados
 
 - [ ] Validar largura mobile de 375 px.
 - [ ] Validar largura mobile de 430 px.
+- [ ] Validar largura intermédia de 600 px.
+- [ ] Validar largura intermédia de 640 px.
 - [ ] Validar tablet de 768 px.
-- [ ] Validar tablet de 1024 px.
+- [ ] Validar largura intermédia de 900 px.
+- [ ] Validar imediatamente abaixo do breakpoint: 1023 px.
+- [ ] Validar o breakpoint `lg`: 1024 px.
 - [ ] Validar desktop como adaptação de referência.
 - [ ] Rever overflow, áreas de toque, legibilidade e hierarquia.
 - [ ] Rever acessibilidade e estados de interação.
@@ -311,7 +319,7 @@ Componentes existentes fora de `ui`: PasswordInput, InputError, Heading e Mobile
 
 Tabs requer `@radix-ui/react-tabs`, que não está declarado no `package.json` atual. A implementação foi adiada até a dependência e o lockfile poderem ser atualizados em conjunto através do gestor de pacotes. Não introduzir dependências sem atualizar e validar o lockfile.
 
-A auditoria e os commits iniciais não substituem validação TypeScript, lint, build, testes funcionais ou revisão visual. FormField deve ser validado com Input, Select e outros controlos reais, incluindo verificação de `id`, `aria-describedby` e `aria-invalid`. A altura dos controlos deve ser revista também em composições com ícones, mensagens e botões adjacentes.
+A auditoria e os commits iniciais não substituem validação TypeScript, lint, build, testes funcionais ou revisão visual. Foram posteriormente reportados pelo utilizador checks de formatação, TypeScript e build aprovados; continua necessária a revisão visual da biblioteca. FormField deve ser validado com Input, Select e outros controlos reais, incluindo verificação de `id`, `aria-describedby` e `aria-invalid`. A altura dos controlos deve ser revista também em composições com ícones, mensagens e botões adjacentes.
 
 #### Critérios ainda por concluir
 
