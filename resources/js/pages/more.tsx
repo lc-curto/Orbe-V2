@@ -17,7 +17,9 @@ function EmptySection({ title, description }: { title: string; description: stri
 }
 
 export default function More() {
-    const { url, locale } = usePage<{ locale: string }>().props;
+    const page = usePage<{ locale: string }>();
+    const { locale } = page.props;
+    const url = page.url;
     const initialSection = new URLSearchParams(url.split('?')[1] ?? '').get('section');
     const [section, setSection] = useState<Section>(initialSection === 'general' ? 'general' : 'manage');
     const copy = locale === 'en-GB'
