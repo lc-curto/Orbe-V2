@@ -125,6 +125,9 @@ Estimativa inicial: **20–26 semanas**, organizada em sprints de aproximadament
 
 **Estado desta continuação:** implementação remota na branch `feat/preferences-i18n-completion`; ainda não integrada na `main`. Não marcar os itens [~] como concluídos antes de CI e revisão funcional.
 
+**Evidência CI desta branch (30/12/2026):** GitHub Actions run #253 (`52768561951`), commit `5b1a0b97d800f609738eba3fd500c34b71877a6c`, concluído com sucesso nos jobs `ci` (SQLite) e `mysql-84`. O job SQLite executou `composer ci:check` com **103 testes e 475 assertions aprovados**; o job MySQL 8.4 passou também nas verificações de migrations/backfill/rollback e concorrência. O build frontend, lint/formatação, TypeScript, Pint e PHPStan passaram. O aviso do bundle acima de 500 kB mantém-se não bloqueante. Esta evidência valida a branch; não equivale a integração na `main` nem substitui validação visual manual.
+
+
 ### Sprint 2 — Contas e categorias
 
 **Estimativa:** 2 semanas  
