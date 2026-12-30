@@ -18,7 +18,9 @@ export default function AppSidebarLayout({
                 variant="sidebar"
                 className="min-w-0 overflow-x-clip pb-24 lg:pb-0"
             >
-                <AppSidebarHeader breadcrumbs={breadcrumbs} />
+                <div className="hidden lg:block">
+                    <AppSidebarHeader breadcrumbs={breadcrumbs} />
+                </div>
                 {children}
             </AppContent>
             <MobileBottomBar />
