@@ -453,6 +453,12 @@ Na revisão remota da branch `docs/design-system-decisions-proposal`, foram corr
 - Adicionado teste feature para precedência da preferência guardada, resolução por `Accept-Language`, fallback, persistência e rejeição de locale não suportado.
 - README alinhado com o estado validado da Sprint 1A.
 
-**Validação pendente:** os novos testes e os checks devem ser executados por CI no HEAD atualizado. A revisão remota não executa PHP, npm ou navegador. A atualização de `vite-plus` não foi aplicada isoladamente: exige atualização coerente de `package.json` e `package-lock.json`, seguida de instalação e validação de compatibilidade. Não se deve declarar o alerta de dependência resolvido sem essa evidência.
+**Validação CI concluída em 30/12/2026:** no commit `4f97f71da0f211380820382f21e3217446564124`, o GitHub Actions run `52748461285` terminou com sucesso nos dois jobs:
+- `ci` (SQLite): sucesso.
+- `mysql-84`: sucesso, incluindo backfill/rollback de migrations, concorrência de alteração de e-mail e checks gerais.
 
-A integração na `main` continua pendente.
+A causa do erro PHPStan foi corrigida na origem, normalizando explicitamente as chaves de idiomas suportados para strings antes de as utilizar. O commit seguinte deve preservar esta validação verde.
+
+**Risco ainda aberto — Vite Plus:** a dependência continua em `vite-plus@1.8.0`. A atualização para a versão corrigida exige gerar e validar o lockfile com o gestor de pacotes; não foi possível executar `npm install` neste ambiente de edição remota do GitHub. Não alterar manualmente o lockfile nem declarar o alerta resolvido sem instalação e CI verdes.
+
+A integração na `main` continua pendente e não foi autorizada. O sucesso do CI nesta branch valida o HEAD indicado, mas não satisfaz por si só o critério de integração definido no cronograma.
