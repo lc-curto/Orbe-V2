@@ -5,15 +5,15 @@ import Heading from '@/components/heading';
 export default function Appearance() {
     return (
         <>
-            <Head title="Appearance settings" />
+            <Head title="Definições de aparência" />
 
-            <h1 className="sr-only">Appearance settings</h1>
+            <h1 className="sr-only">Definições de aparência</h1>
 
             <div className="space-y-6">
                 <Heading
                     variant="small"
-                    title="Appearance settings"
-                    description="Update the appearance settings for your account"
+                    title="Definições de aparência"
+                    description="Atualiza as preferências visuais da tua conta"
                 />
                 <AppearanceTabs />
             </div>
