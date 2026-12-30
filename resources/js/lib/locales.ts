@@ -1,6 +1,5 @@
 export const supportedLocales = [
     { code: 'pt-PT', nativeName: 'Português (Portugal)' },
-    { code: 'en-GB', nativeName: 'English (UK)' },
 ] as const;
 
 export type SupportedLocale = (typeof supportedLocales)[number]['code'];
