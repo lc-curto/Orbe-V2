@@ -28,14 +28,19 @@ export default function AppearanceToggleTab({
     ];
 
     function selectAppearance(value: Appearance) {
-        router.patch('/settings/preferences/display', {
-            appearance: value,
-            values_visible: preferences.values_visible,
-            transactions_default_view: preferences.transactions_default_view,
-        }, {
-            preserveScroll: true,
-            onSuccess: () => updateAppearance(value),
-        });
+        router.patch(
+            '/settings/preferences/display',
+            {
+                appearance: value,
+                values_visible: preferences.values_visible,
+                transactions_default_view:
+                    preferences.transactions_default_view,
+            },
+            {
+                preserveScroll: true,
+                onSuccess: () => updateAppearance(value),
+            },
+        );
     }
 
     return (

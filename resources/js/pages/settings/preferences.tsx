@@ -36,16 +36,26 @@ export default function Preferences({
 }: Props) {
     const { preferences } = usePage<PageProps>().props;
     const { updateAppearance } = useAppearance();
-    const [selectedCurrency, setSelectedCurrency] = useState(preferences.currency_code ?? '');
+    const [selectedCurrency, setSelectedCurrency] = useState(
+        preferences.currency_code ?? '',
+    );
     const [selectedTimezone, setSelectedTimezone] = useState(
-        preferences.timezone ?? Intl.DateTimeFormat().resolvedOptions().timeZone ?? 'Europe/Lisbon',
+        preferences.timezone ??
+            Intl.DateTimeFormat().resolvedOptions().timeZone ??
+            'Europe/Lisbon',
     );
-    const [appearance, setAppearance] = useState<Appearance>(preferences.appearance ?? 'system');
-    const [valuesVisible, setValuesVisible] = useState(preferences.values_visible);
-    const [defaultView, setDefaultView] = useState<'transactions' | 'financial_route'>(
-        preferences.transactions_default_view,
+    const [appearance, setAppearance] = useState<Appearance>(
+        preferences.appearance ?? 'system',
     );
-    const [errors, setErrors] = useState<Record<string, string | undefined>>({});
+    const [valuesVisible, setValuesVisible] = useState(
+        preferences.values_visible,
+    );
+    const [defaultView, setDefaultView] = useState<
+        'transactions' | 'financial_route'
+    >(preferences.transactions_default_view);
+    const [errors, setErrors] = useState<
+        Record<string, string | undefined>
+    >({});
     const [savingCurrency, setSavingCurrency] = useState(false);
     const [savingTimezone, setSavingTimezone] = useState(false);
     const [savingDisplay, setSavingDisplay] = useState(false);
@@ -55,7 +65,9 @@ export default function Preferences({
     const autoDetectionStarted = useRef(false);
 
     useEffect(() => {
-        if (preferences.timezone || autoDetectionStarted.current) return;
+        if (preferences.timezone || autoDetectionStarted.current) {
+            return;
+        }
 
         autoDetectionStarted.current = true;
         router.patch(
@@ -67,44 +79,67 @@ export default function Preferences({
 
     function saveCurrency() {
         setSavingCurrency(true);
-        setErrors((current) => ({ ...current, currency_code: undefined }));
-        router.patch('/settings/preferences/currency', { currency_code: selectedCurrency }, {
-            preserveScroll: true,
-            onError: (validationErrors) => setErrors((current) => ({
-                ...current,
-                currency_code: validationErrors.currency_code,
-            })),
-            onFinish: () => setSavingCurrency(false),
-        });
+        setErrors((current) => ({
+            ...current,
+            currency_code: undefined,
+        }));
+
+        router.patch(
+            '/settings/preferences/currency',
+            { currency_code: selectedCurrency },
+            {
+                preserveScroll: true,
+                onError: (validationErrors) =>
+                    setErrors((current) => ({
+                        ...current,
+                        currency_code: validationErrors.currency_code,
+                    })),
+                onFinish: () => setSavingCurrency(false),
+            },
+        );
     }
 
     function saveTimezone(timezone = selectedTimezone) {
         setSavingTimezone(true);
-        setErrors((current) => ({ ...current, timezone: undefined }));
-        router.patch('/settings/preferences/timezone', { timezone }, {
-            preserveScroll: true,
-            onSuccess: () => setSelectedTimezone(timezone),
-            onError: (validationErrors) => setErrors((current) => ({
-                ...current,
-                timezone: validationErrors.timezone,
-            })),
-            onFinish: () => setSavingTimezone(false),
-        });
+        setErrors((current) => ({
+            ...current,
+            timezone: undefined,
+        }));
+
+        router.patch(
+            '/settings/preferences/timezone',
+            { timezone },
+            {
+                preserveScroll: true,
+                onSuccess: () => setSelectedTimezone(timezone),
+                onError: (validationErrors) =>
+                    setErrors((current) => ({
+                        ...current,
+                        timezone: validationErrors.timezone,
+                    })),
+                onFinish: () => setSavingTimezone(false),
+            },
+        );
     }
 
     function saveDisplay() {
         setSavingDisplay(true);
         setErrors({});
-        router.patch('/settings/preferences/display', {
-            appearance,
-            values_visible: valuesVisible,
-            transactions_default_view: defaultView,
-        }, {
-            preserveScroll: true,
-            onSuccess: () => updateAppearance(appearance),
-            onError: (validationErrors) => setErrors(validationErrors),
-            onFinish: () => setSavingDisplay(false),
-        });
+
+        router.patch(
+            '/settings/preferences/display',
+            {
+                appearance,
+                values_visible: valuesVisible,
+                transactions_default_view: defaultView,
+            },
+            {
+                preserveScroll: true,
+                onSuccess: () => updateAppearance(appearance),
+                onError: (validationErrors) => setErrors(validationErrors),
+                onFinish: () => setSavingDisplay(false),
+            },
+        );
     }
 
     const timezoneOptions = timezones.map((timezone) => ({
@@ -128,13 +163,23 @@ export default function Preferences({
                     <section className="space-y-3">
                         <div className="space-y-1">
                             <h2 className="text-base font-medium">Idioma</h2>
-                            <p className="text-sm text-muted-foreground">Idioma da interface e das mensagens.</p>
+                            <p className="text-sm text-muted-foreground">
+                                Idioma da interface e das mensagens.
+                            </p>
                         </div>
                         <SearchableSelect
                             aria-label="Idioma"
                             value={preferences.locale ?? locale}
-                            onValueChange={(value) => router.patch('/settings/preferences/locale', { locale: value }, { preserveScroll: true })}
-                            options={Object.entries(supportedLocales).map(([value, label]) => ({ value, label }))}
+                            onValueChange={(value) =>
+                                router.patch(
+                                    '/settings/preferences/locale',
+                                    { locale: value },
+                                    { preserveScroll: true },
+                                )
+                            }
+                            options={Object.entries(supportedLocales).map(
+                                ([value, label]) => ({ value, label }),
+                            )}
                         />
                     </section>
                 )}
@@ -142,18 +187,28 @@ export default function Preferences({
                 <section className="space-y-3">
                     <div className="space-y-1">
                         <h2 className="text-base font-medium">Aparência</h2>
-                        <p className="text-sm text-muted-foreground">Escolhe como o Orbe é apresentado.</p>
+                        <p className="text-sm text-muted-foreground">
+                            Escolhe como o Orbe é apresentado.
+                        </p>
                     </div>
-                    <div className="grid grid-cols-3 gap-2" role="group" aria-label="Aparência">
-                        {([
-                            ['light', 'Claro'],
-                            ['dark', 'Escuro'],
-                            ['system', 'Automático'],
-                        ] as const).map(([value, label]) => (
+                    <div
+                        className="grid grid-cols-3 gap-2"
+                        role="group"
+                        aria-label="Aparência"
+                    >
+                        {(
+                            [
+                                ['light', 'Claro'],
+                                ['dark', 'Escuro'],
+                                ['system', 'Automático'],
+                            ] as const
+                        ).map(([value, label]) => (
                             <Button
                                 key={value}
                                 type="button"
-                                variant={appearance === value ? 'default' : 'outline'}
+                                variant={
+                                    appearance === value ? 'default' : 'outline'
+                                }
                                 aria-pressed={appearance === value}
                                 onClick={() => setAppearance(value)}
                             >
@@ -165,8 +220,13 @@ export default function Preferences({
 
                 <section className="space-y-3">
                     <div className="space-y-1">
-                        <h2 className="text-base font-medium">Moeda principal</h2>
-                        <p className="text-sm text-muted-foreground">Utilizada na apresentação dos valores. A alteração não converte montantes.</p>
+                        <h2 className="text-base font-medium">
+                            Moeda principal
+                        </h2>
+                        <p className="text-sm text-muted-foreground">
+                            Utilizada na apresentação dos valores. A alteração
+                            não converte montantes.
+                        </p>
                     </div>
                     <SearchableSelect
                         aria-label="Moeda principal"
@@ -180,8 +240,18 @@ export default function Preferences({
                             keywords: code,
                         }))}
                     />
-                    {errors.currency_code && <InputError message={errors.currency_code} />}
-                    <Button type="button" onClick={saveCurrency} disabled={savingCurrency || !selectedCurrency || selectedCurrency === preferences.currency_code}>
+                    {errors.currency_code && (
+                        <InputError message={errors.currency_code} />
+                    )}
+                    <Button
+                        type="button"
+                        onClick={saveCurrency}
+                        disabled={
+                            savingCurrency ||
+                            !selectedCurrency ||
+                            selectedCurrency === preferences.currency_code
+                        }
+                    >
                         {savingCurrency ? 'A guardar…' : 'Guardar moeda'}
                     </Button>
                 </section>
@@ -189,7 +259,10 @@ export default function Preferences({
                 <section className="space-y-3">
                     <div className="space-y-1">
                         <h2 className="text-base font-medium">Fuso horário</h2>
-                        <p className="text-sm text-muted-foreground">Detetado automaticamente no primeiro acesso. Podes alterá-lo manualmente.</p>
+                        <p className="text-sm text-muted-foreground">
+                            Detetado automaticamente no primeiro acesso. Podes
+                            alterá-lo manualmente.
+                        </p>
                     </div>
                     <SearchableSelect
                         aria-label="Fuso horário"
@@ -199,15 +272,34 @@ export default function Preferences({
                         emptyMessage="Nenhum fuso horário encontrado."
                         options={timezoneOptions}
                     />
-                    {errors.timezone && <InputError message={errors.timezone} />}
+                    {errors.timezone && (
+                        <InputError message={errors.timezone} />
+                    )}
                     <div className="flex flex-wrap gap-2">
-                        <Button type="button" onClick={() => saveTimezone()} disabled={savingTimezone || selectedTimezone === preferences.timezone}>
-                            {savingTimezone ? 'A guardar…' : 'Guardar fuso horário'}
+                        <Button
+                            type="button"
+                            onClick={() => saveTimezone()}
+                            disabled={
+                                savingTimezone ||
+                                selectedTimezone === preferences.timezone
+                            }
+                        >
+                            {savingTimezone
+                                ? 'A guardar…'
+                                : 'Guardar fuso horário'}
                         </Button>
-                        <Button type="button" variant="outline" onClick={() => {
-                            setSelectedTimezone(detectedTimezone.current);
-                            saveTimezone(detectedTimezone.current);
-                        }} disabled={savingTimezone || detectedTimezone.current === preferences.timezone}>
+                        <Button
+                            type="button"
+                            variant="outline"
+                            onClick={() => {
+                                setSelectedTimezone(detectedTimezone.current);
+                                saveTimezone(detectedTimezone.current);
+                            }}
+                            disabled={
+                                savingTimezone ||
+                                detectedTimezone.current === preferences.timezone
+                            }
+                        >
                             Detetar novamente
                         </Button>
                     </div>
@@ -215,8 +307,12 @@ export default function Preferences({
 
                 <section className="space-y-3">
                     <div className="space-y-1">
-                        <h2 className="text-base font-medium">Visualização de Transações</h2>
-                        <p className="text-sm text-muted-foreground">Escolhe o ecrã apresentado ao entrar em Transações.</p>
+                        <h2 className="text-base font-medium">
+                            Visualização de Transações
+                        </h2>
+                        <p className="text-sm text-muted-foreground">
+                            Escolhe o ecrã apresentado ao entrar em Transações.
+                        </p>
                     </div>
                     <label className="flex min-h-11 items-center gap-3 rounded-md border px-3">
                         <input
@@ -242,32 +338,53 @@ export default function Preferences({
 
                 <section className="space-y-3">
                     <div className="space-y-1">
-                        <h2 className="text-base font-medium">Privacidade dos valores</h2>
-                        <p className="text-sm text-muted-foreground">Controla a apresentação dos valores monetários em toda a aplicação.</p>
+                        <h2 className="text-base font-medium">
+                            Privacidade dos valores
+                        </h2>
+                        <p className="text-sm text-muted-foreground">
+                            Controla a apresentação dos valores monetários em
+                            toda a aplicação.
+                        </p>
                     </div>
                     <label className="flex min-h-11 items-center gap-3">
                         <input
                             type="checkbox"
                             checked={valuesVisible}
-                            onChange={(event) => setValuesVisible(event.target.checked)}
+                            onChange={(event) =>
+                                setValuesVisible(event.target.checked)
+                            }
                             className="size-4 accent-primary"
                         />
-                        <span className="text-sm">Mostrar valores monetários</span>
+                        <span className="text-sm">
+                            Mostrar valores monetários
+                        </span>
                     </label>
                 </section>
 
-                {Object.entries(errors).some(([key, value]) => key !== 'currency_code' && key !== 'timezone' && value) && (
+                {Object.entries(errors).some(
+                    ([key, value]) =>
+                        key !== 'currency_code' && key !== 'timezone' && value,
+                ) && (
                     <div role="alert" className="text-sm text-destructive">
-                        Não foi possível guardar algumas preferências. Verifica os campos e tenta novamente.
+                        Não foi possível guardar algumas preferências. Verifica
+                        os campos e tenta novamente.
                     </div>
                 )}
                 <div className="border-t pt-5">
-                    <Button type="button" onClick={saveDisplay} disabled={savingDisplay || (
-                        appearance === preferences.appearance &&
-                        valuesVisible === preferences.values_visible &&
-                        defaultView === preferences.transactions_default_view
-                    )}>
-                        {savingDisplay ? 'A guardar…' : 'Guardar preferências de apresentação'}
+                    <Button
+                        type="button"
+                        onClick={saveDisplay}
+                        disabled={
+                            savingDisplay ||
+                            (appearance === preferences.appearance &&
+                                valuesVisible === preferences.values_visible &&
+                                defaultView ===
+                                    preferences.transactions_default_view)
+                        }
+                    >
+                        {savingDisplay
+                            ? 'A guardar…'
+                            : 'Guardar preferências de apresentação'}
                     </Button>
                 </div>
             </div>
