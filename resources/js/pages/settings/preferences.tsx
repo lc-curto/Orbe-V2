@@ -164,7 +164,9 @@ export default function Preferences({
                 {Object.keys(supportedLocales).length > 1 && (
                     <section className="space-y-3">
                         <div className="space-y-1">
-                            <h2 className="text-base font-medium">{t('settings.preferences.language')}</h2>
+                            <h2 className="text-base font-medium">
+                                {t('settings.preferences.language')}
+                            </h2>
                             <p className="text-sm text-muted-foreground">
                                 {t('settings.preferences.language_description')}
                             </p>
@@ -188,7 +190,9 @@ export default function Preferences({
 
                 <section className="space-y-3">
                     <div className="space-y-1">
-                        <h2 className="text-base font-medium">{t('settings.preferences.appearance')}</h2>
+                        <h2 className="text-base font-medium">
+                            {t('settings.preferences.appearance')}
+                        </h2>
                         <p className="text-sm text-muted-foreground">
                             {t('settings.preferences.appearance_description')}
                         </p>
@@ -233,7 +237,9 @@ export default function Preferences({
                         aria-label={t('settings.preferences.currency')}
                         value={selectedCurrency}
                         onValueChange={setSelectedCurrency}
-                        searchPlaceholder={t('settings.preferences.currency_search')}
+                        searchPlaceholder={t(
+                            'settings.preferences.currency_search',
+                        )}
                         emptyMessage={t('settings.preferences.no_results')}
                         options={currencies.map((code) => ({
                             value: code,
@@ -253,13 +259,17 @@ export default function Preferences({
                             selectedCurrency === preferences.currency_code
                         }
                     >
-                        {savingCurrency ? t('common.saving') : t('settings.preferences.save_currency')}
+                        {savingCurrency
+                            ? t('common.saving')
+                            : t('settings.preferences.save_currency')}
                     </Button>
                 </section>
 
                 <section className="space-y-3">
                     <div className="space-y-1">
-                        <h2 className="text-base font-medium">{t('settings.preferences.timezone')}</h2>
+                        <h2 className="text-base font-medium">
+                            {t('settings.preferences.timezone')}
+                        </h2>
                         <p className="text-sm text-muted-foreground">
                             {t('settings.preferences.timezone_description')}
                         </p>
@@ -268,7 +278,9 @@ export default function Preferences({
                         aria-label={t('settings.preferences.timezone')}
                         value={selectedTimezone}
                         onValueChange={setSelectedTimezone}
-                        searchPlaceholder={t('settings.preferences.timezone_search')}
+                        searchPlaceholder={t(
+                            'settings.preferences.timezone_search',
+                        )}
                         emptyMessage={t('settings.preferences.no_timezone')}
                         options={timezoneOptions}
                     />
@@ -285,8 +297,8 @@ export default function Preferences({
                             }
                         >
                             {savingTimezone
-                                ? 'A guardar…'
-                                 : t('settings.preferences.save_timezone')}
+                                ? t('common.saving')
+                                : t('settings.preferences.save_timezone')}
                         </Button>
                         <Button
                             type="button"
@@ -323,7 +335,9 @@ export default function Preferences({
                             checked={defaultView === 'transactions'}
                             onChange={() => setDefaultView('transactions')}
                         />
-                        <span className="text-sm">{t('navigation.transactions')}</span>
+                        <span className="text-sm">
+                            {t('navigation.transactions')}
+                        </span>
                     </label>
                     <label className="flex min-h-11 items-center gap-3 rounded-md border px-3">
                         <input
@@ -333,7 +347,9 @@ export default function Preferences({
                             checked={defaultView === 'financial_route'}
                             onChange={() => setDefaultView('financial_route')}
                         />
-                        <span className="text-sm">{t('settings.preferences.financial_route')}</span>
+                        <span className="text-sm">
+                            {t('settings.preferences.financial_route')}
+                        </span>
                     </label>
                 </section>
 

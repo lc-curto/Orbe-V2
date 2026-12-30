@@ -12,14 +12,18 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
+import { useTranslation } from '@/lib/translations';
 import { dashboard } from '@/routes';
 import type { NavItem } from '@/types';
-import { useTranslation } from '@/lib/translations';
 
 export function AppSidebar() {
     const t = useTranslation();
     const mainNavItems: NavItem[] = [
-        { title: t('navigation.dashboard'), href: dashboard(), icon: LayoutGrid },
+        {
+            title: t('navigation.dashboard'),
+            href: dashboard(),
+            icon: LayoutGrid,
+        },
     ];
 
     return (
