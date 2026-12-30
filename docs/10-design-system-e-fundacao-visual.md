@@ -322,7 +322,7 @@ Componentes existentes fora de `ui`: PasswordInput, InputError, Heading e Mobile
 
 #### Dependências e limitações
 
-Tabs requer `@radix-ui/react-tabs`, que não está declarado no `package.json` atual. A implementação foi adiada até a dependência e o lockfile poderem ser atualizados em conjunto através do gestor de pacotes. Não introduzir dependências sem atualizar e validar o lockfile.
+Tabs foi implementado em `resources/js/components/ui/tabs.tsx`, com `@radix-ui/react-tabs` adicionado a `package.json`. O componente fornece Root, List, Trigger e Content, com foco visível, estados ativos/desativados e adaptação horizontal para listas de separadores. A atualização do `package-lock.json` ainda está pendente e deve ser feita pelo gestor de pacotes (`npm install`), seguida de validação local.
 
 A auditoria e os commits iniciais não substituem validação TypeScript, lint, build, testes funcionais ou revisão visual. Foram posteriormente reportados pelo utilizador checks de formatação, TypeScript e build aprovados; continua necessária a revisão visual da biblioteca. FormField deve ser validado com Input, Select e outros controlos reais, incluindo verificação de `id`, `aria-describedby` e `aria-invalid`. A altura dos controlos deve ser revista também em composições com ícones, mensagens e botões adjacentes.
 
@@ -330,7 +330,7 @@ A auditoria e os commits iniciais não substituem validação TypeScript, lint, 
 
 - [x] Implementar e validar Select pesquisável/Combobox para listas extensas, mantendo o Select simples para conjuntos pequenos. Aprovado pelo utilizador em 30/12/2026.
 
-- Implementar Tabs com Radix e atualizar package/lockfile.
+- [~] Implementar Tabs com Radix e atualizar package/lockfile. Componente criado e dependência declarada; falta atualizar o lockfile e validar em ambiente local.
 - Rever e demonstrar Button, Input, Select, Checkbox, Badge, Alert, Dialog e Sheet em claro/escuro.
 - Definir e implementar Surface/Card, EmptyState, ErrorState e SectionHeader.
 - Normalizar PasswordInput e InputError.
