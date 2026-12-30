@@ -48,50 +48,27 @@ export default function More() {
               ? 'about'
               : 'manage',
     );
-    const copy =
-        locale === 'en-GB'
-            ? {
-                  title: 'More options',
-                  subtitle: 'Manage your application and account',
-                  manage: 'Manage',
-                  general: 'General',
-                  about: 'About',
-                  managementTitle: 'Financial management',
-                  managementDescription:
-                      'Accounts and Categories will appear here when their pages are available.',
-                  preferences: 'Preferences',
-                  preferencesDescription: 'Currency, time zone and display',
-                  profile: 'Profile',
-                  profileDescription: 'Name and sign-in email',
-                  security: 'Security',
-                  securityDescription: 'Password and account protection',
-                  appearance: 'Appearance',
-                  appearanceDescription: 'Light, dark or system theme',
-                  aboutTitle: 'About Orbe',
-                  aboutDescription:
-                      'Company information and support resources will be available here when defined.',
-              }
-            : {
-                  title: 'Mais opções',
-                  subtitle: 'Gestão e configurações da aplicação',
-                  manage: 'Gerir',
-                  general: 'Geral',
-                  about: 'Sobre',
-                  managementTitle: 'Gestão financeira',
-                  managementDescription:
-                      'As áreas de Contas e Categorias serão apresentadas aqui quando as respetivas páginas estiverem disponíveis.',
-                  preferences: 'Preferências',
-                  preferencesDescription: 'Moeda, fuso horário e visualização',
-                  profile: 'Perfil',
-                  profileDescription: 'Nome e e-mail de acesso',
-                  security: 'Segurança',
-                  securityDescription: 'Palavra-passe e proteção da conta',
-                  appearance: 'Aparência',
-                  appearanceDescription: 'Tema claro, escuro ou automático',
-                  aboutTitle: 'Sobre o Orbe',
-                  aboutDescription:
-                      'A informação institucional e os recursos de suporte serão disponibilizados quando estiverem definidos.',
-              };
+    const copy = {
+        title: 'Mais opções',
+        subtitle: 'Gestão e configurações da aplicação',
+        manage: 'Gerir',
+        general: 'Geral',
+        about: 'Sobre',
+        managementTitle: 'Gestão financeira',
+        managementDescription:
+            'As áreas de Contas e Categorias serão apresentadas aqui quando as respetivas páginas estiverem disponíveis.',
+        preferences: 'Preferências',
+        preferencesDescription: 'Moeda, fuso horário e visualização',
+        profile: 'Perfil',
+        profileDescription: 'Nome e e-mail de acesso',
+        security: 'Segurança',
+        securityDescription: 'Palavra-passe e proteção da conta',
+        appearance: 'Aparência',
+        appearanceDescription: 'Tema claro, escuro ou automático',
+        aboutTitle: 'Sobre o Orbe',
+        aboutDescription:
+            'A informação institucional e os recursos de suporte serão disponibilizados quando estiverem definidos.',
+    };
     const sections: { value: Section; label: string }[] = [
         { value: 'manage', label: copy.manage },
         { value: 'general', label: copy.general },
