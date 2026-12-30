@@ -41,14 +41,14 @@ class LocalePreferenceTest extends TestCase
         $user->preferences()->update(['locale' => 'pt-PT']);
 
         $this->actingAs($user)
-            ->withHeader('Accept-Language', 'pt-PT,pt;q=0.9')
+            ->withHeader('Accept-Language', 'en-GB,en;q=0.9')
             ->get('/')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('welcome')
-                ->where('locale', 'en-GB'));
+                ->where('locale', 'pt-PT'));
 
-        $this->assertSame('en_GB', app()->getLocale());
+        $this->assertSame('pt_PT', app()->getLocale());
     }
 
     public function test_user_can_save_a_supported_locale(): void
