@@ -1,16 +1,16 @@
 <?php
 
-namespace App\\Http\\Controllers\\Settings;
+namespace App\Http\Controllers\Settings;
 
-use App\\Http\\Controllers\\Controller;
-use App\\Http\\Requests\\Settings\\UpdateCurrencyPreferenceRequest;
-use App\\Http\\Requests\\Settings\\UpdateDisplayPreferencesRequest;
-use App\\Http\\Requests\\Settings\\UpdateTimezonePreferenceRequest;
-use Illuminate\\Http\\RedirectResponse;
-use Illuminate\\Http\\Request;
-use Illuminate\\Validation\\Rule;
-use Inertia\\Inertia;
-use Inertia\\Response;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Settings\UpdateCurrencyPreferenceRequest;
+use App\Http\Requests\Settings\UpdateDisplayPreferencesRequest;
+use App\Http\Requests\Settings\UpdateTimezonePreferenceRequest;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class PreferencesController extends Controller
 {
@@ -20,7 +20,7 @@ class PreferencesController extends Controller
             'currencies' => config('currencies.codes', []),
             'locale' => str_replace('_', '-', app()->getLocale()),
             'supportedLocales' => config('locales.supported', []),
-            'timezones' => \\DateTimeZone::listIdentifiers(),
+            'timezones' => \DateTimeZone::listIdentifiers(),
         ]);
     }
 

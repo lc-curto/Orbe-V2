@@ -1,8 +1,8 @@
 <?php
 
-namespace App\\Http\\Requests\\Settings;
+namespace App\Http\Requests\Settings;
 
-use Illuminate\\Foundation\\Http\\FormRequest;
+use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateTimezonePreferenceRequest extends FormRequest
 {

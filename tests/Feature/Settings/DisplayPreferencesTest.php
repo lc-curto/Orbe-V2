@@ -1,10 +1,11 @@
 <?php
 
-namespace Tests\\Feature\\Settings;
+namespace Tests\Feature\Settings;
 
-use App\\Models\\User;
-use Illuminate\\Foundation\\Testing\\RefreshDatabase;
-use Tests\\TestCase;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia as Assert;
+use Tests\TestCase;
 
 class DisplayPreferencesTest extends TestCase
 {
@@ -18,7 +19,7 @@ class DisplayPreferencesTest extends TestCase
             ->patch(route('preferences.display.update'), [
                 'appearance' => 'dark',
                 'values_visible' => false,
-                'transactions_default_view' => 'roadmap',
+                'transactions_default_view' => 'financial_route',
             ])
             ->assertRedirect();
 
@@ -26,7 +27,7 @@ class DisplayPreferencesTest extends TestCase
             'user_id' => $user->id,
             'appearance' => 'dark',
             'values_visible' => false,
-            'transactions_default_view' => 'roadmap',
+            'transactions_default_view' => 'financial_route',
         ]);
     }
 
@@ -89,7 +90,7 @@ class DisplayPreferencesTest extends TestCase
         $this->actingAs($user)
             ->get(route('preferences.edit'))
             ->assertOk()
-            ->assertInertia(fn ($page) => $page
+            ->assertInertia(fn (Assert $page) => $page
                 ->component('settings/preferences')
                 ->where('preferences.appearance', 'system')
                 ->where('preferences.values_visible', true)

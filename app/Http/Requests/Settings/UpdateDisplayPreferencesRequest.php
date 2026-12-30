@@ -1,9 +1,9 @@
 <?php
 
-namespace App\\Http\\Requests\\Settings;
+namespace App\Http\Requests\Settings;
 
-use Illuminate\\Foundation\\Http\\FormRequest;
-use Illuminate\\Validation\\Rule;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateDisplayPreferencesRequest extends FormRequest
 {
@@ -20,7 +20,7 @@ class UpdateDisplayPreferencesRequest extends FormRequest
         return [
             'appearance' => ['required', 'string', Rule::in(['light', 'dark', 'system'])],
             'values_visible' => ['required', 'boolean'],
-            'transactions_default_view' => ['required', 'string', Rule::in(['transactions', 'roadmap'])],
+            'transactions_default_view' => ['required', 'string', Rule::in(['transactions', 'financial_route'])],
         ];
     }
 }
