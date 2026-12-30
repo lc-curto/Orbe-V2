@@ -430,3 +430,15 @@ A aprovação visual não equivale à conclusão técnica da 1A.5 nem autoriza i
 - [x] `npm run check`, `npm run types:check` e `npm run build` passaram após correção de formatação.
 - [ ] Prosseguir com teclado, foco, acessibilidade, reduced motion e testes de Dialog, Sheet, Select e SearchableSelect nos limites do viewport.
 
+
+
+### Sprint 1A.6 — auditoria inicial de teclado e viewport (30/12/2026)
+
+- [x] Auditoria estática dos wrappers Radix de Dialog, Sheet, Select e Tabs.
+- [x] Identificada e removida a desativação explícita de `avoidCollisions` em `SelectContent`, restaurando a prevenção de colisões do Radix.
+- [ ] Validar no navegador Select junto aos limites superior/inferior e confirmar reposicionamento.
+- [ ] Validar sequência de Tab/Shift+Tab, Enter, Espaço, setas e Escape em Tabs, DropdownMenu, Dialog, Sheet e Select.
+- [ ] Validar SearchableSelect com teclado, foco de retorno, leitura por tecnologia assistiva e fecho ao sair do controlo.
+- [ ] Confirmar nomes acessíveis, estados disabled e indicadores de foco visível.
+
+A alteração de código foi feita na branch `docs/design-system-decisions-proposal`; a validação interativa permanece pendente de execução local.
