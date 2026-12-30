@@ -62,7 +62,7 @@ export default function TwoFactorRecoveryCodes({
             <CardHeader>
                 <CardTitle className="flex gap-3">
                     <LockKeyhole className="size-4" aria-hidden="true" />
-                    2FA recovery codes
+                    Códigos de recuperação
                 </CardTitle>
                 <CardDescription>
                     Recovery codes let you regain access if you lose your 2FA
@@ -81,7 +81,7 @@ export default function TwoFactorRecoveryCodes({
                             className="size-4"
                             aria-hidden="true"
                         />
-                        {codesAreVisible ? 'Hide' : 'View'} recovery codes
+                        {codesAreVisible ? 'Ocultar' : 'Ver'} recovery codes
                     </Button>
 
                     {canRegenerateCodes && (
@@ -97,7 +97,7 @@ export default function TwoFactorRecoveryCodes({
                                     disabled={processing}
                                     aria-describedby="regenerate-warning"
                                 >
-                                    <RefreshCw /> Regenerate codes
+                                    <RefreshCw /> Gerar novos códigos
                                 </Button>
                             )}
                         </Form>
@@ -117,7 +117,7 @@ export default function TwoFactorRecoveryCodes({
                                     ref={codesSectionRef}
                                     className="grid gap-1 rounded-lg bg-muted p-4 font-mono text-sm"
                                     role="list"
-                                    aria-label="Recovery codes"
+                                    aria-label="Códigos de recuperação"
                                 >
                                     {recoveryCodesList.length ? (
                                         recoveryCodesList.map((code, index) => (
@@ -132,7 +132,7 @@ export default function TwoFactorRecoveryCodes({
                                     ) : (
                                         <div
                                             className="space-y-2"
-                                            aria-label="Loading recovery codes"
+                                            aria-label="A carregar códigos de recuperação"
                                         >
                                             {Array.from(
                                                 { length: 8 },
@@ -156,7 +156,7 @@ export default function TwoFactorRecoveryCodes({
                                         <span className="font-bold">
                                             Regenerate codes
                                         </span>{' '}
-                                        above.
+                                        acima.
                                     </p>
                                 </div>
                             </>
