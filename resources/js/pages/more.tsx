@@ -36,9 +36,9 @@ function EmptySection({
 export default function More() {
     const url = usePage().url;
     const t = useTranslation();
-    const initialSection = new URLSearchParams(
-        url.split('?')[1] ?? '',
-    ).get('section');
+    const initialSection = new URLSearchParams(url.split('?')[1] ?? '').get(
+        'section',
+    );
     const [section, setSection] = useState<Section>(
         initialSection === 'general'
             ? 'general'
