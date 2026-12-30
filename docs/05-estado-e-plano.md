@@ -4,7 +4,7 @@
 
 Foi recebida confirmação das escolhas iniciais de idioma (português/inglês), deteção automática de fuso horário, moeda configurável, formato de data DD/MM/YYYY, semana iniciada à segunda-feira, formatação numérica automática, tema do sistema, direção visual moderna, tipografia nativa do sistema, densidade equilibrada, WCAG 2.2 AA, feedback contextual, ocultação global de valores, animações discretas e adiamento da escolha da biblioteca de gráficos.
 
-**Estado:** consolidação documental do Design System aprovada formalmente pelo utilizador em 29/12/2026. A aprovação não autoriza implementação de código, migrations ou alterações ao schema.
+**Estado na data da aprovação:** consolidação documental do Design System aprovada formalmente pelo utilizador em 29/12/2026. Essa aprovação, isoladamente, não autorizou implementação de código, migrations ou alterações ao schema; as implementações visuais posteriores foram autorizadas separadamente e estão registadas na Sprint 1A.
 
 **Atualização de 29/12/2026:** foram também confirmados idioma inicial automático (fallback `pt-PT`), hora em formato 24 horas, direção de paleta teal e ícones Lucide. A dependência `lucide-react` já consta do `package.json`. Os valores concretos da paleta foram aprovados e implementados como tokens na branch de trabalho. O catálogo de moedas suportadas e a persistência de idioma continuam por especificar/validar. A consolidação foi formalmente aprovada em 29/12/2026; as implementações visuais posteriores permanecem na branch de trabalho, sem integração na `main`.
 
