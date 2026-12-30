@@ -188,7 +188,7 @@ Alterações que afetem decisões, contratos ou comportamentos devem ser refleti
 - PHP 8.5.
 - Composer 2.
 - Node.js 22.
-- npm.
+- pnpm 12.6.0 (via Corepack).
 - MySQL 8.4 para validação de integração e comportamento específico do motor de base de dados.
 
 ### Instalação de dependências
@@ -197,10 +197,12 @@ Na raiz do repositório:
 
 ```bash
 composer install
-npm install
+corepack enable
+corepack prepare pnpm@12.6.0 --activate
+pnpm install --frozen-lockfile
 ```
 
-O projeto utiliza `package-lock.json`; quando a instalação reproduzível for necessária, utilizar `npm ci` em vez de `npm install`.
+O projeto utiliza `pnpm-lock.yaml` e o catálogo definido em `pnpm-workspace.yaml`. Não utilizar `npm install` nem gerar `package-lock.json`; a instalação reproduzível é feita com `pnpm install --frozen-lockfile`.
 
 ### Configuração do ambiente
 
@@ -237,19 +239,19 @@ composer dev
 Verificação frontend (lint e formatação):
 
 ```bash
-npm run check
+pnpm run check
 ```
 
 Verificação TypeScript:
 
 ```bash
-npm run types:check
+pnpm run types:check
 ```
 
 Build frontend:
 
 ```bash
-npm run build
+pnpm run build
 ```
 
 Verificação de estilo PHP:
