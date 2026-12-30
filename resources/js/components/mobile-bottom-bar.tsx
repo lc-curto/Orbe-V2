@@ -1,4 +1,5 @@
 import { Link } from '@inertiajs/react';
+import { useEffect, useRef, useState } from 'react';
 import {
     ArrowLeftRight,
     CreditCard,
@@ -14,11 +15,53 @@ const itemClass =
 
 export function MobileBottomBar() {
     const { isCurrentUrl } = useCurrentUrl();
+    const [isVisible, setIsVisible] = useState(true);
+    const previousScrollY = useRef(0);
+    const accumulatedDelta = useRef(0);
+
+    useEffect(() => {
+        previousScrollY.current = window.scrollY;
+
+        const handleScroll = () => {
+            const currentScrollY = Math.max(0, window.scrollY);
+            const delta = currentScrollY - previousScrollY.current;
+
+            previousScrollY.current = currentScrollY;
+
+            if (currentScrollY <= 48) {
+                accumulatedDelta.current = 0;
+                setIsVisible(true);
+                return;
+            }
+
+            if (Math.abs(delta) < 2) return;
+
+            accumulatedDelta.current += delta;
+
+            if (accumulatedDelta.current > 12) {
+                if (
+                    !document.activeElement?.closest(
+                        'nav[aria-label="Navegação principal"]',
+                    )
+                ) {
+                    setIsVisible(false);
+                }
+                accumulatedDelta.current = 0;
+            } else if (accumulatedDelta.current < -12) {
+                setIsVisible(true);
+                accumulatedDelta.current = 0;
+            }
+        };
+
+        window.addEventListener('scroll', handleScroll, { passive: true });
+
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
 
     return (
         <nav
             aria-label="Navegação principal"
-            className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden"
+            className={`fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none lg:hidden ${isVisible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-full opacity-0"}`}
         >
             <div className="mx-auto flex w-full max-w-xl items-end justify-between gap-1">
                 <Link
