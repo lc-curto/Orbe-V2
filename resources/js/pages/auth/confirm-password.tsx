@@ -6,7 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { store } from '@/routes/password/confirm';
 
-export default function ConfirmPalavra-passe() {
+export default function ConfirmPassword() {
     return (
         <>
             <Head title="Confirmar palavra-passe" />
@@ -16,7 +16,7 @@ export default function ConfirmPalavra-passe() {
                     <div className="space-y-6">
                         <div className="grid gap-2">
                             <Label htmlFor="password">Palavra-passe</Label>
-                            <Palavra-passeInput
+                            <PasswordInput
                                 id="password"
                                 name="password"
                                 placeholder="Palavra-passe"
@@ -44,7 +44,7 @@ export default function ConfirmPalavra-passe() {
     );
 }
 
-ConfirmPalavra-passe.layout = {
+ConfirmPassword.layout = {
     title: 'Confirmar palavra-passe',
     description:
         'Esta é uma área segura da aplicação. Confirma a tua palavra-passe para continuar.',
