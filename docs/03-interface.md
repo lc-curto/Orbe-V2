@@ -823,3 +823,8 @@ Mobile-first. Desktop com hierarquia e navegação coerentes. Detalhes em Drawer
 ### Bottom bar dinâmica — comportamento aprovado
 
 A bottom bar mobile/tablet recolhe-se suavemente durante a rolagem descendente e reaparece durante a rolagem ascendente. Permanece visível no topo, ignora pequenas oscilações e respeita `prefers-reduced-motion`. A transição implementada é de 300 ms. O utilizador validou o comportamento no navegador e considerou-o ótimo em 30/12/2026. A navegação desktop por sidebar não é afetada.
+
+
+### Select — prevenção de colisões no viewport
+
+O componente `SelectContent` utiliza o posicionamento `popper` do Radix UI com prevenção automática de colisões ativa (comportamento padrão da primitiva). O menu deve ajustar o lado/posição quando não houver espaço suficiente, mantendo-se dentro da área visível. Validar junto aos limites superior e inferior do viewport.
