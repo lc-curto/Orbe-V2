@@ -278,7 +278,7 @@ Verificação integrada definida pelo projeto:
 composer ci:check
 ```
 
-Nota: `composer ci:check` executa as verificações frontend, TypeScript, Pint, PHPStan e testes PHP. O build frontend deve ser executado separadamente com `npm run build`. O script `composer setup` também executa instalação, configuração e migrations; não o utilizar cegamente num ambiente já configurado.
+Nota: `composer ci:check` executa as verificações frontend, TypeScript, Pint, PHPStan e testes PHP. O build frontend deve ser executado separadamente com `pnpm run build`. O script `composer setup` também executa instalação, configuração e migrations; não o utilizar cegamente num ambiente já configurado.
 
 ---
 
