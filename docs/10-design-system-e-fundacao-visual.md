@@ -312,6 +312,7 @@ Componentes existentes fora de `ui`: PasswordInput, InputError, Heading e Mobile
 - `resources/js/components/ui/button.tsx`: tamanhos atualizados para 44 px (default), 40 px (sm), 48 px (lg) e 44 px (icon).
 - `resources/js/components/ui/input.tsx`: altura padrão atualizada para 44 px.
 - `resources/js/components/ui/select.tsx`: trigger default atualizado para 44 px e sm para 40 px.
+- **Select pesquisável/Combobox (pendente):** criar um componente reutilizável e acessível para catálogos extensos, com pesquisa textual, navegação por teclado, foco gerido, estado sem resultados e opção de limpar quando aplicável. Deve suportar pesquisa por código, nome e sinónimos/localizações relevantes. Não transformar automaticamente todos os selects em campos pesquisáveis: opções curtas e fechadas mantêm Select simples.
 - `resources/js/components/ui/sheet.tsx`: Sheet inferior preparado para bottom sheet mobile, com altura máxima, scroll e safe area.
 - `resources/js/components/ui/skeleton.tsx`: animação desativada quando `prefers-reduced-motion` está ativo.
 - `resources/js/components/ui/spinner.tsx`: rótulo acessível configurável.
@@ -326,6 +327,8 @@ Tabs requer `@radix-ui/react-tabs`, que não está declarado no `package.json` a
 A auditoria e os commits iniciais não substituem validação TypeScript, lint, build, testes funcionais ou revisão visual. Foram posteriormente reportados pelo utilizador checks de formatação, TypeScript e build aprovados; continua necessária a revisão visual da biblioteca. FormField deve ser validado com Input, Select e outros controlos reais, incluindo verificação de `id`, `aria-describedby` e `aria-invalid`. A altura dos controlos deve ser revista também em composições com ícones, mensagens e botões adjacentes.
 
 #### Critérios ainda por concluir
+
+- Implementar e validar Select pesquisável/Combobox para listas extensas, mantendo o Select simples para conjuntos pequenos.
 
 - Implementar Tabs com Radix e atualizar package/lockfile.
 - Rever e demonstrar Button, Input, Select, Checkbox, Badge, Alert, Dialog e Sheet em claro/escuro.
