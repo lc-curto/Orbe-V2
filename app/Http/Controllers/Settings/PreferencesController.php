@@ -17,13 +17,14 @@ class PreferencesController extends Controller
         return Inertia::render('settings/preferences', [
             'currencies' => config('currencies.codes', []),
             'locale' => str_replace('_', '-', app()->getLocale()),
+            'supportedLocales' => config('locales.supported', []),
         ]);
     }
 
     public function updateLocale(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'locale' => ['required', 'string', Rule::in(['pt-PT', 'en-GB'])],
+            'locale' => ['required', 'string', Rule::in(array_keys(config('locales.supported', [])))],
         ]);
 
         $request->user()->preferences()->update(['locale' => $validated['locale']]);
