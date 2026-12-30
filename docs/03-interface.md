@@ -819,11 +819,9 @@ Mobile-first. Desktop com hierarquia e navegação coerentes. Detalhes em Drawer
 - Antes de confirmar, identificar que a alteração recalcula o saldo da conta, o saldo consolidado e a Rota Financeira nos períodos afetados.
 - A ação não cria receita, despesa, transferência ou movimento compensatório. As operações reais posteriores ao saldo de abertura permanecem separadas e inalteradas.
 
-
 ### Bottom bar dinâmica — comportamento aprovado
 
 A bottom bar mobile/tablet recolhe-se suavemente durante a rolagem descendente e reaparece durante a rolagem ascendente. Permanece visível no topo, ignora pequenas oscilações e respeita `prefers-reduced-motion`. A transição implementada é de 300 ms. O utilizador validou o comportamento no navegador e considerou-o ótimo em 30/12/2026. A navegação desktop por sidebar não é afetada.
-
 
 ### Select — prevenção de colisões no viewport
 

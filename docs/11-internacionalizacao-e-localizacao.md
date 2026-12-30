@@ -8,10 +8,10 @@ A internacionalização é transversal: novas páginas e componentes devem nasce
 
 ## 2. Idiomas suportados
 
-| Locale  | Idioma               | Estado                     |
-| ------- | -------------------- | -------------------------- |
+| Locale  | Idioma               | Estado                                      |
+| ------- | -------------------- | ------------------------------------------- |
 | `pt-PT` | Português (Portugal) | Suportado e idioma inicial por predefinição |
-| `en-GB` | Inglês (Reino Unido) | Suportado                  |
+| `en-GB` | Inglês (Reino Unido) | Suportado                                   |
 
 O locale é uma preferência de apresentação e não determina residência, moeda, fuso horário ou país fiscal. A moeda e o fuso horário permanecem preferências independentes.
 

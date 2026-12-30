@@ -83,18 +83,18 @@ Antes de alterar código, seguir esta ordem:
 
 Os documentos abaixo são normativos e devem ser consultados antes de qualquer alteração relevante.
 
-| Documento                                                                  | Conteúdo                                                 |
-| -------------------------------------------------------------------------- | -------------------------------------------------------- |
-| [Protocolo Operacional](docs/PROTOCOLO-OPERACIONAL-CHATGPT.md)             | Regras de trabalho, continuidade, decisões e execução    |
-| [01 — Produto](docs/01-produto.md)                                         | Escopo, funcionalidades e decisões de produto            |
-| [02 — Regras Financeiras](docs/02-regras-financeiras.md)                   | Regras de domínio e efeitos financeiros                  |
-| [03 — Interface](docs/03-interface.md)                                     | Interface, navegação, componentes e comportamentos       |
-| [04 — Arquitetura](docs/04-arquitetura.md)                                 | Arquitetura técnica e organização da aplicação           |
-| [05 — Estado e Plano](docs/05-estado-e-plano.md)                           | Estado do projeto, fases e decisões consolidadas         |
-| [06 — API](docs/06-api.md)                                                 | Contratos, operações e interfaces de comunicação         |
-| [07 — Dados e Efeitos Financeiros](docs/07-dados-e-efeitos-financeiros.md) | Modelo de dados e efeitos das operações financeiras      |
-| [08 — Testes e Qualidade](docs/08-testes-e-qualidade.md)                   | Estratégia de testes, critérios de aceitação e qualidade |
-| [09 — Cronograma e Acompanhamento](docs/09-cronograma-e-acompanhamento.md) | Sprints, tarefas, marcos, evidências e bloqueios         |
+| Documento                                                                          | Conteúdo                                                  |
+| ---------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| [Protocolo Operacional](docs/PROTOCOLO-OPERACIONAL-CHATGPT.md)                     | Regras de trabalho, continuidade, decisões e execução     |
+| [01 — Produto](docs/01-produto.md)                                                 | Escopo, funcionalidades e decisões de produto             |
+| [02 — Regras Financeiras](docs/02-regras-financeiras.md)                           | Regras de domínio e efeitos financeiros                   |
+| [03 — Interface](docs/03-interface.md)                                             | Interface, navegação, componentes e comportamentos        |
+| [04 — Arquitetura](docs/04-arquitetura.md)                                         | Arquitetura técnica e organização da aplicação            |
+| [05 — Estado e Plano](docs/05-estado-e-plano.md)                                   | Estado do projeto, fases e decisões consolidadas          |
+| [06 — API](docs/06-api.md)                                                         | Contratos, operações e interfaces de comunicação          |
+| [07 — Dados e Efeitos Financeiros](docs/07-dados-e-efeitos-financeiros.md)         | Modelo de dados e efeitos das operações financeiras       |
+| [08 — Testes e Qualidade](docs/08-testes-e-qualidade.md)                           | Estratégia de testes, critérios de aceitação e qualidade  |
+| [09 — Cronograma e Acompanhamento](docs/09-cronograma-e-acompanhamento.md)         | Sprints, tarefas, marcos, evidências e bloqueios          |
 | [10 — Design System e Fundação Visual](docs/10-design-system-e-fundacao-visual.md) | Identidade visual, tokens, componentes e validação visual |
 
 ### Referências complementares

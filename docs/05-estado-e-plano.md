@@ -279,7 +279,6 @@ Foram corrigidas nesta branch divergências documentais: estado da frente atual 
 
 **Sprint 1A.2 — estado de 29/12/2026:** proposta visual aprovada explicitamente pelo utilizador. Tokens semânticos de temas claro/escuro, teal, estados, tipografia e raios implementados em `resources/css/app.css` na branch `docs/design-system-decisions-proposal`. Componentes e layouts não foram alterados. Validação visual no navegador e checks técnicos aprovados pelo utilizador em 29/12/2026; a integração na `main` permanece pendente.
 
-
 ## Atualização — Sprint 1A.5 (30/12/2026)
 
 O Laboratório Visual foi revisto no navegador e aprovado visualmente pelo utilizador. A página permite inspecionar componentes, tokens e estados. Na validação local reportada, TypeScript e build passaram; permanece uma correção de formatação em `resources/js/pages/dev/design-system.tsx` antes de considerar o check estático verde. A próxima etapa da fundação visual é a Sprint 1A.6, dedicada à validação responsiva e de acessibilidade. A implementação continua na branch `docs/design-system-decisions-proposal`, sem integração na `main`.

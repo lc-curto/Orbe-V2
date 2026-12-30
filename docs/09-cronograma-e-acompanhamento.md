@@ -370,7 +370,6 @@ Decisões aprovadas para 1A.4: Sheet/Drawer como padrão para formulários e aç
 
 - [~] Revisão responsiva inicial da biblioteca (30/12/2026): ajustes registados em SectionHeader, Select, DialogFooter, Checkbox, DropdownMenu e Sheet. A validação local e visual continua pendente; não marcar como concluída antes dos testes em 375, 430, 600, 640, 768, 900, 1023 e 1024 px.
 
-
 ### Registo de aprovação — padrão visual da página Mais (30/12/2026)
 
 - [x] Direção visual aprovada: cabeçalho compacto, tabs segmentadas Gerir/Geral/Sobre, lista vertical com ícones Lucide, divisórias subtis e bottom bar global.
@@ -381,7 +380,6 @@ Decisões aprovadas para 1A.4: Sheet/Drawer como padrão para formulários e aç
 
 A aprovação fecha a direção visual e a organização em três separadores, mas não antecipa a implementação nem altera a sequência das etapas de fundação.
 
-
 ### Registo de implementação — página Mais
 
 - [~] Criada a rota autenticada `/more` e a página Inertia `resources/js/pages/more.tsx`.
@@ -391,14 +389,12 @@ A aprovação fecha a direção visual e a organização em três separadores, m
 - [ ] Gerir aguarda as páginas reais de Contas e Categorias; Sobre aguarda conteúdo institucional aprovado.
 - [ ] Executar checks finais e validar visualmente a navegação e os destinos em mobile/tablet/desktop. A implementação não está concluída até estes gates passarem.
 
-
 ### Ajuste de navegação desktop — página Mais (30/12/2026)
 
 - [x] Removido «Mais» da navegação principal da sidebar desktop.
 - [x] A ação «Settings/Definições» existente no menu do utilizador passa a abrir `/more`, preservando o acesso às opções de Perfil, Segurança, Preferências e Aparência através do hub.
 - [x] Navegação inferior mobile/tablet mantida sem alterações.
 - [ ] Validar visualmente o acesso no desktop e confirmar que os destinos internos continuam funcionais.
-
 
 ### Registo de aprovação — Laboratório visual (30/12/2026)
 
@@ -410,7 +406,6 @@ A aprovação fecha a direção visual e a organização em três separadores, m
 
 A aprovação visual não equivale à conclusão técnica da 1A.5 nem autoriza integração na `main`. A branch de trabalho mantém-se `docs/design-system-decisions-proposal`.
 
-
 ### Ajuste de navegação — bottom bar dinâmica (30/12/2026)
 
 - [x] Implementado recolhimento da bottom bar durante rolagem descendente e reaparecimento durante rolagem ascendente.
@@ -418,8 +413,6 @@ A aprovação visual não equivale à conclusão técnica da 1A.5 nem autoriza i
 - [x] Mantida visível no topo e protegida contra recolhimento quando um controlo da navegação tem foco.
 - [x] Validar no navegador: direção, estabilidade em pequenos movimentos e suavidade da transição; comportamento aprovado pelo utilizador em 30/12/2026.
 - [ ] Validar safe area em dispositivos físicos e navegação por teclado.
-
-
 
 ### Validação responsiva e bottom bar dinâmica — 30/12/2026
 
@@ -429,8 +422,6 @@ A aprovação visual não equivale à conclusão técnica da 1A.5 nem autoriza i
 - [x] Bottom bar recolhe na rolagem descendente e reaparece na ascendente, com transição suave; utilizador validou e aprovou o comportamento.
 - [x] `npm run check`, `npm run types:check` e `npm run build` passaram após correção de formatação.
 - [ ] Prosseguir com teclado, foco, acessibilidade, reduced motion e testes de Dialog, Sheet, Select e SearchableSelect nos limites do viewport.
-
-
 
 ### Sprint 1A.6 — auditoria inicial de teclado e viewport (30/12/2026)
 
@@ -454,6 +445,7 @@ Na revisão remota da branch `docs/design-system-decisions-proposal`, foram corr
 - README alinhado com o estado validado da Sprint 1A.
 
 **Validação CI concluída em 30/12/2026:** no commit `4f97f71da0f211380820382f21e3217446564124`, o GitHub Actions run `52748461285` terminou com sucesso nos dois jobs:
+
 - `ci` (SQLite): sucesso.
 - `mysql-84`: sucesso, incluindo backfill/rollback de migrations, concorrência de alteração de e-mail e checks gerais.
 

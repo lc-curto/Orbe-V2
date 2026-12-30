@@ -200,17 +200,17 @@ As especificações funcionais em 03 prevalecem sobre exemplos visuais genérico
 
 ### 10.1. Idiomas e localização
 
-| Decisão             | Escolha                    | Regra proposta                                                                                                                                                                                                      |
-| ------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Decisão             | Escolha                        | Regra proposta                                                                                                                                                                                                                                                                            |
+| ------------------- | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Idiomas             | Internacionalização extensível | Disponibilizar `pt-PT` e `en-GB` como locales mínimos da V1. A arquitetura deve permitir acrescentar idiomas e variantes regionais através de um registo central e catálogos completos, sem reescrever componentes. Só apresentar no seletor locales efetivamente traduzidos e validados. |
-| Idioma inicial      | Deteção automática         | Na primeira visita, usar o idioma do dispositivo/navegador quando suportado; caso contrário, usar `pt-PT`. Permitir alteração manual nas Preferências e persistir por utilizador.                                   |
-| Fuso horário        | Automático                 | Detetar no primeiro acesso, persistir por utilizador e permitir alteração manual e ação explícita «Detetar novamente». Não substituir uma escolha guardada silenciosamente quando o utilizador muda de dispositivo. |
-| Moeda principal     | Configurável               | Escolhida no onboarding e alterável nas Preferências. A moeda de apresentação não implica conversão cambial, alteração do valor armazenado nem moeda por conta.                                                     |
-| Data                | `DD/MM/YYYY`               | Manter este formato numérico nos dois idiomas. Nomes de meses e outros textos de calendário seguem o idioma ativo.                                                                                                  |
-| Hora                | 24 horas                   | Usar relógio de 24 horas em toda a interface, incluindo seletores e apresentação de instantes.                                                                                                                      |
-| Início da semana    | Segunda-feira              | Aplicar a calendários e seletores de período.                                                                                                                                                                       |
-| Formatação numérica | Automática                 | Usar separadores e convenções do idioma ativo: por exemplo, `1.234,56` em `pt-PT` e `1,234.56` em `en-GB`.                                                                                                          |
-| Datas e instantes   | Fuso horário do utilizador | Persistir instantes de forma inequívoca no backend e apresentar datas/horas no fuso guardado; datas civis sem hora não devem sofrer conversões de fuso.                                                             |
+| Idioma inicial      | Deteção automática             | Na primeira visita, usar o idioma do dispositivo/navegador quando suportado; caso contrário, usar `pt-PT`. Permitir alteração manual nas Preferências e persistir por utilizador.                                                                                                         |
+| Fuso horário        | Automático                     | Detetar no primeiro acesso, persistir por utilizador e permitir alteração manual e ação explícita «Detetar novamente». Não substituir uma escolha guardada silenciosamente quando o utilizador muda de dispositivo.                                                                       |
+| Moeda principal     | Configurável                   | Escolhida no onboarding e alterável nas Preferências. A moeda de apresentação não implica conversão cambial, alteração do valor armazenado nem moeda por conta.                                                                                                                           |
+| Data                | `DD/MM/YYYY`                   | Manter este formato numérico nos dois idiomas. Nomes de meses e outros textos de calendário seguem o idioma ativo.                                                                                                                                                                        |
+| Hora                | 24 horas                       | Usar relógio de 24 horas em toda a interface, incluindo seletores e apresentação de instantes.                                                                                                                                                                                            |
+| Início da semana    | Segunda-feira                  | Aplicar a calendários e seletores de período.                                                                                                                                                                                                                                             |
+| Formatação numérica | Automática                     | Usar separadores e convenções do idioma ativo: por exemplo, `1.234,56` em `pt-PT` e `1,234.56` em `en-GB`.                                                                                                                                                                                |
+| Datas e instantes   | Fuso horário do utilizador     | Persistir instantes de forma inequívoca no backend e apresentar datas/horas no fuso guardado; datas civis sem hora não devem sofrer conversões de fuso.                                                                                                                                   |
 
 **Regras de integridade:**
 
@@ -357,7 +357,6 @@ Na revisão da faixa mobile amplo/tablet foram aplicados ajustes preventivos aos
 
 Estes ajustes são alterações de código. O utilizador reportou posteriormente aprovação de `npm run check:fix`, `npm run check` (68 ficheiros), `npm run types:check` e `npm run build`; estes resultados validam formatação, análise estática, TypeScript e build, mas não substituem a inspeção visual responsiva. A cobertura visual da biblioteca deve incluir 375, 430, 600, 640, 768, 900, 1023 e 1024 px, em ambos os temas. Não representam a conclusão da Sprint 1A.4.
 
-
 ### 10.11. Laboratório visual — implementação e aprovação (30/12/2026)
 
 Foi criada a página autenticada `/dev/design-system`, registada apenas em ambiente local, em `resources/js/pages/dev/design-system.tsx`. O laboratório apresenta três áreas — Componentes, Tokens e Estados — para inspeção dos elementos da biblioteca, tokens visuais e estados de interface, reutilizando os componentes existentes do projeto.
@@ -368,7 +367,6 @@ Foi criada a página autenticada `/dev/design-system`, registada apenas em ambie
 
 **Próxima etapa:** Sprint 1A.6 — testar os componentes e o laboratório em mobile/tablet/desktop, nos breakpoints de referência e nos temas claro/escuro; validar teclado, foco, acessibilidade, reduced motion e estados. A integração na `main` permanece sujeita ao gate explícito de integração.
 
-
 ### 10.12. Validação responsiva e bottom bar dinâmica (30/12/2026)
 
 O laboratório foi inspecionado visualmente nas larguras 375, 430, 600, 640, 768, 900, 1023 e 1024 px. A passagem da navegação inferior para a sidebar desktop ocorre no breakpoint de 1024 px. Foram observados os temas claro e escuro.
@@ -376,7 +374,6 @@ O laboratório foi inspecionado visualmente nas larguras 375, 430, 600, 640, 768
 A bottom bar mobile/tablet recolhe-se suavemente durante a rolagem descendente e reaparece durante a rolagem ascendente. O comportamento foi testado no navegador e aprovado pelo utilizador. A transição respeita `prefers-reduced-motion`; a navegação desktop não é afetada.
 
 Checks locais confirmados pelo utilizador: `npm run check`, `npm run types:check` e `npm run build` passaram. Permanecem por executar os testes sistemáticos de teclado/foco, acessibilidade e comportamento dos componentes interativos junto aos limites do viewport. A Sprint 1A.6 continua em curso.
-
 
 ### 10.13. Auditoria inicial de teclado e posicionamento (30/12/2026)
 
