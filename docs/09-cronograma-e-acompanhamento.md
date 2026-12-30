@@ -495,3 +495,13 @@ A integração na `main` continua pendente e não foi autorizada. O sucesso do C
 - [ ] Confirmar os checks do CI para o HEAD atualizado e validar visualmente a navegação no browser.
 
 **Limite funcional:** pt-PT continua a ser o único locale completo e selecionável. A secção visível não implica que exista outro idioma para escolher.
+
+### Estratégia de locales — evolução paralela (30/12/2026)
+
+- [x] Os cinco locales aprovados (`pt-PT`, `pt-BR`, `en-GB`, `es-ES`, `fr-FR`) ficam disponíveis em paralelo.
+- [x] Seletor de idioma apresenta os cinco locales em Preferências.
+- [x] Catálogos Laravel `ui.php` criados para os quatro locales adicionais, alinhados em estrutura com `pt-PT`.
+- [x] Teste de Feature confirma a lista aprovada, persistência de locale suportado e paridade de chaves dos catálogos UI.
+- [ ] Confirmar CI para o HEAD atualizado e continuar a acrescentar traduções nos cinco idiomas a cada funcionalidade implementada.
+
+**Regra permanente:** não bloquear um locale até à tradução integral de toda a aplicação. Os cinco idiomas evoluem com cada funcionalidade; uma funcionalidade só fica concluída quando todos os cinco catálogos incluem os seus textos, estados, validações e mensagens.
