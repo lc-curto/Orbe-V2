@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { SearchableSelect } from '@/components/ui/searchable-select';
 import { formatCurrencyLabel } from '@/lib/currencies';
 import { useAppearance, type Appearance } from '@/hooks/use-appearance';
+import { useTranslation } from '@/lib/translations';
 
 type PreferencesData = {
     currency_code: string | null;
@@ -35,6 +36,7 @@ export default function Preferences({
     timezones,
 }: Props) {
     const { preferences } = usePage<PageProps>().props;
+    const t = useTranslation();
     const { updateAppearance } = useAppearance();
     const [selectedCurrency, setSelectedCurrency] = useState(
         preferences.currency_code ?? '',
@@ -150,25 +152,25 @@ export default function Preferences({
 
     return (
         <>
-            <Head title="Preferências" />
+            <Head title={t('settings.preferences.title')} />
             <h1 className="sr-only">Preferências</h1>
             <div className="w-full min-w-0 space-y-8">
                 <Heading
                     variant="small"
-                    title="Preferências"
-                    description="Gere as preferências da tua conta Orbe."
+                    title={t('settings.preferences.title')}
+                    description={t('settings.preferences.description')}
                 />
 
                 {Object.keys(supportedLocales).length > 1 && (
                     <section className="space-y-3">
                         <div className="space-y-1">
-                            <h2 className="text-base font-medium">Idioma</h2>
+                            <h2 className="text-base font-medium">{t('settings.preferences.language')}</h2>
                             <p className="text-sm text-muted-foreground">
-                                Idioma da interface e das mensagens.
+                                {t('settings.preferences.language_description')}
                             </p>
                         </div>
                         <SearchableSelect
-                            aria-label="Idioma"
+                            aria-label={t('settings.preferences.language')}
                             value={preferences.locale ?? locale}
                             onValueChange={(value) =>
                                 router.patch(
@@ -186,21 +188,21 @@ export default function Preferences({
 
                 <section className="space-y-3">
                     <div className="space-y-1">
-                        <h2 className="text-base font-medium">Aparência</h2>
+                        <h2 className="text-base font-medium">{t('settings.preferences.appearance')}</h2>
                         <p className="text-sm text-muted-foreground">
-                            Escolhe como o Orbe é apresentado.
+                            {t('settings.preferences.appearance_description')}
                         </p>
                     </div>
                     <div
                         className="grid grid-cols-3 gap-2"
                         role="group"
-                        aria-label="Aparência"
+                        aria-label={t('settings.preferences.appearance')}
                     >
                         {(
                             [
-                                ['light', 'Claro'],
-                                ['dark', 'Escuro'],
-                                ['system', 'Automático'],
+                                ['light', t('settings.preferences.light')],
+                                ['dark', t('settings.preferences.dark')],
+                                ['system', t('settings.preferences.system')],
                             ] as const
                         ).map(([value, label]) => (
                             <Button
@@ -221,19 +223,18 @@ export default function Preferences({
                 <section className="space-y-3">
                     <div className="space-y-1">
                         <h2 className="text-base font-medium">
-                            Moeda principal
+                            {t('settings.preferences.currency')}
                         </h2>
                         <p className="text-sm text-muted-foreground">
-                            Utilizada na apresentação dos valores. A alteração
-                            não converte montantes.
+                            {t('settings.preferences.currency_description')}
                         </p>
                     </div>
                     <SearchableSelect
-                        aria-label="Moeda principal"
+                        aria-label={t('settings.preferences.currency')}
                         value={selectedCurrency}
                         onValueChange={setSelectedCurrency}
-                        searchPlaceholder="Pesquisar moeda por nome ou código"
-                        emptyMessage="Nenhum resultado."
+                        searchPlaceholder={t('settings.preferences.currency_search')}
+                        emptyMessage={t('settings.preferences.no_results')}
                         options={currencies.map((code) => ({
                             value: code,
                             label: formatCurrencyLabel(code, locale),
@@ -252,24 +253,23 @@ export default function Preferences({
                             selectedCurrency === preferences.currency_code
                         }
                     >
-                        {savingCurrency ? 'A guardar…' : 'Guardar moeda'}
+                        {savingCurrency ? t('common.saving') : t('settings.preferences.save_currency')}
                     </Button>
                 </section>
 
                 <section className="space-y-3">
                     <div className="space-y-1">
-                        <h2 className="text-base font-medium">Fuso horário</h2>
+                        <h2 className="text-base font-medium">{t('settings.preferences.timezone')}</h2>
                         <p className="text-sm text-muted-foreground">
-                            Detetado automaticamente no primeiro acesso. Podes
-                            alterá-lo manualmente.
+                            {t('settings.preferences.timezone_description')}
                         </p>
                     </div>
                     <SearchableSelect
-                        aria-label="Fuso horário"
+                        aria-label={t('settings.preferences.timezone')}
                         value={selectedTimezone}
                         onValueChange={setSelectedTimezone}
-                        searchPlaceholder="Pesquisar região, cidade ou fuso horário"
-                        emptyMessage="Nenhum fuso horário encontrado."
+                        searchPlaceholder={t('settings.preferences.timezone_search')}
+                        emptyMessage={t('settings.preferences.no_timezone')}
                         options={timezoneOptions}
                     />
                     {errors.timezone && (
@@ -286,7 +286,7 @@ export default function Preferences({
                         >
                             {savingTimezone
                                 ? 'A guardar…'
-                                : 'Guardar fuso horário'}
+                                 : t('settings.preferences.save_timezone')}
                         </Button>
                         <Button
                             type="button"
@@ -301,7 +301,7 @@ export default function Preferences({
                                     preferences.timezone
                             }
                         >
-                            Detetar novamente
+                            {t('settings.preferences.detect_again')}
                         </Button>
                     </div>
                 </section>
@@ -309,10 +309,10 @@ export default function Preferences({
                 <section className="space-y-3">
                     <div className="space-y-1">
                         <h2 className="text-base font-medium">
-                            Visualização de Transações
+                            {t('settings.preferences.default_view')}
                         </h2>
                         <p className="text-sm text-muted-foreground">
-                            Escolhe o ecrã apresentado ao entrar em Transações.
+                            {t('settings.preferences.default_view_description')}
                         </p>
                     </div>
                     <label className="flex min-h-11 items-center gap-3 rounded-md border px-3">
@@ -323,7 +323,7 @@ export default function Preferences({
                             checked={defaultView === 'transactions'}
                             onChange={() => setDefaultView('transactions')}
                         />
-                        <span className="text-sm">Transações</span>
+                        <span className="text-sm">{t('navigation.transactions')}</span>
                     </label>
                     <label className="flex min-h-11 items-center gap-3 rounded-md border px-3">
                         <input
@@ -333,18 +333,17 @@ export default function Preferences({
                             checked={defaultView === 'financial_route'}
                             onChange={() => setDefaultView('financial_route')}
                         />
-                        <span className="text-sm">Rota Financeira</span>
+                        <span className="text-sm">{t('settings.preferences.financial_route')}</span>
                     </label>
                 </section>
 
                 <section className="space-y-3">
                     <div className="space-y-1">
                         <h2 className="text-base font-medium">
-                            Privacidade dos valores
+                            {t('settings.preferences.values_privacy')}
                         </h2>
                         <p className="text-sm text-muted-foreground">
-                            Controla a apresentação dos valores monetários em
-                            toda a aplicação.
+                            {t('settings.preferences.values_privacy_description')}
                         </p>
                     </div>
                     <label className="flex min-h-11 items-center gap-3">
@@ -357,7 +356,7 @@ export default function Preferences({
                             className="size-4 accent-primary"
                         />
                         <span className="text-sm">
-                            Mostrar valores monetários
+                            {t('settings.preferences.show_values')}
                         </span>
                     </label>
                 </section>
@@ -367,8 +366,7 @@ export default function Preferences({
                         key !== 'currency_code' && key !== 'timezone' && value,
                 ) && (
                     <div role="alert" className="text-sm text-destructive">
-                        Não foi possível guardar algumas preferências. Verifica
-                        os campos e tenta novamente.
+                        {t('settings.preferences.save_error')}
                     </div>
                 )}
                 <div className="border-t pt-5">
@@ -384,8 +382,8 @@ export default function Preferences({
                         }
                     >
                         {savingDisplay
-                            ? 'A guardar…'
-                            : 'Guardar preferências de apresentação'}
+                            ? t('common.saving')
+                            : t('settings.preferences.save_display')}
                     </Button>
                 </div>
             </div>
