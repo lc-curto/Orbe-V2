@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import {
     ChevronRight,
     CircleHelp,
@@ -34,7 +34,7 @@ function EmptySection({
 }
 
 export default function More() {
-    const url = window.location.href;
+    const url = usePage().url;
     const initialSection = new URLSearchParams(url.split('?')[1] ?? '').get(
         'section',
     );
