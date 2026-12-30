@@ -1,8 +1,8 @@
 <?php
 
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\OnboardingController;
-use Illuminate\Support\Facades\Route;
+use App\\Http\\Controllers\\DashboardController;
+use App\\Http\\Controllers\\OnboardingController;
+use Illuminate\\Support\\Facades\\Route;
 
 Route::inertia('/', 'welcome')->name('home');
 
@@ -14,6 +14,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->name('onboarding.currency.store');
 
     Route::get('dashboard', DashboardController::class)->name('dashboard');
+    Route::inertia('more', 'more')->name('more');
 });
 
 require __DIR__.'/settings.php';
