@@ -117,12 +117,15 @@ function TwoFactorSetupStep({
                             ) : (
                                 <>
                                     <input
+                                        aria-label="Chave de configuração"
                                         type="text"
                                         readOnly
                                         value={manualSetupKey}
                                         className="h-full w-full bg-background p-3 text-foreground outline-none"
                                     />
                                     <button
+                                        type="button"
+                                        aria-label="Copiar chave de configuração"
                                         onClick={() => copy(manualSetupKey)}
                                         className="border-l border-border px-3 hover:bg-muted"
                                     >
@@ -282,7 +285,7 @@ export default function TwoFactorSetupModal({
             title: 'Ativar autenticação de dois fatores',
             description:
                 'Para concluir a ativação, lê o código QR ou introduz a chave de configuração na tua aplicação de autenticação',
-            buttonText: 'Continue',
+            buttonText: 'Continuar',
         };
     }, [twoFactorEnabled, showVerificationStep]);
 
