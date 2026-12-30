@@ -1,11 +1,11 @@
 <?php
 
-use App\Http\Controllers\Settings\EmailChangeController;
-use App\Http\Controllers\Settings\PreferencesController;
-use App\Http\Controllers\Settings\ProfileController;
-use App\Http\Controllers\Settings\SecurityController;
-use Illuminate\Auth\Middleware\RequirePassword;
-use Illuminate\Support\Facades\Route;
+use App\\Http\\Controllers\\Settings\\EmailChangeController;
+use App\\Http\\Controllers\\Settings\\PreferencesController;
+use App\\Http\\Controllers\\Settings\\ProfileController;
+use App\\Http\\Controllers\\Settings\\SecurityController;
+use Illuminate\\Auth\\Middleware\\RequirePassword;
+use Illuminate\\Support\\Facades\\Route;
 
 Route::middleware(['auth'])->group(function () {
     Route::redirect('settings', '/settings/profile');
@@ -40,6 +40,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('settings/preferences/currency', [PreferencesController::class, 'updateCurrency'])
         ->middleware('throttle:6,1')
         ->name('preferences.currency.update');
+
+    Route::patch('settings/preferences/timezone', [PreferencesController::class, 'updateTimezone'])
+        ->middleware('throttle:6,1')
+        ->name('preferences.timezone.update');
+
+    Route::patch('settings/preferences/display', [PreferencesController::class, 'updateDisplay'])
+        ->middleware('throttle:6,1')
+        ->name('preferences.display.update');
 
     Route::get('settings/security', [SecurityController::class, 'edit'])
         ->middleware(RequirePassword::class)
