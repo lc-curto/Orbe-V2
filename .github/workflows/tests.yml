@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - feat/fundacao-tecnica
+      - docs/design-system-decisions-proposal
   pull_request:
 
 permissions:
