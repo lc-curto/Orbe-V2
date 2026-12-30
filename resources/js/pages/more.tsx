@@ -87,7 +87,3 @@ export default function More() {
         </>
     );
 }
-
-More.layout = {
-    breadcrumbs: [{ title: 'Mais', href: '/more' }],
-};
