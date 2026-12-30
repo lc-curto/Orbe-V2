@@ -1,11 +1,11 @@
 <?php
 
-namespace Tests\\Feature\\Settings;
+namespace Tests\Feature\Settings;
 
-use App\\Models\\User;
-use Illuminate\\Foundation\\Testing\\RefreshDatabase;
-use Inertia\\Testing\\AssertableInertia as Assert;
-use Tests\\TestCase;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia as Assert;
+use Tests\TestCase;
 
 class LocalePreferenceTest extends TestCase
 {
