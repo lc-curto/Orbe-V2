@@ -198,7 +198,7 @@ Se um ficheiro começar a concentrar responsabilidades distintas, dividir antes 
 
 ## Auditoria da fundação — baseline e verificação pós-scaffold
 
-A direção arquitetural e o inventário de auditoria estão fechados. A verificação das rotas/controllers executados não pode ser declarada concluída neste repositório: o branch main atual contém documentação, mas ainda não contém composer.json, package.json, routes/, config/fortify.php ou lockfiles. Não inventar a saída de route:list nem afirmar que uma rota específica já existe.
+A fundação Laravel + React + Inertia foi integrada na `main` durante a Sprint 0. A auditoria técnica da fundação, incluindo rotas, controllers, Fortify, migrations, dependências e workflows, foi concluída em 29/12/2026. O estado, as evidências e as limitações verificadas estão registados em `docs/05-estado-e-plano.md`. Não inferir que todos os fluxos funcionais financeiros já estejam implementados: a auditoria da fundação não equivale à implementação do domínio V1.
 
 ### Baseline oficial do Laravel React Starter Kit
 
@@ -210,7 +210,7 @@ Fortify fornece backend, rotas e lógica; a experiência visual é construída c
 
 Referências oficiais: [Laravel 13 — Starter Kits](https://laravel.com/php/docs/13.x/starter-kits) e [Laravel 13 — Fortify](https://laravel.com/php/docs/13.x/fortify). Fortify fornece backend e rotas; o Starter Kit inclui a interface inicial de autenticação, mas a presença/configuração de cada fluxo deve ser comprovada no código gerado. Estas fontes descrevem a capacidade do framework; não provam qual versão ou conjunto de rotas será gerado no repositório.
 
-### Checklist obrigatório quando a fundação for criada
+### Checklist de auditoria pós-scaffold — referência e evidência
 
 1. **Fixar versões:** registar versões de PHP, Laravel, React, TypeScript, Inertia, Tailwind CSS, shadcn/ui, Radix UI, Vite, MySQL e bibliotecas auxiliares nos lockfiles/ambiente. Não instalar versões flutuantes em produção.
 2. **Inventariar rotas:** executar php artisan route:list --except-vendor e php artisan route:list -v; separar rotas web/Inertia, autenticação Fortify e API. Registar método, URI, nome, middleware e controller/action.
@@ -220,7 +220,7 @@ Referências oficiais: [Laravel 13 — Starter Kits](https://laravel.com/php/doc
 6. **Auditar CI:** executar os workflows gerados, registar comandos reais e adaptar lint, typecheck, testes e build à stack final.
 7. **Registar diferenças:** classificar cada função/rota ausente como configuração, reutilização ou interface React necessária. Não duplicar lógica Fortify nem inventar fluxos financeiros.
 
-A ausência atual do código-fonte gerado é uma dependência de execução pós-scaffold, não uma decisão arquitetural em aberto e não impede o fecho documental da Fase 6.
+O checklist acima foi utilizado na auditoria da Sprint 0. A conclusão e os resultados observados estão registados em `docs/05-estado-e-plano.md`; qualquer nova alteração estrutural deve revalidar apenas os itens afetados, sem repetir a auditoria integral por rotina.
 
 ## PWA (Progressive Web App)
 
