@@ -8,7 +8,7 @@ A documentação oficial é a fonte de verdade do projeto. O código deve perman
 
 ## Estado atual do projeto
 
-**Frente visual atual: Sprint 1A — Fundação Visual, tarefa 1A.1 (auditoria em revisão).** A Sprint 1 funcional continua em paralelo conforme as suas dependências.
+**Frente visual atual: Sprint 1A — Fundação Visual, tarefa 1A.4 (biblioteca e catálogo de componentes em implementação).** A Sprint 1 funcional continua em paralelo conforme as suas dependências.
 
 A fundação técnica Laravel + React + Inertia já está integrada na branch `main`. O trabalho atual consiste em auditar essa fundação, alinhar a documentação ao estado real do repositório e estabelecer uma baseline reproduzível antes de avançar para os módulos financeiros.
 
@@ -81,7 +81,8 @@ Os documentos abaixo são normativos e devem ser consultados antes de qualquer a
 | [06 — API](docs/06-api.md)                                                 | Contratos, operações e interfaces de comunicação         |
 | [07 — Dados e Efeitos Financeiros](docs/07-dados-e-efeitos-financeiros.md) | Modelo de dados e efeitos das operações financeiras      |
 | [08 — Testes e Qualidade](docs/08-testes-e-qualidade.md)                   | Estratégia de testes, critérios de aceitação e qualidade |
-| [09 — Cronograma e Acompanhamento](docs/09-cronograma-e-acompanhamento.md) | Sprints, tarefas, marcos, evidências e bloqueios         | \n  | [10 — Design System e Fundação Visual](docs/10-design-system-e-fundacao-visual.md) | Identidade visual, tokens, componentes e validação visual |
+| [09 — Cronograma e Acompanhamento](docs/09-cronograma-e-acompanhamento.md) | Sprints, tarefas, marcos, evidências e bloqueios         |
+| [10 — Design System e Fundação Visual](docs/10-design-system-e-fundacao-visual.md) | Identidade visual, tokens, componentes e validação visual |
 
 ### Referências complementares
 
@@ -311,16 +312,9 @@ Após publicação, confirmar o commit remoto e o resultado dos workflows aplic�
 
 ## Próximas etapas
 
-A sequência oficial é a definida em `docs/09-cronograma-e-acompanhamento.md`. A Sprint 0 está concluída. A frente visual atual é a Sprint 1A.1 — auditoria de referências e especificações; a Sprint 1 funcional continua em paralelo, seguindo as suas dependências documentadas:
+A sequência oficial é a definida em `docs/09-cronograma-e-acompanhamento.md`. A Sprint 0 está concluída. A frente visual atual é a Sprint 1A.4 — biblioteca e catálogo de componentes, em implementação na branch `docs/design-system-decisions-proposal`. A Sprint 1A.1 está concluída documentalmente; a 1A.2 e a 1A.3 receberam aprovação visual/técnica, mas aguardam integração na `main`. A 1A.5 e a 1A.6 ainda não começaram. A Sprint 1 funcional continua em paralelo, seguindo as suas dependências documentadas.
 
-1. Atualizar e alinhar a documentação operacional.
-2. Atualizar `docs/05-estado-e-plano.md` com o estado real da implementação.
-3. Auditar rotas, controllers, models/relations, Fortify, autenticação, migrations, constraints, policies, middleware, dependências e testes.
-4. Validar ambiente MySQL 8.4 e identificar diferenças relevantes face ao SQLite.
-5. Rever workflows e executar lint, análise estática, TypeScript, build e testes.
-6. Registar riscos, limitações e dívida técnica com evidências.
-
-Não antecipar tarefas de sprints posteriores.
+O próximo trabalho da frente visual é concluir e validar a biblioteca de componentes, incluindo a decisão e implementação de Tabs com Radix UI e lockfile atualizado. Só depois da aprovação da 1A.4 se inicia o laboratório visual da 1A.5.
 
 ---
 
