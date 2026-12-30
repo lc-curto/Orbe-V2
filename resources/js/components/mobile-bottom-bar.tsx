@@ -43,7 +43,7 @@ export function MobileBottomBar() {
             if (accumulatedDelta.current > 12) {
                 if (
                     !document.activeElement?.closest(
-                        'nav[aria-label={t("navigation.primary")}]',
+                        `nav[aria-label="${t('navigation.primary')}"]`,
                     )
                 ) {
                     setIsVisible(false);
@@ -62,7 +62,7 @@ export function MobileBottomBar() {
 
     return (
         <nav
-            aria-label="Navegação principal"
+            aria-label={t("navigation.primary")}
 
             aria-hidden={!isVisible}
             inert={!isVisible}
