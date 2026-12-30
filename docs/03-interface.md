@@ -21,6 +21,15 @@ Ordem aprovada:
 
 A área Planejamento não existe na primeira versão.
 
+### Comportamento da bottom bar durante a rolagem
+
+- Ao rolar o conteúdo para baixo, a bottom bar recolhe-se suavemente para fora do viewport.
+- Ao iniciar a rolagem para cima, a bottom bar reaparece suavemente.
+- No topo da página, a bottom bar permanece visível.
+- A transição utiliza movimento curto e suave, respeitando `prefers-reduced-motion`.
+- A barra não deve desaparecer enquanto o foco de teclado estiver num dos seus controlos.
+- O comportamento aplica-se apenas a mobile/tablet; a sidebar desktop não é afetada.
+
 ### Botão central de criação
 
 Seguir a referência de menu flutuante do Mobills, não um Bottom Sheet tradicional:
