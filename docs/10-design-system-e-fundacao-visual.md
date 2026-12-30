@@ -381,3 +381,11 @@ Checks locais confirmados pelo utilizador: `npm run check`, `npm run types:check
 ### 10.13. Auditoria inicial de teclado e posicionamento (30/12/2026)
 
 Na auditoria estática dos componentes Radix foi identificado que `SelectContent` definia `avoidCollisions={false}`. A propriedade foi removida para restaurar o comportamento padrão de prevenção de colisões e reposicionamento do Radix UI. A correção ainda precisa de validação visual no navegador, junto aos limites do viewport. Também permanecem pendentes os testes manuais de teclado e foco dos componentes interativos, incluindo SearchableSelect.
+
+### 10.14. Validação final de responsividade, teclado e foco — 30/12/2026
+
+Após a correção de prevenção de colisões do Select (commit `598c3210bde9bcdf12b2693aca76c8e77440f891`), o utilizador confirmou a validação manual no navegador: os componentes interativos funcionam corretamente, incluindo navegação por teclado e gestão de foco em Tabs, DropdownMenu, Dialog, Sheet, Select e SearchableSelect. O Select reposiciona-se corretamente quando aberto próximo dos limites superior e inferior do viewport.
+
+Foram também confirmadas as verificações locais `npm run check`, `npm run types:check` e `npm run build`, bem como a inspeção responsiva nas larguras 375, 430, 600, 640, 768, 900, 1023 e 1024 px e nos temas claro/escuro.
+
+**Estado:** validação funcional manual e checks locais aprovados pelo utilizador. A Sprint 1A.6 fica validada no ambiente da branch de trabalho, mas o fecho formal da Sprint 1A e a integração continuam sujeitos ao critério do cronograma: integração na `main` e autorização explícita do utilizador. Esta validação não constitui, por si só, uma certificação formal de conformidade WCAG 2.2 AA.
