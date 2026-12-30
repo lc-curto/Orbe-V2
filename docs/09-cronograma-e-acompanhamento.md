@@ -336,7 +336,7 @@ No início de cada sessão de desenvolvimento:
 6. Atualizar este documento e a documentação normativa afetada.
 7. Marcar [x] apenas após validação real e integração na `main`.
 
-**Trabalho atual:** Sprint 1A.5 — laboratório visual implementado e aprovado visualmente pelo utilizador em 30/12/2026. A verificação de formatação do ficheiro `resources/js/pages/dev/design-system.tsx` ainda precisa de ficar verde; TypeScript e build passaram na execução reportada. A Sprint 1A.4 teve a biblioteca demonstrada no laboratório e recebeu aprovação visual; o fecho técnico/documental e a integração na `main` permanecem sujeitos aos gates registados. A 1A.2 e a 1A.3 receberam aprovação visual/técnica conforme os registos, mas a integração na `main` permanece pendente. A 1A.6 — validação responsiva e acessibilidade — é a próxima etapa, ainda não iniciada. A página Mais está implementada; a validação do novo acesso desktop e dos destinos internos continua pendente. A Sprint 1 funcional mantém-se independente e prossegue conforme as suas dependências.
+**Trabalho atual:** Sprint 1A.6 — validação responsiva e acessibilidade em curso. O laboratório visual foi aprovado; `npm run check`, `npm run types:check` e `npm run build` passaram após correção de formatação. As oito larguras de referência (375, 430, 600, 640, 768, 900, 1023 e 1024 px) foram inspecionadas visualmente, incluindo os temas claro e escuro. A bottom bar dinâmica — oculta na rolagem descendente e reapresentada na ascendente — foi validada no navegador e aprovada pelo utilizador em 30/12/2026. Permanecem por validar teclado/foco, acessibilidade e comportamento dos componentes interativos nos limites do viewport. A integração na `main` continua pendente e depende de autorização explícita.
 
 ### Registo de aprovação — Design System (29/12/2026)
 
@@ -405,7 +405,7 @@ A aprovação fecha a direção visual e a organização em três separadores, m
 - [x] Laboratório visual da Sprint 1A.5 revisto no navegador e aprovado visualmente pelo utilizador.
 - [x] Demonstração dos componentes, tokens e estados aceite como referência de inspeção da fundação visual.
 - [x] `npm run types:check` passou e `npm run build` passou na execução local reportada pelo utilizador.
-- [ ] Corrigir a formatação reportada por `npm run check` em `resources/js/pages/dev/design-system.tsx` e repetir o comando até passar.
+- [x] Corrigir a formatação reportada por `npm run check` e confirmar execução verde dos checks técnicos.
 - [ ] Prosseguir para Sprint 1A.6 — validação responsiva, temas, teclado/foco, acessibilidade e estados nos breakpoints definidos.
 
 A aprovação visual não equivale à conclusão técnica da 1A.5 nem autoriza integração na `main`. A branch de trabalho mantém-se `docs/design-system-decisions-proposal`.
@@ -416,5 +416,17 @@ A aprovação visual não equivale à conclusão técnica da 1A.5 nem autoriza i
 - [x] Implementado recolhimento da bottom bar durante rolagem descendente e reaparecimento durante rolagem ascendente.
 - [x] Transição suave de 300 ms, com respeito por `prefers-reduced-motion`.
 - [x] Mantida visível no topo e protegida contra recolhimento quando um controlo da navegação tem foco.
-- [ ] Validar no dispositivo/navegador: direção, estabilidade em pequenos movimentos, safe area e navegação por teclado.
+- [x] Validar no navegador: direção, estabilidade em pequenos movimentos e suavidade da transição; comportamento aprovado pelo utilizador em 30/12/2026.
+- [ ] Validar safe area em dispositivos físicos e navegação por teclado.
+
+
+
+### Validação responsiva e bottom bar dinâmica — 30/12/2026
+
+- [x] Inspeção visual do laboratório nas larguras 375, 430, 600, 640, 768, 900, 1023 e 1024 px.
+- [x] Confirmada a transição da bottom bar para sidebar desktop no breakpoint de 1024 px.
+- [x] Inspeção visual nos temas claro e escuro.
+- [x] Bottom bar recolhe na rolagem descendente e reaparece na ascendente, com transição suave; utilizador validou e aprovou o comportamento.
+- [x] `npm run check`, `npm run types:check` e `npm run build` passaram após correção de formatação.
+- [ ] Prosseguir com teclado, foco, acessibilidade, reduced motion e testes de Dialog, Sheet, Select e SearchableSelect nos limites do viewport.
 
