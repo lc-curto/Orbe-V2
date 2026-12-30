@@ -76,11 +76,12 @@ A imagem seguinte regista a direção visual aprovada para a relação entre os 
 
 ![Referência visual — Transações e Rota Financeira no Orbe](referencias/interface/rota-financeira/04-orbe-alternancia-transacoes-rota.png)
 
-Em Mais → Configurações → Preferências estarão disponíveis:
+Em Mais → Geral → Preferências estarão disponíveis:
 
+- **Idioma:** seletor com todos os locales efetivamente disponíveis no registo central de internacionalização. `pt-PT` e `en-GB` são o mínimo inicial da V1, não uma lista fechada. A arquitetura deve permitir acrescentar idiomas e variantes regionais; um locale só aparece quando a interface, mensagens, validações e acessibilidade estiverem integralmente traduzidas e testadas. A escolha persiste por utilizador e é aplicada à interface após confirmação do servidor.
 - **Aparência:** Claro, Escuro ou Automático. Automático acompanha a preferência do sistema operativo/navegador em tempo real; Claro e Escuro são escolhas manuais e prevalecem sobre o sistema. A predefinição para novos utilizadores é Automático. A escolha persiste por utilizador entre sessões e dispositivos.
-- **Moeda principal:** permite alterar a moeda global escolhida no onboarding. A alteração muda a apresentação dos montantes, sem conversão cambial nem recálculo dos valores armazenados. Não existe seleção de moeda por conta.
-- **Fuso horário:** apresenta o fuso detetado automaticamente no primeiro acesso (por exemplo, `Europe/Lisbon`) e permite selecioná-lo manualmente através de uma lista pesquisável. Inclui a ação explícita «Detetar novamente» para substituir a escolha pelo fuso atualmente detetado no dispositivo. A escolha persiste por utilizador e sincroniza entre sessões/dispositivos.
+- **Moeda principal:** permite alterar a moeda global escolhida no onboarding através de um seletor pesquisável. A pesquisa localiza por código ISO, nome e símbolo. A alteração muda a apresentação dos montantes, sem conversão cambial nem recálculo dos valores armazenados. Não existe seleção de moeda por conta.
+- **Fuso horário:** apresenta o fuso detetado automaticamente no primeiro acesso (por exemplo, `Europe/Lisbon`) e permite selecioná-lo manualmente através de uma lista pesquisável por região, cidade ou identificador IANA. Inclui a ação explícita «Detetar novamente» para substituir a escolha pelo fuso atualmente detetado no dispositivo. A escolha persiste por utilizador e sincroniza entre sessões/dispositivos.
 - **Visualização padrão de Transações:**
     - Transações: abrir a listagem de transações ao entrar na área Transações.
     - Rota Financeira: abrir a experiência da Rota Financeira ao entrar em Transações.
