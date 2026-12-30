@@ -1,4 +1,5 @@
 import { Head, router, usePage } from '@inertiajs/react';
+import type { PageProps as InertiaPageProps } from '@inertiajs/core';
 import { useState } from 'react';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
@@ -7,7 +8,7 @@ import { SearchableSelect } from '@/components/ui/searchable-select';
 import { formatCurrencyLabel } from '@/lib/currencies';
 import { supportedLocales } from '@/lib/locales';
 
-type PageProps = {
+type PageProps = InertiaPageProps & {
     currencies: string[];
     locale: string;
     preferences: { currency_code: string | null; locale: string | null };
