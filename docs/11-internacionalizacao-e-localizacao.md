@@ -10,13 +10,8 @@ A internacionalização é transversal: novas páginas e componentes devem nasce
 
 | Locale  | Idioma               | Estado                     |
 | ------- | -------------------- | -------------------------- |
-| `pt-PT` | Português (Portugal) | Idioma inicial recomendado |
-| `pt-BR` | Português (Brasil)   | Suportado                  |
-| `es`    | Espanhol             | Suportado                  |
-| `en`    | Inglês               | Fallback obrigatório       |
-| `fr`    | Francês              | Expansão inicial           |
-| `de`    | Alemão               | Expansão inicial           |
-| `it`    | Italiano             | Expansão inicial           |
+| `pt-PT` | Português (Portugal) | Suportado e idioma inicial por predefinição |
+| `en-GB` | Inglês (Reino Unido) | Suportado                  |
 
 O locale é uma preferência de apresentação e não determina residência, moeda, fuso horário ou país fiscal. A moeda e o fuso horário permanecem preferências independentes.
 
@@ -28,18 +23,13 @@ Manter um ficheiro por locale, com a mesma estrutura de chaves:
 
 ```text
 resources/js/locales/
-  en.json
   pt-PT.json
-  pt-BR.json
-  es.json
-  fr.json
-  de.json
-  it.json
+  en-GB.json
 ```
 
 As chaves são estáveis e organizadas por domínio funcional (common, auth, navigation, preferences, validation, dashboard, transactions, accounts, cards, reports). Os ficheiros contêm apenas texto traduzido; não duplicar lógica nem componentes.
 
-O catálogo inglês é a referência estrutural. Todas as chaves devem existir em todos os catálogos. O fallback em runtime é `en`, mas a CI deve detetar chaves ausentes e excedentes.
+O catálogo `pt-PT` é o fallback da aplicação. Todas as chaves devem existir nos dois catálogos; a CI deve detetar chaves ausentes e excedentes.
 
 ### Backend
 
@@ -47,7 +37,7 @@ Usar os catálogos nativos do Laravel em `lang/{locale}/` para validações, aut
 
 ## 4. Identificadores e convenções
 
-- Usar tags BCP 47: `pt-PT`, `pt-BR`, `es`, `en`, `fr`, `de`, `it`.
+- Usar tags BCP 47: `pt-PT` e `en-GB`.
 - Converter para o formato esperado pelo Laravel apenas na fronteira de integração, se necessário.
 - Chaves semânticas, não frases como identificadores.
 - Não concatenar frases traduzidas; usar parâmetros/interpolação.
@@ -62,12 +52,12 @@ Ordem de resolução:
 
 1. Locale guardado nas preferências do utilizador autenticado.
 2. Locale escolhido durante o onboarding/preferências.
-3. Locale do navegador, apenas para primeira visita sem preferência persistida.
-4. Fallback `en`.
+3. Locale do navegador, apenas para primeira visita sem preferência persistida, aceitando apenas os idiomas suportados.
+4. Fallback `pt-PT`.
 
 A escolha manual prevalece sobre o idioma do navegador. O locale deve ser partilhado pelo Laravel e Inertia e aplicado antes de gerar validações, notificações ou respostas.
 
-O seletor de idioma deve estar em Preferências e mostrar nomes nativos: Português (Portugal), Português (Brasil), Español, English, Français, Deutsch e Italiano.
+O seletor de idioma deve estar em Preferências e mostrar nomes nativos: Português (Portugal) e English (UK).
 
 ## 6. Testes e qualidade
 
