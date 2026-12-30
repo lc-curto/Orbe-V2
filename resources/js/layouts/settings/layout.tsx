@@ -74,7 +74,7 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
                 <Separator className="lg:hidden" />
 
                 <div className="min-w-0 flex-1">
-                    <section className="w-full max-w-2xl space-y-8">
+                    <section className="w-full min-w-0 space-y-8">
                         {children}
                     </section>
                 </div>
